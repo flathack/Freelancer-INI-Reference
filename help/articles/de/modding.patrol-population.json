@@ -19,13 +19,41 @@
  "blocks": [
   {
    "type": "paragraph",
-   "text": "Ein Patrouillen- oder Handelsweg besteht aus mehreren CYLINDER-[Zone]-Sections mit gemeinsamem path_label. usage und pop_type bestimmen die Art des Weges; toughness, density, repop_time, max_battle_size und relief_time steuern die Population. Jede encounter-Zeile benötigt mindestens eine nachfolgende faction-Gewichtung und eine passende [EncounterParameters]-Referenz im selben System. Die referenzierte Datei DATA\\MISSIONS\\encounters\\<nickname>.ini muss bereits existieren. path_label = Name, Nummer nennt dem Spiel die Reihenfolge der Segmente: Die Nummern eines Weges laufen lückenlos ab 1, sonst kann das Spiel abstürzen. Die faction-Zeilen eines Encounters stehen direkt unter ihm."
+   "text": "Ein Patrouillen- oder Handelsweg besteht aus mehreren CYLINDER-[Zone]-Abschnitten mit gemeinsamem path_label. usage sagt, wofür der Weg da ist. Was erscheint, entscheiden die encounter-Zeilen; wie viel davon, steuern density, repop_time, max_battle_size und relief_time. toughness und pop_type liest das Spiel nicht: Die Schwierigkeit ist der zweite Wert von encounter. Jede encounter-Zeile braucht direkt darunter mindestens eine faction-Zeile und einen passenden [EncounterParameters]-Abschnitt im selben System; fehlt der Abschnitt, stürzt das Spiel beim Laden des Systems ab. path_label = Name, Nummer nennt dem Spiel die Reihenfolge der Segmente: Die Nummern eines Weges laufen lückenlos ab 1, sonst kann das Spiel abstürzen."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "[EncounterParameters] und die [Zone]-Segmente des Weges"
+    },
+    {
+     "path": "DATA/MISSIONS/encounters/*.ini",
+     "purpose": "Encounter. Schiffe folgen dem Weg nur mit `behavior = patrol_path`, zum Beispiel in patrolp_assault oder tradep_trade_trader"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Nicknames der Fraktionen"
+    }
+   ]
   },
   {
    "type": "code",
    "language": "ini",
    "title": "Ein Segment eines Handelswegs",
-   "text": "[EncounterParameters]\nnickname = tradep_trade_transport\nfilename = missions\\encounters\\tradep_trade_transport.ini\n\n[Zone]\nnickname = Zone_Example_path_1\npos = 12000, 0, -8000\nrotate = 90, 35, 0\nshape = CYLINDER\nsize = 750, 12000, 750\nsort = 99\ntoughness = 9\ndensity = 3\nrepop_time = 90\nmax_battle_size = 4\npop_type = trade_path\nrelief_time = 20\npath_label = example, 1\nusage = trade\nmission_eligible = true\ndensity_restriction = 1, patroller\nencounter = tradep_trade_transport, 9, 0.33\nfaction = co_ti_grp, 1"
+   "text": "[EncounterParameters]\nnickname = tradep_trade_transport\nfilename = missions\\encounters\\tradep_trade_transport.ini\n\n[Zone]\nnickname = Zone_Example_path_1\npos = 12000, 0, -8000\nrotate = 90, 35, 0\nshape = CYLINDER\nsize = 750, 12000\ndensity = 5\nrepop_time = 30\nmax_battle_size = 4\nrelief_time = 20\npath_label = example, 1\nusage = trade\nmission_eligible = true\ndensity_restriction = 1, patroller\ndensity_restriction = 1, police_patroller\ndensity_restriction = 1, pirate_patroller\nencounter = tradep_trade_transport, 9, 0.33\nfaction = co_ti_grp, 1"
+  },
+  {
+   "type": "checklist",
+   "title": "Übliche Werte im Originalspiel",
+   "items": [
+    "Patrouille: `density = 3`, `repop_time = 90`, `max_battle_size = 4`, `relief_time = 30`; am häufigsten patrolp_assault mit der Wahrscheinlichkeit 0.29.",
+    "Handel: `density = 5`, `repop_time = 30`, `max_battle_size = 4`, `relief_time = 20`; am häufigsten tradep_trade_trader mit der Wahrscheinlichkeit 1.",
+    "`density_restriction` begrenzt eine Art von Schiffen in der Nähe: Alle Wege haben `1, patroller`, `1, police_patroller` und `1, pirate_patroller`, die meisten Patrouillen dazu `4, lawfuls` und `4, unlawfuls`.",
+    "Die Wahrscheinlichkeiten aller Encounter einer Zone ergeben zusammen höchstens 1."
+   ]
   },
   {
    "type": "checklist",
@@ -33,7 +61,7 @@
    "items": [
     "Öffne das System, wähle „Patrol-Zone erstellen“ und entscheide zwischen patrol und trade. Gib dem Weg einen Namen. FLAtlas nummeriert die Segmente; gibt es den Weg schon, geht es hinter seiner letzten Nummer weiter.",
     "Wähle Encounter und Fraktion aus dem aktiven Mod. FLAtlas prüft die Encounter-Datei und ergänzt bei Bedarf [EncounterParameters], erzeugt die Encounter-Datei aber nicht.",
-    "Setze Radius, Dichte, Stärke, Spawn-/Relief-Zeit und Mission Eligibility; prüfe die editierbare Ein-Zonen-Vorlage vor dem Zeichnen.",
+    "Setze Radius, Dichte, Spawn-/Relief-Zeit und Mission Eligibility; prüfe die editierbare Ein-Zonen-Vorlage vor dem Zeichnen.",
     "Zeichne aufeinanderfolgende Segmente. FLAtlas erzeugt Mittelpunkt, Länge und Rotation und übernimmt die Populationseinstellungen in jede Zone.",
     "Beende den Batch, speichere das System und teste Schiffsgruppen, Richtung, Spawnrate und Fraktionsmischung im Spiel."
    ]
@@ -52,6 +80,8 @@
    "type": "reference",
    "places": [
     "system/Zone/path_label",
+    "system/Zone/usage",
+    "system/Zone/density",
     "system/Zone/encounter",
     "system/Zone/faction",
     "system/EncounterParameters",

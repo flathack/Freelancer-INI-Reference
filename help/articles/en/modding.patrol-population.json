@@ -19,13 +19,41 @@
  "blocks": [
   {
    "type": "paragraph",
-   "text": "A patrol or trade path consists of several CYLINDER [Zone] sections sharing one path_label. usage and pop_type select the path kind; toughness, density, repop_time, max_battle_size, and relief_time control population. Every encounter line needs at least one following faction weight and a matching [EncounterParameters] reference in the same system. The referenced DATA\\MISSIONS\\encounters\\<nickname>.ini file must already exist. path_label = name, number tells the game the order of the segments: the numbers of a path run from 1 without a gap, otherwise the game can crash. The faction lines of an encounter stand directly below it."
+   "text": "A patrol or trade path consists of several CYLINDER [Zone] sections sharing one path_label. usage says what the path is for. The encounter lines decide what appears; density, repop_time, max_battle_size, and relief_time control how much of it. The game does not read toughness and pop_type: the difficulty is the second value of encounter. Every encounter line needs at least one faction line directly below it and a matching [EncounterParameters] in the same system; without the latter the game crashes when it loads the system. path_label = name, number tells the game the order of the segments: the numbers of a path run from 1 without a gap, otherwise the game can crash."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "[EncounterParameters] and the [Zone] segments of the path"
+    },
+    {
+     "path": "DATA/MISSIONS/encounters/*.ini",
+     "purpose": "Encounters. Ships follow the path only with `behavior = patrol_path`, for example in patrolp_assault or tradep_trade_trader"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Nicknames of the factions"
+    }
+   ]
   },
   {
    "type": "code",
    "language": "ini",
    "title": "One trade-path segment",
-   "text": "[EncounterParameters]\nnickname = tradep_trade_transport\nfilename = missions\\encounters\\tradep_trade_transport.ini\n\n[Zone]\nnickname = Zone_Example_path_1\npos = 12000, 0, -8000\nrotate = 90, 35, 0\nshape = CYLINDER\nsize = 750, 12000, 750\nsort = 99\ntoughness = 9\ndensity = 3\nrepop_time = 90\nmax_battle_size = 4\npop_type = trade_path\nrelief_time = 20\npath_label = example, 1\nusage = trade\nmission_eligible = true\ndensity_restriction = 1, patroller\nencounter = tradep_trade_transport, 9, 0.33\nfaction = co_ti_grp, 1"
+   "text": "[EncounterParameters]\nnickname = tradep_trade_transport\nfilename = missions\\encounters\\tradep_trade_transport.ini\n\n[Zone]\nnickname = Zone_Example_path_1\npos = 12000, 0, -8000\nrotate = 90, 35, 0\nshape = CYLINDER\nsize = 750, 12000\ndensity = 5\nrepop_time = 30\nmax_battle_size = 4\nrelief_time = 20\npath_label = example, 1\nusage = trade\nmission_eligible = true\ndensity_restriction = 1, patroller\ndensity_restriction = 1, police_patroller\ndensity_restriction = 1, pirate_patroller\nencounter = tradep_trade_transport, 9, 0.33\nfaction = co_ti_grp, 1"
+  },
+  {
+   "type": "checklist",
+   "title": "Usual values in the original game",
+   "items": [
+    "Patrol: `density = 3`, `repop_time = 90`, `max_battle_size = 4`, `relief_time = 30`; most often patrolp_assault with the chance 0.29.",
+    "Trade: `density = 5`, `repop_time = 30`, `max_battle_size = 4`, `relief_time = 20`; most often tradep_trade_trader with the chance 1.",
+    "`density_restriction` limits one kind of ship nearby: all paths have `1, patroller`, `1, police_patroller`, and `1, pirate_patroller`; most patrols also have `4, lawfuls` and `4, unlawfuls`.",
+    "The chances of all encounters of a zone add up to 1 at most."
+   ]
   },
   {
    "type": "checklist",
@@ -33,7 +61,7 @@
    "items": [
     "Open the system, choose Create Patrol Zone, and select patrol or trade. Enter a name for the path. FLAtlas numbers the segments; if the path exists already, it continues behind its last number.",
     "Select an encounter and faction from the active mod. FLAtlas checks the encounter file and adds [EncounterParameters] if needed, but does not create the encounter file.",
-    "Set radius, density, toughness, spawn/relief timing, and Mission Eligibility; review the editable one-zone template before drawing.",
+    "Set radius, density, spawn/relief timing, and Mission Eligibility; review the editable one-zone template before drawing.",
     "Draw consecutive segments. FLAtlas derives each midpoint, length, and rotation and copies the population settings into every zone.",
     "Finish the batch, save the system, and test groups, direction, spawn rate, and faction mixture in game."
    ]
@@ -52,6 +80,8 @@
    "type": "reference",
    "places": [
     "system/Zone/path_label",
+    "system/Zone/usage",
+    "system/Zone/density",
     "system/Zone/encounter",
     "system/Zone/faction",
     "system/EncounterParameters",
