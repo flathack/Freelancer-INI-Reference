@@ -1,0 +1,51 @@
+{
+ "id": "atlas.ai-assistant",
+ "language": "de",
+ "title": "KI-Assistent und KI-Vorschläge",
+ "summary": "Einen KI-Agenten im offenen Editor arbeiten oder Texte und Systeme entwerfen lassen und die Kontrolle über das Speichern behalten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "ai",
+  "assistant",
+  "mcp",
+  "agent"
+ ],
+ "contexts": [
+  "ai-assistant"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Assistent gibt einen Auftrag an Claude Code oder Codex auf deinem Rechner weiter. Der Agent arbeitet im offenen Editor, und du kannst die Änderungen verfolgen. Er speichert nichts, solange du es nicht verlangst, und „Rückgängig“ wirkt wie bei eigenen Änderungen."
+  },
+  {
+   "type": "checklist",
+   "title": "Den Assistenten benutzen",
+   "items": [
+    "Installiere Claude Code oder Codex und melde dich dort an. „Erkennen“ sucht erneut danach.",
+    "Öffne den Editor, um den es geht, und beschreibe das Ergebnis, zum Beispiel „Lege nördlich von Planet Manhattan ein Asteroidenfeld an“.",
+    "Sieh dir jede Änderung an, bevor du speicherst. Ein Git-Sicherungspunkt vorher macht den Rückweg leicht."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "KI in den Editoren",
+   "text": "Einige Editoren haben einen eigenen KI-Knopf: Infocards, Menüszenen, neue Systeme und die Übersetzung. Sie benutzen ein Profil aus den Einstellungen mit Anbieter, Modell und Schlüssel. Deine Eingabe und der Zusammenhang der Aufgabe gehen an diesen Anbieter."
+  },
+  {
+   "type": "paragraph",
+   "title": "Das Ergebnis prüfen",
+   "text": "Ein Ergebnis kann richtig aussehen und für das Spiel trotzdem falsch sein. Prüfe Namen, Fraktionen und Zahlen mit der Fehlerprüfung und im Spiel."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.settings",
+    "atlas.system-blueprint",
+    "atlas.infocard-editor",
+    "atlas.error-checker"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "atlas.system-settings",
+ "language": "en",
+ "title": "System Settings: audio, environment, and background",
+ "summary": "Edit the current system's metadata sections, validate RGB values, save deliberately, and standardize section order only on a clean file.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "system-settings",
+  "music",
+  "background",
+  "faction",
+  "section-order"
+ ],
+ "contexts": [
+  "system-settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System Settings edits metadata inside the currently loaded system INI. It controls space/danger/battle music, space and ambient colors, local faction, dust, and basic/complex/nebula background resources. Universe values such as Visit and NavMapScale remain in Universe Editor. The system nickname is shown for context but is not editable here."
+  },
+  {
+   "type": "file-map",
+   "title": "Controlled INI entries",
+   "items": [
+    {
+     "path": "[SystemInfo] space_color, local_faction",
+     "purpose": "Space RGB color and faction nickname"
+    },
+    {
+     "path": "[Music] space, danger, battle",
+     "purpose": "Music nicknames for the three system states"
+    },
+    {
+     "path": "[Ambient] color",
+     "purpose": "Ambient RGB color"
+    },
+    {
+     "path": "[Dust] spacedust",
+     "purpose": "Dust effect nickname"
+    },
+    {
+     "path": "[Background] basic_stars, complex_stars, nebulae",
+     "purpose": "Starsphere and nebula model paths"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Edit settings",
+   "items": [
+    "Open System Settings from a loaded System Editor document.",
+    "Choose a known value from an editable list or type the exact Freelancer nickname/path required by the mod.",
+    "Enter colors as R, G, B integers from 0 through 255, or use Choose Color.",
+    "Review Local Faction; the display can include an IDS-resolved label, but only the nickname before ' - ' is stored.",
+    "Leave Standardize Section Order off while making ordinary metadata changes.",
+    "Click OK, then use the System Editor's Save command to write the dirty document to disk."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Where suggestions come from",
+   "text": "The editable lists collect values from system INIs under DATA/UNIVERSE/SYSTEMS, models directly under DATA/SOLAR/STARSPHERE, built-in and DATA/FX/effects.ini dust names, and factions from DATA/initialworld.ini with optional IDS labels. These are suggestions, not validation: except for RGB syntax and range, the dialog does not prove that a manually entered music nickname, model path, dust effect, or faction exists."
+  },
+  {
+   "type": "paragraph",
+   "title": "Empty values and preservation",
+   "text": "Clearing a controlled field removes that key. A controlled section is removed only when no entries remain in it; unrelated keys inside Music, Ambient, Dust, Background, and SystemInfo are preserved. Applying settings is one step that you can undo; the file is written when you save. Cancel makes no document change."
+  },
+  {
+   "type": "paragraph",
+   "title": "Standardize Section Order",
+   "text": "This checkbox is a separate direct-file operation. It is accepted only when the document had no unsaved changes and no metadata fields were changed in the same dialog run. FLAtlas then reorders complete raw section blocks into the standard layout, commits the system INI atomically, and reloads it. Raw lines and comments inside those blocks are preserved. BINI files are rejected."
+  },
+  {
+   "type": "paragraph",
+   "title": "Direct-write boundary",
+   "text": "Section-order standardization has no automatic backup, no Undo, and no batch rollback. Save or discard all normal edits first, keep Git or an external backup, reopen System Settings, select only Standardize Section Order, and confirm the reloaded file afterwards. If the order is already near-standard, no file content is changed."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/SystemInfo",
+    "system/Music",
+    "system/Ambient",
+    "system/Dust",
+    "system/Background"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-display-filters",
+    "atlas.universe-editor",
+    "atlas.faction-editor"
+   ]
+  }
+ ]
+}

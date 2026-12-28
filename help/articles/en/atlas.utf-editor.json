@@ -1,0 +1,47 @@
+{
+ "id": "atlas.utf-editor",
+ "language": "en",
+ "title": "UTF Editor: look into models, textures, and sounds",
+ "summary": "Inspect, export, replace, rename, and delete the nodes of a UTF file.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "utf",
+  "cmp",
+  "3db",
+  "mat",
+  "txm"
+ ],
+ "contexts": [
+  "utf-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Models (.cmp, .3db), materials and textures (.mat, .txm), effects (.ale), and voices (.utf) share one container format: a tree of named nodes. The editor shows this tree without judging whether the content makes sense for the game."
+  },
+  {
+   "type": "checklist",
+   "title": "Work with nodes",
+   "items": [
+    "Select a node to see its data as text, numbers, or a picture. Pictures can be saved as PNG.",
+    "Export the raw data, change them in another program, and replace the node with the result.",
+    "Rename nodes with care: materials, parts, and hardpoints refer to each other by name.",
+    "Deleting a folder removes everything below it. “Undo deletion” brings it back until you save."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Save and alternatives",
+   "text": "Save under another name first and test the copy. If another program or editor has changed the file in the meantime, FLAtlas refuses to overwrite it. For models, collision, and audio there are tools that keep the structure intact: the model tools and the Audio Manager."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.model-viewer",
+    "atlas.audio-manager",
+    "atlas.ale-editor"
+   ]
+  }
+ ]
+}

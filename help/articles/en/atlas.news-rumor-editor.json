@@ -1,0 +1,108 @@
+{
+ "id": "atlas.news-rumor-editor",
+ "language": "en",
+ "title": "News/Rumor Editor: news, bases, and IDS text",
+ "summary": "Search and assign NewsItem entries and save them with clear save, deletion, IDS, and undo boundaries.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "news-rumor-editor",
+  "news",
+  "bases",
+  "ids",
+  "delete",
+  "save"
+ ],
+ "contexts": [
+  "news-rumor-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "In the normal editing context, News/Rumor Editor loads DATA/MISSIONS/news.ini and effectively works as a NewsItem editor. Its base list comes from universe.ini, while text is resolved from IDS resources. NPC rumors in mbases.ini are maintained in NPC Editor instead. “Open File...” can load another INI, but it clears the context, base, and IDS caches, so it is not equivalent to “Reload” from the active mod."
+  },
+  {
+   "type": "checklist",
+   "title": "Finding and assigning news",
+   "items": [
+    "Filter bases by name, nickname, system, or faction.",
+    "Choose Selected Base, All News, or Global News; an empty base assignment means global news.",
+    "Search by headline, text, IDS, base, or rank and use “Missing IDS” for unresolved text.",
+    "Edit headline, body, and base nicknames or add multiple selected bases with “Add Selected Base”.",
+    "Check Category, Headline, and Text IDS values plus rank limits, icon, logo, and Autoselect."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "New news and technical fields",
+   "text": "“New News” initially creates only an unsaved entry with a default rank from base_0_rank to mission_end, icon world, and logo news_manhattan. Headline and body become new or updated IDS strings during Save. If Category IDS is empty, Save sets it to the headline ID. Assigned bases must exist as [Base] entries in the loaded universe.ini or Save rejects the entry. Choose the ranks from the list: the game only knows certain story stages."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save and IDS boundary",
+   "text": "Save first applies the visible detail fields to the model. For changed entries it then writes required headline and body IDS values before writing news.ini. In direct-DLL mode, a resource DLL and possibly freelancer.ini can therefore already be changed when a later IDS, base-validation, or news.ini step fails. In write-enabled REM Lua mode, pending entries can instead be created with an assignment target for the NewsItem section. The overall operation is not atomic and has no rollback."
+  },
+  {
+   "type": "paragraph",
+   "title": "Deleting with Scan",
+   "text": "“Delete News” is enabled only after “Scan”. The report shows the NewsItem section, its base assignments, and its Category, Headline, and Text IDS references. It does not check whether the same IDS text is used elsewhere. The news item is only marked as removed until Save deletes the section from news.ini. Resource-DLL or REM Lua entries remain intact."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo and preview boundaries",
+   "text": "The editor shows an asterisk for unsaved changes and participates in the central close-and-save prompt. It still has no application-wide undo stack for individual news actions; Reload and “Open File...” ask about unsaved changes first. Table headlines, icons, and resolved text are editing previews, not a simulation of rank, logo, or Autoselect behavior in the game."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/news.ini",
+     "purpose": "[NewsItem] with rank, icon, logo, category, headline, text, base, and autoselect"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Valid base nicknames, system assignments, and strid_name"
+    },
+    {
+     "path": "EXE/resources.dll and registered *.dll",
+     "purpose": "Resolved and newly written headline and news text"
+    },
+    {
+     "path": "EXE/freelancer.ini or configured REM Lua file",
+     "purpose": "DLL registration or alternative IDS backend"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "NPC rumors; edit them in NPC Editor, not the normal NewsItem workflow"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Check before Save",
+   "items": [
+    "Headline and body are not empty and Freelancer substitution tokens remain unchanged.",
+    "Every base nickname is valid; an empty list is intentionally global.",
+    "Rank, icon, logo, and Autoselect match the intended display period.",
+    "news.ini, DLLs, freelancer.ini, and the REM Lua target are backed up.",
+    "After Save, inspect the news INI and IDS targets separately in the diff or IDS notifications."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "news/NewsItem"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.npc-editor",
+    "atlas.faction-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

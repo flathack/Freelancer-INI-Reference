@@ -1,0 +1,75 @@
+{
+ "id": "modding.trade-lanes.create-edit",
+ "language": "en",
+ "title": "Create and edit Trade Lanes",
+ "summary": "Create Trade Lane rings as a complete prev_ring/next_ring chain, align and repair it, and save it as one unit with FLAtlas.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "trade-lane",
+  "rings",
+  "prev-ring",
+  "next-ring",
+  "ids",
+  "system-editor",
+  "undo"
+ ],
+ "contexts": [
+  "trade-lanes-create-edit"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A Trade Lane consists of at least two [Object] rings in the same system INI. Every middle ring points to its neighbors with prev_ring and next_ring; the first has only next_ring and the last only prev_ring. All rings need suitable positions, a common orientation, archetype, and loadout. tradelane_space_name normally belongs only on the two endpoints."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Three-part Trade Lane",
+   "text": "[Object]\nnickname = Li01_Trade_Lane_Ring_40\nids_name = 450110\npos = 10000, 0, 5000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nnext_ring = Li01_Trade_Lane_Ring_41\ntradelane_space_name = 450111\nbehavior = NOTHING\nreputation = li_p_grp\ndifficulty_level = 1\nloadout = trade_lane_ring_li_01\npilot = pilot_solar_easiest\n\n[Object]\nnickname = Li01_Trade_Lane_Ring_41\npos = 13500, 0, 11000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nprev_ring = Li01_Trade_Lane_Ring_40\nnext_ring = Li01_Trade_Lane_Ring_42\nbehavior = NOTHING\nloadout = trade_lane_ring_li_01\n\n[Object]\nnickname = Li01_Trade_Lane_Ring_42\npos = 17000, 0, 17000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nprev_ring = Li01_Trade_Lane_Ring_41\ntradelane_space_name = 450112\nbehavior = NOTHING\nloadout = trade_lane_ring_li_01"
+  },
+  {
+   "type": "checklist",
+   "title": "Create a Trade Lane in FLAtlas",
+   "items": [
+    "Choose Create Trade Lane and click the start and end points on the map. The two points must differ.",
+    "Review Ring Count or Spacing, Start Number, and the resulting unique nicknames. FLAtlas suggests roughly 7,500 meters between rings.",
+    "Select a valid Trade_Lane_Ring loadout and review reputation, difficulty, and pilot.",
+    "Optionally enter a common route name and start/end space names. These become IDS text on the rings and endpoints.",
+    "Accept, inspect the complete selected chain, and save the system INI."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Edit and repair the chain",
+   "text": "Edit Trade Lane detects the complete prev_ring/next_ring chain from the selected ring. Missing boundary references can be removed after confirmation; cycles, a single ring, or other ambiguous chains must be cleaned manually first. Editing rebuilds start/end, ring count, spacing, archetype, loadout, and common fields into a new evenly spaced chain. Unmanaged raw entries are preserved by position where possible. Delete removes the complete detected chain. If you delete single rings on the map, FLAtlas links their neighbors to each other: the game hangs when a ring names one that does not exist."
+  },
+  {
+   "type": "paragraph",
+   "title": "Orientation and game test",
+   "text": "FLAtlas spreads the rings evenly between start and end and turns them into the direction of the lane. Start and end have a height of their own, so a lane can slope. Check the distance to planets, zones, and docking objects and enter the lane from both ends in the game. A correct chain does not guarantee free space or fitting hardpoints."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo, IDS, and save boundary",
+   "text": "Create, Edit, Repair, and Delete each use undo macros for ring objects in the loaded system document; only Save writes the system INI. Newly created or edited IDS text is written through the active backend first and is not reverted by object undo. Back up the system INI and IDS target, verify every ring nickname before rebuilding, and inspect the complete chain diff after Save. Trade Lanes affect path calculations but do not define commodity prices."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/next_ring",
+    "system/Object/prev_ring",
+    "system/Object/tradelane_space_name"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.trade-routes",
+    "modding.system-ini.basics",
+    "modding.commodities-prices.create"
+   ]
+  }
+ ]
+}

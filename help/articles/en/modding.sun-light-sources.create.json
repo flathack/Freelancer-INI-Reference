@@ -1,0 +1,92 @@
+{
+ "id": "modding.sun-light-sources.create",
+ "language": "en",
+ "title": "Create suns and Light Sources",
+ "summary": "Create the sun object, death zone, and separate LightSource sections manually or with FLAtlas while respecting lighting and undo boundaries.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "sun",
+  "light-source",
+  "stararch",
+  "death-zone",
+  "lighting",
+  "system-editor"
+ ],
+ "contexts": [
+  "sun-light-sources-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A sun and system lighting are separate records. The [Object] section using a SUN archetype represents the visible star; star references DATA/SOLAR/stararch.ini, and a spherical death zone protects its surface. One or more [LightSource] sections illuminate the system. Creating a sun therefore does not automatically create matching light."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Sun, death zone, and directional light",
+   "text": "[Object]\nnickname = Sun_Li01\npos = 0, 0, 0\narchetype = sun_2000\nids_info = 66162\nstar = med_white_sun\natmosphere_range = 5000\nburn_color = 255, 220, 160\n\n[Zone]\nnickname = Zone_Sun_Li01_death\npos = 0, 0, 0\nshape = SPHERE\nsize = 2100\ndamage = 200000\nids_info = 0\n\n[LightSource]\nnickname = System_LIGHT\npos = 1000, 0, 0\ncolor = 255, 255, 255\nrange = 120000\ntype = DIRECTIONAL\natten_curve = DYNAMIC_DIRECTION"
+  },
+  {
+   "type": "checklist",
+   "title": "Create Sun in FLAtlas",
+   "items": [
+    "Choose Create Sun and verify the unique nickname and a sun archetype filtered from solararch.ini.",
+    "Optionally enter an ingame name and ids_info text, and choose star from stararch.ini plus a Burn Color.",
+    "Set atmosphere_range and death-zone radius and damage to fit the archetype's solar_radius; the dialog values are general starting points, not archetype-derived defaults.",
+    "Confirm and click the sun position on the map. FLAtlas inserts the object and death zone as one undo macro.",
+    "Then separately create each LightSource required by the lighting design and save System Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Create Light Source",
+   "text": "After a map click, the Light Source dialog creates a [LightSource] section with nickname, X/0/Z, RGB color, range, type, and atten_curve. DIRECTIONAL and POINT are always offered; additional types and curves come only from LightSource sections already loaded in the current system and are not global validation. Vanilla POINT lights often use the attenuation key instead. Inspect the generated section and adjust it in Object/INI Editor when the active mod expects another attenuation form."
+  },
+  {
+   "type": "paragraph",
+   "title": "IDS, undo, and preview boundaries",
+   "text": "Custom sun names and text can change the active IDS backend before placement. Undo does not reverse those steps, and a later failure can leave unreferenced IDS entries. Sun, death zone, and light source can be undone and reach the system file when you save. The 2D/3D presentation only approximates Freelancer lighting and does not replace in-game tests of color, range, glare, and death zone."
+  },
+  {
+   "type": "file-map",
+   "title": "Data sources",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Sun [Object], death [Zone], and [LightSource]"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "SUN archetype, model, and solar_radius"
+    },
+    {
+     "path": "DATA/SOLAR/stararch.ini",
+     "purpose": "star nicknames and star/glare definitions"
+    },
+    {
+     "path": "EXE/*.dll or configured REM Lua file",
+     "purpose": "Optional ids_name and ids_info text"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/LightSource",
+    "stararch",
+    "light-anim"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.system-3d-flight-mode",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

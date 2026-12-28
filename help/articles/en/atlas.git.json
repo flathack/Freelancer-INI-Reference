@@ -1,0 +1,72 @@
+{
+ "id": "atlas.git",
+ "language": "en",
+ "title": "Git: history, checkpoints, branches, and versions of a mod",
+ "summary": "Keep the history of a mod, undo risky actions, try variants, and exchange the mod with a server.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "git",
+  "history",
+  "checkpoint",
+  "branch",
+  "version"
+ ],
+ "contexts": [
+  "git"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Git remembers every state of a mod that you commit. FLAtlas uses the Git that is installed on the computer. The panel is in the Mod Manager and works on the selected installation."
+  },
+  {
+   "type": "checklist",
+   "title": "Set up",
+   "items": [
+    "Select the installation in the Mod Manager and enable Git support.",
+    "Initialize the repository. FLAtlas adds the files and makes a first commit; a large mod takes a few minutes.",
+    "Commit after each finished piece of work. FLAtlas suggests a message from what changed, for example “Li01: 2 × Object new”."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "History and comparison",
+   "text": "The history lists the latest 100 commits. Open one to see its files, compare both versions side by side, and set single files or the whole mod back to it. FLAtlas saves the current state first. Binary INI files are compared as text."
+  },
+  {
+   "type": "paragraph",
+   "title": "Checkpoints",
+   "text": "Before actions that Undo cannot take back, such as deleting a system or a jump connection, FLAtlas saves a checkpoint. The latest 50 are listed and can be restored. They are never sent to a server. You can also create one yourself or switch the function off."
+  },
+  {
+   "type": "paragraph",
+   "title": "In the editors",
+   "text": "In the File Editor and the System Editor, “Previous Versions” lists the commits and checkpoints in which the open file was different, and restores one. In the System Editor, “Show Changes” marks on the map what is new, changed, moved, or deleted since an earlier state. Unsaved changes count as well."
+  },
+  {
+   "type": "paragraph",
+   "title": "Branches",
+   "text": "A branch is a variant of the mod in which you can try something without touching the main state. Before a change of branch FLAtlas asks about unsaved text, closes the editors of the mod, and opens them again with the new files. Before a merge you see its commits and files. If both sides changed a file in the same place, you choose whose version counts, for the whole file. When both branches have commits of their own, Git 2.38 or newer is needed."
+  },
+  {
+   "type": "paragraph",
+   "title": "Server: push and pull",
+   "text": "Create an empty repository on GitHub, Gitea, or another server and enter its address under “Server”. “Push” sends the commits of the current branch, “Pull” gets new ones; both show the content first. FLAtlas never replaces commits on the server: if it is ahead of you, pull first. Git takes care of the login. If nothing is set up, a window asks for the user name and the password or access token; FLAtlas stores neither."
+  },
+  {
+   "type": "paragraph",
+   "title": "Versions and updates",
+   "text": "Mark a commit as a version, for example v1.2. Between two versions FLAtlas exports the changed files as a ZIP or FLMOD update, with a list of changes that you can edit and that names the deleted files."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.mod-export",
+    "atlas.system-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

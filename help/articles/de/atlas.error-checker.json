@@ -1,0 +1,74 @@
+{
+ "id": "atlas.error-checker",
+ "language": "de",
+ "title": "Fehlerprüfung: Fehler finden, bevor es das Spiel tut",
+ "summary": "Eine Mod, ein System, einen Ordner oder eine Datei auf kaputte Verweise und auf Fehler prüfen, die das Spiel abstürzen lassen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "error-checker",
+  "validation",
+  "crash"
+ ],
+ "contexts": [
+  "error-checker"
+ ],
+ "blocks": [
+  {
+   "type": "checklist",
+   "title": "Prüfen",
+   "items": [
+    "Wähle die Installation und den Umfang: alles, ein System, einen Ordner oder eine einzelne Datei.",
+    "Wähle die Module. Alle zusammen dauern bei einer großen Mod einen Moment.",
+    "Starte die Prüfung und filtere danach nach Schwere, Code, Datei oder Text.",
+    "Öffne die Datei an der gemeldeten Zeile, berichtige sie und prüfe erneut. Den Bericht kannst du kopieren oder exportieren."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Was die Module ansehen",
+   "items": [
+    "INI-Syntax und Struktur: Zeilen ohne Sektion, doppelte Keys, Überschriften ohne Klammer.",
+    "IDS und Infocards: Nummern ohne Text, Doppelte, ungültiges XML.",
+    "Fraktionen: ob die drei Fraktionsdateien dieselben nennen.",
+    "Ausrüstung: Waffen ohne Geschoss, fehlende Materialbibliotheken, Schadensfaktoren.",
+    "Universum: fehlende System- und Basisdateien, kaputte Sprünge, Trade Lanes, Patrouillenwege, Ringe und Encounter."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Befunde, die das Spiel abstürzen oder hängen lassen",
+   "items": [
+    "Eine Zone nutzt einen Encounter ohne [EncounterParameters] im System.",
+    "Die Nummern eines Patrouillenwegs haben eine Lücke.",
+    "Eine Trade Lane führt zu einem Ring, den es nicht gibt.",
+    "Ein Planetenring hat keine Zone, oder ihr Nickname ist länger als 31 Zeichen.",
+    "Ein System hat mehr als 10 Objekte mit goto."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Beurteilen und beheben",
+   "text": "Auch das Originalspiel hat Befunde: Nicht jeder muss behoben werden. Löschst du im System-Editor einen Ring oder eine Zone eines Weges, schließt sich die Lücke von selbst. Eine rote Verbindung auf der Universumskarte lässt sich mit einem Rechtsklick reparieren."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/EncounterParameters",
+    "system/Zone/encounter",
+    "system/Zone/path_label",
+    "system/Object/ring",
+    "universe/Base"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.engine-rules",
+    "atlas.ini-editor",
+    "atlas.system-editor",
+    "atlas.universe-editor"
+   ]
+  }
+ ]
+}

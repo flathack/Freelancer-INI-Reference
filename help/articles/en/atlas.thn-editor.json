@@ -1,0 +1,60 @@
+{
+ "id": "atlas.thn-editor",
+ "language": "en",
+ "title": "THN scenes and menu scenes",
+ "summary": "Read and change the scripted scenes of the game and design the background of the main menu.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "thn",
+  "scene",
+  "menu",
+  "camera"
+ ],
+ "contexts": [
+  "thn-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A .thn file is a scene: objects, cameras, lights, and effects with events on a time line. The game uses them for the main menu, landings, launches, rooms, and conversations. Most original files are compiled."
+  },
+  {
+   "type": "paragraph",
+   "title": "THN Editor",
+   "text": "The THN Editor shows the source text and turns a compiled scene into readable text. A compiled file stays as it is: “Save As” writes the text to another file, and the game loads both forms."
+  },
+  {
+   "type": "checklist",
+   "title": "Menu Scenes",
+   "items": [
+    "Choose a scene. The camera view shows what the main menu shows, the edit view lets you move freely.",
+    "Add models, effects, lights, and cameras in front of the view, then move and turn them with the handles.",
+    "Set the time in the time line and add a movement, a turn, or a change that starts there. Drag a bar to move it, its right edge to change its length.",
+    "Set fog, ambient light, music, and the length of the scene.",
+    "Add a copy of a scene to give the menu another background. The game chooses one of the Intro bases by chance."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Save",
+   "text": "Saving a compiled scene in Menu Scenes writes it as text, without the comments of a text scene. If both editors have the same file open, load it again after saving in the other one."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "intro",
+    "room/Room_Info",
+    "room/CharacterPlacement"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ale-editor",
+    "atlas.audio-manager",
+    "modding.base-rooms.navigation"
+   ]
+  }
+ ]
+}

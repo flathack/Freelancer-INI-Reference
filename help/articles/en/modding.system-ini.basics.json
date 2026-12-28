@@ -1,0 +1,87 @@
+{
+ "id": "modding.system-ini.basics",
+ "language": "en",
+ "title": "System INI basics: SystemInfo, Object, and Zone",
+ "summary": "Read the central sections of a Freelancer system file, interpret coordinates and references, and save through FLAtlas while preserving structure.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "system-ini",
+  "systeminfo",
+  "object",
+  "zone",
+  "coordinates",
+  "comments"
+ ],
+ "contexts": [
+  "system-ini-basics"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A system file under DATA/UNIVERSE/SYSTEMS contains one system with many repeated sections. [SystemInfo] describes global context, each [Object] section one placed solar object, and each [Zone] section one spatial area. Other sections such as Archetype, Music, Ambient, Background, Dust, LightSource, and Asteroids/Nebula references also belong to the file and must not be lost during targeted edits."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimal schematic example",
+   "text": "[SystemInfo]\nspace_color = 0, 0, 0\nlocal_faction = li_p_grp\n\n[Object]\nnickname = Li01_to_Li02\npos = -33220, 0, -27930\nrotate = 0, 90, 0\narchetype = jumpgate\ngoto = Li02, Li02_to_Li01, gate_tunnel_bretonia\n\n[Zone]\nnickname = Zone_Li01_example\npos = 10000, 0, -5000\nshape = ELLIPSOID\nsize = 8000, 4000, 6000"
+  },
+  {
+   "type": "file-map",
+   "title": "Core-section meaning",
+   "items": [
+    {
+     "path": "[SystemInfo]",
+     "purpose": "space_color and local_faction; vanilla files often have no nickname. NavMapScale and display name normally come from universe.ini."
+    },
+    {
+     "path": "[Object]",
+     "purpose": "nickname, pos, rotate, archetype, and optional IDS, docking, base, loadout, or goto references for one object"
+    },
+    {
+     "path": "[Zone]",
+     "purpose": "nickname, pos, rotate, shape, and size plus optional usage, population, damage, interference, and path values for an area"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Coordinates and shapes",
+   "text": "pos and rotate are X, Y, Z triples. The 2D system map displays X horizontally and Z vertically; Y remains height in the 3D world. Zone size depends on shape: SPHERE uses one radius, ELLIPSOID and BOX use three extents, CYLINDER uses radius and height, and RING uses multiple ring dimensions. Mismatched values can exist as text but render differently than expected in FLAtlas or Freelancer. Nicknames are technical reference targets; IDS values provide visible text."
+  },
+  {
+   "type": "checklist",
+   "title": "Edit safely",
+   "items": [
+    "Treat every repeated [Object] or [Zone] section as its own record and give it a unique nickname.",
+    "Check archetype, base, dock_with, goto, loadout, faction, and IDS references in the active mod; FLAtlas cannot fully validate every gameplay dependency.",
+    "Use System Editor for structured map edits and INI Editor for keys not covered by a form.",
+    "Create a version-control or file backup first, then test jumps, docking, zones, and resources in the game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Preservation when FLAtlas saves",
+   "text": "SystemPersistence keeps loaded raw sections and unknown keys as its base, updates known fields, and writes atomically through QSaveFile. Comments and original section order are retained where possible; BINI input has no raw text template. Deliberately standardizing section order is a separate direct operation. A successful save only proves that the file was written and read back—not that every nickname and resource is valid in the game."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system",
+    "system/SystemInfo",
+    "system/Object",
+    "system/Zone"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.ini.basics",
+    "atlas.system-editor",
+    "atlas.system-settings",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

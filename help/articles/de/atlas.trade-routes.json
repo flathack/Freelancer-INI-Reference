@@ -1,0 +1,116 @@
+{
+ "id": "atlas.trade-routes",
+ "language": "de",
+ "title": "Handelsrouten: Waren, Preise und Marktdateien",
+ "summary": "Waren und explizite Marktpreise bearbeiten, Routen berechnen und die Grenzen von „Alle speichern“, IDS, Undo und verteilten Marktdateien verstehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "trade-routes",
+  "commodities",
+  "markets",
+  "routes",
+  "ids",
+  "save"
+ ],
+ "contexts": [
+  "trade-routes"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Handelsrouten lädt Waren aus goods.ini und select_equip.ini, Preise aus den gefundenen Marktdateien sowie Basen, Sprungverbindungen und Trade Lanes aus Universum und Systemen. „Neu laden“ liest den Bearbeitungskontext neu ein. „Neu berechnen“ und Änderungen an Suche, Ware, Frachtraum, maximalen Sprüngen oder maximalen Routen berechnen und filtern nur die Ansicht; sie speichern keine Dateien."
+  },
+  {
+   "type": "checklist",
+   "title": "Routen auswerten",
+   "items": [
+    "Wähle Ware und Frachtraum und begrenze bei Bedarf Sprünge und Ergebnisanzahl.",
+    "Aktiviere „Nur lokal“, wenn Quelle und Ziel im selben System liegen sollen.",
+    "Prüfe Gewinn pro Einheit, Gesamtgewinn, Reisezeit, Gewinn pro Minute, Distanz und Score.",
+    "Kontrolliere den Systempfad, die Segmente und alle Plausibilitätswarnungen.",
+    "Behandle das Ergebnis als Analyse des geladenen Datenbestands und teste Preise und Erreichbarkeit zusätzlich im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Preise und Routen bearbeiten",
+   "text": "Add/Edit/Remove Price verändert explizite MarketGood-Einträge im Arbeitsbereich. Automatisch aus dem Waren-Grundpreis erzeugte implizite Preiszeilen können nicht direkt bearbeitet oder gelöscht werden; lege dafür einen expliziten Preis an. Add/Edit Route speichert keine eigene Routendatei, sondern erzeugt beziehungsweise ersetzt ein Quellen- und ein Senkenpreis-Paar. „Route entfernen“ entfernt nach Bestätigung diese expliziten Preise und kann die impliziten Grundpreiszeilen wieder sichtbar machen. Preise werden wie im Spiel auf ganze Credits abgeschnitten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Waren und IDS",
+   "text": "Add/Edit Commodity bearbeitet Warenfelder für goods.ini und select_equip.ini, schreibt Name und Infocard jedoch bereits beim Bestätigen des Warendialogs über das konfigurierte IDS-Backend. Im direkten DLL-Modus können Resource-DLL und freelancer.ini sofort geändert werden; im schreibenden REM-Lua-Modus können ausstehende IDS-Einträge entstehen. Die Waren-INI-Änderung bleibt dagegen bis „Alle speichern“ nur im Arbeitsbereich. Undo oder das Schließen ohne „Alle speichern“ rollt bereits ausgeführte IDS-Schritte nicht zurück. Benennst du eine Ware um, ändert das Speichern ihren Namen auch in Loadouts, Asteroidenfeldern, Beute und den Waren je Fraktion."
+  },
+  {
+   "type": "paragraph",
+   "title": "Ware löschen",
+   "text": "„Ware löschen“ bleibt deaktiviert, bis „Scannen“ ausgeführt wurde. Der Bericht listet die betroffenen Good- und Commodity-Sections, explizite MarketGood-Einträge, erzeugte Preiszeilen und aktuell berechnete Routen. Er nennt auch andere Stellen, die die Ware benutzen: Loadouts, Asteroidenfelder, Beute und die Waren je Fraktion. Diese Zeilen bleiben stehen; berichtige sie selbst. Missionen und Skripte werden nicht durchsucht. Erst „Alle speichern“ schreibt die Entfernung. IDS-Strings oder Infocards werden dabei nicht automatisch aus DLL beziehungsweise REM Lua gelöscht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was „Alle speichern“ tatsächlich schreibt",
+   "text": "„Alle speichern“ liest goods.ini, select_equip.ini und die Marktdateien neu ein und schreibt nur, was du hinzugefügt, geändert oder entfernt hast. Was andere Editoren inzwischen gespeichert haben, bleibt erhalten; die Seite zeigt es nach „Neu laden“. Kommentare werden bei den strukturierten INI-Aktualisierungen soweit möglich beibehalten. Jeder Preis wird in der Marktdatei gespeichert, in der seine Zeile schon steht; neue Preise kommen in die bevorzugte Marktdatei (normalerweise market_commodities.ini, andernfalls die erste gefundene). Die Schreibvorgänge sind keine atomare Transaktion und besitzen keinen Rollback; scheitert ein späterer Schritt, können frühere Dateien bereits geändert sein."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/EQUIPMENT/goods.ini",
+     "purpose": "[Good]-Definitionen, Grundpreis und Warenmetadaten"
+    },
+    {
+     "path": "DATA/EQUIPMENT/select_equip.ini",
+     "purpose": "[Commodity]-Ausrüstung, ids_name, ids_info, Volumen und Erscheinung"
+    },
+    {
+     "path": "DATA/**/market_*.ini und *_market.ini",
+     "purpose": "Gelesene [BaseGood]/MarketGood-Preise; „Alle speichern“ schreibt jeden Preis in die Datei, aus der er stammt"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini und System-INIs",
+     "purpose": "Basen, Systeme, Sprungobjekte und Trade Lanes für die Routenberechnung"
+    },
+    {
+     "path": "DATA/constants.ini",
+     "purpose": "Reiseparameter wie Cruise-Geschwindigkeit"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini oder konfigurierte REM-Lua-Datei",
+     "purpose": "Warenname und Infocard je nach IDS-Backend"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Sicher speichern",
+   "items": [
+    "Arbeite in einer Testinstallation und sichere goods.ini, select_equip.ini, alle Marktdateien und IDS-Ziele.",
+    "Prüfe vor „Alle speichern“ den Stern im Titel sowie Waren-, Preis- und Routentabellen.",
+    "Suche eine zu löschende Ware zusätzlich projektweit in INIs und Skripten.",
+    "Kontrolliere nach „Alle speichern“ den Diff aller geänderten Marktdateien.",
+    "Prüfe bei einer Fehlermeldung alle zuvor geschriebenen Dateien einzeln; Undo stellt sie nicht wieder her."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "goods/Good",
+    "markets/BaseGood",
+    "equipment/Commodity",
+    "commodities-per-faction"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.base-editor",
+    "atlas.universe-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

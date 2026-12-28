@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version of the help is the time of its last change
       - name: Source commit
         id: source
         run: echo "commit=$(python3 -c 'import json; print(json.load(open("generated/engine_keys.json"))["commit"])')" >> "$GITHUB_OUTPUT"

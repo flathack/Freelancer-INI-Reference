@@ -1,0 +1,87 @@
+{
+ "id": "modding.system-ini.basics",
+ "language": "de",
+ "title": "System-INI-Grundlagen: SystemInfo, Object und Zone",
+ "summary": "Die zentralen Sections einer Freelancer-Systemdatei lesen, Koordinaten und Referenzen einordnen und mit FLAtlas strukturerhaltend speichern.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "system-ini",
+  "systeminfo",
+  "object",
+  "zone",
+  "coordinates",
+  "comments"
+ ],
+ "contexts": [
+  "system-ini-basics"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Systemdatei unter DATA/UNIVERSE/SYSTEMS enthält genau ein System mit vielen wiederholten Sections. [SystemInfo] beschreibt den globalen Kontext, jede [Object]-Section ein platziertes Solarobjekt und jede [Zone]-Section einen räumlichen Bereich. Andere Sections wie Archetype, Music, Ambient, Background, Dust, LightSource sowie Asteroids-/Nebula-Verweise gehören ebenfalls zur Datei und dürfen bei gezielten Änderungen nicht verloren gehen."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimales, schematisches Beispiel",
+   "text": "[SystemInfo]\nspace_color = 0, 0, 0\nlocal_faction = li_p_grp\n\n[Object]\nnickname = Li01_to_Li02\npos = -33220, 0, -27930\nrotate = 0, 90, 0\narchetype = jumpgate\ngoto = Li02, Li02_to_Li01, gate_tunnel_bretonia\n\n[Zone]\nnickname = Zone_Li01_example\npos = 10000, 0, -5000\nshape = ELLIPSOID\nsize = 8000, 4000, 6000"
+  },
+  {
+   "type": "file-map",
+   "title": "Bedeutung der Kern-Sections",
+   "items": [
+    {
+     "path": "[SystemInfo]",
+     "purpose": "space_color und local_faction; vanilla Dateien besitzen häufig keinen nickname. NavMapScale und Anzeigename kommen normalerweise aus universe.ini."
+    },
+    {
+     "path": "[Object]",
+     "purpose": "nickname, pos, rotate, archetype und optionale IDS-, Docking-, Basis-, Loadout- oder goto-Referenzen eines einzelnen Objekts"
+    },
+    {
+     "path": "[Zone]",
+     "purpose": "nickname, pos, rotate, shape und size sowie optionale Nutzungs-, Population-, Schadens-, Interferenz- und Pfadwerte eines Bereichs"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Koordinaten und Formen",
+   "text": "pos und rotate sind Dreierwerte X, Y, Z. Die 2D-Systemkarte zeigt X horizontal und Z vertikal; Y bleibt die Höhe in der 3D-Welt. Zone size hängt von shape ab: SPHERE nutzt einen Radius, ELLIPSOID und BOX drei Ausdehnungen, CYLINDER Radius und Höhe, RING mehrere Ringmaße. Nicht passende Werte können zwar als Text existieren, aber in FLAtlas oder Freelancer anders als erwartet dargestellt werden. Nicknames sind technische Referenzziele; IDS-Werte liefern sichtbare Texte."
+  },
+  {
+   "type": "checklist",
+   "title": "Sicher bearbeiten",
+   "items": [
+    "Behandle jede wiederholte [Object]- oder [Zone]-Section als eigenen Datensatz und gib ihr einen eindeutigen nickname.",
+    "Prüfe archetype-, base-, dock_with-, goto-, loadout-, faction- und IDS-Referenzen im aktiven Mod; FLAtlas kann nicht jede Spielabhängigkeit vollständig validieren.",
+    "Nutze den System-Editor für strukturierte Kartenänderungen und den INI-Editor für Schlüssel, die der Formularbereich nicht kennt.",
+    "Speichere zuerst eine Versionskontroll- oder Dateisicherung und teste Sprünge, Docking, Zonen und Ressourcen anschließend im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Erhaltung beim FLAtlas-Speichern",
+   "text": "SystemPersistence behält die geladenen Roh-Sections und unbekannte Schlüssel als Grundlage, aktualisiert die bekannten Felder und schreibt die Datei atomisch über QSaveFile. Kommentare und ursprüngliche Section-Reihenfolge werden soweit möglich erhalten; BINI-Eingaben besitzen keine rohe Textvorlage. Bewusstes Standardisieren der Section-Reihenfolge ist ein separater direkter Vorgang. Speichern beweist nur, dass die Datei geschrieben und wieder gelesen werden konnte—nicht, dass alle Nicknames und Ressourcen im Spiel gültig sind."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system",
+    "system/SystemInfo",
+    "system/Object",
+    "system/Zone"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.ini.basics",
+    "atlas.system-editor",
+    "atlas.system-settings",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

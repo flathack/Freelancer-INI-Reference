@@ -1,0 +1,93 @@
+{
+ "id": "atlas.system-display-filters",
+ "language": "en",
+ "title": "System Display Filters: objects, labels, and rules",
+ "summary": "Control 2D and 3D system visibility by object type or case-insensitive rules without changing the system INI.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "display-filters",
+  "objects",
+  "labels",
+  "zones",
+  "3d"
+ ],
+ "contexts": [
+  "system-display-filters"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System Display Filters changes what FLAtlas shows in the System Editor's 2D map, related lists, and 3D system view. It does not delete objects or zones and never writes visibility flags to the system INI. Hidden selected entries can be removed from the current UI selection when a filter is applied."
+  },
+  {
+   "type": "checklist",
+   "title": "Quick toggles",
+   "items": [
+    "For each supported solar type, use the first checkbox to show or hide the object and Txt to allow or suppress its label.",
+    "Available groups include suns, planets, stations, jump gates and holes, trade lanes, docking rings, satellites, waypoints, weapons platforms, depots, wrecks, asteroids, and Other.",
+    "Remember that label visibility also depends on map zoom and label clustering; an enabled Txt checkbox does not force a label at every scale.",
+    "Use rules, not quick toggles, when zones or only specific nicknames and archetypes should be affected."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Create a rule",
+   "items": [
+    "Click New and enter both a rule name and non-empty pattern.",
+    "Choose Object, Label, or Both as the target.",
+    "Match Nickname, Archetype, or Type using Contains, Equals, Starts With, or Ends With.",
+    "Choose Show or Hide and leave Enabled checked when the rule should run.",
+    "Click Save Rule to add or update it in the dialog, then click OK to persist and apply all dialog changes."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Matching and rule order",
+   "text": "All pattern matching is case-insensitive. Rules run in table order after the quick-toggle starting state; every matching rule sets its target visibility, so a later match overrides an earlier match for the same object or label. New rules are appended. The dialog has no rule-reorder control, so design overlapping rules with that fixed order in mind."
+  },
+  {
+   "type": "paragraph",
+   "title": "Zones and target limits",
+   "text": "Zones are matched with their nickname and the Type value Zone; they do not provide an archetype value to this filter. For zones, Object or Both controls the visible zone geometry. A Label-only rule has no visible zone-label effect. In 3D, zones are also hidden while Flight Mode is active independently of these settings."
+  },
+  {
+   "type": "paragraph",
+   "title": "Defaults",
+   "text": "A profile without stored filter settings starts with three enabled Hide rules: Trade_Lane_Ring labels, nicknames containing _path_ for patrol labels/zones, and nicknames containing destroy_vignette for labels/zones. Edit, disable, or delete them in the dialog when the current workflow needs those elements."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence and cancellation",
+   "text": "OK stores the complete filter set in the FLAtlas application config under the active editing profile and applies it immediately. Cancel discards changes made inside the dialog, including Save Rule and Delete operations that were not followed by OK. A filter change does not mark the system document dirty and has no editor Undo command. A filter edited from a linked 3D view is synchronized back to its source System Editor and stored the same way."
+  },
+  {
+   "type": "file-map",
+   "title": "Storage boundary",
+   "items": [
+    {
+     "path": "FLAtlas config: systemDisplayFilters.<profile-id>",
+     "purpose": "Per-profile quick toggles and ordered custom rules"
+    },
+    {
+     "path": "FLAtlas config: systemDisplayFilters.default",
+     "purpose": "Fallback storage when no editing profile is active"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/**/*.ini",
+     "purpose": "Read for system content; display filters do not modify these files"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-settings",
+    "atlas.settings",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

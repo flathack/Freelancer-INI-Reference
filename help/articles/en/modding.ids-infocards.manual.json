@@ -1,0 +1,73 @@
+{
+ "id": "modding.ids-infocards.manual",
+ "language": "en",
+ "title": "Understand IDS and infocards manually",
+ "summary": "Derive global IDS from DLL slot and local resource ID, distinguish string and RDL resources, and assign INI references safely.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "ids",
+  "infocard",
+  "rdl",
+  "dll",
+  "resources",
+  "freelancer-ini"
+ ],
+ "contexts": [
+  "ids-infocards-manual"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Freelancer does not store visible text directly in most DATA INIs. Fields such as ids_name, strid_name, ids_info, headline, or text contain a global IDS number. A regular name is a string-table resource; ids_info is usually an RDL/XML infocard stored as an HTML resource. Both can use the same local number in one DLL but are different resource types."
+  },
+  {
+   "type": "code",
+   "language": "text",
+   "title": "Calculate a global ID",
+   "text": "global_id = (dll_slot << 16) | local_id\n          = dll_slot * 65536 + local_id\n\nExample: third DLL entry under [Resources], local ID 239\n3 * 65536 + 239 = 196847\n\nValid local resource IDs: 1 through 65535\nThe DLL slot is the 1-based order of DLL lines under [Resources] in EXE\\freelancer.ini."
+  },
+  {
+   "type": "code",
+   "language": "xml",
+   "title": "Minimal ids_info infocard",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\n<RDL><PUSH/>\n  <TEXT>Example title</TEXT><PARA/>\n  <TEXT>First paragraph of the infocard.</TEXT><PARA/>\n<POP/></RDL>"
+  },
+  {
+   "type": "checklist",
+   "title": "Safe Atlas workflow",
+   "items": [
+    "Open IDS Editor in the correct editing context and inspect Usage to see whether the intended global ID is already referenced.",
+    "Use New String for names or New ids_info for RDL. Select the mod DLL and a free local/global ID in that DLL; an ID that only appears free in CSV is not sufficient.",
+    "Validate the RDL/XML and inspect its preview. Escape &, <, and > inside TEXT and keep PUSH/POP and paragraph tags consistent.",
+    "Save the resource, then place the returned global ID in ids_name, strid_name, ids_info, or the domain-specific field.",
+    "Reload the context and verify DLL slot, content, INI usages, and presentation in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manual DLL rules",
+   "text": "Register a custom resource DLL exactly once under [Resources] in freelancer.ini and never change its position later: moving it, inserting a DLL before it, or removing an earlier DLL changes the slot and every derived global ID. Edit String Table and RT_HTML only with a tool that preserves PE resources and languages correctly. Record DLL, slot, local ID, resource type, and global ID together. A loose XML file is only source material; Freelancer does not load it as an infocard until it is included as a DLL/REM resource."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and backend boundary",
+   "text": "Save in IDS Editor immediately writes the DLL or an existing REM Lua entry and has no global undo. If FLAtlas must create its target DLL, freelancer.ini may also be changed immediately. Create + Assign is multi-step: resource and INI assignment are not atomic. In writable REM Lua mode, new entries can initially appear as pending assignments without a final global ID. CSV import only changes the loaded dataset and is not a DLL commit. Back up DLL, freelancer.ini, REM Lua, and the target INI together."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "freelancer-ini/Resources"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.ini-editor",
+    "modding.ini.basics"
+   ]
+  }
+ ]
+}

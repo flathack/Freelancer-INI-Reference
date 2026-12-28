@@ -1,0 +1,93 @@
+{
+ "id": "modding.system-delete.cleanup",
+ "language": "en",
+ "title": "Delete a system and clean references",
+ "summary": "Remove a system with its bases, jumps, and markets, search deliberately for uncovered references, and prepare recovery before deletion.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "system",
+  "delete",
+  "references",
+  "cleanup",
+  "backup",
+  "universe"
+ ],
+ "contexts": [
+  "system-delete-cleanup"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Deleting a system means more than removing its system INI. At minimum, universe.ini, the sector entries in multiuniverse.ini, the system folder, incoming jump counterparts, and markets for its bases form one deletion set. Further references in mbases.ini, news, Knowledge Map, missions, scripts, loadouts, or custom mod files can sit outside the automatic scan. Before every deletion, create a recoverable Git state or complete file backup."
+  },
+  {
+   "type": "checklist",
+   "title": "Atlas precheck and execution",
+   "items": [
+    "Save or close all Universe, System, Base, Trade, NPC, and INI editors so a stale workspace cannot later write deleted data back.",
+    "Start Delete System and inspect system nickname, target folder, Section Changes, Files To Delete/Keep, Adjacent Jump Cleanup, markets, warnings, and blockers in the precheck.",
+    "External base/room files and rooms used by another base are blockers. Move or detach them deliberately; do not use Force as a shortcut.",
+    "Execute deletion, then inspect universe.ini, multiuniverse.ini, every reported neighboring system, and the three market_*.ini files.",
+    "Finally search the project case-insensitively for system, base, room, jump, and object nicknames and test loading, universe map, jumps, news, and missions."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Automatic and manual checks",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "[System] and associated [Base] sections are removed automatically"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Sector entries of the system are removed automatically"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/",
+     "purpose": "Folder containing system, base, and room files is removed automatically"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<neighbor>/<neighbor>.ini",
+     "purpose": "Detected incoming jump objects and Zone_<Object> are removed automatically"
+    },
+    {
+     "path": "DATA/UNIVERSE/*_path.ini and DATA/initialworld.ini",
+     "purpose": "Routes and locks of the removed jump objects are corrected automatically"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "[BaseGood] sections for deleted bases are removed automatically"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini and news.ini",
+     "purpose": "Inspect MBase/NPC and news references manually afterward"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini and nebula/*.ini",
+     "purpose": "Intentionally retained as reusable templates"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manual deletion",
+   "text": "Remove all external uses first, then [Base] and [System] sections, the sector entries in multiuniverse.ini, incoming goto objects with their actual associated zone, and finally the system folder. In markets, remove only [BaseGood] blocks belonging to deleted bases. In mbases.ini, delete each complete block from [MBase] up to the next [MBase]. For news, removing the last base line must not accidentally make a story global: deliberately delete or reassign it. IDS resources may be shared and should be removed only after a separate Usage check."
+  },
+  {
+   "type": "paragraph",
+   "title": "Transaction, undo, and recovery boundary",
+   "text": "Delete System writes immediately and has no regular undo. The service prepares all text changes, uses QSaveFile, moves deletion targets to quarantine first, and on commit failure attempts to restore already-written original bytes and moved paths. This is failure handling, not a guaranteed backup against process termination, hardware failure, or undiscovered references. Multi-system batch deletion is also not atomic across all systems. Retain the external backup until project search and in-game testing are complete."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-delete",
+    "atlas.universe-editor",
+    "modding.jump-connections",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

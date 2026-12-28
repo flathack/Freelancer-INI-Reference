@@ -1,0 +1,77 @@
+{
+ "id": "modding.base-station.create",
+ "language": "de",
+ "title": "Basis oder Station vollständig erstellen",
+ "summary": "Systemobjekt, universe.ini, Basisdatei, Räume, mbases und Märkte als gemeinsame Referenzkette manuell oder mit FLAtlas anlegen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "base",
+  "station",
+  "universe",
+  "mbases",
+  "rooms",
+  "markets",
+  "system-editor"
+ ],
+ "contexts": [
+  "base-station-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine spielbare Basis ist keine einzelne INI-Section. Derselbe Basis-Nickname verbindet das [Object] im System, den [Base]-Eintrag in DATA\\UNIVERSE\\universe.ini, [BaseInfo] und [Room] in der Basisdatei, physische Room-INIs, den [MBase]-Block in DATA\\MISSIONS\\mbases.ini und die [BaseGood]-Blöcke der Marktdateien. Nickname, Dateipfade und Groß-/Kleinschreibung sollten konsistent bleiben."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimale Referenzkette",
+   "text": "; Systemdatei\n[Object]\nnickname = Li01_09\npos = 12000, 0, 8000\nrotate = 0, 0, 0\nids_name = 450020\nids_info = 450021\nArchetype = station\ndock_with = Li01_09_Base\nbase = Li01_09_Base\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\nloadout = li_station_loadout\n\n; DATA\\UNIVERSE\\universe.ini\n[Base]\nnickname = Li01_09_Base\nsystem = Li01\nstrid_name = 450020\nfile = Universe\\Systems\\Li01\\Bases\\li01_09_base.ini\nBGCS_base_run_by = li_p_grp\n\n; li01_09_base.ini\n[BaseInfo]\nnickname = Li01_09_Base\nstart_room = Deck\nprice_variance = 1.00\n\n[Room]\nnickname = Deck\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_deck.ini"
+  },
+  {
+   "type": "checklist",
+   "title": "„Base erstellen“ in FLAtlas",
+   "items": [
+    "Öffne das Zielsystem und wähle Neue Basis/Create Base. FLAtlas schlägt den nächsten System-Nickname, den zugehörigen _Base-Nickname und einen station-Archetyp vor.",
+    "Prüfe General: Objekt- und Basis-Nickname, Archetyp, Loadout, Reputation, Pilot/Voice/Costume, Rotation, sichtbaren Namen und Infocard.",
+    "Aktiviere unter Rooms mindestens einen physischen Raum, wähle einen Start Room und prüfe Szene, Raumvorschau und NPCs. Vorlagen dürfen aus einer vorhandenen Basis stammen.",
+    "Wähle unter „Ausrüstung & Schiffe“ nur tatsächlich verkaufte Ausrüstung, Waren und höchstens drei Schiffspakete.",
+    "Bestätige den Dialog, klicke die Kartenposition, kontrolliere Objekt und ausstehende Änderungen und speichere erst nach einer Sicherung."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "mbases und Räume",
+   "text": "FLAtlas erzeugt oder ergänzt einen [MBase]-Block mit local_faction, diff und msg_id_prefix sowie [MVendor], die physischen [MRoom]-Sections und gegebenenfalls BaseFaction-, GF_NPC- und fixture-Daten. Die Basisdatei listet nur aktive physische Räume; virtuelle Händlerziele leben als Navigation in einer physischen Room-INI. Mindestens ein physischer Raum und ein darin gültiger start_room sind Pflicht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was „Base erstellen“ vormerkt",
+   "text": "Der integrierte Workflow erzeugt das Stationsobjekt im Systemdokument und merkt Texte für universe.ini, Basis-INI, mbases.ini, market_misc.ini, market_commodities.ini, market_ships.ini und jede aktive physische Room-INI vor. Die Dateien werden erst beim „Speichern“ des System-Editors geschrieben. Nicht benötigte Gameplay-Daten wie Zonen, Encounters, zusätzliche Beleuchtung, passende Loadout-Definitionen oder Docking-Hardpoints im Modell werden dadurch nicht automatisch erfunden."
+  },
+  {
+   "type": "paragraph",
+   "title": "Sicherheits- und Undo-Grenze",
+   "text": "Eine neue oder geänderte Basis lässt sich zusammen mit den vorgemerkten Dateien rückgängig machen. Bereits angelegte Texte und NPC-Namen bleiben. Prüfe vor dem Speichern, ob alle Zielpfade innerhalb der aktiven Modinstallation liegen, sichere alle beteiligten Dateien und kontrolliere nach dem Speichern Kommentare, CRLF, ungewollte Leerzeilen und den vollständigen Git-Diff. Teste Start Room, Launch/Land, Händler, NPCs und Missionen im Spiel."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/Base",
+    "base",
+    "mbases/MBase",
+    "system/Object/base",
+    "system/Object/dock_with"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.docking-ring.create",
+    "modding.base-rooms.navigation",
+    "modding.base-equipment-ships",
+    "atlas.base-editor"
+   ]
+  }
+ ]
+}

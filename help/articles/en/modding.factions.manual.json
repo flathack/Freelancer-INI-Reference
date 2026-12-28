@@ -1,0 +1,70 @@
+{
+ "id": "modding.factions.manual",
+ "language": "en",
+ "title": "Add factions manually",
+ "summary": "Connect a new faction completely through initialworld.ini, empathy.ini, faction_prop.ini, IDS, and dependent gameplay references.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "faction",
+  "initialworld",
+  "empathy",
+  "faction-prop",
+  "reputation",
+  "ids"
+ ],
+ "contexts": [
+  "factions-manual"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A usable faction is a reference chain of three global sections. [Group] in DATA\\initialworld.ini defines nickname, IDS, and initial relationships. [RepChangeEffects] in empathy.ini defines reputation changes and empathy. [FactionProps] in faction_prop.ini describes legality, communication, NPC ships, voices, costumes, names, and formations. Use the same unique *_grp nickname throughout."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimal three-part structure",
+   "text": "; DATA\\initialworld.ini\n[Group]\nnickname = fc_example_grp\nids_name = 450300\nids_info = 450301\nids_short_name = 450302\nrep = 0.91, fc_example_grp\nrep = 0, li_p_grp\n\n; DATA\\MISSIONS\\empathy.ini\n[RepChangeEffects]\ngroup = fc_example_grp\nevent = object_destruction, -0.03\nevent = random_mission_success, 0.084\nevent = random_mission_failure, -0.045\nempathy_rate = li_p_grp, 0\n\n; DATA\\MISSIONS\\faction_prop.ini\n[FactionProps]\naffiliation = fc_example_grp\nlegality = unlawful\nnickname_plurality = singular\nmsg_id_prefix = gcs_refer_faction_fc_example\njump_preference = jumphole\nnpc_ship = example_fighter\nvoice = pilot_f_leg_m01\nspace_costume = ge_male3_head, pi_pirate2_body, comm_ge_generic1\nformation = fighters"
+  },
+  {
+   "type": "checklist",
+   "title": "Sensible order",
+   "items": [
+    "Create name, short name, and RDL infocard as three free IDS resources and record their global IDs.",
+    "Create [Group] and add rep for itself and every relevant existing group. Relationships are directed, so also inspect the reverse direction in other Groups.",
+    "Create [RepChangeEffects] with suitable event and empathy_rate values between -1 and 1. Add reverse relationships to existing sections where needed.",
+    "Copy [FactionProps] from a functionally similar faction and replace dependent nicknames only with ships, voices, costumes, name ranges, and formations that actually exist.",
+    "Then use the faction in encounters, patrol zones, NPCs, bases, loadouts, and missions and test reputation changes, communication, and spawning."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "With Faction Editor",
+   "text": "New Faction can use an existing FactionProps section as a template and creates name, short name, and infocard through the active IDS backend. Then inspect the initialworld, empathy, and faction_prop presence markers, edit reputation and empathy, and run Validate. Validate reports inconsistencies but does not block Save. The editor does not create missing npc_ship, voice, costume, formation, encounter, or loadout definitions."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and reference boundary",
+   "text": "Faction Save writes initialworld.ini, empathy.ini, and faction_prop.ini in sequence; each file is replaced safely, but the three-file operation has no shared rollback or global undo stack. New IDS may already have been written before this save. After Deactivate with a replacement, Save also changes external INI/CFG/TXT references. Manual work has no automatic reference checking. Back up all three INIs plus the IDS target and search the project for both old and new nickname."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "initialworld/Group",
+    "faction-prop/FactionProps",
+    "empathy/RepChangeEffects",
+    "npcships"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.factions.introduction",
+    "atlas.faction-editor",
+    "atlas.ids-editor",
+    "modding.patrol-population"
+   ]
+  }
+ ]
+}

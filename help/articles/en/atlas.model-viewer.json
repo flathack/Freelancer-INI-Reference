@@ -1,0 +1,106 @@
+{
+ "id": "atlas.model-viewer",
+ "language": "en",
+ "title": "3D Model Viewer: models, materials, and preview",
+ "summary": "Find and inspect CMP and 3DB models from the active mod without mistaking the preview for an editor or in-game test.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "model-viewer",
+  "3d",
+  "cmp",
+  "3db",
+  "textures",
+  "preview"
+ ],
+ "contexts": [
+  "model-viewer"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "3D Model Viewer scans the active editing context's DATA directory for Freelancer models. It links referenced archetypes from solararch.ini, shiparch.ini, and st_equip.ini to their DA_archetype files and adds loose CMP and 3DB files found on disk. IDS names from the EXE context are displayed when they can be resolved."
+  },
+  {
+   "type": "checklist",
+   "title": "Finding and loading a model",
+   "items": [
+    "Set the correct editing context first; “Refresh” rescans its DATA directory.",
+    "Search by model, archetype, category, or path and browse the Solar, Ships, Equipment, or Models groups.",
+    "Select an entry for details and double-click it to load the viewport.",
+    "Use “Open Model File...” to directly load an existing .cmp or .3db outside the recognized list.",
+    "Wait for “Loaded” or the concrete error message; decoding and texture resolution partly run in the background."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Controlling the view",
+   "text": "Reset Camera reframes the loaded model. Bounding Box, Wireframe, Mesh, and Textures toggle display layers only. White BG changes the background; Light, Intensity, and Color affect preview lighting only. “Open Separate Preview” opens a second, simplified view of the same model path. None of these settings changes the model or is written to Freelancer files."
+  },
+  {
+   "type": "paragraph",
+   "title": "Opening from system objects",
+   "text": "Other FLAtlas tools can pass a resolved model path to Model Viewer, for example a 3D preview of a system object. The viewer uses that same file path and selects a matching catalog entry when available. It does not bring system position, loadout, docking, or gameplay logic into the model inspection."
+  },
+  {
+   "type": "paragraph",
+   "title": "Material and preview boundaries",
+   "text": "FLAtlas decodes CMP/3DB geometry, parts, and available material or texture hints. Unresolved textures or materials can appear as fallback colors, so a successfully loaded mesh does not prove that every MAT and texture resource is complete or correctly bound in the game. Animations, hardpoints, LOD switching, lighting, and Freelancer client render states are not fully validated by this view."
+  },
+  {
+   "type": "paragraph",
+   "title": "No Save or Undo",
+   "text": "Model Viewer is strictly read-only. It has no Save command, modified state, or undo stack. “Open Source INI” and “Open Model File” hand the existing file to the operating system's default application; Model Viewer itself writes no INI, CMP, 3DB, MAT, or texture files."
+  },
+  {
+   "type": "file-map",
+   "title": "Sources read",
+   "items": [
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Solar archetypes, ids_name, type, and DA_archetype"
+    },
+    {
+     "path": "DATA/SHIPS/shiparch.ini",
+     "purpose": "Ship archetypes and model paths"
+    },
+    {
+     "path": "DATA/EQUIPMENT/st_equip.ini",
+     "purpose": "Equipment archetypes with DA_archetype"
+    },
+    {
+     "path": "DATA/**/*.cmp and DATA/**/*.3db",
+     "purpose": "Referenced and loose Freelancer geometry"
+    },
+    {
+     "path": "MAT and texture resources near the model",
+     "purpose": "Material and texture resolution for the preview when referenced by the model"
+    },
+    {
+     "path": "EXE/resources.dll and registered *.dll",
+     "purpose": "Optional display names for IDS-referenced archetypes"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "When rendering is wrong",
+   "items": [
+    "Check that the model path exists and actually points to a .cmp or .3db file.",
+    "Open Source INI and verify DA_archetype plus path casing.",
+    "Disable Textures to distinguish geometry from material problems.",
+    "Use Bounding Box and Wireframe to identify empty, extremely scaled, or incorrectly decoded geometry.",
+    "Confirm the result in the Freelancer client afterwards; the preview is not a writing or repair tool."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.base-editor",
+    "atlas.getting-started",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "atlas.equipment",
+ "language": "de",
+ "title": "Ausrüstung: Effekte, Vergleich, Schadensfaktoren und Icons",
+ "summary": "Waffen und ihre Effekte ansehen, Ausrüstung vergleichen, Loadouts prüfen sowie Schadensfaktoren und Icons bearbeiten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "equipment",
+  "weapon",
+  "shield",
+  "loadout",
+  "icon"
+ ],
+ "contexts": [
+  "equipment"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Ausrüstungseditor liest die Ausrüstungs-, Goods-, Loadout- und Schiffsdateien, die freelancer.ini unter [Data] nennt. Er hat vier Tabs. Die ersten beiden zeigen nur an, die letzten beiden schreiben mit „Speichern“ in Dateien."
+  },
+  {
+   "type": "paragraph",
+   "title": "Details und Effekte",
+   "text": "Wähle eine Waffe, um ihr Modell, Geschoss, Feuerrate, Geschwindigkeit, Lebensdauer und Schaden zu sehen, dazu die Namen ihrer Mündungs-, Flug- und Treffereffekte. Ein Klick auf einen Effekt öffnet ihn im ALE-Editor. Der Testschuss ist ein Platzhalter und zeigt nicht das Bild des Spiels."
+  },
+  {
+   "type": "paragraph",
+   "title": "Vergleich, Spawns und Loadouts",
+   "text": "Der Vergleich listet alle Werte einer Art von Ausrüstung auf, auch abgeleitete wie Schaden pro Sekunde. „Spawns“ zeigt, welche Fraktionen wo fliegen, und führt zur Population einer Zone. „Loadouts“ prüft, ob jedes Teil an die Hardpoints des Schiffs passt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Waffe x Schild",
+   "text": "Die Tabelle zeigt aus weaponmoddb.ini den Schadensfaktor jeder Waffenart gegen jede Schildart. Eine leere Zelle heißt, dass es keine Zeile gibt; der Faktor ist dann 1."
+  },
+  {
+   "type": "paragraph",
+   "title": "Icons",
+   "text": "Icons stehen als item_icon in den [Good]-Einträgen. Wähle für einen Gegenstand ein Bild aus; geschrieben wird es beim Speichern. Benutzen andere Goods dasselbe Icon, bekommt der Gegenstand eine eigene Datei."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "equipment/Gun",
+    "equipment/Munition",
+    "weaponmoddb/WeaponType",
+    "goods/Good",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-equipment-ships",
+    "atlas.ale-editor",
+    "modding.patrol-population",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

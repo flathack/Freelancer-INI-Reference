@@ -1,0 +1,117 @@
+{
+ "id": "atlas.base-editor",
+ "language": "de",
+ "title": "Basen bearbeiten: Räume, Märkte und verknüpfte Dateien",
+ "summary": "Basen im System-Editor anlegen oder bearbeiten und dabei Räume, NPCs, Märkte, IDS sowie die tatsächlichen Speicher- und Undo-Grenzen beachten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "base-editor",
+  "bases",
+  "rooms",
+  "markets",
+  "ids",
+  "save",
+  "undo"
+ ],
+ "contexts": [
+  "base-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der vollständige Basen-Workflow liegt derzeit im System-Editor: „Neue Basis“ startet nach dem Dialog einen Platzierungsmodus auf der Karte, „Basis bearbeiten“ öffnet den Dialog für das ausgewählte Basisobjekt. Die Tabs Allgemein, Räume, Ausrüstung & Schiffe und Waren bearbeiten gemeinsam Daten aus mehreren Freelancer-Dateien. Eine separate BaseEditorPage besitzt zusätzlich „Neue Base“ und „Änderungen übernehmen“; dort übernimmt „Änderungen übernehmen“ Werte nur in das geladene Modell und ersetzt kein Speichern in eine Datei."
+  },
+  {
+   "type": "checklist",
+   "title": "Basis im System-Editor anlegen",
+   "items": [
+    "Öffne das Zielsystem und wähle „Neue Basis“.",
+    "Vergib eindeutige Nicknames für Basis und Systemobjekt und prüfe Name, Archetyp, Loadout, Reputation und Pilot.",
+    "Lege Räume fest, markiere den Startraum und aktiviere nur Räume, deren Dateien wirklich erzeugt werden sollen.",
+    "Prüfe NPCs, Händlerangebote und Waren; eine Basis kann höchstens drei Schiffspakete anbieten.",
+    "Bestätige den Dialog und klicke anschließend auf die Karte, um das Basisobjekt zu platzieren.",
+    "Speichere danach bewusst den System-Editor; erst dieser Schritt schreibt die vorgemerkten INI-Dateien."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Räume, NPCs und Base Builder",
+   "text": "Im Räume-Tab können Vorlagen kopiert, Raumdateien ein- oder ausgeschaltet, Start- und Landeraum festgelegt sowie NPCs geöffnet und bearbeitet werden. Die Raumvorschau und die 3D-Vorschau dienen der Kontrolle, ersetzen aber keinen Test im Spiel. Änderungen an Base-Builder-Kindobjekten werden im System-Editor als gemeinsames Undo-Makro geführt; verknüpfte externe Dateien und IDS-Schreibvorgänge gehören nicht zu diesem Undo."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern und Nebenwirkungen",
+   "text": "Nach OK bereitet der integrierte Dialog universe.ini, Basis-, Raum-, mbases- und Marktdateien als ausstehende Textänderungen vor. „Speichern“ im System-Editor schreibt diese Dateien vor der System-INI. IDS-Namen, Infocards und NPC-Namen sind eine eigene Grenze: Im direkten DLL-Modus können Resource-DLL und gegebenenfalls freelancer.ini bereits während der Dialogverarbeitung geändert werden; im schreibenden REM-Lua-Modus entstehen stattdessen ausstehende Einträge, die später eine Section und ID benötigen. Abbrechen oder Undo macht solche DLL-/REM-Lua-Schritte nicht automatisch rückgängig."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo- und Sicherheitsgrenzen",
+   "text": "Das neu platzierte Basisobjekt und Base-Builder-Kindobjekte nutzen den Undo-Stack des System-Editors. Für die Bearbeitung einer bestehenden Basis, die vorbereiteten Fremddateien sowie Resource-DLL- und REM-Lua-Aktionen darf Undo nicht als vollständige Rückabwicklung verstanden werden. Arbeite in einer Testinstallation, speichere vorher offene Änderungen und kontrolliere anschließend den Git-Diff aller beteiligten Dateien."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Basisobjekt und Position im System"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "[Base]-Registrierung und Verknüpfung mit dem System"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/BASES/<base>.ini",
+     "purpose": "[BaseInfo] und [Room]-Verweise"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/BASES/ROOMS/*.ini",
+     "purpose": "Aktivierte physische Räume und Szenen"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Basis, Räume, NPCs und missionsbezogene Daten"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "Ausrüstung, Waren und bis zu drei Schiffspakete"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini oder konfigurierte REM-Lua-Datei",
+     "purpose": "Namen, Infocards und NPC-Namen je nach IDS-Backend"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Vor dem Bestätigen prüfen",
+   "items": [
+    "Nicknames und Referenzen sind eindeutig und passen zum Zielsystem.",
+    "Startraum, Landeraum, Raumdateien und NPC-Zuordnungen sind vollständig.",
+    "Marktangebote enthalten keine Duplikate und höchstens drei Schiffe.",
+    "Das gewünschte IDS-Backend und die Ziel-DLL beziehungsweise REM-Lua-Konfiguration sind korrekt.",
+    "Nach dem System-Speichern werden alle geänderten INIs, DLLs und Konfigurationsdateien im Diff geprüft."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "base",
+    "room",
+    "mbases",
+    "markets"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

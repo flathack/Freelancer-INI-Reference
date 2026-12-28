@@ -1,0 +1,108 @@
+{
+ "id": "atlas.news-rumor-editor",
+ "language": "de",
+ "title": "News-/Rumor-Editor: News, Basen und IDS-Texte",
+ "summary": "NewsItem-Einträge suchen, Basen zuweisen und mit klaren Speicher-, Lösch-, IDS- und Undo-Grenzen speichern.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "news-rumor-editor",
+  "news",
+  "bases",
+  "ids",
+  "delete",
+  "save"
+ ],
+ "contexts": [
+  "news-rumor-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Im normalen Bearbeitungskontext lädt der News-/Rumor-Editor DATA/MISSIONS/news.ini und arbeitet praktisch als NewsItem-Editor. Die Basenliste stammt aus universe.ini, IDS-Texte werden aus den Resource-Quellen aufgelöst. NPC-Gerüchte in mbases.ini werden dagegen im NPC-Editor gepflegt. „Datei öffnen“ kann eine andere INI laden, setzt dabei aber Kontext-, Basen- und IDS-Zwischenspeicher zurück und ist deshalb kein gleichwertiger Ersatz für „Neu laden“ aus dem aktiven Mod."
+  },
+  {
+   "type": "checklist",
+   "title": "News finden und zuweisen",
+   "items": [
+    "Filtere Basen nach Name, Nickname, System oder Faction.",
+    "Wähle „Gewählte Base“, „Alle News“ oder „Globale News“; leere Base-Zuweisungen bedeuten globale News.",
+    "Suche nach Headline, Text, IDS, Basis oder Rank und nutze „Fehlende IDS“ für nicht aufgelöste Texte.",
+    "Bearbeite Headline, Text und Base-Nicknames oder übernimm mehrere markierte Basen mit „Gewählte Base hinzufügen“.",
+    "Prüfe Category-, Headline- und Text-IDS sowie Rank-Grenzen, Icon, Logo und Autoselect."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Neue News und technische Felder",
+   "text": "„Neue News“ legt zunächst nur einen ungespeicherten Eintrag mit Standard-Rank base_0_rank bis mission_end, Icon world und Logo news_manhattan an. Headline und Text werden beim Speichern als IDS-Zeichenfolgen angelegt oder aktualisiert. Ist „Kategorie-IDS“ leer, setzt „Speichern“ sie auf die Headline-ID. Eingetragene Basen müssen als [Base] in der geladenen universe.ini existieren; sonst verweigert „Speichern“ den Eintrag. Wähle die Ränge aus der Liste: Das Spiel kennt nur bestimmte Story-Abschnitte."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save- und IDS-Grenze",
+   "text": "„Speichern“ überträgt zuerst die aktuellen Detailfelder in das Modell. Für geänderte Einträge schreibt es danach benötigte Headline- und Text-IDS und erst anschließend news.ini. Im direkten DLL-Modus können Resource-DLL und gegebenenfalls freelancer.ini deshalb bereits geändert sein, wenn ein späterer IDS-, Basis- oder news.ini-Schritt scheitert. Im schreibenden REM-Lua-Modus können stattdessen ausstehende Einträge mit Zuordnungsziel zur NewsItem-Section entstehen. Der gesamte Ablauf ist keine atomare Transaktion und besitzt keinen Rollback."
+  },
+  {
+   "type": "paragraph",
+   "title": "Löschen mit Scan",
+   "text": "„News löschen“ wird erst nach „Scannen“ freigeschaltet. Der Bericht zeigt die NewsItem-Section, ihre Base-Zuweisungen und die darin verwendeten Category-, Headline- und Text-IDs. Er prüft nicht, ob dieselben IDS-Texte an anderer Stelle verwendet werden. Die News wird zunächst nur als entfernt markiert; erst „Speichern“ entfernt die Section aus news.ini. Die Resource-DLL- oder REM-Lua-Einträge bleiben erhalten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo und Vorschaugrenzen",
+   "text": "Der Editor zeigt einen Stern bei ungespeicherten Änderungen und ist in die zentrale Schließen-mit-Speichern-Abfrage eingebunden. Einen anwendungsweiten Undo-Stack für einzelne News-Aktionen gibt es dennoch nicht; „Neu laden“ und „Datei öffnen“ fragen vorher nach ungespeicherten Änderungen. Tabellen-Headline, Icon und aufgelöste Texte sind Bearbeitungsvorschauen und keine Simulation der Rank-, Logo- oder Autoselect-Darstellung im Spiel."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/news.ini",
+     "purpose": "[NewsItem] mit rank, icon, logo, category, headline, text, base und autoselect"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Gültige Basis-Nicknames, Systemzuordnung und strid_name"
+    },
+    {
+     "path": "EXE/resources.dll und registrierte *.dll",
+     "purpose": "Aufgelöste und neu geschriebene Headline- und News-Texte"
+    },
+    {
+     "path": "EXE/freelancer.ini oder konfigurierte REM-Lua-Datei",
+     "purpose": "DLL-Registrierung beziehungsweise alternatives IDS-Backend"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "NPC-Gerüchte; im NPC-Editor bearbeiten, nicht im normalen NewsItem-Workflow"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Vor dem Speichern prüfen",
+   "items": [
+    "Headline und Text sind nicht leer und Freelancer-Platzhalter bleiben unverändert.",
+    "Alle Base-Nicknames sind gültig; eine leere Liste ist bewusst global.",
+    "Rank, Icon, Logo und Autoselect passen zum gewünschten Anzeigezeitraum.",
+    "news.ini, DLLs, freelancer.ini und REM-Lua-Ziel sind gesichert.",
+    "Nach dem Speichern werden News-INI und IDS-Ziele getrennt im Diff beziehungsweise in den IDS-Benachrichtigungen geprüft."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "news/NewsItem"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.npc-editor",
+    "atlas.faction-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

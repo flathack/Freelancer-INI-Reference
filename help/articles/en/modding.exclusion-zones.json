@@ -1,0 +1,63 @@
+{
+ "id": "modding.exclusion-zones",
+ "language": "en",
+ "title": "Create exclusion zones in fields",
+ "summary": "Connect a system zone to the Exclusion Zones section of an asteroid or nebula INI and maintain both file sides safely.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "exclusion",
+  "zone",
+  "asteroid",
+  "nebula",
+  "field",
+  "system-editor"
+ ],
+ "contexts": [
+  "exclusion-zones"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "An exclusion zone has two sides: a regular [Zone] in the system INI defines position and shape, while the separate asteroid or nebula INI references its nickname under [Exclusion Zones]. Without that reference, the geometry exists but does not exclude field content. Place it inside the linked field zone and use a unique nickname."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "System and field INI",
+   "text": "; system.ini\n[Zone]\nnickname = Zone_Example_field_exclusion\npos = 15000, 0, -5000\nrotate = 0, 20, 0\nshape = ELLIPSOID\nsize = 5000, 3000, 5000\nsort = 99\n\n; asteroids/example_field.ini\n[Exclusion Zones]\nexclusion = Zone_Example_field_exclusion\nexclude_billboards = 1\nexclude_dynamic_asteroids = 1\n\n; Nebulae can instead add directly after exclusion:\n; fog_far = 4000\n; zone_shell = solar\\nebula\\exclu_generic_sphere.3db\n; shell_scalar = 1.2\n; max_alpha = 1\n; exclusion_tint = 95, 88, 85"
+  },
+  {
+   "type": "checklist",
+   "title": "Create it in FLAtlas",
+   "items": [
+    "First select the existing Asteroids or Nebula field zone whose reference INI should change, then start Create Exclusion Zone.",
+    "Enter a nickname and shape. Sphere/Ellipsoid use a center and extent; Box/Cylinder use a line and width.",
+    "Keep Link with selected field zone enabled. For nebulae you may set Fog Far, Zone Shell, Shell Scalar, Max Alpha, and Exclusion Tint.",
+    "Save in System Editor and inspect both the new [Zone] in the system INI and [Exclusion Zones] in the linked field INI.",
+    "For asteroids, add exclude_billboards and exclude_dynamic_asteroids by hand when required; the current dialog does not generate those flags."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Deletion, undo, and references",
+   "text": "Deleting an exclusion zone removes it from all field files that name it and keeps their comments and other entries. Creating and deleting can be undone, together with the change of the field file. Everything is written when you save. No texts are created."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "asteroid-field/Exclusion Zones",
+    "nebula/Exclusion Zones"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.asteroid-nebula-fields",
+    "atlas.system-editor",
+    "atlas.ini-editor",
+    "modding.system-ini.basics"
+   ]
+  }
+ ]
+}

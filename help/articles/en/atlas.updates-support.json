@@ -1,0 +1,44 @@
+{
+ "id": "atlas.updates-support",
+ "language": "en",
+ "title": "Updates and support",
+ "summary": "Keep FLAtlas, its help, and the INI reference up to date and collect logs for an error report.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "update",
+  "support",
+  "logs",
+  "error-report"
+ ],
+ "contexts": [
+  "updates-support"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "At the start FLAtlas looks for new versions of the help and the INI reference and keeps them on the computer. Without a connection it uses what it has; the help is also part of the program."
+  },
+  {
+   "type": "paragraph",
+   "title": "Check for updates",
+   "text": "Help > Check for Updates looks for the help, themes, languages, and a new release of FLAtlas on GitHub. A new release is only installed when you say so. Save your work before that."
+  },
+  {
+   "type": "checklist",
+   "title": "Report an error",
+   "items": [
+    "Choose Help > Create Support ZIP and describe what happened and which steps lead there.",
+    "Look into the ZIP before you share it: logs can contain paths and data of the mod, and a crash dump parts of the memory.",
+    "FLAtlas only saves the file. Nothing is sent automatically."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.settings",
+    "atlas.workspace-tools"
+   ]
+  }
+ ]
+}

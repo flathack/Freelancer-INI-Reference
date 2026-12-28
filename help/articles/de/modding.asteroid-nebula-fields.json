@@ -1,0 +1,83 @@
+{
+ "id": "modding.asteroid-nebula-fields",
+ "language": "de",
+ "title": "Asteroiden- und Nebelfeld-Zonen erstellen",
+ "summary": "System-Zone, Asteroids-/Nebula-Verknüpfung und separate Field-INI aus einer geprüften Vorlage erstellen und sicher nachbearbeiten.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "asteroid",
+  "nebula",
+  "field",
+  "zone",
+  "template",
+  "exclusion",
+  "system-editor"
+ ],
+ "contexts": [
+  "asteroid-nebula-fields"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein Asteroiden- oder Nebelfeld besteht aus drei Teilen: einer [Zone] in der System-INI, einer [Asteroids]- oder [Nebula]-Section, die Zone und Referenzdatei verbindet, und einer separaten INI unter DATA\\SOLAR\\ASTEROIDS beziehungsweise DATA\\SOLAR\\NEBULA. Die Systemzone bestimmt Lage, Größe und Gameplay-Flags; die Referenzdatei bestimmt Shapes, Fog, Asteroiden, Loot, Clouds und Ausschlüsse."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "System-INI-Verknüpfung",
+   "text": "[Asteroids]\nfile = solar\\asteroids\\li01_example_field.ini\nzone = Zone_Li01_asteroid_example\n\n[Zone]\nnickname = Zone_Li01_asteroid_example\nids_name = 450130\npos = 30000, 0, -20000\nrotate = 0, 0, 0\nshape = ELLIPSOID\nsize = 18000, 12000, 22000\nproperty_flags = 66\nids_info = 0\nvisit = 32\ndamage = 0\nMusic = zone_field_asteroid_rock\nspacedust = asteroiddust\nspacedust_maxparticles = 50\nsort = 99"
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Separate Asteroiden-Referenzdatei",
+   "text": "[TexturePanels]\nfile = solar\\asteroids\\rock_shapes.ini\n\n[Field]\ncube_size = 400\nfill_dist = 2500\ndiffuse_color = 150, 140, 130\nambient_color = 40, 40, 40\n\n[properties]\nflag = rock_objects\n\n[Cube]\nasteroid = asteroid60, 0.4, 0.1, -0.2, 20, 60, 10\n\n[AsteroidBillboards]\ncount = 200\nstart_dist = 1200\nfade_dist_percent = 0.5\nshape = asteroid_belt_01\nsize = 40, 100"
+  },
+  {
+   "type": "checklist",
+   "title": "„Asteroid / Nebel“ in FLAtlas",
+   "items": [
+    "Wähle „Asteroid / Nebel“, dann den Typ und einen eindeutigen Zone-Nickname. Ein sichtbarer „Ingame-Name“ ist optional; ids_info erwartet eine vorhandene numerische ID.",
+    "Wähle bewusst eine vorhandene Referenz-INI desselben Typs. Prüfe Music, Damage, Property Flags, Visit, Sort, Interference und „Weltraumstaub“; Nebula bietet zusätzlich „Nebelfarbe“.",
+    "Klicke zuerst das Zentrum und dann die X/Z-Ausdehnung. FLAtlas erzeugt eine ELLIPSOID-Zone mit mindestens 500 Einheiten Halbachse und Y als kleinerer X/Z-Wert.",
+    "Speichere den System-Editor. Erst dabei werden Systemzone, [Asteroids]/[Nebula] und die kopierte neue Referenzdatei geschrieben.",
+    "Öffne die erzeugte Field-INI anschließend im INI-Editor, entferne ungültige Vorlagenreferenzen und teste Fog, Asteroiden, Loot, Schaden, Musik und Performance im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Vorlagen sind keine neutralen Presets",
+   "text": "FLAtlas kopiert den vollständigen Inhalt der ausgewählten Referenzdatei in eine neu benannte Datei und ergänzt einen Herkunftskommentar; die Quelle bleibt unverändert. Mitkopiert werden auch [Exclusion Zones], LootableZone, DynamicAsteroids, Nebula-Shells, Shapes und Nicknames aus dem Ursprungssystem. Diese Referenzen können im neuen Feld falsch oder gefährlich sein. Prüfe die Kopie vollständig und lege benötigte Exclusion Zones anschließend separat an."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und IDS-Grenze",
+   "text": "Zone, Verknüpfung und neue Felddatei sind ein Schritt, den du rückgängig machen kannst; geschrieben wird beim Speichern. Ein eingegebener Name wird schon vorher als Text geschrieben und bleibt. Prüfe im Spiel, ob das Feld aussieht und klingt wie gedacht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Asteroid und Nebula unterscheiden",
+   "text": "Asteroidenvorlagen liefern typischerweise Field, Cube, Billboards, DynamicAsteroids und Loot; Nebulavorlagen liefern Fog, Exterior, Clouds und NebulaLight. property_flags, visit, Music, Dust und Farbe sind modabhängig und keine universellen Wahrheitswerte. Kopiere deshalb keine Asteroidenreferenz in eine [Nebula]-Section und umgekehrt, und verwende die Vorschlagswerte nur als Startpunkt."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Asteroids",
+    "system/Nebula",
+    "asteroid-field",
+    "nebula",
+    "asteroid-field/LootableZone"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "modding.system-ini.basics",
+    "modding.planet-sun-rings",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

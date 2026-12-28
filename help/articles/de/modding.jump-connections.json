@@ -1,0 +1,78 @@
+{
+ "id": "modding.jump-connections",
+ "language": "de",
+ "title": "Sprungtore und Sprunglöcher verbinden",
+ "summary": "Reziproke goto-Objekte manuell oder mit FLAtlas in zwei Systemen anlegen und direkte Mehrdatei-, IDS-, Backup- und Undo-Grenzen sicher behandeln.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "jump-gate",
+  "jump-hole",
+  "goto",
+  "connections",
+  "ids",
+  "multi-file"
+ ],
+ "contexts": [
+  "jump-connections"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Sprungverbindung besteht aus zwei [Object]-Sections: je eine in Quell- und Zielsystem. Ihr goto-Wert nennt den Nickname des anderen Systems und exakt den Nickname des Gegenobjekts. Der FLAtlas-Universe-Graph wird aus diesen goto-Einträgen gescannt; „Jump-Verbindung erstellen“ ergänzt keine separate Verbindung in universe.ini. Für eine stabile Verbindung müssen beide Systemdateien registriert und beide Seiten aufeinander abgestimmt sein."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Quellseite eines Jump Gates",
+   "text": "[Object]\nnickname = Li01_to_Li02\nids_name = 450020\npos = -83000, 0, 45000\nrotate = 0, -70, 0\narchetype = jumpgate\nmsg_id_prefix = gcs_refer_system_Li02\nids_info = 66145\njump_effect = jump_effect_bretonia\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\ngoto = Li02, Li02_to_Li01, gate_tunnel_bretonia\nloadout = jumpgate_li_01\npilot = pilot_solar_easiest"
+  },
+  {
+   "type": "paragraph",
+   "title": "Manuell paarweise anlegen",
+   "text": "Lege im Zielsystem eine entsprechende Section mit eigenem nickname und `goto = Li01, Li01_to_Li02, gate_tunnel_bretonia` an. Sprunglöcher verwenden typischerweise archetype = jumphole, jump_effect = jump_effect_hole und ids_info = 66146 und benötigen die Gate-Parameter loadout, reputation, pilot, behavior und difficulty_level nicht. Prüfe auf beiden Seiten System- und Objekt-Nicknames, Position, Ausrichtung, Archetyp, Effekt, IDS und Ressourcen. Ein einseitiger oder falsch geschriebener goto-Verweis bleibt eine kaputte oder asymmetrische Verbindung."
+  },
+  {
+   "type": "checklist",
+   "title": "„Jump-Verbindung erstellen“ in FLAtlas",
+   "items": [
+    "Speichere zuerst alle Änderungen im aktuellen System; der Dialog startet nur ohne ungespeicherte Änderungen.",
+    "Wähle Jumpgate, Nomad-Gate oder Jumphole und das Zielsystem aus der geladenen universe.ini.",
+    "Prüfe die vorgeschlagenen Nicknames. Für Verbindungen innerhalb desselben Systems erzeugt FLAtlas freie Aliaspaare wie LI01a/LI01b.",
+    "Klicke eine Position in der linken Quellkarte und eine in der rechten Zielkarte; die Universe-Vorschau zeigt vorhandene und geplante Verbindungen.",
+    "Für Gates wähle Archetyp, Loadout, Reputation und Pilot und prüfe Behavior sowie Difficulty. Für Holes genügt der passende Archetyp.",
+    "Bestätige erst nach einem Backup und lade anschließend beide Systemdateien beziehungsweise den Universe-Editor neu."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was FLAtlas schreibt",
+   "text": "FLAtlas liest beide Dateien neu, lehnt vergebene Namen ab und schreibt zwei Objekte, deren goto-Zeilen einander nennen. Ein Gate bekommt zusätzlich die gewählte KI, Fraktion und das Loadout. Zwei sichtbare Namen werden als Texte angelegt. Ein System hat Platz für 10 Objekte mit goto; ein elftes lehnt FLAtlas ab. Die Wegdateien systems_shortest_path.ini, shortest_legal_path.ini und shortest_illegal_path.ini werden neu berechnet, damit Autopilot und Handelsschiffe den neuen Weg kennen. Ausschlusszonen und Trade Lanes legst du selbst an."
+  },
+  {
+   "type": "paragraph",
+   "title": "Direkte Schreib- und Rückrollgrenzen",
+   "text": "Anlegen und Löschen einer Sprungverbindung schreibt beide Systeme sofort und lässt sich nicht mit „Rückgängig“ zurücknehmen. Hat die Mod ein Git-Repository, legt FLAtlas vor dem Löschen einen Sicherungspunkt an. Das Löschen entfernt auch die Sperre eines Gates aus [locked_gates] in initialworld.ini; ein neues Gate mit demselben Namen wäre sonst gesperrt. Lässt sich das zweite System nicht schreiben, stellt FLAtlas das erste wieder her. Neue Texte bleiben. Eine rote Linie auf der Universumskarte ist eine Verbindung, deren andere Seite fehlt oder nicht stimmt; ein Rechtsklick darauf repariert sie."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/goto",
+    "system/Object/jump_effect",
+    "initialworld/locked_gates",
+    "system-paths",
+    "gate-tunnel"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.universe-editor",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

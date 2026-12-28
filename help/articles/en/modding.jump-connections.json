@@ -1,0 +1,78 @@
+{
+ "id": "modding.jump-connections",
+ "language": "en",
+ "title": "Connect Jump Gates and Jump Holes",
+ "summary": "Create reciprocal goto objects manually or with FLAtlas in two systems and safely handle direct multi-file, IDS, backup, and undo boundaries.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "jump-gate",
+  "jump-hole",
+  "goto",
+  "connections",
+  "ids",
+  "multi-file"
+ ],
+ "contexts": [
+  "jump-connections"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A jump connection consists of two [Object] sections, one in the source system and one in the target system. Each goto value names the other system and the exact nickname of its counterpart object. The FLAtlas Universe graph is scanned from these goto entries; Create Jump Connection adds no separate connection to universe.ini. For a stable connection, both system files must be registered and both sides must agree."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Source side of a Jump Gate",
+   "text": "[Object]\nnickname = Li01_to_Li02\nids_name = 450020\npos = -83000, 0, 45000\nrotate = 0, -70, 0\narchetype = jumpgate\nmsg_id_prefix = gcs_refer_system_Li02\nids_info = 66145\njump_effect = jump_effect_bretonia\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\ngoto = Li02, Li02_to_Li01, gate_tunnel_bretonia\nloadout = jumpgate_li_01\npilot = pilot_solar_easiest"
+  },
+  {
+   "type": "paragraph",
+   "title": "Create the pair manually",
+   "text": "Add a matching section in the target system with its own nickname and `goto = Li01, Li01_to_Li02, gate_tunnel_bretonia`. Jump Holes typically use archetype = jumphole, jump_effect = jump_effect_hole, and ids_info = 66146 and do not require the gate parameters loadout, reputation, pilot, behavior, and difficulty_level. On both sides, verify system and object nicknames, position, orientation, archetype, effect, IDS, and resources. A one-sided or misspelled goto reference leaves a broken or asymmetric connection."
+  },
+  {
+   "type": "checklist",
+   "title": "Create Jump Connection in FLAtlas",
+   "items": [
+    "Save all changes in the current system first; the dialog cannot start safely on a dirty document.",
+    "Choose Jumpgate, Nomad Gate, or Jump Hole and select the target system from the loaded universe.ini.",
+    "Review the suggested nicknames. For links within the same system, FLAtlas generates unused alias pairs such as LI01a/LI01b.",
+    "Click a position on the left source map and one on the right target map; the Universe preview shows existing and planned links.",
+    "For gates, select archetype, loadout, reputation, and pilot and check Behavior and Difficulty. For holes, choose the appropriate archetype.",
+    "Confirm only after creating a backup, then reload both system files or Universe Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What FLAtlas writes",
+   "text": "FLAtlas reads both files again, refuses names that are taken, and writes two objects whose goto lines name each other. A gate also gets the chosen AI, faction, and loadout. Two visible names are created as texts. A system has room for 10 objects with goto; FLAtlas refuses an eleventh. The route files systems_shortest_path.ini, shortest_legal_path.ini, and shortest_illegal_path.ini are calculated again, so autopilot and trade ships know the new way. Exclusion zones and trade lanes are up to you."
+  },
+  {
+   "type": "paragraph",
+   "title": "Direct-write and rollback boundaries",
+   "text": "Creating and deleting a jump connection writes both systems at once and cannot be undone with Undo. If the mod has a Git repository, FLAtlas saves a checkpoint before it deletes. Deleting also removes the lock of a gate from [locked_gates] in initialworld.ini; a new gate of the same name would be locked otherwise. If the second system cannot be written, FLAtlas puts the first one back. New texts stay. A red line on the universe map is a connection whose other side is missing or wrong; a right click on it repairs it."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/goto",
+    "system/Object/jump_effect",
+    "initialworld/locked_gates",
+    "system-paths",
+    "gate-tunnel"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.universe-editor",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

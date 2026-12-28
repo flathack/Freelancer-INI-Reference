@@ -1,0 +1,66 @@
+{
+ "id": "atlas.ale-editor",
+ "language": "de",
+ "title": "ALE-Effekte bearbeiten",
+ "summary": "Partikeleffekte ändern, zusammensetzen, prüfen und mit den INI-Dateien des Spiels verbinden.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "ale",
+  "effects",
+  "particles",
+  "viseffect"
+ ],
+ "contexts": [
+  "ale-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine .ale-Datei enthält Knoten und Effekte. Ein Emitter gibt Partikel ab, die damit verknüpfte Darstellung (Appearance) zeichnet sie, und Felder an der Darstellung bewegen sie. Ein Effekt setzt solche Knoten zusammen; mehrere Effekte einer Datei können denselben Knoten benutzen."
+  },
+  {
+   "type": "checklist",
+   "title": "Einen Effekt bearbeiten",
+   "items": [
+    "Doppelklicke eine Datei in der Liste oder öffne eine von einem anderen Ort und wähle einen Effekt.",
+    "Wähle einen Knoten und ändere seine Eigenschaften. Werte mit mehreren Keys ändern sich mit der Zeit oder mit dem Effektparameter, zum Beispiel dem Schub eines Antriebs.",
+    "Ziehe Knoten aus der Bibliothek auf die Struktur, um sie zu verwenden. Lass eine Darstellung auf einem Emitter fallen, um beide zu verknüpfen.",
+    "Skaliere einen Effekt als Ganzes, statt jede Länge zu ändern.",
+    "Übernimm Effekte samt ihren Knoten aus einer anderen Datei."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Verbindung mit den INI-Dateien",
+   "text": "Das Spiel findet einen Effekt über eine Sektion [VisEffect] mit nickname, alchemy, effect_crc und textures; eine Sektion [Effect] macht ihn im Spiel nutzbar. „[VisEffect]-Eintrag“ schreibt die erste. Sie muss vor dem [Effect] gelesen werden, der sie nennt, deshalb stellt FLAtlas eine neue davor. Nach einer Umbenennung bietet FLAtlas an, die Einträge mit dem alten Namen zu berichtigen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Vorschau und Prüfung",
+   "text": "Die Vorschau nähert sich dem Spiel an und nennt, was sie vereinfacht zeigt. Fehlende Texturen erscheinen als Rahmen; füge ihre .txm-Bibliothek hinzu. „Datei prüfen“ sucht, womit das Spiel nicht zurechtkommen könnte."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern",
+   "text": "Das erste Speichern behält die alte Datei als .bak. „Speichern unter“ schreibt eine Kopie; Verweise zeigen weiter auf das Original. „Rückgängig“ umfasst alle Änderungen der Datei."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "vis-effects/VisEffect",
+    "effects/Effect",
+    "effect-types"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.equipment",
+    "modding.jump-connections",
+    "atlas.utf-editor",
+    "atlas.bini-converter"
+   ]
+  }
+ ]
+}

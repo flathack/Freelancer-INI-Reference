@@ -1,0 +1,69 @@
+{
+ "id": "atlas.ini-reference",
+ "language": "en",
+ "title": "INI Reference: what every key does",
+ "summary": "Look up sections and keys of Freelancer's INI files, get help while typing and understand the hints.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "ini-reference",
+  "ini-editor",
+  "keys",
+  "values",
+  "diagnostics"
+ ],
+ "contexts": [
+  "ini-reference"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The INI reference describes the sections and keys of Freelancer's INI files: what a key does, which values are valid, in which order they have to stand, how often a key may appear and how the original game uses it. It was written from the decompiled source of the game and by counting the original files."
+  },
+  {
+   "type": "checklist",
+   "title": "Look something up",
+   "items": [
+    "Open Tools – INI Reference. On the left are the kinds of files, below them their sections and keys.",
+    "The search finds files, sections and keys. Several words narrow it down, for example “zone damage”.",
+    "“Look for a new version” updates the reference; FLAtlas also does this at the start. The downloaded version works offline.",
+    "“Open the website” shows the same reference in the browser, with links to the places in the source."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Help in the INI editor",
+   "items": [
+    "The panel “INI reference” on the right explains the key or section in the line of the cursor.",
+    "Hold the mouse over a line to read the same as a tool tip.",
+    "Ctrl+Space lists what fits at the cursor: sections, keys or the words the game knows for a value. The list also opens while you type.",
+    "Choose with the arrow keys and Enter. Tab takes the first entry, Escape closes the list.",
+    "“Open in the INI reference” below the text takes you to the full entry."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Understand the hints",
+   "items": [
+    "“The original game does not know this key here”: often a typing error. FLAtlas names a similar key if there is one.",
+    "“The game does not use this key”: the line does no harm, but has no effect. The original files contain many of these.",
+    "“… is not one of the words the game knows here”: the game ignores the value or uses its default.",
+    "“Of several lines with this key only the last one counts”: the lines above it with the same key have no effect.",
+    "The same hint appears once per file, with the number of lines."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Limits",
+   "text": "The reference describes the original game. A mod with its own DLLs can know more keys and values, so the hints are no errors. Entries marked “The effect is not certain” are guessed from the name or the code. Test important changes in the game."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-editor",
+    "modding.ini.basics",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

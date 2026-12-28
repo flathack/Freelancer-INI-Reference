@@ -1,0 +1,103 @@
+{
+ "id": "atlas.mod-manager",
+ "language": "en",
+ "title": "Mod Manager: installations and editing context",
+ "summary": "Register installations, choose the active workspace, track changes with Git, and launch Freelancer.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "mod-manager",
+  "installation",
+  "editing-context",
+  "git",
+  "launch"
+ ],
+ "contexts": [
+  "mod-manager"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Mod Manager keeps track of known Freelancer installations and determines which one FLAtlas currently edits. Each table row shows name, type, source path, IDS DLL, and status. Selecting a row is initially only a UI selection; it does not activate or copy any files."
+  },
+  {
+   "type": "checklist",
+   "title": "Add a direct installation",
+   "items": [
+    "Click “Add Direct Installation…”.",
+    "Select the folder that contains the EXE and DATA subfolders.",
+    "FLAtlas validates EXE/Freelancer.exe and rejects incomplete paths.",
+    "If BINI-encoded files are found, deliberately decide whether to convert them to editable INI text.",
+    "Select the profile and click “Open for Editing”.",
+    "Verify the “Editing” status before opening another editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Profile, selection, and editing context",
+   "text": "Only one profile can be the active editing context. Scanners and editors use its source path as their shared base. “Remove Installation” only removes the FLAtlas entry; files on disk remain untouched. The current main workflow operates directly on the selected installation profile and does not perform classic mod activation or deactivation merely by selecting a table row."
+  },
+  {
+   "type": "file-map",
+   "title": "Important paths",
+   "items": [
+    {
+     "path": "<profile>/DATA/",
+     "purpose": "Working data for editors and scanners"
+    },
+    {
+     "path": "<profile>/EXE/Freelancer.exe",
+     "purpose": "Default target for “Launch Freelancer”"
+    },
+    {
+     "path": "<profile>/.git/",
+     "purpose": "Optional local repository for history and recovery"
+    },
+    {
+     "path": "<profile>/EXE/*.dll",
+     "purpose": "Resource DLLs for IDS names and infocards"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Git support",
+   "items": [
+    "Enable Git support in the Git panel for the selected profile.",
+    "Install Git if FLAtlas cannot find a Git executable.",
+    "Initialize the repository; FLAtlas can index existing files and create an initial commit.",
+    "Everything else, from commits to branches and servers, is in the article about Git."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Launch Freelancer",
+   "items": [
+    "Set an editing context first.",
+    "Click “Launch Freelancer”; FLAtlas first looks for EXE/Freelancer.exe and then Freelancer.exe in the profile root.",
+    "Select the executable manually if it is stored elsewhere.",
+    "Close running Freelancer instances before replacing files or reverting larger changes."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Common errors",
+   "items": [
+    "Invalid installation: the selected root does not contain EXE/Freelancer.exe.",
+    "A tool shows stale data: the wrong profile is still active as the editing context.",
+    "Git initialization takes a long time: large installations contain many files; wait for the completion dialog.",
+    "Unexpected bulk changes: review the Git change list before every commit.",
+    "IDS text is written to the wrong DLL: check the IDS DLL column and application settings."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.git",
+    "atlas.getting-started",
+    "atlas.ini-editor",
+    "modding.ini.basics"
+   ]
+  }
+ ]
+}

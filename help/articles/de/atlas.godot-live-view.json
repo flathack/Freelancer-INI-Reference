@@ -1,0 +1,50 @@
+{
+ "id": "atlas.godot-live-view",
+ "language": "de",
+ "title": "Live-Ansicht: das System beim Bearbeiten sehen und spielen",
+ "summary": "Das offene System in Freelancer Open Skies zeigen, Änderungen im Bild verfolgen und einen Testflug starten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "live-view",
+  "godot",
+  "test-flight",
+  "3d"
+ ],
+ "contexts": [
+  "godot-live-view"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Die Live-Ansicht zeigt das offene System in der Engine des Projekts Freelancer Open Skies. Das ist eine eigene Umsetzung und nicht das Originalspiel: Sie zeigt, ob ein System aussieht und sich fliegt wie gedacht, ersetzt aber keinen Test in Freelancer."
+  },
+  {
+   "type": "paragraph",
+   "title": "Änderungen verfolgen",
+   "text": "Änderungen im System-Editor erscheinen ohne Speichern im Bild. Was einen Neuaufbau braucht, folgt einen Moment später; die Ansicht sagt das dazu. Während eines Flugs warten die Änderungen bis zu seinem Ende."
+  },
+  {
+   "type": "checklist",
+   "title": "Spielen",
+   "items": [
+    "Wähle im Loadout ein Schiffspaket oder behalte das Standardschiff.",
+    "F8 startet und beendet den Flug an der Kamera. „Spawnpunkt auf Karte setzen“ startet ihn dort, wo du hinklickst.",
+    "Schalte No-Clip oder God Mode ein, um dich ungestört umzusehen, und ändere die Cruise-Geschwindigkeit im Flug.",
+    "NPC-Verkehr und Musik lassen sich abschalten. Ruckelt das Bild, verringere die Sichtweite der Asteroiden."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Ansichten",
+   "text": "F7 wechselt zur Editor-Ansicht mit Zonen, Trade Lanes und Navigationsraster. „2D-Karte folgen“ bewegt die Kamera zu dem, was dort ausgewählt ist. „Qt3D-Ansicht verwenden“ wechselt zur eingebauten 3D-Ansicht mit allen Bearbeitungswerkzeugen."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-3d-flight-mode",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

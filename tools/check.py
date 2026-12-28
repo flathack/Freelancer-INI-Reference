@@ -10,6 +10,8 @@ import re
 import sys
 from pathlib import Path
 
+import guides
+
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = {"text", "int", "float", "bool", "nickname", "path", "enum", "ids", "flag"}
 FIELDS = {
@@ -112,7 +114,7 @@ def main():
     retail = json.loads((ROOT / "generated/retail.json").read_text())
     engine = json.loads((ROOT / "generated/engine_keys.json").read_text())
 
-    common, shared, described = {}, {}, set()
+    common, shared, described, places = {}, {}, set(), {}
     for path in sorted((ROOT / "data/common").glob("*.json")):
         check.where = path.name
         data = json.loads(path.read_text())
@@ -167,6 +169,7 @@ def main():
                 if facts["most"] > 1 and key in own and not own[key].get("repeat") and own[key].get("status") != "ignored":
                     check.error(f"{key}: the game files repeat it up to {facts['most']} times, 'repeat' is missing")
             described |= names
+        places[name] = sections
         check.where = name
         for section, facts in retail.get(name, {}).get("sections", {}).items():
             if section not in sections:
@@ -183,6 +186,8 @@ def main():
         for key, facts in engine["keys"].items():
             if key not in described and key not in known:
                 check.error(f"key '{facts['name']}' is read at {facts['at'][0]} but not described")
+        articles = guides.check(places, lambda where, text: check.errors.append(f"{where}: {text}"))
+        print(f"{articles} help articles checked")
     print("\n".join(check.errors))
     print(f"{count} keys checked, {len(check.errors)} errors")
     return bool(check.errors)

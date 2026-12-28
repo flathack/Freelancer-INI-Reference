@@ -1,0 +1,66 @@
+{
+ "id": "atlas.field-creator",
+ "language": "de",
+ "title": "Feldeditor: Asteroiden-, Eis-, Minen- oder Nebelfeld bauen",
+ "summary": "Die INI-Datei eines Feldes aus einer Vorlage bauen, die Brocken platzieren und das Ergebnis prüfen, bevor es in ein System kommt.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "field",
+  "asteroid",
+  "nebula",
+  "mine",
+  "cube"
+ ],
+ "contexts": [
+  "field-creator"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Feldeditor schreibt die eigene Datei eines Feldes unter DATA/SOLAR/ASTEROIDS oder DATA/SOLAR/NEBULA. Lage und Größe gehören zur Zone im System; lege sie im System-Editor an und wähle dort die Datei aus."
+  },
+  {
+   "type": "checklist",
+   "title": "Ablauf",
+   "items": [
+    "Wähle die Art des Feldes. Das lädt eine Vorlage und ersetzt den bisherigen Inhalt.",
+    "Wähle Assets in der Palette und platziere sie von Hand im Würfel oder fülle ihn automatisch.",
+    "Stelle Würfelgröße, Sichtweite und den Anteil leerer Würfel ein. Die Vorschau zeigt die Wirkung.",
+    "Setze die Flags unter [properties]. Sie bestimmen für das Spiel Art und Dichte des Feldes.",
+    "Speichere die Datei, verknüpfe sie mit einer Zone und fliege im Spiel hindurch."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Regeln des Spiels",
+   "items": [
+    "Der Würfel wiederholt sich in alle Richtungen. Brocken am Rand treffen deshalb auf die des nächsten.",
+    "Eine Zeile im [Cube], die mit dem Wort „mine“ endet, ist eine scharfe Mine, egal wie sie heißt. FLAtlas hängt das Wort nur an Assets mit dem Namen mine_… an.",
+    "Ein dynamischer Asteroid gehört nicht in den [Cube]: Das Spiel stürzt ab. Für ihn gibt es die Sektion [DynamicAsteroids].",
+    "contains_fog_zone zählt, sobald es dasteht, auch mit dem Wert false.",
+    "Die Formen für Band und Billboards müssen in der Datei stehen, die unter [TexturePanels] genannt ist."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "asteroid-field",
+    "asteroid-field/Cube",
+    "asteroid-field/Field/contains_fog_zone",
+    "asteroid-field/DynamicAsteroids",
+    "asteroid-field/LootableZone",
+    "nebula",
+    "asteroidarch"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.asteroid-nebula-fields",
+    "modding.exclusion-zones",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

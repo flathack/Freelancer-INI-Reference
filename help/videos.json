@@ -1,0 +1,32 @@
+{
+  "playlist": {"en": "PLPxnC_H2273s", "de": "PLYL30KzecyhQ"},
+  "videos": [
+    {"id": "trailer", "length": "1:05", "youtube": {"en": "VGVmb4h_c-I", "de": "OSLQ9ZbPP0U"},
+     "title": {"en": "FLAtlas V2 in 60 seconds", "de": "FLAtlas V2 in 60 Sekunden"},
+     "articles": []},
+    {"id": "system-editor", "length": "7:30", "youtube": {"en": "4mbo3bKBvYo", "de": "-DGcjIwGZd8"},
+     "title": {"en": "The system editor", "de": "Der System-Editor"},
+     "articles": ["atlas.system-editor", "atlas.system-create"]},
+    {"id": "editor-3d", "length": "2:29", "youtube": {"en": "1zG_mz3f7sE", "de": "qb1YQbU24Ds"},
+     "title": {"en": "Building in the 3D editor", "de": "Bauen im 3D-Editor"},
+     "articles": ["atlas.system-3d-flight-mode", "modding.trade-lanes.create-edit"]},
+    {"id": "live-view", "length": "2:25", "youtube": {"en": "dqGfv1pN0ZQ", "de": "WTTY4HaNZGA"},
+     "title": {"en": "Live editing in the game", "de": "Live im Spiel bearbeiten"},
+     "articles": ["atlas.system-3d-flight-mode", "atlas.godot-live-view"]},
+    {"id": "base-builder", "length": "2:03", "youtube": {"en": "jX1X4MVY_ag", "de": "waWvKEZc1Zo"},
+     "title": {"en": "A station of 47 parts in the Base Builder", "de": "Eine Station aus 47 Teilen im Base Builder"},
+     "articles": ["atlas.base-editor", "modding.base-station.create"]},
+    {"id": "base-life", "length": "3:35", "youtube": {"en": "5L1xbEjALyw", "de": "Ov0SIgApm5w"},
+     "title": {"en": "Life in the system: rooms, dealers, rumors, news and trade routes",
+               "de": "Leben im System: Räume, Händler, Gerüchte, Nachrichten und Handelsrouten"},
+     "articles": ["atlas.base-editor", "atlas.npc-editor", "atlas.news-rumor-editor", "atlas.trade-routes",
+                  "modding.base-rooms.navigation", "modding.base-equipment-ships", "modding.commodities-prices.create",
+                  "modding.mbases-npcs", "modding.news.create", "modding.npc-bribes-rumors"]},
+    {"id": "effects", "length": "2:48", "youtube": {"en": "Iai7REtPLGA", "de": "XYt2u6XzFmM"},
+     "title": {"en": "Jump hole effects in the ALE editor", "de": "Jumphole-Effekte im ALE-Editor"},
+     "articles": ["atlas.ale-editor", "modding.jump-connections"]},
+    {"id": "menu-scenes", "length": "2:31", "youtube": {"en": "-THFMUOH4_M", "de": "DiUMbfHPVO4"},
+     "title": {"en": "Your own main menu in the scene editor", "de": "Ein eigenes Hauptmenü im Szenen-Editor"},
+     "articles": ["atlas.thn-editor"]}
+  ]
+}

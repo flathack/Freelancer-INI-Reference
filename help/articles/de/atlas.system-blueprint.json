@@ -1,0 +1,106 @@
+{
+ "id": "atlas.system-blueprint",
+ "language": "de",
+ "title": "System aus Blueprint",
+ "summary": "Ein System als Blueprint einrichten, von Hand oder mit KI, Vorschau und Textliste prüfen und von FLAtlas samt Basen, Sprungverbindungen, Trade Lanes und Verkehr generieren lassen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system-editor",
+  "system",
+  "blueprint",
+  "generator",
+  "ai",
+  "ids",
+  "lua"
+ ],
+ "contexts": [
+  "system-blueprint"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System aus Blueprint baut ein vollständiges System aus den Sonnen, Planeten, Feldern, Stationen und dem Verkehr, die dein Mod bereits hat. Du beschreibst, was das System enthalten soll; der Generator platziert alles, und geschrieben wird erst, wenn du das System auf der Universumskarte platzierst. Du öffnest die Funktion mit System aus Blueprint... im Universe-Editor oder im System-Editor."
+  },
+  {
+   "type": "checklist",
+   "title": "Ablauf",
+   "items": [
+    "Den Reiter Blueprint einrichten: Name, Thema, Vorbildsystem, Fraktion, Sonnen, Planeten, Felder, Basen und Sprungverbindungen. Was auf (zufällig) bleibt, wählt der Generator.",
+    "Optional: das System in ein, zwei Sätzen beschreiben und Blueprint mit KI ausfüllen wählen. Die Antwort füllt das Formular; danach lässt sich alles anpassen.",
+    "Karte und Reiter Zusammenfassung prüfen: Inhalt des Systems, Hinweise auf Anpassungen sowie die Dateien, die angelegt oder geändert werden.",
+    "Namen und Infocards öffnen: Jeder Text, der angelegt wird, ist aufgelistet. Das Ziel wählen - REM Infocards.lua mit Abschnitt oder die Ressourcen-DLL.",
+    "Neue Anordnung ordnet denselben Blueprint anders an. Der Seed macht eine Anordnung wiederholbar.",
+    "System generieren wählen und dann auf die Universumskarte klicken, um es zu platzieren."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Der Generator ordnet das System nach dem Abstand zur Sonne: nahe Planeten sind aus Fels, in der Mitte liegen bewohnbare Welten, weit draußen Gasriesen mit ihren Monden. Asteroidenfelder nah an einer heißen Sonne bestehen aus Lava, in der Mitte aus Fels, weit draußen aus Eis; bei einer kühlen Sonne gibt es keine Lavafelder. Mit Bewohnt legst du fest, ob das System besiedelt ist (Verkehr und Patrouillen überall, Trade Lanes möglich) oder unbewohnt (keine Trade Lanes, keine Stadtwelten, Begegnungen fast nur in den Feldern). Wracks liegen in beiden Fällen meist in Feldern; ihre Zahl stellst du unter Wracks ein. Die Zusammenfassung nennt, was wo liegt."
+  },
+  {
+   "type": "paragraph",
+   "text": "Planeten können landbar sein: In der Planetenliste stellst du Landbar auf Ja, Nein oder Automatisch. Ein landbarer Planet bekommt eine eigene Basis, eingerichtet wie ein Planet, den der Mod schon hat (Räume, Leute, Waren, Schiffe), und einen Andockring knapp über seiner Atmosphäre, ausgerüstet wie die Ringe der Fraktion. Bei Automatisch werden in einem bewohnten System vor allem die bewohnbaren Welten landbar, höchstens drei pro System und nie ein Gasriese. Trade Lanes und Patrouillen führen zum Andockring."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was der Generator schreibt",
+   "text": "Die System-INI und ihre Asteroiden- und Nebeldateien sind neue Dateien. Jede Basis bekommt eigene Basis- und Raumdateien und wird wie eine bestehende Basis ausgestattet: Räume, die Personen darin, Ausrüstung, Waren und Schiffe. Eine Sprungverbindung fügt diesem System und dem Zielsystem je ein Tor oder Loch hinzu. Trade Lanes verbinden Basen und Sprungtore in geraden Linien, die Abstand zu Sonnen und Planeten halten; ein Halt, den die Sonne von den anderen verdeckt, bleibt unverbunden und wird in den Hinweisen genannt. Die Basis einer gesetzlosen Fraktion ist versteckt: weit außen, in einem Feld, wo eines passt, und abseits von Trade Lanes und Patrouillenpfaden. Felder überlappen nie, außer ein Asteroidenfeld liegt absichtlich in einem Nebel. Strahlung hat immer eine sichtbare Ursache: ein Wrack in der Mitte eines strahlenden Feldes oder den Stern einer Randwelt. Verkehr und Patrouillen werden aus Systemen derselben Fraktion übernommen, sonst vom Vorbildsystem."
+  },
+  {
+   "type": "file-map",
+   "title": "Dateien, die sich ändern",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Der neue [system]-Block und je Basis ein [Base]-Block kommen hinzu. Vorhandene Zeilen behalten ihre Bytes und Zeilenenden."
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nickname>/",
+     "purpose": "System-INI, Basis-INIs und Raum-INIs des neuen Systems."
+    },
+    {
+     "path": "DATA/SOLAR/ASTEROIDS und DATA/SOLAR/NEBULA",
+     "purpose": "Je generiertem Feld eine Feld-INI, kopiert von einem bestehenden Feld mit eigenen Exclusion Zones."
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini und die Marktdateien",
+     "purpose": "Die Personen auf den neuen Basen und das Angebot der Basen."
+    },
+    {
+     "path": "Die INIs der Zielsysteme",
+     "purpose": "Die Gegenstelle jeder Sprungverbindung."
+    },
+    {
+     "path": "EXE/REM/Lua/Infocards.lua oder die Ressourcen-DLL",
+     "purpose": "Namen und Infocards. In der Lua-Datei bekommen sie die nächsten freien Nummern des gewählten Abschnitts."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Namen und Infocards",
+   "text": "REM hält seine Texte in der Infocards.lua, andere Mods in Ressourcen-DLLs. Ressourcen-DLLs lassen sich nur unter Windows schreiben. Jeder Name entsteht vor dem Generieren und lässt sich in der Liste per Doppelklick ändern: Sonnen, Planeten, Basen und ihre Infocards, beide Enden jeder Sprungverbindung, die Trade Lanes. Nur die Personen auf einer Basis werden beim Generieren nach der Basis benannt."
+  },
+  {
+   "type": "paragraph",
+   "title": "KI und Datenschutz",
+   "text": "Die KI schreibt nur den Blueprint, nie INI-Text. Sie erhält deine Beschreibung und Namenslisten des Mods (Themen, Systeme, Archetypen, Musik, Fraktionen) - keine Mod-Dateien. Anbieter richtest du unter Einstellungen > KI ein: Ollama, „OpenAI-kompatibel“ (GPT) und Anthropic (Claude). Der Blueprint lässt sich immer auch von Hand einrichten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Für externe KI-Clients",
+   "text": "Bei aktivierter externer KI-Steuerung erledigen drei Werkzeuge dasselbe ohne Dialog: atlas.system_catalog listet, was ein Blueprint verwenden darf, atlas.preview_system generiert ohne zu schreiben und liefert ein Kartenbild, atlas.generate_system schreibt ein System aus der Vorschau."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-create",
+    "atlas.universe-editor",
+    "modding.jump-connections",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

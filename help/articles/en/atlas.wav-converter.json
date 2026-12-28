@@ -1,0 +1,71 @@
+{
+ "id": "atlas.wav-converter",
+ "language": "en",
+ "title": "WAV Converter: prepare Freelancer audio",
+ "summary": "Batch-convert PCM WAV files to Freelancer's 22,050 Hz mono 16-bit profile without changing the sources.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "wav-converter",
+  "audio",
+  "pcm",
+  "batch",
+  "conversion"
+ ],
+ "contexts": [
+  "wav-converter"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "WAV Converter creates Freelancer-ready PCM copies in a separate destination directory. The only target profile is PCM at 22,050 Hz, mono, and 16 bits. Source files are never modified."
+  },
+  {
+   "type": "checklist",
+   "title": "Convert a batch",
+   "items": [
+    "Add one or more WAV files; duplicate source paths are ignored.",
+    "Choose an existing destination directory.",
+    "Review the source format and generated output path in the table.",
+    "Click Convert WAV Files and decide once whether existing output files may be overwritten.",
+    "Check Result and Details for every file and the successful, skipped, and failed totals."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Supported input and conversion",
+   "text": "The converter accepts uncompressed PCM WAV input with 8-bit or 16-bit samples. It linearly resamples the signal and averages stereo channels when converting to mono. A file already in the exact target format is copied byte-for-byte. A WAV container carrying MPEG Layer 3 audio can be recognized, but conversion is rejected because this tool has no MP3 decoder."
+  },
+  {
+   "type": "paragraph",
+   "title": "Output and failure boundaries",
+   "text": "Each output keeps the source base name and is committed atomically. Two selected sources that would create the same output name both fail. Source and destination must not resolve to the same file. There is no batch rollback: an error in a later file does not remove earlier successful outputs."
+  },
+  {
+   "type": "paragraph",
+   "title": "No Save or Undo",
+   "text": "Conversion writes output files immediately after confirmation. The page has no modified state, Save command, or undo stack. Keep source files and choose a dedicated destination when you want an easy manual rollback."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "<source>/*.wav",
+     "purpose": "Read-only PCM source files"
+    },
+    {
+     "path": "<destination>/<source-name>.wav",
+     "purpose": "Freelancer PCM output; existing files are skipped or replaced according to the batch prompt"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.audio-manager",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

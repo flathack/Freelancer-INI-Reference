@@ -1,0 +1,53 @@
+{
+ "id": "atlas.rem-tools",
+ "language": "de",
+ "title": "REM-Werkzeuge: Missionen, Sektoren, Daten und Lua-Texte",
+ "summary": "Die zusätzlichen Dateien einer REM-Installation bearbeiten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "rem",
+  "missions",
+  "lua",
+  "sectors"
+ ],
+ "contexts": [
+  "rem-tools"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Diese Werkzeuge brauchen eine REM-Installation, also eine Mod mit dem Ordner EXE/REM. Sie erscheinen, wenn eine solche Mod im Mod-Manager aktiv ist. Für das Originalspiel und andere Mods brauchst du sie nicht."
+  },
+  {
+   "type": "checklist",
+   "title": "Die Tabs",
+   "items": [
+    "Übersicht: welche Ordner gefunden wurden, dazu das Aufräumen von Infocards.lua. FLAtlas zeigt vorher eine Vorschau.",
+    "Server-Missionen: die Missionsdateien des Servers mit Triggern, Bedingungen und Aktionen. „Prüfen“ meldet Fehler nach den Regeln des Servers.",
+    "Kollision, Modell-Werkzeuge, UTF-Browser, Skyboxes und Material-Maps: die Modelle und Texturen der Mod.",
+    "Balancing: Ausrüstung, Spawns und Loadouts vergleichen.",
+    "REM-Daten: die Waren je Fraktion, die Schadensfaktoren und die Prüfungen von rem-server. Sie lesen die Dateien auf der Platte, speichere also vorher."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Erzeugte Dateien",
+   "text": "Kollisionshüllen und andere erzeugte Dateien landen in einem Ordner außerhalb der Mod. Sieh sie dir dort an, bevor du sie in die Mod kopierst."
+  },
+  {
+   "type": "paragraph",
+   "title": "Galaxiekarte und Texte",
+   "text": "Im Universums-Editor ordnet die REM-Galaxiekarte die Sektoren zwischen den Sternen an. Ziehen und Speichern ändert nur die Zeile galactic des Sektors. Namen und Infocards können statt in eine DLL in die Lua-Datei der Mod gehen; das stellst du in den Mod-Einstellungen ein."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-settings",
+    "atlas.system-3d-flight-mode",
+    "atlas.equipment",
+    "atlas.error-checker"
+   ]
+  }
+ ]
+}

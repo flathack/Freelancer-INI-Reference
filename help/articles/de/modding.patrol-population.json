@@ -1,0 +1,71 @@
+{
+ "id": "modding.patrol-population",
+ "language": "de",
+ "title": "Patrouillenzonen und Population einrichten",
+ "summary": "Patrol-/Trade-Pfade als Zylinderkette erstellen und Encounter, Fraktionen, Dichte sowie EncounterParameters konsistent verbinden.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "patrol",
+  "population",
+  "encounter",
+  "faction",
+  "zone",
+  "system-editor"
+ ],
+ "contexts": [
+  "patrol-population"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein Patrouillen- oder Handelsweg besteht aus mehreren CYLINDER-[Zone]-Sections mit gemeinsamem path_label. usage und pop_type bestimmen die Art des Weges; toughness, density, repop_time, max_battle_size und relief_time steuern die Population. Jede encounter-Zeile benötigt mindestens eine nachfolgende faction-Gewichtung und eine passende [EncounterParameters]-Referenz im selben System. Die referenzierte Datei DATA\\MISSIONS\\encounters\\<nickname>.ini muss bereits existieren. path_label = Name, Nummer nennt dem Spiel die Reihenfolge der Segmente: Die Nummern eines Weges laufen lückenlos ab 1, sonst kann das Spiel abstürzen. Die faction-Zeilen eines Encounters stehen direkt unter ihm."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Ein Segment eines Handelswegs",
+   "text": "[EncounterParameters]\nnickname = tradep_trade_transport\nfilename = missions\\encounters\\tradep_trade_transport.ini\n\n[Zone]\nnickname = Zone_Example_path_1\npos = 12000, 0, -8000\nrotate = 90, 35, 0\nshape = CYLINDER\nsize = 750, 12000, 750\nsort = 99\ntoughness = 9\ndensity = 3\nrepop_time = 90\nmax_battle_size = 4\npop_type = trade_path\nrelief_time = 20\npath_label = example, 1\nusage = trade\nmission_eligible = true\ndensity_restriction = 1, patroller\nencounter = tradep_trade_transport, 9, 0.33\nfaction = co_ti_grp, 1"
+  },
+  {
+   "type": "checklist",
+   "title": "In FLAtlas erstellen",
+   "items": [
+    "Öffne das System, wähle „Patrol-Zone erstellen“ und entscheide zwischen patrol und trade. Gib dem Weg einen Namen. FLAtlas nummeriert die Segmente; gibt es den Weg schon, geht es hinter seiner letzten Nummer weiter.",
+    "Wähle Encounter und Fraktion aus dem aktiven Mod. FLAtlas prüft die Encounter-Datei und ergänzt bei Bedarf [EncounterParameters], erzeugt die Encounter-Datei aber nicht.",
+    "Setze Radius, Dichte, Stärke, Spawn-/Relief-Zeit und Mission Eligibility; prüfe die editierbare Ein-Zonen-Vorlage vor dem Zeichnen.",
+    "Zeichne aufeinanderfolgende Segmente. FLAtlas erzeugt Mittelpunkt, Länge und Rotation und übernimmt die Populationseinstellungen in jede Zone.",
+    "Beende den Batch, speichere das System und teste Schiffsgruppen, Richtung, Spawnrate und Fraktionsmischung im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Bestehende Zone bearbeiten",
+   "text": "„Zonenpopulation bearbeiten“ ändert die Populationsschlüssel einer ausgewählten Zone. Mehrere encounter-/faction-Paare sind manuell möglich; Reihenfolge und Gewichte müssen zum Encounter passen. Neue Encounter-Nicknames brauchen sowohl die Datei als auch [EncounterParameters]. Unbekannte Fraktionen oder unpassende encounter-Level werden nicht zu gültigen Spielinhalten repariert. Löschst oder kopierst du eine Zone eines Weges, berichtigt FLAtlas die Nummern der anderen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz- und Undo-Grenze",
+   "text": "Alle Zonen eines Weges bilden einen Schritt, den du rückgängig machen kannst, samt einer neuen Sektion [EncounterParameters]. Auch Änderungen an der Zonenpopulation lassen sich zurücknehmen. Die Systemdatei wird beim Speichern geschrieben. Texte, Encounter- und Fraktionsdateien werden nicht geschrieben."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Zone/path_label",
+    "system/Zone/encounter",
+    "system/Zone/faction",
+    "system/EncounterParameters",
+    "encounters"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "modding.factions.introduction",
+    "atlas.faction-editor",
+    "modding.system-ini.basics"
+   ]
+  }
+ ]
+}

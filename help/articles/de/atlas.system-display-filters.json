@@ -1,0 +1,93 @@
+{
+ "id": "atlas.system-display-filters",
+ "language": "de",
+ "title": "System-Anzeigefilter: Objekte, Beschriftungen und Regeln",
+ "summary": "Die Sichtbarkeit in 2D- und 3D-Systemansichten nach Objekttyp oder Regeln ohne Änderung der System-INI steuern.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "display-filters",
+  "objects",
+  "labels",
+  "zones",
+  "3d"
+ ],
+ "contexts": [
+  "system-display-filters"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System-Anzeigefilter steuert, was FLAtlas auf der 2D-Karte des System-Editors, in zugehörigen Listen und in der 3D-Systemansicht zeigt. Objekte oder Zonen werden weder gelöscht noch als Sichtbarkeitswerte in die System-INI geschrieben. Versteckte ausgewählte Einträge können beim Anwenden eines Filters aus der aktuellen UI-Auswahl entfernt werden."
+  },
+  {
+   "type": "checklist",
+   "title": "Schnellschalter",
+   "items": [
+    "Verwende für jeden unterstützten Solar-Typ die erste Checkbox zum Ein-/Ausblenden des Objekts und Txt zum Erlauben oder Unterdrücken seiner Beschriftung.",
+    "Verfügbare Gruppen umfassen Sonnen, Planeten, Stationen, Sprungtore und -löcher, Handelsrouten, Dockingringe, Satelliten, Wegpunkte, Waffenplattformen, Depots, Wracks, Asteroiden und Other.",
+    "Beachte, dass die Sichtbarkeit von Beschriftungen zusätzlich von Kartenzoom und Label-Clustering abhängt; eine aktivierte Txt-Checkbox erzwingt nicht bei jedem Maßstab ein Label.",
+    "Verwende Regeln statt Schnellschaltern, wenn Zonen oder nur bestimmte Nicknames und Archetypen betroffen sein sollen."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Regel erstellen",
+   "items": [
+    "Klicke auf New und gib sowohl einen Regelnamen als auch ein nicht leeres Suchmuster ein.",
+    "Wähle Object, Label oder Both als Ziel.",
+    "Vergleiche Nickname, Archetype oder Type über Contains, Equals, „Beginnt mit“ oder „Endet mit“.",
+    "Wähle Show oder Hide und lasse Enabled aktiviert, wenn die Regel ausgeführt werden soll.",
+    "Klicke auf „Regel speichern“, um sie im Dialog hinzuzufügen oder zu aktualisieren, und danach auf OK, um alle Dialogänderungen zu speichern und anzuwenden."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Vergleich und Regelreihenfolge",
+   "text": "Alle Mustervergleiche ignorieren Groß-/Kleinschreibung. Regeln laufen nach dem Ausgangszustand der Schnellschalter in Tabellenreihenfolge; jede passende Regel setzt die Sichtbarkeit ihres Ziels, sodass ein späterer Treffer einen früheren Treffer für dasselbe Objekt oder Label überschreibt. Neue Regeln werden angehängt. Der Dialog bietet keine Sortierfunktion für Regeln; plane überlappende Regeln deshalb mit dieser festen Reihenfolge."
+  },
+  {
+   "type": "paragraph",
+   "title": "Zonen- und Zielgrenzen",
+   "text": "Zonen werden mit ihrem Nickname und dem Type-Wert Zone verglichen; einen Archetype-Wert liefern sie diesem Filter nicht. Bei Zonen steuert Object oder Both die sichtbare Zonengeometrie. Eine reine Label-Regel hat keinen sichtbaren Effekt auf ein Zonenlabel. In 3D werden Zonen außerdem unabhängig von diesen Einstellungen im Flugmodus ausgeblendet."
+  },
+  {
+   "type": "paragraph",
+   "title": "Standardregeln",
+   "text": "Ein Profil ohne gespeicherte Filter startet mit drei aktivierten Hide-Regeln: Beschriftungen für Trade_Lane_Ring, Nicknames mit _path_ für Patrouillen-Labels/-Zonen und Nicknames mit destroy_vignette für Labels/Zonen. Bearbeite, deaktiviere oder lösche sie im Dialog, wenn dein aktueller Ablauf diese Elemente benötigt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speicherung und Abbruch",
+   "text": "OK speichert den vollständigen Filtersatz in der FLAtlas-Anwendungsconfig unter dem aktiven Bearbeitungsprofil und wendet ihn sofort an. „Abbrechen“ verwirft Änderungen innerhalb des Dialogs, einschließlich Save-Rule- und Delete-Aktionen, denen kein OK folgte. Eine Filteränderung markiert das Systemdokument nicht als geändert und besitzt kein Editor-Undo. Ein Filter aus einer verknüpften 3D-Ansicht wird zum Quell-System-Editor zurücksynchronisiert und auf dieselbe Weise gespeichert."
+  },
+  {
+   "type": "file-map",
+   "title": "Speichergrenze",
+   "items": [
+    {
+     "path": "FLAtlas-Config: systemDisplayFilters.<Profil-ID>",
+     "purpose": "Profilbezogene Schnellschalter und sortierte eigene Regeln"
+    },
+    {
+     "path": "FLAtlas-Config: systemDisplayFilters.default",
+     "purpose": "Fallback-Speicher ohne aktives Bearbeitungsprofil"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/**/*.ini",
+     "purpose": "Für Systeminhalte gelesen; Anzeigefilter verändern diese Dateien nicht"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-settings",
+    "atlas.settings",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

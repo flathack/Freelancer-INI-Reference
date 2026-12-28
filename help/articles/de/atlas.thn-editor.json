@@ -1,0 +1,60 @@
+{
+ "id": "atlas.thn-editor",
+ "language": "de",
+ "title": "THN-Szenen und Menüszenen",
+ "summary": "Die Szenen-Skripte des Spiels lesen und ändern und den Hintergrund des Hauptmenüs gestalten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "thn",
+  "scene",
+  "menu",
+  "camera"
+ ],
+ "contexts": [
+  "thn-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine .thn-Datei ist eine Szene: Objekte, Kameras, Lichter und Effekte mit Ereignissen auf einer Zeitachse. Das Spiel nutzt sie für Hauptmenü, Landungen, Starts, Räume und Gespräche. Die meisten Originaldateien sind kompiliert."
+  },
+  {
+   "type": "paragraph",
+   "title": "THN-Editor",
+   "text": "Der THN-Editor zeigt den Quelltext und wandelt eine kompilierte Szene in lesbaren Text um. Eine kompilierte Datei bleibt, wie sie ist: „Speichern unter“ schreibt den Text in eine andere Datei, und das Spiel lädt beide Formen."
+  },
+  {
+   "type": "checklist",
+   "title": "Menüszenen",
+   "items": [
+    "Wähle eine Szene. Die Kameraansicht zeigt das Bild des Hauptmenüs, in der Bearbeitungsansicht bewegst du dich frei.",
+    "Füge Modelle, Effekte, Lichter und Kameras vor der Ansicht hinzu und verschiebe oder drehe sie mit den Griffen.",
+    "Stelle in der Zeitachse die Zeit ein und füge eine Bewegung, Drehung oder Änderung hinzu, die dort beginnt. Ziehe einen Balken, um ihn zu verschieben, seinen rechten Rand, um die Dauer zu ändern.",
+    "Stelle Nebel, Umgebungslicht, Musik und die Länge der Szene ein.",
+    "Füge die Kopie einer Szene hinzu, um dem Menü einen weiteren Hintergrund zu geben. Das Spiel wählt eine der Intro-Basen zufällig."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern",
+   "text": "Speichern in den Menüszenen schreibt eine kompilierte Szene als Text; Kommentare einer Textszene gehen dabei verloren. Haben beide Editoren dieselbe Datei offen, lade sie nach dem Speichern im anderen neu."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "intro",
+    "room/Room_Info",
+    "room/CharacterPlacement"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ale-editor",
+    "atlas.audio-manager",
+    "modding.base-rooms.navigation"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "atlas.system-delete",
+ "language": "de",
+ "title": "System sicher löschen",
+ "summary": "Den Lösch-Precheck lesen, sichere Dateigrenzen verstehen und ein System ohne blinde Folgeschäden entfernen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system",
+  "delete",
+  "precheck",
+  "safety"
+ ],
+ "contexts": [
+  "system-delete"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "„System löschen“ ist eine dateiübergreifende, destruktive Operation. Der Dialog sperrt die Löschschaltfläche, bis ein aktueller Precheck ohne Blocker abgeschlossen ist. Der Precheck verändert noch keine Dateien; er zeigt das Ziel, geplante Abschnittsänderungen, zu löschende und beizubehaltende Dateien, Jump-Bereinigungen, Warnungen und Blocker."
+  },
+  {
+   "type": "checklist",
+   "title": "Sicherer Ablauf",
+   "items": [
+    "Speichere offene Änderungen in Universe- und System-Editoren und erstelle einen Git-Commit oder ein Backup.",
+    "Wähle genau das zu löschende System und öffne „System löschen“.",
+    "Führe „Vorprüfung“ aus und prüfe Nickname, Pfade, „Einträge und geänderte Abschnitte“ sowie „Zu löschende Dateien“.",
+    "Prüfe „Behaltene Dateien“, „Bereinigung der Sprungverbindungen in Nachbarsystemen“, Warnings und Blockers vollständig.",
+    "Behebe jeden Blocker außerhalb des Dialogs und starte den Precheck erneut.",
+    "Klicke erst danach „System löschen“; unmittelbar davor wird der Precheck noch einmal ausgeführt."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was gelöscht oder bereinigt wird",
+   "text": "Bei erfolgreicher Ausführung entfernt FLAtlas den [System]-Eintrag und die zum System gehörenden [Base]-Einträge aus universe.ini sowie die Einträge des Systems in den Sektoren von multiuniverse.ini. Der gesamte registrierte Systemordner wird entfernt; darin liegende Base- und Room-Dateien gehören damit zum Löschumfang. In anderen Systemdateien werden erkannte Jump-Objekte, die auf das gelöschte System zeigen, zusammen mit ihrer zugehörigen Zone entfernt. Passende [BaseGood]-Abschnitte werden aus market_misc.ini, market_commodities.ini und market_ships.ini entfernt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Bewusste Sicherheitsgrenzen",
+   "text": "Asteroiden- und Nebel-Feld-INIs unter DATA/SOLAR/asteroids und DATA/SOLAR/nebula bleiben grundsätzlich als Vorlagen erhalten, auch wenn sie nur von diesem System referenziert werden. Base- oder Room-Dateien außerhalb des registrierten Systemordners blockieren die normale Löschung; ebenso blockiert eine Room-Datei, die noch von einer anderen Base referenziert wird. Nicht lesbare Nachbarsysteme erzeugen Warnungen, weil die Jump-Prüfung dort unvollständig sein kann. In multiuniverse.ini werden nur die Einträge des Systems entfernt; ein dadurch leerer Sektor bleibt bestehen. Der Report ist deshalb die maßgebliche Vorschau."
+  },
+  {
+   "type": "paragraph",
+   "title": "Bestätigung, Persistenz und Undo",
+   "text": "„System löschen“ schreibt die bereinigten INI-Dateien und entfernt den Systemordner direkt; anschließend lädt der Universe-Editor universe.ini neu. Die Operation wartet nicht auf „Speichern“ und besitzt keinen normalen Undo-Schritt. FLAtlas bereitet die beteiligten Schreibvorgänge vor und versucht bei einem Ausführungsfehler, bereits verschobene oder geschriebene Ziele wiederherzustellen. Verlasse dich für eine garantierte Wiederherstellung trotzdem auf Git oder ein externes Backup."
+  },
+  {
+   "type": "checklist",
+   "title": "„Alle Systeme löschen“",
+   "items": [
+    "„Alle Systeme löschen“ führt den normalen Precheck für jedes registrierte System aus und zeigt den Fortschritt im Protokoll.",
+    "„Alle Systeme löschen“ wird nur aktiviert, wenn alle Prechecks ohne Blocker abgeschlossen wurden.",
+    "„Alle Systeme erzwingen löschen“ kann Blocker übergehen und hat eine zusätzliche Bestätigungsfrage; nutze es nur nach manueller Prüfung und mit vollständigem Backup.",
+    "Die Stapeloperation ist nicht atomar über alle Systeme: Ein späterer Fehler kann nach bereits erfolgreich gelöschten Systemen auftreten.",
+    "Feld-INIs für Asteroiden und Nebel bleiben auch bei der Stapellöschung erhalten."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Typisch betroffene Dateien",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Entfernung von System- und Base-Registrierungen"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Entfernung der Sektoreinträge des Systems, falls vorhanden"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/",
+     "purpose": "Zu löschender Systemordner einschließlich darin liegender Base- und Room-Dateien"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nachbar>/<nachbar>.ini",
+     "purpose": "Bereinigung erkannter Jump-Gegenstücke und ihrer Zonen"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "Entfernung von Marktabschnitten der gelöschten Bases"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini und DATA/SOLAR/nebula/*.ini",
+     "purpose": "Werden als wiederverwendbare Vorlagen beibehalten"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "atlas.system-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

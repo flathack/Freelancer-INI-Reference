@@ -1,0 +1,77 @@
+{
+ "id": "modding.base-station.create",
+ "language": "en",
+ "title": "Create a complete base or station",
+ "summary": "Create the system object, universe.ini registration, base file, rooms, mbases, and markets as one reference chain manually or with FLAtlas.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "base",
+  "station",
+  "universe",
+  "mbases",
+  "rooms",
+  "markets",
+  "system-editor"
+ ],
+ "contexts": [
+  "base-station-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A playable base is not one INI section. The same base nickname links the system [Object], the [Base] entry in DATA\\UNIVERSE\\universe.ini, [BaseInfo] and [Room] in the base file, physical room INIs, the [MBase] block in DATA\\MISSIONS\\mbases.ini, and [BaseGood] blocks in the market files. Keep nicknames, file paths, and casing consistent."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimal reference chain",
+   "text": "; System file\n[Object]\nnickname = Li01_09\npos = 12000, 0, 8000\nrotate = 0, 0, 0\nids_name = 450020\nids_info = 450021\nArchetype = station\ndock_with = Li01_09_Base\nbase = Li01_09_Base\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\nloadout = li_station_loadout\n\n; DATA\\UNIVERSE\\universe.ini\n[Base]\nnickname = Li01_09_Base\nsystem = Li01\nstrid_name = 450020\nfile = Universe\\Systems\\Li01\\Bases\\li01_09_base.ini\nBGCS_base_run_by = li_p_grp\n\n; li01_09_base.ini\n[BaseInfo]\nnickname = Li01_09_Base\nstart_room = Deck\nprice_variance = 1.00\n\n[Room]\nnickname = Deck\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_deck.ini"
+  },
+  {
+   "type": "checklist",
+   "title": "Create Base in FLAtlas",
+   "items": [
+    "Open the target system and choose New Base/Create Base. FLAtlas suggests the next system nickname, matching _Base nickname, and a station archetype.",
+    "Review General: object and base nicknames, archetype, loadout, reputation, pilot/voice/costume, rotation, visible name, and infocard.",
+    "Under Rooms, enable at least one physical room, select a Start Room, and check the scene, room preview, and NPCs. Templates may come from an existing base.",
+    "Under Equipment & Ships, choose only equipment and commodities actually sold and no more than three ship packages.",
+    "Accept the dialog, click the map position, inspect the object and pending changes, and save only after making a backup."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "mbases and rooms",
+   "text": "FLAtlas creates or extends an [MBase] block with local_faction, diff, and msg_id_prefix plus [MVendor], physical [MRoom] sections, and BaseFaction, GF_NPC, or fixture data when needed. The base file lists only active physical rooms; virtual dealer targets live as navigation in a physical room INI. At least one physical room and a start_room valid within that set are required."
+  },
+  {
+   "type": "paragraph",
+   "title": "What Create Base stages",
+   "text": "The integrated workflow creates the station object in the system document and stages text for universe.ini, the base INI, mbases.ini, market_misc.ini, market_commodities.ini, market_ships.ini, and every active physical room INI. The files are written only when System Editor is saved. It does not invent unrelated gameplay data such as zones, encounters, extra lighting, matching loadout definitions, or docking hardpoints in the model."
+  },
+  {
+   "type": "paragraph",
+   "title": "Safety and undo boundary",
+   "text": "A new or changed base can be undone together with the files that wait for saving. Texts and NPC names already created stay. Before Save, verify that every target path is inside the active mod installation, back up all involved files, and after Save inspect comments, CRLF, accidental blank lines, and the complete Git diff. Test Start Room, launch/land, dealers, NPCs, and missions in game."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/Base",
+    "base",
+    "mbases/MBase",
+    "system/Object/base",
+    "system/Object/dock_with"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.docking-ring.create",
+    "modding.base-rooms.navigation",
+    "modding.base-equipment-ships",
+    "atlas.base-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "modding.factions.manual",
+ "language": "de",
+ "title": "Factions manuell einbauen",
+ "summary": "Eine neue Fraktion über initialworld.ini, empathy.ini, faction_prop.ini, IDS und abhängige Gameplay-Referenzen vollständig verbinden.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "faction",
+  "initialworld",
+  "empathy",
+  "faction-prop",
+  "reputation",
+  "ids"
+ ],
+ "contexts": [
+  "factions-manual"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine spielbare Faction ist eine Referenzkette aus drei globalen Sections. [Group] in DATA\\initialworld.ini definiert Nickname, IDS und Ausgangsbeziehungen. [RepChangeEffects] in empathy.ini legt Rufänderungen und Empathy fest. [FactionProps] in faction_prop.ini beschreibt Legalität, Kommunikation, NPC-Schiffe, Stimmen, Kostüme, Namen und Formationen. Verwende überall denselben eindeutigen *_grp-Nickname."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Minimale dreiteilige Struktur",
+   "text": "; DATA\\initialworld.ini\n[Group]\nnickname = fc_example_grp\nids_name = 450300\nids_info = 450301\nids_short_name = 450302\nrep = 0.91, fc_example_grp\nrep = 0, li_p_grp\n\n; DATA\\MISSIONS\\empathy.ini\n[RepChangeEffects]\ngroup = fc_example_grp\nevent = object_destruction, -0.03\nevent = random_mission_success, 0.084\nevent = random_mission_failure, -0.045\nempathy_rate = li_p_grp, 0\n\n; DATA\\MISSIONS\\faction_prop.ini\n[FactionProps]\naffiliation = fc_example_grp\nlegality = unlawful\nnickname_plurality = singular\nmsg_id_prefix = gcs_refer_faction_fc_example\njump_preference = jumphole\nnpc_ship = example_fighter\nvoice = pilot_f_leg_m01\nspace_costume = ge_male3_head, pi_pirate2_body, comm_ge_generic1\nformation = fighters"
+  },
+  {
+   "type": "checklist",
+   "title": "Sinnvolle Reihenfolge",
+   "items": [
+    "Lege Name, Kurzname und RDL-Infocard als drei freie IDS-Ressourcen an und notiere ihre globalen IDs.",
+    "Erzeuge [Group] und pflege rep für sich selbst und alle relevanten bestehenden Gruppen. Beziehungen sind gerichtet; prüfe deshalb auch die Gegenrichtung in den anderen Groups.",
+    "Erzeuge [RepChangeEffects] mit passenden event- und empathy_rate-Werten zwischen -1 und 1. Ergänze bei Bedarf Gegenbeziehungen in bestehenden Sections.",
+    "Kopiere [FactionProps] von einer funktional ähnlichen Faction und ersetze alle abhängigen Nicknames nur durch tatsächlich vorhandene Schiffe, Stimmen, Kostüme, Namensbereiche und Formationen.",
+    "Binde die Faction anschließend in Encounter, Patrol-Zonen, NPCs, Basen, Loadouts und Missionen ein und teste Rufänderung, Kommunikation und Spawns."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Mit dem Faction-Editor",
+   "text": "„Neue Fraktion“ kann eine vorhandene FactionProps-Section als Vorlage verwenden und erzeugt Name, Kurzname und Infocard über das aktive IDS-Backend. Prüfe danach die Marker für initialworld, empathy und faction_prop, bearbeite Reputation und Empathy und führe Validate aus. Validate meldet Inkonsistenzen, blockiert „Speichern“ aber nicht. Der Editor erzeugt keine fehlenden npc_ship-, voice-, costume-, formation-, Encounter- oder Loadout-Definitionen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und Referenzgrenze",
+   "text": "Faction „Speichern“ schreibt initialworld.ini, empathy.ini und faction_prop.ini nacheinander; jede Datei wird sicher ausgetauscht, der Drei-Dateien-Ablauf besitzt aber keinen gemeinsamen Rollback und keinen globalen Undo-Stack. Neue IDS können bereits vor diesem „Speichern“ geschrieben sein. Nach Deactivate mit Ersatz passt „Speichern“ auch externe INI/CFG/TXT-Referenzen an. Bei manueller Arbeit gibt es keinerlei automatische Referenzprüfung. Sichere alle drei INIs plus IDS-Ziel und suche projektweit nach altem sowie neuem Nickname."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "initialworld/Group",
+    "faction-prop/FactionProps",
+    "empathy/RepChangeEffects",
+    "npcships"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.factions.introduction",
+    "atlas.faction-editor",
+    "atlas.ids-editor",
+    "modding.patrol-population"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "atlas.rem-tools",
+ "language": "en",
+ "title": "REM tools: missions, sectors, data, and Lua texts",
+ "summary": "Edit the additional files of a REM installation.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "rem",
+  "missions",
+  "lua",
+  "sectors"
+ ],
+ "contexts": [
+  "rem-tools"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "These tools need a REM installation: a mod with the folder EXE/REM. They appear when such a mod is active in the Mod Manager. For the original game and other mods you do not need them."
+  },
+  {
+   "type": "checklist",
+   "title": "The tabs",
+   "items": [
+    "Overview: which folders were found, and tidying up Infocards.lua. FLAtlas shows a preview first.",
+    "Server Missions: the mission files of the server with their triggers, conditions, and actions. “Check” reports errors by the rules of the server.",
+    "Collision, Model Tools, UTF Browser, Skyboxes, and Material Maps: the models and textures of the mod.",
+    "Balancing: compare equipment, spawns, and loadouts.",
+    "REM Data: the goods per faction, the damage factors, and the checks of rem-server. They read the files on disk, so save first."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Generated files",
+   "text": "Collision hulls and other generated files go to a folder outside the mod. Look at them there before you copy them into the mod."
+  },
+  {
+   "type": "paragraph",
+   "title": "Galaxy map and texts",
+   "text": "In the universe editor, the REM galaxy map places the sectors among the stars. Dragging a sector and saving changes only its galactic line. Names and infocards can go into the Lua file of the mod instead of a DLL; set this in the mod settings."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-settings",
+    "atlas.system-3d-flight-mode",
+    "atlas.equipment",
+    "atlas.error-checker"
+   ]
+  }
+ ]
+}

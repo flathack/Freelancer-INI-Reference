@@ -1,0 +1,47 @@
+{
+ "id": "atlas.utf-editor",
+ "language": "de",
+ "title": "UTF-Editor: in Modelle, Texturen und Klänge hineinsehen",
+ "summary": "Die Knoten einer UTF-Datei ansehen, exportieren, ersetzen, umbenennen und löschen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "utf",
+  "cmp",
+  "3db",
+  "mat",
+  "txm"
+ ],
+ "contexts": [
+  "utf-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Modelle (.cmp, .3db), Materialien und Texturen (.mat, .txm), Effekte (.ale) und Stimmen (.utf) teilen sich ein Containerformat: einen Baum benannter Knoten. Der Editor zeigt diesen Baum und beurteilt nicht, ob der Inhalt für das Spiel sinnvoll ist."
+  },
+  {
+   "type": "checklist",
+   "title": "Mit Knoten arbeiten",
+   "items": [
+    "Wähle einen Knoten, um seine Daten als Text, Zahlen oder Bild zu sehen. Bilder kannst du als PNG speichern.",
+    "Exportiere die Rohdaten, ändere sie in einem anderen Programm und ersetze den Knoten durch das Ergebnis.",
+    "Benenne Knoten mit Bedacht um: Materialien, Bauteile und Hardpoints verweisen über Namen aufeinander.",
+    "Löschst du einen Ordner, verschwindet alles darunter. „Löschen rückgängig“ holt es zurück, solange du nicht gespeichert hast."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern und Alternativen",
+   "text": "Speichere zuerst unter einem anderen Namen und teste die Kopie. Hat ein anderes Programm oder ein anderer Editor die Datei inzwischen geändert, überschreibt FLAtlas sie nicht. Für Modelle, Kollision und Audio gibt es Werkzeuge, die den Aufbau erhalten: die Modell-Werkzeuge und den Audio-Manager."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.model-viewer",
+    "atlas.audio-manager",
+    "atlas.ale-editor"
+   ]
+  }
+ ]
+}

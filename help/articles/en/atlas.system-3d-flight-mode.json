@@ -1,0 +1,116 @@
+{
+ "id": "atlas.system-3d-flight-mode",
+ "language": "en",
+ "title": "3D System View and Flight Mode",
+ "summary": "Inspect system objects in 3D, operate the camera and Flight Mode, and distinguish real MOVE edits from preview state.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "3d",
+  "flight-mode",
+  "camera",
+  "move",
+  "save"
+ ],
+ "contexts": [
+  "system-3d-flight-mode"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Choose a Graphics preset in the left sidebar. Low hides textures and environment effects. Medium adds textures, the star sphere, sun glow and object effects. High adds nebulae and asteroid fields. Ultra shows models and textures from farther away. Changing individual toggles shows Custom. Atlas remembers these settings for new 3D tabs. Choose Play in Godot to start a test flight in the current system without changing the default view."
+  },
+  {
+   "type": "paragraph",
+   "text": "Press G to hide the grid. Turn off Zones to hide zone and atmosphere overlays. The selection outline stays visible. In Free Cam use W, A, S and D to move, Space to rise and Ctrl to descend."
+  },
+  {
+   "type": "paragraph",
+   "text": "The System Editor's 3D button opens one 3D tab per system file. Object and zone selection is synchronized between the tree and view. Search, zoom, wireframes, textures, and Display Filters affect presentation; filtered entries remain visible as muted tree rows and are not removed from the document or INI. Center to Object works for objects only."
+  },
+  {
+   "type": "checklist",
+   "title": "Operate the camera",
+   "items": [
+    "In orbit mode, left click selects an object, right drag rotates, middle drag pans, and the wheel zooms.",
+    "Enable Free Cam; left drag changes the view direction, W/S moves forward/back, A/D strafes, and Space/Ctrl moves up/down.",
+    "Outside Flight Mode, the wheel changes Free Cam movement speed.",
+    "Enable Textures only when required: toggling it rebuilds the scene and can take a moment in large systems."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Flight Mode",
+   "text": "Enable Flight Mode forces Free Cam, hides zones, and disables wireframes and MOVE. Choose a ship package from goods.ini and optionally a system object as the start point. FLAtlas tries to resolve the model, engine speed, cruise speed, charge time, and third-person camera from the active mod; missing data results in defaults or a placeholder model. W moves forward, A/D strafes, and Space/Ctrl moves vertically. C or Cruise starts or cancels cruise; S cancels cruise and does not reverse in Flight Mode. The HUD, speed, compass, and position are a local preview, not a Freelancer gameplay simulation with docking, combat, or autopilot."
+  },
+  {
+   "type": "paragraph",
+   "title": "Place and copy",
+   "text": "Set the working height and move the pointer into the view. During placement, Page Up and Page Down change height by 100 m, or 1,000 m with Shift. Snap applies to X and Z. Hold Ctrl to invert it. Z and X turn object previews in 15° steps. Ctrl+D duplicates the selection and Ctrl+V places a copy. Shift-click to place more copies. Esc ends placement. Overlap warnings compare bounding spheres."
+  },
+  {
+   "type": "paragraph",
+   "title": "Sloping trade lanes",
+   "text": "Place the first ring, change the working height and click the end point. Adjust Start Y and End Y independently in the dialog. The preview shows the slope. Set the ring count or desired spacing. Distances use the full three-dimensional length."
+  },
+  {
+   "type": "paragraph",
+   "title": "3D Tools",
+   "text": "Click a cube face or pick a camera direction. Right-click for the opposite side. Store up to three views per system. Lock movement prevents 3D transformations. Isolation hides other entries. Align uses the first selected coordinate. Distribute keeps the two outer positions fixed."
+  },
+  {
+   "type": "paragraph",
+   "title": "REM planet surface",
+   "text": "Select a planet or moon and open Edit selected planet under 3D Tools → REM worlds. Drag the globe to rotate and use the wheel to zoom. The preview shows ground, seas and colours as REM computes them, surface charts included. A planet with an atmosphere and a water level of 2 or above has no landing surface. OK applies [PlanetSurface] with the current object position. When you move the object, the surface follows it on save (Ctrl+S)."
+  },
+  {
+   "type": "paragraph",
+   "title": "Build on a planet",
+   "text": "Select a solid planet with a [PlanetSurface] section and open 3D Tools → REM worlds → Build on planet. The 3D view shows the planet from orbit down to the ground, with the same terrain as the game. The wheel zooms towards the pointer, middle drag pans and right drag looks around. WASD moves the camera, Q and E change altitude and F jumps to the selection. With the Select tool, click a building, also one that was there before, and drag it to move it. R turns, Del deletes, Ctrl+Z undoes and Esc cancels. Go to jumps to places and buildings. Landing approach flies to the point below the camera and stops in front of obstacles."
+  },
+  {
+   "type": "paragraph",
+   "title": "Cities and ruins",
+   "text": "With Place object, a click places the model whose picture is shown on the right. Shortcuts use installed city_ archetypes. In City district mode the archetype sets the building style. For a selected building, Apply selection takes over height, heading and scale. A building pad levels the ground on worlds with an atmosphere, 0 means none. A place name puts the place on the planet map. Scaling REM city models with a matching 3DB and SUR creates separate meshes and collision hulls. Group nearby objects within the brush radius to move, rotate or save them together as a template."
+  },
+  {
+   "type": "paragraph",
+   "title": "Terrain and residents",
+   "text": "Click or drag a brush across the planet, + and − change its radius. The strength is that of one pass, however fast you drag. Level terrain uses the first sample as the target height. Craters are made one per click. Forest, grass, sand and rock change moisture and roughness and paint compatible TXM textures. Riverbed carves a channel, REM computes rivers and vegetation. On worlds without a height map, FLAtlas asks before the first stroke and then transfers the present ground to a new map. Details smaller than its grid look different afterwards. The colours of airless worlds are added as a texture. Ports need an existing docking base. Enter the nicknames of the current fixture occupant and a free NPC from that base to replace an NPC while keeping the room, animation and role."
+  },
+  {
+   "type": "paragraph",
+   "title": "Projects and flight tests",
+   "text": "Apply to system takes everything over into the open system as one step that you can undo there. FLAtlas writes the files only when you save the system. When you open the planet again, buildings and strokes can still be edited. If a planet gets its first chart this way, FLAtlas first points out what differs in REM: other flight heights, longitudes shifted by 90° and the old model from very far away. If you remove all changes later, FLAtlas deletes its own chart files as well. Export REM overlay writes the same changes to a separate Atlas_<planet> directory instead and leaves the system as it is. A layout can be saved as JSON and reopened on the same planet. Install identical files on test copies of the client and server and restart both. Check collision and docking in flight. On airless planets REM does not level building pads."
+  },
+  {
+   "type": "paragraph",
+   "title": "Milky Way catalog",
+   "text": "Open Milky Way catalog under REM worlds. FLAtlas reads DATA/UNIVERSE/GALAXY/stars.csv or prompts for the file. Search by name or #ID and choose from the first 100 results. Coordinates are in light-years. Export a copy before switching stars. Only the selected star’s position is updated in the copy. Server-generated stars and saved systems remain unchanged."
+  },
+  {
+   "type": "paragraph",
+   "title": "Inspect a model",
+   "text": "Select an object and inspect its model. Crosses mark hardpoints. Lines connect named docking points to their mount. Select an available animation and play it. To pulse lane energy, enable object effects, select a trade lane ring and zoom in."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save changes",
+   "text": "Confirmed transformations edit the shared system document and support undo. Ctrl+S writes the changes to disk. Camera controls, isolation, model inspection and playback leave the system file untouched."
+  },
+  {
+   "type": "paragraph",
+   "title": "Rendering boundaries",
+   "text": "The view resolves archetypes, models, textures, and system lights from the active context, but only approximates Freelancer rendering. Unresolved models are replaced by simple shapes. Without optional Qt3D support, the tab only reports that Qt3D is unavailable. A visual check here therefore proves neither that every resource resolves nor that the system behaves correctly in the game."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-display-filters",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

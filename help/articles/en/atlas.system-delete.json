@@ -1,0 +1,101 @@
+{
+ "id": "atlas.system-delete",
+ "language": "en",
+ "title": "Deleting a system safely",
+ "summary": "Read the deletion precheck, understand safe file boundaries, and remove a system without blind side effects.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system",
+  "delete",
+  "precheck",
+  "safety"
+ ],
+ "contexts": [
+  "system-delete"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "“Delete System” is a destructive cross-file operation. The dialog keeps its delete button disabled until a current precheck completes without blockers. The precheck does not modify files; it lists the target, planned section changes, files to delete and keep, jump cleanup, warnings, and blockers."
+  },
+  {
+   "type": "checklist",
+   "title": "Safe procedure",
+   "items": [
+    "Save open changes in Universe Editor and System Editor, then create a Git commit or backup.",
+    "Select exactly the system to remove and open “Delete System”.",
+    "Run “Precheck” and verify the nickname, paths, Entries and Section Changes, and Files To Delete.",
+    "Review Files Kept, Adjacent Jump Cleanup, Warnings, and Blockers in full.",
+    "Resolve every blocker outside the dialog and run the precheck again.",
+    "Only then choose “Delete System”; the dialog reruns the precheck immediately before execution."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What is deleted or cleaned up",
+   "text": "On successful execution, FLAtlas removes the [System] entry and the system's [Base] entries from universe.ini, and the system's entries in the sectors of multiuniverse.ini. The complete registered system folder is removed, including base and room files stored inside it. In other system files, detected jump objects that point to the deleted system are removed together with their associated zone. Matching [BaseGood] sections are removed from market_misc.ini, market_commodities.ini, and market_ships.ini."
+  },
+  {
+   "type": "paragraph",
+   "title": "Intentional safety boundaries",
+   "text": "Asteroid and nebula field INIs under DATA/SOLAR/asteroids and DATA/SOLAR/nebula are always kept as templates, even when only this system references them. Base or room files outside the registered system folder block normal deletion; a room file that another base still references is also a blocker. Unreadable neighboring systems produce warnings because their jump check may be incomplete. In multiuniverse.ini only the entries of the system are removed; a sector left empty by this is kept. The report is therefore the authoritative preview."
+  },
+  {
+   "type": "paragraph",
+   "title": "Confirmation, persistence, and undo",
+   "text": "“Delete System” writes the cleaned INI files and removes the system folder immediately; Universe Editor then reloads universe.ini. The operation does not wait for “Save” and has no ordinary undo step. FLAtlas prepares the involved writes and, if execution fails, attempts to restore targets already moved or written. For guaranteed recovery, still rely on Git or an external backup."
+  },
+  {
+   "type": "checklist",
+   "title": "Erase All Systems",
+   "items": [
+    "“Erase All Systems...” runs the normal precheck for every registered system and logs its progress.",
+    "“Erase All Systems” is enabled only after all prechecks complete without blockers.",
+    "“Force Erase All Systems” can bypass blockers and has an additional confirmation; use it only after manual review and with a complete backup.",
+    "The batch is not atomic across all systems: a later failure can occur after earlier systems were successfully deleted.",
+    "Asteroid and nebula field INIs are retained during batch deletion as well."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Typical affected files",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Removal of system and base registrations"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Removal of the system's sector entries, if present"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/",
+     "purpose": "Deleted system folder, including base and room files stored inside it"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<neighbor>/<neighbor>.ini",
+     "purpose": "Cleanup of detected jump counterparts and their zones"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "Removal of market sections for deleted bases"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini and DATA/SOLAR/nebula/*.ini",
+     "purpose": "Retained as reusable templates"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "atlas.system-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

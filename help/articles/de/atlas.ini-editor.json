@@ -1,0 +1,117 @@
+{
+ "id": "atlas.ini-editor",
+ "language": "de",
+ "title": "INI-Editor: Projekt, Suche und Wiederherstellung",
+ "summary": "INI-Dateien im Projektbaum öffnen, in Tabs bearbeiten, Diagnosen prüfen und Autosave-Daten sicher behandeln.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "ini-editor",
+  "project",
+  "search",
+  "diagnostics",
+  "autosave",
+  "recovery"
+ ],
+ "contexts": [
+  "ini-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Öffne eine THN-Datei per Doppelklick im Projektbaum. Atlas wechselt zum THN-Editor. Die globale Suche findet Text in lesbaren THN-Dateien und findet kompilierte Szenen über ihren Dateinamen."
+  },
+  {
+   "type": "paragraph",
+   "text": "Der INI-Editor ist ein Arbeitsbereich für Freelancer-INI-ähnliche Dateien. Mit aktivem Bearbeitungskontext zeigt der Projektbaum den passenden Datenwurzelpfad. Jede geöffnete Datei erhält einen eigenen Untertab mit Syntaxhervorhebung, Abschnitts- und Key-Navigation, Minimap und eigenem Änderungsstatus."
+  },
+  {
+   "type": "checklist",
+   "title": "Typischer Arbeitsablauf",
+   "items": [
+    "Setze im Mod-Manager den richtigen Bearbeitungskontext.",
+    "Öffne eine lesbare INI-, CFG-, TXT- oder BINI-Datei per Doppelklick im Projektbaum oder über „Öffnen“.",
+    "Wechsle zwischen geöffneten Dateien über die Untertabs; ein Änderungsmarker kennzeichnet ungespeicherten Text.",
+    "Filtere rechts Sections und Keys oder springe per Doppelklick beziehungsweise Kontextmenü zur gewünschten Stelle.",
+    "Nutze Minimap und einklappbare Sections zur Orientierung in langen Dateien.",
+    "Prüfe Diagnosen und speichere erst danach die aktuelle Datei oder alle geänderten Tabs."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Sections, Keys und Kommentare",
+   "text": "Freelancer verwendet wiederholte Sections und Keys; gleiche Namen sind daher nicht automatisch Duplikatfehler. Kommentare und Reihenfolge tragen oft wichtige Modding-Informationen. Bearbeite nur die beabsichtigten Zeilen und kontrolliere bei Suchen/Ersetzen besonders wiederholte Einträge. „Section kopieren“ und der „Zwischenablage-Sammler“ helfen, zusammengehörige Blöcke unverändert zwischen Dateien zu übertragen."
+  },
+  {
+   "type": "checklist",
+   "title": "Suche und Diagnosen",
+   "items": [
+    "„Suchen / Ersetzen“ arbeitet im aktiven Dokument und unterstützt Groß-/Kleinschreibung sowie reguläre Ausdrücke.",
+    "Die globale Suche durchsucht den Projektwurzelpfad und zeigt Datei, Zeile, Section, Key und Vorschau.",
+    "Ein Doppelklick auf ein globales Suchergebnis öffnet die Datei an der Fundstelle.",
+    "Die Diagnoseansicht unterscheidet Info, Warnung und Fehler; ein Doppelklick springt zur gemeldeten Zeile.",
+    "Diagnosen sind Hinweise auf die analysierte Struktur und ersetzen keinen Test im Spiel.",
+    "Hinweise aus der INI-Referenz nennen unbekannte Keys, falsche Wörter und Zeilen ohne Wirkung. Das Feld rechts erklärt den Key am Cursor, Strg+Leertaste schlägt Passendes vor."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Autosave, Time Machine und Recovery",
+   "items": [
+    "FLAtlas schreibt für geänderte offene Dateien regelmäßig Recovery-Snapshots; das ist kein Ersatz für „Speichern“.",
+    "Beim Öffnen einer Datei mit neuerem Autosave kannst du die Autosave-Fassung wiederherstellen oder die Datenträgerfassung behalten.",
+    "Im Recovery-Tab kannst du vorhandene Autosave-Daten wiederherstellen oder bewusst verwerfen.",
+    "Die Time Machine zeigt gespeicherte Zustände und deren Diff; ein Doppelklick aktiviert den gewählten Snapshot.",
+    "Nach erfolgreichem Speichern wird der Recovery-Snapshot der Datei entfernt."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Typische Dateien",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "System- und Base-Registrierungen"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "SystemInfo, Objects, Zones und weitere Systemdaten"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Bases, Räume, NPCs, Gerüchte und Bestechungen"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_*.ini",
+     "purpose": "Waren- und Schiffsangebote der Bases"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern und BINI",
+   "text": "„Speichern unter“ schreibt den aktuell sichtbaren Text an einen neuen Pfad. BINI-codierte Dateien können gelesen werden, werden beim textbasierten Speichern jedoch zu editierbarem INI-Text. Arbeite deshalb in einer Mod-/Testinstallation und prüfe größere Änderungen mit Git oder einem externen Diff."
+  },
+  {
+   "type": "checklist",
+   "title": "Typische Stolpersteine",
+   "items": [
+    "Falscher Projektbaum: Kontrolliere den aktiven Bearbeitungskontext im Mod-Manager.",
+    "Globale Suche findet nichts: Prüfe Suchtext, Regex-Optionen und Projektwurzel.",
+    "Wiederhergestellter Autosave ist noch nicht dauerhaft: Speichere die Datei nach der Prüfung ausdrücklich.",
+    "Massenersetzung verändert wiederholte Keys: Prüfe die Trefferliste und den Git-Diff vor dem Commit.",
+    "BINI-Datei soll binär bleiben: Speichere sie nicht als Text über den INI-Editor."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-reference",
+    "atlas.getting-started",
+    "atlas.mod-manager",
+    "modding.ini.basics",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

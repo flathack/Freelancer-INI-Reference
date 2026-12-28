@@ -1,0 +1,98 @@
+{
+ "id": "atlas.ids-editor",
+ "language": "de",
+ "title": "IDS-Editor: Texte, Infocards und fehlende Zuordnungen",
+ "summary": "Resource-DLL- und REM-Lua-Texte finden, bearbeiten und zuweisen, ohne direkte Schreibvorgänge oder fehlendes Undo zu übersehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "ids-editor",
+  "ids",
+  "dll",
+  "rem-lua",
+  "infocard",
+  "assignments"
+ ],
+ "contexts": [
+  "ids-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der IDS-Editor lädt registrierte Resource-DLLs des aktiven Freelancer-Kontexts, durchsucht DATA-INIs nach Verwendungen und fehlenden Textzuordnungen und kann zusätzlich eine konfigurierte REM-Lua-Datei einbeziehen. Suche sowie Typ- und DLL-Filter grenzen die Eintragsliste ein; „Kontext neu laden“ liest DLLs, Referenzen und Prüfungen neu ein."
+  },
+  {
+   "type": "checklist",
+   "title": "Vorhandenen Eintrag bearbeiten",
+   "items": [
+    "Wähle einen String- oder ids_info-Eintrag und kontrolliere globale ID, aktuelle Quelle und Ziel-DLL.",
+    "Bearbeite normalen Text direkt; prüfe ids_info-Quelltext mit „Validieren“ und bei Bedarf „Formatieren“.",
+    "Kontrolliere im Tab Verwendung alle INI-Stellen, die dieselbe ID referenzieren.",
+    "Klicke erst nach dieser Prüfung auf „Speichern“; der Schreibvorgang erfolgt unmittelbar und besitzt kein anwendungsweites Undo.",
+    "Lade den Kontext danach neu und prüfe den geänderten Eintrag sowie seine Verwendungen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Neue Strings und Infocards",
+   "text": "„Neuer String“ und „Neue ids_info“ wechseln in den Erstellmodus. Im DLL-Modus müssen Ziel-DLL und freie lokale beziehungsweise globale ID zusammenpassen; FLAtlas prüft Kollisionen. Fehlt die FLAtlas-Ziel-DLL, kann sie erzeugt und in freelancer.ini registriert werden. Ungültiges XML/RDL wird für ids_info nicht gespeichert. Die Vorschau-ID ist deshalb vor „Speichern“ sorgfältig zu prüfen."
+  },
+  {
+   "type": "paragraph",
+   "title": "REM-Lua-Grenze",
+   "text": "Vorhandene REM-Lua-Einträge können in die konfigurierte Datei zurückgeschrieben werden. Neue Einträge im schreibenden REM-Lua-Modus erhalten im IDS-Editor noch keine endgültige globale ID: Sie erscheinen als ausstehende IDS-Benachrichtigung und benötigen später Section und ID. „Erstellen + zuweisen“ schreibt in diesem Fall die INI-Zuordnung nicht sofort. Ein bereits in DLL und REM Lua vorhandener Eintrag kann beim DLL-Speichern auch in REM Lua aktualisiert werden."
+  },
+  {
+   "type": "paragraph",
+   "title": "Fehlende Zuordnungen",
+   "text": "Der Tab „Fehlende Zuweisungen“ zeigt leere oder fehlende Felder wie ids_name, ids_info oder strid_name. „Gewählten Eintrag zuweisen“ schreibt die gewählte ID unmittelbar an die konkrete INI-Stelle. „Erstellen + zuweisen“ braucht einen sichtbaren neuen Eintrag der passenden Art (Name oder Infocard); fehlt er, wird er zuerst geöffnet. Danach kann es zuerst DLL beziehungsweise REM Lua ändern und anschließend die INI schreiben. Diese Schritte sind weder ein gemeinsamer atomarer Schreibvorgang noch über den globalen Undo-Stack rückgängig zu machen. Öffne die betroffene INI aus der Liste und kontrolliere den Diff."
+  },
+  {
+   "type": "paragraph",
+   "title": "CSV-Import erst mit Speichern in der DLL",
+   "text": "„CSV importieren“ ergänzt die Zeilen zunächst nur in der geladenen Arbeitsmenge; der Tab gilt danach als geändert. „CSV exportieren“ exportiert den aktuell geladenen Datenbestand. Erst Speichern schreibt alle importierten Zeilen in die Resource-DLLs; nicht geschriebene Zeilen werden genannt und bleiben als ungespeichert markiert."
+  },
+  {
+   "type": "file-map",
+   "title": "Datenquellen und Schreibziele",
+   "items": [
+    {
+     "path": "EXE/freelancer.ini",
+     "purpose": "Registrierte Resource-DLL-Slots; kann beim Anlegen der FLAtlas-DLL ergänzt werden"
+    },
+    {
+     "path": "EXE/resources.dll und registrierte *.dll",
+     "purpose": "IDS-Strings und ids_info-Infocards"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "Verwendungen und fehlende ids_name-, ids_info- oder strid_name-Zuordnungen"
+    },
+    {
+     "path": "Konfigurierte REM-Lua-Datei",
+     "purpose": "Optionale Quelle und Schreibziel; neue Einträge können zunächst ausstehend bleiben"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Sicher arbeiten",
+   "items": [
+    "Nutze den richtigen Bearbeitungskontext und eine Testinstallation.",
+    "Sichere DLL, freelancer.ini, REM-Lua-Datei und betroffene INIs vor Änderungen.",
+    "Prüfe Ziel-DLL, ID-Slot, Kollisionen und alle angezeigten Verwendungen.",
+    "Validiere ids_info vor dem Speichern.",
+    "Behandle „Speichern“ und Assign als direkte, nicht undo-fähige Dateischreibvorgänge."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.infocard-editor",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

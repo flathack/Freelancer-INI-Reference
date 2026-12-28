@@ -1,0 +1,65 @@
+{
+ "id": "atlas.workspace-tools",
+ "language": "en",
+ "title": "Keyboard Shortcuts, Activity Log, Toolbox, and Path Finder",
+ "summary": "Open the central workspace helpers, use context-dependent System Editor shortcuts safely, and interpret route calculations correctly.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "shortcuts",
+  "activity",
+  "toolbox",
+  "path-finder",
+  "routes"
+ ],
+ "contexts": [
+  "workspace-tools"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "title": "Shortcuts by context",
+   "text": "Help > Keyboard Shortcuts opens a non-modal overview that can remain on a second monitor. F1 opens context-sensitive help application-wide. Ctrl+S, Ctrl+Z, and Ctrl+Y (Windows) or Ctrl+Shift+Z apply to the active editor, but only genuinely undoable actions enter the undo stack. Additional System Editor shortcuts respond only while System Editor is active; tool, movement, rotation, focus, and cancel actions also require focus in the 2D canvas and are suppressed while typing in input fields."
+  },
+  {
+   "type": "checklist",
+   "title": "2D System Editor at a glance",
+   "items": [
+    "Q or V: SELECT; W: MOVE; G: NavMap grid; F: frame the selection or fit the whole map when nothing is selected.",
+    "Delete: delete selection; Ctrl+D: duplicate; Ctrl+C/Ctrl+V: internal object/zone clipboard.",
+    "Ctrl+A: select currently visible and filterable tree entries; Escape: cancel placement or ruler, otherwise return to SELECT.",
+    "Arrow keys: move the selection by 100 Freelancer units; Shift+Arrow keys: move by 1000.",
+    "Z/X: rotate the selection 15 degrees left/right."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Activity Log",
+   "text": "Activity beside the tab row opens a read-only view of FLAtlas-Change.log. With an active mod, the file is stored in the mod root; otherwise it is in the FLAtlas application-config directory. It currently records successful save paths for systems, general files, Universe, and factions, plus other logger output—not every edit action. Search filters case-insensitively; the calendar and day list jump to dated lines. Refresh reads the file again. The view cannot delete or restore anything and is not a substitute for Git history."
+  },
+  {
+   "type": "paragraph",
+   "title": "Toolbox",
+   "text": "Filter the Toolbox by name or description. Click anywhere on a tile to open a tool. Launch Freelancer can start the game directly with the active mod. Check the profile name first. Shortest Path requires an open universe. Search lists the local Activity Log separately from the project development status."
+  },
+  {
+   "type": "paragraph",
+   "title": "Shortest Path Finder",
+   "text": "Open a Universe file first, then choose Tools > Shortest Path or its Toolbox tile. Select start and target systems and optionally one object in each. FLAtlas builds the system graph from loaded Universe connections and uses Dijkstra to choose a route whose edges are weighted by the distance between Universe map positions. For its time estimate it scans [Object] sections in system INIs for goto connections, positions, and trade-lane rings; Cruise Speed comes from CRUISING_SPEED in constants.ini, or is the 300 of the game, while trade-lane and jump times are fixed model assumptions."
+  },
+  {
+   "type": "paragraph",
+   "title": "Route boundaries",
+   "text": "The result shows the system path, jump count, map distance, estimated flight time, and segments. It is read-only and changes no Universe or system file. Missing or asymmetric goto objects, unresolved files, dynamic gameplay rules, access restrictions, and real flight maneuvers can make the estimate inaccurate. The shortest map route is therefore not necessarily the fastest practical or reachable in-game route."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.getting-started",
+    "atlas.system-editor",
+    "atlas.universe-editor",
+    "atlas.trade-routes"
+   ]
+  }
+ ]
+}

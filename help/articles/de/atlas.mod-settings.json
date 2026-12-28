@@ -1,0 +1,93 @@
+{
+ "id": "atlas.mod-settings",
+ "language": "de",
+ "title": "Mod-Einstellungen: IDS, Bestechungen und EXE-Patches",
+ "summary": "Modbezogene IDS-Ziele und REM-Lua konfigurieren, globale Bestechungspreise setzen und direkte EXE-Änderungen mit ihren Sicherungsgrenzen verstehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "mod-settings",
+  "ids",
+  "rem-lua",
+  "mbases",
+  "exe",
+  "offsets",
+  "backup"
+ ],
+ "contexts": [
+  "mod-settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Mod-Einstellungen arbeitet immer auf dem aktiven Bearbeitungskontext des Mod-Managers. Ohne gültiges Mod-Profil sind IDS-/REM-Lua-Optionen deaktiviert; ohne DATA/MISSIONS/mbases.ini kann der globale Bestechungspreis nicht gespeichert werden. Die Bereiche besitzen getrennte Save-Schaltflächen und schreiben nicht als ein gemeinsamer, rückrollbarer Vorgang."
+  },
+  {
+   "type": "checklist",
+   "title": "IDS-Ziel und REM-Lua",
+   "items": [
+    "Wähle unter „Ziel-DLL“ nur den DLL-Dateinamen für neue IDS-Strings und Infocards; ein leerer Wert beziehungsweise „FLAtlas-DLL verwenden“ stellt das modbezogene FLAtlas-Standardziel wieder her.",
+    "Beim Wechsel auf eine andere DLL bietet „FLAtlas-Einträge übernehmen“ eine Auswahl bestehender FLAtlas-Einträge an und erstellt Kopien mit neuen IDs; ursprüngliche DLL-Einträge und freelancer.ini-Zeilen bleiben bestehen.",
+    "REM-Lua Lesen löst vorhandene IDs in Editoren auf; Staging hält automatisch erzeugte Einträge zurück, bis Section und IDS-Nummer gewählt wurden.",
+    "Der Pfad zu Infocards.lua muss relativ zum aktiven Mod-Root sein. Lesen oder Staging kann nur aktiviert werden, wenn die Datei tatsächlich existiert."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Globaler Bestechungspreis",
+   "text": "FLAtlas zeigt den häufigsten Bestechungspreis aus den [GF_NPC]-Abschnitten in mbases.ini an. Auch 0 ist gültig. Prüfe im Reiter für NPC-Bestechungen die Anzahl der Einträge und der verschiedenen Preise. Erst eine Änderung des Preises aktiviert die globale Übernahme. Auch Strg+S fragt bei unterschiedlichen Preisen nach. Das Schreiben legt keine Sicherung an. Prüfe lokale Preise im NPC-Editor. „Neu laden“ bei den EXE-Offsets betrifft nur diese Tabelle."
+  },
+  {
+   "type": "paragraph",
+   "title": "EXE-Versionen und bekannte Offsets",
+   "text": "„Version speichern“ ersetzt die Windows-Versionsressource von Freelancer.exe oder FLServer.exe. „Offsets speichern“ schreibt ausgewählte int8-, int32- oder float32-Werte direkt in Freelancer.exe, darunter Chat-Limit, Anzeigegrenzen, Tradelane-Geschwindigkeit und Scannerwerte. Die Tabelle liest die aktuelle Mod-Datei; für „Tradelane-Speed“ wird nach Möglichkeit ein Byte-Anker verwendet, die übrigen Einträge beruhen auf bekannten festen Offsets. Passende Dateigröße allein beweist keine Kompatibilität mit einer anderen EXE-Version."
+  },
+  {
+   "type": "paragraph",
+   "title": "Sicherungs- und Undo-Grenze",
+   "text": "Vor Versions- oder Offset-Patches legt FLAtlas neben der EXE eine Datei mit der Endung .old an. Existiert sie bereits, wird sie wiederverwendet und nicht mit dem neuesten Zustand überschrieben. Mehrere spätere Änderungen besitzen deshalb weiterhin nur diese erste Sicherung; bei mehreren Offset-Schreibfehlern gibt es kein Transaktions-Rollback. Bewahre zusätzlich eine unveränderte EXE oder Git-/Dateisicherung auf, ändere nur die aktive Mod-Installation und teste Client beziehungsweise Server separat. Launch startet die gewählte EXE, validiert den Patch aber nicht."
+  },
+  {
+   "type": "file-map",
+   "title": "Betroffene Ziele",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Globale Preise in vorhandenen bribe-Zeilen"
+    },
+    {
+     "path": "EXE/<Ziel-DLL>",
+     "purpose": "Neue oder importierte IDS-/Infocard-Einträge"
+    },
+    {
+     "path": "<relativer REM-Pfad>/Infocards.lua",
+     "purpose": "Optionales Lesen und Staging für REM-Mods"
+    },
+    {
+     "path": "EXE/Freelancer.exe und EXE/FLServer.exe",
+     "purpose": "Direkte Versionsressourcen- beziehungsweise Offset-Patches"
+    },
+    {
+     "path": "EXE/*.exe.old",
+     "purpose": "Einmalig angelegte Originalsicherung pro EXE"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "constants",
+    "freelancer-ini"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.npc-editor"
+   ]
+  }
+ ]
+}

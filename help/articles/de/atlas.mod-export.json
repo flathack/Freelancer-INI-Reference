@@ -1,0 +1,102 @@
+{
+ "id": "atlas.mod-export",
+ "language": "de",
+ "title": "Mod-Export: ZIP, FLMOD und script.xml",
+ "summary": "Einen Mod mit einer Referenzinstallation vergleichen, neue und geänderte Dateien prüfen und ein ZIP- oder FLMOD-Archiv mit bewusst gewählter script.xml erzeugen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "mod-export",
+  "flmod",
+  "flmm",
+  "script.xml",
+  "zip",
+  "manifest"
+ ],
+ "contexts": [
+  "mod-export"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Mod-Export vergleicht jede reguläre Datei einer gewählten Mod-Quelle mit der Datei am gleichen relativen Pfad in einer Referenzinstallation. SHA-256 unterscheidet neue, geänderte und unveränderte Dateien. Quelle und Referenz werden nur gelesen; geschrieben wird ausschließlich das gewählte Ausgabearchiv."
+  },
+  {
+   "type": "checklist",
+   "title": "Zuverlässigen Vergleich erstellen",
+   "items": [
+    "Wähle im Mod-Manager das beabsichtigte Profil und öffne Mod Export.",
+    "Prüfe „Mod-Quelle“ und Reference. Die vorgeschlagene Referenz kann einfach ein anderes registriertes Profil sein; bestätige daher, dass sie wirklich die gewünschte saubere Basis ist.",
+    "Klicke auf Scan und warte auf ein vollständiges Ergebnis ohne Abbruch oder Lesefehler.",
+    "Prüfe relative Pfade, Status neu/geändert, Größe und gekürzten Quell-Hash.",
+    "Schließe Dateien aus, die nicht in dieses Release gehören, und prüfe danach erneut die Zusammenfassung.",
+    "Wähle ZIP oder FLMOD und möglichst einen Ausgabepfad außerhalb des Quellbaums."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Automatische und manuelle Ausschlüsse",
+   "text": "FLAtlas lässt Dateien in .flatlas- und .FLAtlasLauncher-Verzeichnissen sowie FLAtlas-Change.log und ReShade.log automatisch aus. Manuelle Exclude-Schaltflächen gelten nur für den aktuellen Scanplan und werden beim nächsten Scan verworfen. Ausschlüsse entfernen Dateien nur aus dem Archiv; Quelldateien werden nie gelöscht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Wichtige Vergleichsgrenze",
+   "text": "Der Scan durchläuft Dateien, die in der Mod-Quelle existieren. Eine Referenzdatei, die im Mod fehlt, wird nicht als Löschanweisung dargestellt. Umbenennungen erscheinen deshalb nur als neue Datei; ein Installer entfernt den alten Referenzpfad nicht, solange dies nicht durch eine bewusste FLMM-Scriptaktion geschieht."
+  },
+  {
+   "type": "paragraph",
+   "title": "ZIP gegenüber FLMOD",
+   "text": "ZIP enthält die ausgewählten neuen und geänderten Dateien sowie FLAtlas-export-manifest.json mit Pfaden, Status, Größen und Hashes. FLMOD ist ebenfalls ein ZIP-Container, fügt aber script.xml an der Archivwurzel ein und enthält kein FLAtlas-Manifest. Eine script.xml aus dem Quellplan wird für FLMOD übersprungen, damit nur das Script aus dem Editor unter diesem Namen im Archiv liegt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was der script.xml-Generator erzeugt",
+   "text": "Das generierte Script enthält einen Header mit Mod-Name, savesafe, scriptversion 2, Autor und Beschreibung. Es leitet keine FLMM-data-Methoden, bedingte Installationslogik, Dateilöschungen oder andere Installationsaktionen ab. Ergänze solches XML bei Bedarf manuell und validiere das Ergebnis mit FLMM oder einem anderen XML-fähigen Ablauf. FLAtlas exportiert manuell bearbeitetes XML unverändert und führt keine XML-Validierung durch."
+  },
+  {
+   "type": "checklist",
+   "title": "script.xml sicher bearbeiten",
+   "items": [
+    "Fülle Mod-Name, Autor, Beschreibung und die Savegame-sicher-Angabe nur aus, wenn diese Aussagen wirklich zutreffen.",
+    "Bearbeite den script.xml-Tab für eigene FLMM-Aktionen. Nach der ersten manuellen Änderung erzeugen die Metadatenfelder das Script nicht mehr automatisch neu.",
+    "Nutze script.xml aus Feldern aktualisieren nur, wenn du das manuelle Script bewusst durch die generierte reine Header-Version ersetzen möchtest.",
+    "Prüfe das fertige Archiv vor der Verteilung und teste Installation, Aktivierung, Deaktivierung sowie Savegame-Verhalten separat."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Überschreiben und Abbruch",
+   "text": "Ein vorhandenes Ziel erfordert eine Bestätigung und wird atomar ersetzt; vom alten Archiv wird keine Sicherung erstellt. Abbruch oder Fehler vor dem Commit hinterlassen kein teilweise übernommenes Ziel, ein abgebrochener Scan kann jedoch weiterhin einen unvollständigen Plan samt Fehler anzeigen. Exportiere diesen Plan nicht, sondern führe einen vollständigen Scan erneut aus."
+  },
+  {
+   "type": "file-map",
+   "title": "Archivinhalte",
+   "items": [
+    {
+     "path": "<Mod-Quelle>/<neuer-oder-geänderter Pfad>",
+     "purpose": "Gelesen und unter demselben normalisierten relativen Archivpfad kopiert"
+    },
+    {
+     "path": "FLAtlas-export-manifest.json",
+     "purpose": "Nur im ZIP enthaltene, von FLAtlas erzeugte Vergleichsmetadaten"
+    },
+    {
+     "path": "script.xml",
+     "purpose": "Nur im FLMOD enthaltenes generiertes oder manuell bearbeitetes FLMM-Script"
+    },
+    {
+     "path": "<Ausgabe>.zip oder <Ausgabe>.flmod",
+     "purpose": "Atomar geschriebenes Archiv; ein überschriebenes Ziel erhält keine automatische Sicherung"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.ini-editor",
+    "atlas.settings"
+   ]
+  }
+ ]
+}

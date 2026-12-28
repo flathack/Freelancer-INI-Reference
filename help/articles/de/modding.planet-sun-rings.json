@@ -1,0 +1,76 @@
+{
+ "id": "modding.planet-sun-rings",
+ "language": "de",
+ "title": "Ringe um Planeten und Sonnen konfigurieren",
+ "summary": "Kosmetische Solar-Ringe über Host-Referenz, RING-Zone und Preset-INI verbinden, dimensionieren und sicher von Docking Rings unterscheiden.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "planet",
+  "sun",
+  "ring",
+  "zone",
+  "solar",
+  "preset",
+  "system-editor"
+ ],
+ "contexts": [
+  "planet-sun-rings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein sichtbarer Ring um einen Planeten oder eine Sonne ist kein Docking Ring. Das Host-[Object] enthält ring = <Zone>, <Ring-Preset>. Die verknüpfte [Zone] hat shape = RING; size besteht in Freelancer-Reihenfolge aus Außenradius, Innenradius und Dicke. Das Preset unter DATA\\SOLAR\\RINGS definiert Texturen und Darstellung und kann von mehreren Systemobjekten gemeinsam verwendet werden."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Host und RING-Zone",
+   "text": "[Object]\nnickname = Br03_planet_example\npos = 38454, 0, 9370\nrotate = 25, 0, 0\narchetype = planet_ice_200\nids_name = 450120\nids_info = 450121\nring = Zone_Br03_planet_example_ring, solar\\rings\\ross.ini\n\n[Zone]\nnickname = Zone_Br03_planet_example_ring\npos = 38454, 0, 9370\nrotate = -29, 16, 3\nshape = RING\nsize = 3000, 700, 200\nsort = 99.5"
+  },
+  {
+   "type": "checklist",
+   "title": "Create/Edit Ring in FLAtlas",
+   "items": [
+    "Wähle einen Planeten oder eine Sonne und „Ring erstellen“; ohne Auswahl kannst du den Host auf der Karte anklicken.",
+    "Wähle eine vorhandene Ring-INI aus DATA/SOLAR/RINGS und einen eindeutigen Zone Nickname mit höchstens 31 Zeichen. Bei einem längeren stürzt das Spiel ab.",
+    "Setze Outer Radius größer als Inner Radius, beide passend zum Host, und Thickness größer als 0. Prüfe die Vorschau und alle drei Rotationsachsen.",
+    "Bestätige und kontrolliere sowohl den neuen ring-Schlüssel am Host als auch die RING-Zone. „Ring bearbeiten“ kann beide ändern oder gemeinsam entfernen.",
+    "Speichere die System-INI und teste Ringebene, Sichtbarkeit, Z-Fighting und Skalierung im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Vorschläge und Presets",
+   "text": "FLAtlas liest Presets rekursiv aus DATA/SOLAR/RINGS. Für neue Ringe nutzt es solar_radius des Host-Archetyps; fehlt dieser, versucht es die Zahl am Ende des Archetyp-Nicknames und fällt schließlich auf 1500 zurück. Daraus entstehen nur Größen-Vorschläge. Das ausgewählte Preset wird referenziert, nicht kopiert oder bearbeitet. Änderungen an einer gemeinsam genutzten Preset-INI wirken daher auf alle Benutzer dieses Presets."
+  },
+  {
+   "type": "paragraph",
+   "title": "Grenzen des Workflows",
+   "text": "„Ring erstellen“ erzeugt nur Host-Referenz und geometrische Zone. Es legt keine Ring-Texturen, Shapes, Materials, Schadenswirkung, Loot, Population, Dockingmöglichkeit oder Ausschlusszone an. Der interne Service akzeptiert derzeit technisch jedes Objekt mit Nickname, obwohl Dialogtexte und Radiusvorschau auf Planeten und Sonnen ausgelegt sind; nutze andere Hosts nur nach bewusster Modprüfung. Zusätzliche Zone-Keys bleiben beim Bearbeiten nach Möglichkeit bestehen; prüfe daher auch Music, property_flags oder mod-spezifische Werte, die nicht im Dialog erscheinen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo- und Speichergrenze",
+   "text": "Anlegen, Bearbeiten und Entfernen eines Rings ist je ein Schritt, den du rückgängig machen kannst. Die Systemdatei wird beim Speichern geschrieben, die Vorlage bleibt unberührt. Entfernen löscht den Key ring und seine Zone gemeinsam. Texte werden nicht angelegt."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/ring",
+    "system/Zone/shape",
+    "system/Zone/size",
+    "ring"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.planet.create",
+    "modding.sun-light-sources.create",
+    "atlas.system-editor",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

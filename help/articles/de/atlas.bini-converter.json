@@ -1,0 +1,71 @@
+{
+ "id": "atlas.bini-converter",
+ "language": "de",
+ "title": "BINI-Konverter: binäre INI-Dateien decodieren",
+ "summary": "BINI-codierte INI-Dateien finden und direkt durch editierbaren Text ersetzen – mit klaren Backup- und Rollback-Grenzen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "bini-converter",
+  "bini",
+  "ini",
+  "decode",
+  "in-place"
+ ],
+ "contexts": [
+  "bini-converter"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der BINI-Konverter durchsucht eine gewählte Freelancer-Installation oder ein Mod-Verzeichnis rekursiv nach Dateien namens *.ini und erkennt Binärdateien an ihrem BINI-Header. Die Konvertierung ersetzt jede gefundene BINI-Datei direkt durch decodierten INI-Text. Zeichen außerhalb von ASCII behalten die Windows-Kodierung des Spiels (CP1252)."
+  },
+  {
+   "type": "checklist",
+   "title": "Sicher konvertieren",
+   "items": [
+    "Wähle die beabsichtigte Installation oder das Mod-Verzeichnis; zunächst wird der aktive Bearbeitungskontext verwendet.",
+    "Klicke auf Scan und prüfe die vollständige Liste gefundener BINI-Dateien.",
+    "Erstelle vor dem Fortfahren eine eigene Kopie, einen Git-Commit oder ein externes Backup.",
+    "Klicke auf Convert BINI to INI und bestätige die Warnung zum direkten Ersetzen.",
+    "Prüfe nach Abschluss oder Abbruch den erneuten Scan und öffne konvertierte Dateien im INI-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was die Decodierung erhält",
+   "text": "Sections, Schlüssel sowie unterstützte Ganzzahl-, Fließkomma- und Stringwerte werden zu Text decodiert. Die String-Decodierung umfasst die CP1252-Zuordnungen des Konverters. Kommentare sind nicht im BINI gespeichert und können daher nicht wiederhergestellt werden. Formatierung und ursprüngliche Binärdarstellung bleiben nicht erhalten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Destruktiver Vorgang und Abbruch",
+   "text": "Der Konverter erstellt kein Backup und bietet kein Undo. Jede Datei wird atomar ersetzt, sodass ein fehlgeschlagener Schreibvorgang diese Datei intakt lässt. Dateien werden nacheinander verarbeitet; „Abbrechen“ stoppt vor einer späteren Datei, bereits konvertierte Dateien bleiben jedoch Text-INIs. Für den Stapel gibt es kein Rollback."
+  },
+  {
+   "type": "paragraph",
+   "title": "Auswahlgrenze",
+   "text": "Alle vom Scan gefundenen BINI-Dateien sind Konvertierungskandidaten. Die aktuelle Liste besitzt keine Checkboxen oder Teilmengenauswahl pro Datei. Wenn du nur einen Teil einer Installation konvertieren möchtest, arbeite in einem separat vorbereiteten Verzeichnis oder verwende einen anderen kontrollierten Ablauf."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "<Installation>/**/*.ini",
+     "purpose": "Rekursiv gescannt; nur Dateien mit BINI-Signatur werden aufgelistet"
+    },
+    {
+     "path": "<derselbe Pfad>.ini",
+     "purpose": "Binärinhalt wird atomar durch decodierten INI-Text ersetzt (Kodierung CP1252 wie im Spiel)"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

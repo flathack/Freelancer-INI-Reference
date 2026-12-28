@@ -1,0 +1,66 @@
+{
+ "id": "atlas.ale-editor",
+ "language": "en",
+ "title": "Editing ALE effects",
+ "summary": "Change, combine, and check particle effects and connect them with the INI files of the game.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "ale",
+  "effects",
+  "particles",
+  "viseffect"
+ ],
+ "contexts": [
+  "ale-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "An .ale file contains nodes and effects. An emitter releases particles, the appearance linked to it draws them, and fields linked to the appearance move them. One effect puts such nodes together; several effects of a file can use the same node."
+  },
+  {
+   "type": "checklist",
+   "title": "Edit an effect",
+   "items": [
+    "Double-click a file in the list or open one from anywhere, and select an effect.",
+    "Select a node and change its properties. Values with several keys change over time or with the effect parameter, for example the throttle of an engine.",
+    "Drag nodes from the library onto the structure to use them. Drop an appearance on an emitter to link the two.",
+    "Scale an effect as a whole instead of changing every length.",
+    "Import effects with their nodes from another file."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Connection with the INI files",
+   "text": "The game finds an effect through a [VisEffect] section with nickname, alchemy, effect_crc, and textures; an [Effect] section makes it usable in the game. “[VisEffect] Entry” writes the first one. It has to be read before the [Effect] that names it, so FLAtlas puts a new one in front. After renaming, FLAtlas offers to correct the entries that use the old name."
+  },
+  {
+   "type": "paragraph",
+   "title": "Preview and check",
+   "text": "The preview approximates the game and names what it shows simplified. Missing textures appear as frames; add their .txm library. “Check File” looks for what the game may not cope with."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save",
+   "text": "The first save keeps the old file as .bak. “Save As” writes a copy; references still point to the original. Undo covers all changes of the file."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "vis-effects/VisEffect",
+    "effects/Effect",
+    "effect-types"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.equipment",
+    "modding.jump-connections",
+    "atlas.utf-editor",
+    "atlas.bini-converter"
+   ]
+  }
+ ]
+}

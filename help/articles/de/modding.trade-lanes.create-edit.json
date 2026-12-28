@@ -1,0 +1,75 @@
+{
+ "id": "modding.trade-lanes.create-edit",
+ "language": "de",
+ "title": "Trade Lanes erstellen und bearbeiten",
+ "summary": "Trade-Lane-Ringe als vollständige prev_ring-/next_ring-Kette anlegen, ausrichten, reparieren und mit FLAtlas gemeinsam speichern.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "trade-lane",
+  "rings",
+  "prev-ring",
+  "next-ring",
+  "ids",
+  "system-editor",
+  "undo"
+ ],
+ "contexts": [
+  "trade-lanes-create-edit"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Trade Lane besteht aus mindestens zwei [Object]-Ringen in derselben System-INI. Jeder mittlere Ring verweist mit prev_ring und next_ring auf seine Nachbarn; der erste besitzt nur next_ring, der letzte nur prev_ring. Alle Ringe brauchen passende Position, gemeinsame Ausrichtung, Archetyp und Loadout. tradelane_space_name gehört üblicherweise nur an die beiden Endpunkte."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Dreiteilige Trade Lane",
+   "text": "[Object]\nnickname = Li01_Trade_Lane_Ring_40\nids_name = 450110\npos = 10000, 0, 5000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nnext_ring = Li01_Trade_Lane_Ring_41\ntradelane_space_name = 450111\nbehavior = NOTHING\nreputation = li_p_grp\ndifficulty_level = 1\nloadout = trade_lane_ring_li_01\npilot = pilot_solar_easiest\n\n[Object]\nnickname = Li01_Trade_Lane_Ring_41\npos = 13500, 0, 11000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nprev_ring = Li01_Trade_Lane_Ring_40\nnext_ring = Li01_Trade_Lane_Ring_42\nbehavior = NOTHING\nloadout = trade_lane_ring_li_01\n\n[Object]\nnickname = Li01_Trade_Lane_Ring_42\npos = 17000, 0, 17000\nrotate = 0, 30, 0\nArchetype = Trade_Lane_Ring\nids_info = 66170\nprev_ring = Li01_Trade_Lane_Ring_41\ntradelane_space_name = 450112\nbehavior = NOTHING\nloadout = trade_lane_ring_li_01"
+  },
+  {
+   "type": "checklist",
+   "title": "Trade Lane in FLAtlas erstellen",
+   "items": [
+    "Wähle „Trade Lane erstellen“ und klicke Start- und Endpunkt auf der Karte. Beide Punkte müssen verschieden sein.",
+    "Prüfe „Ring-Anzahl“ oder Spacing, Start Number und die daraus entstehenden eindeutigen Nicknames. FLAtlas schlägt ungefähr 7.500 Meter Abstand vor.",
+    "Wähle ein gültiges Trade_Lane_Ring-Loadout; prüfe Reputation, Difficulty und Pilot.",
+    "Vergib optional gemeinsamen Routennamen sowie Start-/End-Space-Name. Diese Texte werden als IDS auf die Ringe beziehungsweise Endpunkte gelegt.",
+    "Bestätige, kontrolliere die gesamte markierte Kette und speichere die System-INI."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Kette bearbeiten und reparieren",
+   "text": "„Trade Lane bearbeiten“ erkennt vom gewählten Ring aus die vollständige prev_ring-/next_ring-Kette. Fehlende Referenzen am Rand können nach Rückfrage entfernt werden; Zyklen, ein einzelner Ring oder andere uneindeutige Ketten müssen zuerst manuell bereinigt werden. Beim Bearbeiten werden Start/Ende, Ringzahl, Abstand, Archetyp, Loadout und gemeinsame Felder in eine neue gleichmäßig verteilte Kette umgebaut. Nicht verwaltete Raw-Einträge werden soweit möglich positionsweise erhalten. Delete entfernt die erkannte vollständige Kette. Löschst du auf der Karte einzelne Ringe, verbindet FLAtlas ihre Nachbarn miteinander: Das Spiel hängt sich auf, wenn ein Ring einen nennt, den es nicht gibt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Ausrichtung und Spieltest",
+   "text": "FLAtlas verteilt die Ringe gleichmäßig zwischen Start und Ende und dreht sie in die Richtung der Trade Lane. Start und Ende haben eine eigene Höhe, die Trade Lane kann also schräg verlaufen. Prüfe den Abstand zu Planeten, Zonen und Dockingobjekten und fliege im Spiel von beiden Seiten hinein. Eine korrekte Kette garantiert weder freien Raum noch passende Hardpoints."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo-, IDS- und Speichergrenze",
+   "text": "Create, Edit, Repair und Delete verwenden jeweils Undo-Makros für die Ringobjekte im geladenen Systemdokument; erst „Speichern“ schreibt die System-INI. Neu angelegte oder geänderte IDS-Texte werden jedoch vorher über das aktive Backend geschrieben und durch Objekt-Undo nicht zurückgenommen. Sichere System-INI und IDS-Ziel, prüfe vor dem Umbau alle Ring-Nicknames und nach dem Speichern den vollständigen Kettendiff. Trade Lanes beeinflussen die Wegberechnung, definieren aber keine Commodity-Preise."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/next_ring",
+    "system/Object/prev_ring",
+    "system/Object/tradelane_space_name"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.trade-routes",
+    "modding.system-ini.basics",
+    "modding.commodities-prices.create"
+   ]
+  }
+ ]
+}

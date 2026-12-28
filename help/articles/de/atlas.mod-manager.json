@@ -1,0 +1,103 @@
+{
+ "id": "atlas.mod-manager",
+ "language": "de",
+ "title": "Mod-Manager: Installationen und Bearbeitungskontext",
+ "summary": "Installationen registrieren, den aktiven Arbeitsordner festlegen, Änderungen mit Git verfolgen und Freelancer starten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "mod-manager",
+  "installation",
+  "editing-context",
+  "git",
+  "launch"
+ ],
+ "contexts": [
+  "mod-manager"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Mod-Manager verwaltet bekannte Freelancer-Installationen und bestimmt, welche davon FLAtlas aktuell bearbeitet. Jede Tabellenzeile zeigt Name, Typ, Quellpfad, IDS-DLL und Status. Die Auswahl einer Zeile dient zunächst nur als UI-Auswahl; Dateien werden dadurch weder aktiviert noch kopiert."
+  },
+  {
+   "type": "checklist",
+   "title": "Direkte Installation hinzufügen",
+   "items": [
+    "Klicke auf „Direkte Installation hinzufügen …“.",
+    "Wähle den Ordner, der die Unterordner EXE und DATA enthält.",
+    "FLAtlas prüft EXE/Freelancer.exe und lehnt unvollständige Pfade ab.",
+    "Wenn BINI-codierte Dateien gefunden werden, entscheide bewusst, ob sie in editierbaren INI-Text konvertiert werden sollen.",
+    "Markiere das Profil und klicke auf „Zum Bearbeiten öffnen“.",
+    "Prüfe den Status „Bearbeitung“, bevor du einen anderen Editor öffnest."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Profil, Auswahl und Bearbeitungskontext",
+   "text": "Nur ein Profil kann der aktive Bearbeitungskontext sein. Scanner und Editoren verwenden dessen Quellpfad als gemeinsame Basis. „Installation entfernen“ löscht lediglich den Eintrag aus FLAtlas; Dateien auf dem Datenträger bleiben erhalten. Der aktuell sichtbare Hauptworkflow arbeitet direkt auf dem gewählten Installationsprofil und führt durch die Tabellenauswahl allein keine klassische Mod-Aktivierung oder -Deaktivierung aus."
+  },
+  {
+   "type": "file-map",
+   "title": "Wichtige Pfade",
+   "items": [
+    {
+     "path": "<Profil>/DATA/",
+     "purpose": "Arbeitsdaten für Editoren und Scanner"
+    },
+    {
+     "path": "<Profil>/EXE/Freelancer.exe",
+     "purpose": "Standardziel für „Freelancer starten“"
+    },
+    {
+     "path": "<Profil>/.git/",
+     "purpose": "Optionales lokales Repository für Änderungsverlauf und Wiederherstellung"
+    },
+    {
+     "path": "<Profil>/EXE/*.dll",
+     "purpose": "Resource-DLLs für IDS-Namen und Infocards"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Git-Unterstützung",
+   "items": [
+    "Aktiviere die Git-Unterstützung im Git-Bereich des ausgewählten Profils.",
+    "Installiere Git, falls FLAtlas kein ausführbares Git findet.",
+    "Initialisiere das Repository; FLAtlas kann vorhandene Dateien indexieren und einen ersten Commit erstellen.",
+    "Alles Weitere, vom Commit über Branches bis zum Server, steht im Artikel über Git."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Freelancer starten",
+   "items": [
+    "Setze zuerst einen Bearbeitungskontext.",
+    "Klicke auf „Freelancer starten“; FLAtlas sucht zuerst EXE/Freelancer.exe und danach Freelancer.exe im Profilwurzelordner.",
+    "Wähle die EXE manuell, wenn sie an einem abweichenden Ort liegt.",
+    "Beende laufende Freelancer-Instanzen, bevor Dateien ersetzt oder größere Änderungen zurückgesetzt werden."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Typische Fehler",
+   "items": [
+    "Ungültige Installation: Der ausgewählte Wurzelordner enthält keine EXE/Freelancer.exe.",
+    "Werkzeug zeigt alte Daten: Das falsche Profil ist noch als Bearbeitungskontext aktiv.",
+    "Git-Initialisierung dauert lange: Große Installationen enthalten viele Dateien; warte auf den Abschlussdialog.",
+    "Unbeabsichtigte Massenänderungen: Prüfe die Git-Änderungsliste vor jedem Commit.",
+    "IDS-Texte landen in der falschen DLL: Kontrolliere die IDS-DLL-Spalte und die Programmeinstellungen."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.git",
+    "atlas.getting-started",
+    "atlas.ini-editor",
+    "modding.ini.basics"
+   ]
+  }
+ ]
+}

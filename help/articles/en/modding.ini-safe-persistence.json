@@ -1,0 +1,66 @@
+{
+ "id": "modding.ini-safe-persistence",
+ "language": "en",
+ "title": "Preserve INI comments, line endings, and safe saves",
+ "summary": "Edit Freelancer INIs without losing comments, introducing double carriage returns, growing blank lines, or overlooking partial multi-file state.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "ini",
+  "comments",
+  "crlf",
+  "line-endings",
+  "backup",
+  "persistence"
+ ],
+ "contexts": [
+  "ini-safe-persistence"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Freelancer INIs are not simple key dictionaries: sections and keys may repeat, order can express domain pairings, and comments document templates or intentional deviations. Safe persistence therefore means changing only the intended record and inspecting the raw diff. Work only in a mod/test copy, never in the reference installation."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Preserve all three comment positions",
+   "text": "; Comment above the section\n[Object]\n; Comment before a key\nnickname = Example ; Semicolon inline comment\npos = 0, 0, 0\n\n// Freestanding comment between sections\n\n[Zone]\nnickname = Zone_Example"
+  },
+  {
+   "type": "checklist",
+   "title": "Safe workflow",
+   "items": [
+    "Before opening, make a byte-for-byte backup or Git commit and record the original encoding and LF/CRLF style.",
+    "Do not edit one file concurrently in INI, System, Base, Trade, or NPC Editor; an older loaded raw snapshot can otherwise overwrite later changes.",
+    "Change only the identified section and treat repeated keys such as faction, MarketGood, rep, fixture, or rumor as ordered multiple values.",
+    "Save once, inspect the full diff including comments, section order, encoding, and line endings, then reload the file.",
+    "Save a second time without changes: the second byte diff must be empty; scan raw bytes for \\r\\r\\n and unexpectedly growing blank lines."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What FLAtlas preserves",
+   "text": "IniParser recognizes full comment lines starting with ; or // and semicolon inline comments. serializePreservingComments maps original raw blocks to the structured document through section type and identity keys such as nickname, base, or file. Unchanged blocks remain largely raw; in modified blocks known values are replaced in their original lines, new keys are inserted, and removed keys are deleted. Tests cover comments above, inside, and between sections plus inline comments. A deleted section loses its block, however, and heavily renamed, reordered, or ambiguously identified sections can associate comments differently."
+  },
+  {
+   "type": "paragraph",
+   "title": "CRLF, encoding, and BINI boundary",
+   "text": "Comment-preserving serialization normalizes input CRLF and lone CR to LF internally and currently writes LF; it therefore does not promise byte-identical preservation of the original line-ending style. The critical guarantee is that no trailing CR remains as content to produce \\r\\r\\n or extra blank lines. Text is read as UTF-8, falls back to Latin-1 after decoding errors, and is generally emitted as UTF-8 by structured writers; inspect older CP1252 files containing non-ASCII text carefully. BINI contains no text comments, so a decoder cannot reconstruct them."
+  },
+  {
+   "type": "paragraph",
+   "title": "Transaction and backup boundary",
+   "text": "Some FLAtlas paths write one file atomically through QSaveFile, others use regular QFile, and multi-file workflows write targets sequentially. A successful save of an early target therefore does not mean the system INI, universe.ini, field/market files, and IDS were committed together. Editor undo often does not cover direct DLL/REM steps, external reference rewrites, or files already saved. Rely on Git/backup for rollback, inspect every participating path, and only then begin in-game testing."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.ini.basics",
+    "atlas.ini-editor",
+    "modding.system-ini.basics",
+    "atlas.bini-converter"
+   ]
+  }
+ ]
+}

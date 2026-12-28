@@ -1,0 +1,106 @@
+{
+ "id": "atlas.system-blueprint",
+ "language": "en",
+ "title": "System from Blueprint",
+ "summary": "Set up a system as a blueprint, by hand or with AI, check the preview and the list of texts, and let FLAtlas generate it with bases, jump connections, trade lanes and traffic.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system-editor",
+  "system",
+  "blueprint",
+  "generator",
+  "ai",
+  "ids",
+  "lua"
+ ],
+ "contexts": [
+  "system-blueprint"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System from Blueprint builds a complete system from the suns, planets, fields, stations and traffic your mod already has. You describe what the system should contain; the generator places everything, and nothing is written before you place the system on the universe map. Open it with System from Blueprint... in the Universe Editor or in the System Editor."
+  },
+  {
+   "type": "checklist",
+   "title": "Steps",
+   "items": [
+    "Set up the Blueprint tab: name, theme, the system to model it on, faction, suns, planets, fields, bases and jump connections. Whatever stays on (random) is chosen by the generator.",
+    "Optional: describe the system in a sentence or two and choose Fill Blueprint with AI. The answer fills the form; adjust anything afterwards.",
+    "Check the map and the Summary tab: what the system contains, notes on anything that was adjusted, and the files that will be created or changed.",
+    "Open Names and infocards: every text that will be created is listed. Choose where they go - REM Infocards.lua with a section, or the resource DLL.",
+    "Use New Arrangement for a different layout of the same blueprint. The seed makes a layout repeatable.",
+    "Choose Generate System, then click the universe map to place it."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "The generator lays the system out by distance from the sun: planets close in are rock, habitable worlds lie in the middle, gas giants with their moons far out. Asteroid fields close to a hot sun are lava, in the middle rock, far out ice; a cool sun has no lava fields. Inhabited sets whether the system is settled (traffic and patrols everywhere, trade lanes possible) or uninhabited (no trade lanes, no city worlds, encounters almost only in the fields). Wrecks lie mostly inside fields either way; Wrecks sets how many. The summary says what lies where."
+  },
+  {
+   "type": "paragraph",
+   "text": "Planets can be landed on: in the list of planets set Land on it to Yes, No or Automatic. Such a planet gets a base of its own, furnished like a planet the mod already has (rooms, people, goods, ships), and a docking ring just above its atmosphere, fitted out like the faction's rings. On Automatic, an inhabited system's habitable worlds are the ones to land on, three per system at most and never a gas giant. Trade lanes and patrols lead to the docking ring."
+  },
+  {
+   "type": "paragraph",
+   "title": "What the generator writes",
+   "text": "The system ini and its asteroid and nebula files are new files. Each base gets its own base and room files and is furnished like an existing base: rooms, the people in them, equipment, goods and ships. A jump connection adds a gate or hole to this system and to the target system. Trade lanes connect the bases and jump gates in straight lines that keep clear of suns and planets; a stop the sun hides from the others stays unconnected and is named in the notes. The base of an outlaw faction is hidden: far out, inside a field where one fits, and off the trade lanes and patrol paths. Fields never overlap, except an asteroid field laid inside a nebula on purpose. Radiation always has a visible cause: a wreck at the centre of a radioactive field, or the star of an edge world. Traffic and patrols are copied from systems of the same faction, otherwise from the model system."
+  },
+  {
+   "type": "file-map",
+   "title": "Files that change",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "The new [system] block and one [Base] block per base are added. Existing lines keep their bytes and line endings."
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nickname>/",
+     "purpose": "The system ini, base inis and room inis of the new system."
+    },
+    {
+     "path": "DATA/SOLAR/ASTEROIDS and DATA/SOLAR/NEBULA",
+     "purpose": "One field ini per generated field, copied from an existing field with its own exclusion zones."
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini and the market files",
+     "purpose": "The people on the new bases and what the bases sell."
+    },
+    {
+     "path": "The target system inis",
+     "purpose": "The far end of each jump connection."
+    },
+    {
+     "path": "EXE/REM/Lua/Infocards.lua or the resource DLL",
+     "purpose": "Names and infocards. In the Lua file they get the next free numbers of the chosen section."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Names and infocards",
+   "text": "REM keeps its texts in Infocards.lua; other mods keep them in resource DLLs. Resource DLLs can only be written on Windows. Every name is made before generating and can be changed in the list with a double-click: suns, planets, bases and their infocards, both ends of each jump connection, the trade lanes. Only the people on a base are named while generating, after the base."
+  },
+  {
+   "type": "paragraph",
+   "title": "AI and privacy",
+   "text": "The AI only writes the blueprint, never ini text. It receives your description and lists of names from the mod (themes, systems, archetypes, music, factions) - no mod files. Providers are set up in Settings > AI: Ollama, OpenAI Compatible (GPT) and Anthropic (Claude). The blueprint can always be set up by hand."
+  },
+  {
+   "type": "paragraph",
+   "title": "For external AI clients",
+   "text": "With the external AI control enabled, three tools do the same without the dialog: atlas.system_catalog lists what a blueprint may use, atlas.preview_system generates without writing and returns a map image, atlas.generate_system writes a previewed system."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-create",
+    "atlas.universe-editor",
+    "modding.jump-connections",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

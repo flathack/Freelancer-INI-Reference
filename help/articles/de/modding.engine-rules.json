@@ -1,0 +1,78 @@
+{
+ "id": "modding.engine-rules",
+ "language": "de",
+ "title": "Regeln und Grenzen des Spiels, die man leicht übersieht",
+ "summary": "Reihenfolge, Nummern und Grenzen, die entscheiden, ob das Spiel eine Datei annimmt, eine Zeile ignoriert oder abstürzt.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "rules",
+  "limits",
+  "crash",
+  "order"
+ ],
+ "contexts": [
+  "engine-rules"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Das Spiel meldet Fehler in seinen INI-Dateien kaum: Es ignoriert die Zeile, nimmt einen Standardwert oder stürzt später an anderer Stelle ab. Diese Regeln stammen aus seinem dekompilierten Quellcode. Die Editoren von FLAtlas halten sie ein, und die Fehlerprüfung findet Verstöße in vorhandenen Dateien."
+  },
+  {
+   "type": "checklist",
+   "title": "Wie eine Zeile gelesen wird",
+   "items": [
+    "Nur ein Semikolon beginnt einen Kommentar. Zwei Schrägstriche hinter einem Wert gehören zum Wert.",
+    "[;Name] ist eine eigene Sektion, die das Spiel nicht kennt: Die ganze Sektion ist damit abgeschaltet, bis zur nächsten Überschrift.",
+    "Groß- und Kleinschreibung spielt bei Sektionen, Keys und Nicknames keine Rolle."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Die Reihenfolge zählt",
+   "items": [
+    "universe.ini: Eine [Base] muss über ihrem [system] stehen. Sonst verknüpft das Spiel sie nicht mit ihrem Objekt.",
+    "Zonen: Jede faction-Zeile gehört zur encounter-Zeile direkt darüber.",
+    "Effekte: Ein [VisEffect] muss vor dem [Effect] gelesen werden, der ihn nennt.",
+    "initialworld.ini: Die ids-Zeilen einer [Group] zählen nach ihrer Stelle, nicht nach ihrem Namen.",
+    "freelancer.ini: Die DLL-Zeilen unter [Resources] sind durchgezählt. In jeder IDS-Nummer steckt der Platz ihrer DLL, deshalb kommt eine neue DLL ans Ende."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Grenzen, die zum Absturz oder Hängen führen",
+   "items": [
+    "Eine Zone braucht für jeden genannten Encounter eine Sektion [EncounterParameters] im selben System.",
+    "Die Nummern eines Patrouillenwegs laufen lückenlos ab 1.",
+    "Ein Trade-Lane-Ring darf keinen Ring nennen, den es nicht gibt: Das Spiel folgt der Kette ohne Ende.",
+    "Ein System hat Platz für 10 Objekte mit goto.",
+    "Die Zone eines Planetenrings muss vorhanden sein, und ihr Nickname hat höchstens 31 Zeichen.",
+    "Ein dynamischer Asteroid darf nicht im [Cube] eines Feldes stehen."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/Base",
+    "system/Zone/path_label",
+    "system/EncounterParameters",
+    "system/Object/goto",
+    "system/Object/next_ring",
+    "initialworld/Group",
+    "freelancer-ini/Resources",
+    "effects/Effect",
+    "asteroid-field/Cube"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.error-checker",
+    "modding.ini.basics",
+    "modding.patrol-population",
+    "modding.jump-connections"
+   ]
+  }
+ ]
+}

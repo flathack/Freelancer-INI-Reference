@@ -1,0 +1,68 @@
+{
+ "id": "modding.news.create",
+ "language": "de",
+ "title": "News-Einträge anlegen",
+ "summary": "NewsItem-Sections, Rank-Fenster, Basen, Icons und IDS-Texte manuell oder im News-/Rumor-Editor korrekt verbinden.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "news",
+  "newsitem",
+  "ids",
+  "base",
+  "rank",
+  "icon",
+  "missions"
+ ],
+ "contexts": [
+  "news-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Nachricht ist eine [NewsItem]-Section in DATA\\MISSIONS\\news.ini. headline und text sind IDS-Strings, keine Inline-Texte; category ist ebenfalls eine IDS-Nummer und kann bewusst dieselbe Ressource wie headline verwenden. rank begrenzt die Anzeige zwischen zwei Spielzuständen. Jede wiederholte base-Zeile weist die News einer Basis aus universe.ini zu; ohne base ist sie global."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "NewsItem wie in Vanilla",
+   "text": "[NewsItem]\nrank = base_0_rank, mission_end\nicon = world\nlogo = news_manhattan\ncategory = 450400\nheadline = 450400\ntext = 450401\nbase = Li01_01_Base\nbase = Li01_02_Base\n; Flag ohne Wert:\nautoselect"
+  },
+  {
+   "type": "checklist",
+   "title": "Im News-/Rumor-Editor",
+   "items": [
+    "Öffne den aktiven Modkontext und „Neue News“. Der Entwurf startet mit rank base_0_rank bis mission_end, icon world und logo news_manhattan.",
+    "Ersetze Headline und Text vollständig. Setze „Kategorie-IDS“ nur bewusst; bleibt sie leer, verwendet „Speichern“ die erzeugte Headline-ID.",
+    "Wähle eine oder mehrere Basen aus der geladenen universe.ini oder lasse die Liste für globale News leer. Unbekannte Basis-Nicknames blockieren „Speichern“.",
+    "Setze From-/To-Rank, Icon, Logo und Autoselect passend zum gewünschten Zeitraum. Verwende vorhandene Vanillawerte oder im Mod tatsächlich bereitgestellte Assets.",
+    "Speichere, kontrolliere news.ini und beide IDS-Strings und teste Anzeige, Basisfilter und Rank-Fenster im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manueller IDS-/INI-Workflow",
+   "text": "Lege Headline und Nachrichtentext zuerst als zwei String-Ressourcen in einer registrierten DLL oder im unterstützten REM-Backend an. Trage danach die globalen IDs in headline und text ein. category ist kein freier Kategorienickname, sondern eine weitere IDS-Referenz. Die Rank-Werte müssen zur Story-/Modzustandsfolge passen; ein vertauschtes oder nie erreichtes Fenster macht die News unsichtbar. icon und logo werden nicht durch news.ini definiert und müssen als bekannte Werte im aktiven Spielbestand funktionieren."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und Löschgrenze",
+   "text": "New/Edit/Delete News verändert zunächst den Editor-Workspace; einzelne Aktionen besitzen keinen globalen Undo-Stack. „Speichern“ validiert Basen, schreibt dann bei Bedarf Headline-IDS und Text-IDS und erst danach news.ini. DLL/freelancer.ini oder REM-Lua können daher schon geändert sein, wenn ein späterer Schritt scheitert; der Ablauf ist nicht atomar. Delete entfernt die Section erst beim „Speichern“, lässt die IDS-Ressourcen aber bestehen und prüft nicht deren fremde Verwendungen. Sichere alle Ziele und kontrolliere verwaiste oder gemeinsam genutzte IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "news/NewsItem"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.news-rumor-editor",
+    "modding.ids-infocards.manual",
+    "atlas.ids-editor",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

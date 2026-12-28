@@ -1,0 +1,72 @@
+{
+ "id": "modding.mbases-npcs",
+ "language": "en",
+ "title": "Create NPCs in mbases.ini",
+ "summary": "Create GF_NPC, BaseFaction, room assignment, dealer fixtures, and individual_name consistently by hand or in NPC Editor.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "npc",
+  "mbases",
+  "gf-npc",
+  "mroom",
+  "fixture",
+  "ids",
+  "base"
+ ],
+ "contexts": [
+  "mbases-npcs"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "mbases.ini is block-oriented: an [MBase] section opens a base block; following [BaseFaction], [GF_NPC], and [MRoom] sections belong to it until the next [MBase]. An NPC needs a nickname unique within that block. body, head, hands, voice, affiliation, and npc_type must reference resources/nicknames present in the mod. individual_name is an IDS number, not literal text."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Regular bar NPC and dealer fixture",
+   "text": "[MBase]\nnickname = Example_01_Base\n\n[BaseFaction]\nfaction = li_p_grp\nweight = 10\nnpc = example_barfly_01\n\n[GF_NPC]\nnickname = example_barfly_01\nbody = li_male_guard_body\nhead = li_captain_head\nlefthand = benchmark_male_hand_left\nrighthand = benchmark_male_hand_right\nindividual_name = 450200\naffiliation = li_p_grp\nvoice = atc_leg_m01\nroom = Bar\n\n[GF_NPC]\nnickname = example_trader_01\nbody = pl_male3_peasant_body\nhead = ge_male3_head\nindividual_name = 450201\naffiliation = li_p_grp\nvoice = atc_leg_m01\n\n[MRoom]\nnickname = Bar\ncharacter_density = 7\nfixture = example_trader_01, Zs/NPC/Trader/01/A/Stand, scripts\\vendors\\li_commtrader_fidget.thn, trader"
+  },
+  {
+   "type": "checklist",
+   "title": "In NPC Editor",
+   "items": [
+    "Open NPC Editor in the correct editing context, select system, base, and room, and click New NPC. FLAtlas assigns an available base-specific nickname.",
+    "Set visible name, body, head, hands, voice, affiliation, and Base Faction. Use only nicknames present in the active mod.",
+    "Assign regular NPCs to a room. The roles bartender, trader, equipment, and shipdealer stand at a fixed place and get a fixture line in [MRoom]; FLAtlas writes its pose and script. Bar flies and news vendors are guests: they get room = Bar and no fixture, because the game places them itself.",
+    "Maintain bribes, rumors, and knowledge only with valid factions, IDS, and targets. A simple NPC does not require those optional lines.",
+    "Save and inspect the complete [MBase] block, IDS entry, actual room appearance, and dealer function in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Room, faction, and fixture boundary",
+   "text": "Regular NPCs are assigned through room in [GF_NPC] and commonly npc in [BaseFaction]. Stationary dealers are placed through fixture in [MRoom]; FLAtlas does not additionally list bartender, trader, equipment, and shipdealer roles like regular NPCs in [BaseFaction]. A fixture consists of NPC nickname, hardpoint/pose, THN fidget, and role. Room name, fixture role, and available room scene must agree."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and IDS boundary",
+   "text": "Standalone NPC Editor first collects new, changed, and deleted NPCs in its workspace and rebuilds only dirty MBase blocks in order on Save. There is no cross-file undo for that save. Changed visible NPC names are written to the active IDS backend before mbases.ini; if the INI write then fails, the IDS entry may already exist. NPC/fixture changes made through the System/Base dialog can have different save boundaries. Avoid concurrent editing, back up mbases.ini and the IDS target, and inspect comments, block ownership, and orphaned IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC",
+    "mbases/MRoom/fixture",
+    "mbases/BaseFaction",
+    "bodyparts",
+    "costumes"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.npc-editor",
+    "modding.base-rooms.navigation",
+    "modding.base-station.create",
+    "modding.factions.introduction"
+   ]
+  }
+ ]
+}

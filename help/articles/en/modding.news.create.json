@@ -1,0 +1,68 @@
+{
+ "id": "modding.news.create",
+ "language": "en",
+ "title": "Create news entries",
+ "summary": "Connect NewsItem sections, rank windows, bases, icons, and IDS text correctly by hand or in News/Rumor Editor.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "news",
+  "newsitem",
+  "ids",
+  "base",
+  "rank",
+  "icon",
+  "missions"
+ ],
+ "contexts": [
+  "news-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A news story is a [NewsItem] section in DATA\\MISSIONS\\news.ini. headline and text are IDS strings, not inline text; category is also an IDS number and can intentionally use the same resource as headline. rank limits display between two game states. Every repeated base line assigns the story to a base from universe.ini; without base it is global."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Vanilla-style NewsItem",
+   "text": "[NewsItem]\nrank = base_0_rank, mission_end\nicon = world\nlogo = news_manhattan\ncategory = 450400\nheadline = 450400\ntext = 450401\nbase = Li01_01_Base\nbase = Li01_02_Base\n; Flag without a value:\nautoselect"
+  },
+  {
+   "type": "checklist",
+   "title": "In News/Rumor Editor",
+   "items": [
+    "Open the active mod context and New News. The draft starts with rank base_0_rank through mission_end, icon world, and logo news_manhattan.",
+    "Replace headline and body completely. Set Category IDS deliberately; if it remains empty, Save uses the generated headline ID.",
+    "Choose one or more bases loaded from universe.ini, or leave the list empty for global news. Unknown base nicknames block Save.",
+    "Set From/To Rank, Icon, Logo, and Autoselect for the intended window. Use known vanilla values or assets actually supplied by the mod.",
+    "Save, inspect news.ini and both IDS strings, and test display, base filtering, and rank window in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manual IDS/INI workflow",
+   "text": "First create headline and body as two string resources in a registered DLL or supported REM backend. Then place their global IDs in headline and text. category is not an arbitrary category nickname but another IDS reference. Rank values must fit the story/mod state sequence; a reversed or unreachable window makes the story invisible. icon and logo are not defined by news.ini and must be known values available in the active game data."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and deletion boundary",
+   "text": "New/Edit/Delete News first changes the editor workspace; individual actions have no global undo stack. Save validates bases, then writes headline IDS and body IDS as needed, and only then writes news.ini. DLL/freelancer.ini or REM Lua may therefore already be changed when a later step fails; the operation is not atomic. Delete removes the section only on Save, leaves IDS resources in place, and does not check their foreign uses. Back up every target and inspect orphaned or shared IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "news/NewsItem"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.news-rumor-editor",
+    "modding.ids-infocards.manual",
+    "atlas.ids-editor",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

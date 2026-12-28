@@ -1,0 +1,96 @@
+{
+ "id": "modding.solar-object.create",
+ "language": "en",
+ "title": "Create solar objects manually and with FLAtlas",
+ "summary": "Create a general solar object as an [Object] section, verify archetype and optional references, and understand the generic FLAtlas dialog's limits.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "solar-object",
+  "object",
+  "archetype",
+  "loadout",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "solar-object-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A placed solar object is its own [Object] section in the system INI. nickname identifies it, pos and rotate place it, and archetype references a [Solar] definition, normally in DATA/SOLAR/solararch.ini. Additional keys control visible text, equipment, faction, or specialized gameplay. The archetype must fit the intended role; an arbitrary model alone does not make a working station, base, or jump connection."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "General example",
+   "text": "[Object]\nnickname = Li01_example_depot\npos = 12000, 0, -8000\nrotate = 0, 45, 0\narchetype = depot\nids_name = 450001\nloadout = depot_loadout\nreputation = li_p_grp"
+  },
+  {
+   "type": "checklist",
+   "title": "Use Add Object in System Editor",
+   "items": [
+    "Open the target system and choose Add Object.",
+    "Keep the unique nickname suggestion or enter one using letters, digits, underscore, and hyphen.",
+    "Select an archetype from solararch.ini; the 3D preview only displays models that can be resolved.",
+    "Optionally enter an ingame name, loadout, and reputation. The solararch default loadout is suggested but can be overridden.",
+    "Confirm the dialog and click the position on the 2D map; Escape or right-click cancels placement.",
+    "Inspect the generated [Object] section and then deliberately save System Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What the dialog creates",
+   "text": "The map position is created as X, 0, Z and rotation as 0, 0, 0. FLAtlas writes nickname, pos, Archetype, and optional ids_name, loadout, and reputation. Its internal object type is inferred heuristically from the archetype name for editor presentation only. Custom archetype nicknames are accepted even when not found in the catalog or preview, so the dialog proves neither reference validity nor docking, base, AI, or combat behavior. Add required specialist keys afterward in Object Editor or INI Editor."
+  },
+  {
+   "type": "paragraph",
+   "title": "IDS, undo, and specialist-object boundaries",
+   "text": "An entered ingame name is created through the active IDS backend. If that step fails, the object can still be created without ids_name. The object itself uses the undo stack and reaches the system INI only on Save; a DLL, freelancer.ini, or REM Lua step already performed is not automatically reversed by Undo or by abandoning later work. Use the specialized FLAtlas actions for planets, suns, jump connections, bases, and other compound structures because Add Object creates no death zone, counterpart, base files, or other companion data."
+  },
+  {
+   "type": "file-map",
+   "title": "Verify references",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Placed [Object] section"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Archetype, model, radius, and possible default loadout"
+    },
+    {
+     "path": "DATA/SOLAR/loadouts.ini and DATA/SHIPS/loadouts*.ini",
+     "purpose": "Optional loadout nicknames"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Faction nicknames for reputation"
+    },
+    {
+     "path": "EXE/*.dll or configured REM Lua file",
+     "purpose": "Optional visible name through ids_name"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "solararch/Solar",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.system-ini.basics",
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

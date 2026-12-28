@@ -1,0 +1,93 @@
+{
+ "id": "modding.system-delete.cleanup",
+ "language": "de",
+ "title": "System löschen und Referenzen bereinigen",
+ "summary": "Ein System samt Bases, Jumps und Markets entfernen, nicht abgedeckte Referenzen gezielt suchen und Wiederherstellung vor der Löschung vorbereiten.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "system",
+  "delete",
+  "references",
+  "cleanup",
+  "backup",
+  "universe"
+ ],
+ "contexts": [
+  "system-delete-cleanup"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein System zu löschen bedeutet mehr als seine System-INI zu entfernen. Mindestens universe.ini, die Sektoreinträge in multiuniverse.ini, der Systemordner, eingehende Jump-Gegenstücke und die Märkte seiner Bases bilden eine zusammenhängende Löschmenge. Weitere Referenzen in mbases.ini, News, Knowledge Map, Missionen, Scripts, Loadouts oder eigenen Moddateien können außerhalb des automatischen Scans liegen. Erstelle vor jeder Löschung einen wiederherstellbaren Git-Stand oder ein vollständiges Dateibackup."
+  },
+  {
+   "type": "checklist",
+   "title": "Atlas-Precheck und Ausführung",
+   "items": [
+    "Speichere oder schließe alle Universe-, System-, Base-, Trade-, NPC- und INI-Editoren, damit kein veralteter Arbeitsstand später zurückgeschrieben wird.",
+    "Starte „System löschen“ und prüfe im Precheck Systemnickname, Zielordner, Section Changes, Files To Delete/Keep, „Bereinigung der Sprungverbindungen in Nachbarsystemen“, Markets, Warnungen und Blocker.",
+    "Externe Base-/Room-Dateien und von anderen Bases verwendete Räume sind Blocker. Verschiebe oder entkopple sie bewusst; verwende Force nicht als Abkürzung.",
+    "Führe die Löschung aus und kontrolliere danach universe.ini, multiuniverse.ini, alle gemeldeten Nachbarsysteme und die drei market_*.ini-Dateien.",
+    "Suche anschließend projektweit case-insensitiv nach System-, Base-, Room-, Jump- und Objekt-Nicknames und teste Laden, Universe-Karte, Sprünge, News und Missionen."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Automatisch und manuell zu prüfen",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "[System] und zugehörige [Base]-Sections werden automatisch entfernt"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Sektoreinträge des Systems werden automatisch entfernt"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/",
+     "purpose": "Ordner mit System-, Base- und Room-Dateien wird automatisch entfernt"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nachbar>/<nachbar>.ini",
+     "purpose": "Erkannte eingehende Jump-Objekte und Zone_<Objekt> werden automatisch entfernt"
+    },
+    {
+     "path": "DATA/UNIVERSE/*_path.ini und DATA/initialworld.ini",
+     "purpose": "Wege und Sperren der entfernten Sprungobjekte werden automatisch berichtigt"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "[BaseGood] der gelöschten Bases werden automatisch entfernt"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini und news.ini",
+     "purpose": "MBase-/NPC- und News-Referenzen anschließend manuell prüfen"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini und nebula/*.ini",
+     "purpose": "Werden bewusst als wiederverwendbare Vorlagen beibehalten"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manuelle Löschung",
+   "text": "Entferne zuerst alle externen Verwendungen, dann [Base]- und [System]-Sections, die Sektoreinträge in multiuniverse.ini, eingehende goto-Objekte samt tatsächlich zugehöriger Zone und schließlich den Systemordner. Entferne in Markets nur [BaseGood]-Blöcke der gelöschten Bases. Lösche in mbases.ini jeweils den vollständigen Block von [MBase] bis vor die nächste [MBase]. Bei News darf das Entfernen der letzten base-Zeile einen Eintrag nicht unbeabsichtigt global machen: lösche oder ersetze die News bewusst. IDS-Ressourcen sind möglicherweise geteilt und dürfen erst nach einer separaten Usage-Prüfung entfernt werden."
+  },
+  {
+   "type": "paragraph",
+   "title": "Transaktions-, Undo- und Wiederherstellungsgrenze",
+   "text": "„System löschen“ schreibt direkt und besitzt kein normales Undo. Der Service bereitet alle Textänderungen vor, verwendet QSaveFile, verschiebt Löschziele zunächst in Quarantäne und versucht bei Commit-Fehlern, bereits geschriebene Originalbytes und verschobene Pfade wiederherzustellen. Das ist eine Fehlerbehandlung, kein garantiertes Backup gegen Prozessabbruch, Hardwarefehler oder unerkannte Referenzen. Multi-System-Stapellöschung ist zudem nicht über alle Systeme atomar. Bewahre das externe Backup bis nach Projekt-Suche und Ingame-Test auf."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-delete",
+    "atlas.universe-editor",
+    "modding.jump-connections",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

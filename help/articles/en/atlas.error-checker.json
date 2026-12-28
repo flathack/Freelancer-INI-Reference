@@ -1,0 +1,74 @@
+{
+ "id": "atlas.error-checker",
+ "language": "en",
+ "title": "Error checker: find mistakes before the game does",
+ "summary": "Check a mod, a system, a folder, or a file for broken references and for mistakes that crash the game.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "error-checker",
+  "validation",
+  "crash"
+ ],
+ "contexts": [
+  "error-checker"
+ ],
+ "blocks": [
+  {
+   "type": "checklist",
+   "title": "Check",
+   "items": [
+    "Choose the installation and what to check: everything, one system, a folder, or a single file.",
+    "Choose the modules. All of them together take a moment in a large mod.",
+    "Start the check, then filter by severity, code, file, or text.",
+    "Open the file at the reported line, correct it, and check again. The report can be copied or exported."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "What the modules look at",
+   "items": [
+    "INI syntax and structure: lines without a section, repeated keys, headers without a bracket.",
+    "IDS and infocards: numbers without a text, duplicates, invalid XML.",
+    "Factions: whether the three files of the factions name the same ones.",
+    "Equipment: weapons without a projectile, missing material libraries, damage factors.",
+    "Universe: missing system and base files, broken jumps, trade lanes, patrol paths, rings, and encounters."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Findings that crash or hang the game",
+   "items": [
+    "A zone uses an encounter without [EncounterParameters] in the system.",
+    "The numbers of a patrol path have a gap.",
+    "A trade lane leads to a ring that does not exist.",
+    "A planet ring has no zone, or its nickname is longer than 31 characters.",
+    "A system has more than 10 objects with goto."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Judge and repair",
+   "text": "The original game has findings, too: not every one needs a correction. In the System Editor, deleting a ring or a zone of a path closes the gap by itself. A red connection on the universe map can be repaired with a right click."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/EncounterParameters",
+    "system/Zone/encounter",
+    "system/Zone/path_label",
+    "system/Object/ring",
+    "universe/Base"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.engine-rules",
+    "atlas.ini-editor",
+    "atlas.system-editor",
+    "atlas.universe-editor"
+   ]
+  }
+ ]
+}

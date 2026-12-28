@@ -1,0 +1,63 @@
+{
+ "id": "modding.exclusion-zones",
+ "language": "de",
+ "title": "Exclusion-Zonen in Feldern anlegen",
+ "summary": "Eine System-Zone mit der Exclusion-Section einer Asteroiden- oder Nebel-INI verbinden und beide Dateiseiten sicher pflegen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "exclusion",
+  "zone",
+  "asteroid",
+  "nebula",
+  "field",
+  "system-editor"
+ ],
+ "contexts": [
+  "exclusion-zones"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Exclusion-Zone hat zwei Seiten: eine normale [Zone] in der System-INI definiert Lage und Form; die separate Asteroiden- oder Nebel-INI referenziert ihren nickname unter [Exclusion Zones]. Ohne diese Referenz bleibt die Zone geometrisch vorhanden, schließt aber den Feldinhalt nicht aus. Lege sie innerhalb der verknüpften Feldzone an und verwende einen eindeutigen Nickname."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "System und Feld-INI",
+   "text": "; system.ini\n[Zone]\nnickname = Zone_Example_field_exclusion\npos = 15000, 0, -5000\nrotate = 0, 20, 0\nshape = ELLIPSOID\nsize = 5000, 3000, 5000\nsort = 99\n\n; asteroids/example_field.ini\n[Exclusion Zones]\nexclusion = Zone_Example_field_exclusion\nexclude_billboards = 1\nexclude_dynamic_asteroids = 1\n\n; Nebel können stattdessen direkt nach exclusion ergänzen:\n; fog_far = 4000\n; zone_shell = solar\\nebula\\exclu_generic_sphere.3db\n; shell_scalar = 1.2\n; max_alpha = 1\n; exclusion_tint = 95, 88, 85"
+  },
+  {
+   "type": "checklist",
+   "title": "In FLAtlas erstellen",
+   "items": [
+    "Wähle zuerst die bestehende Asteroids- oder Nebula-Feldzone, deren Referenz-INI geändert werden soll, und starte Create Exclusion Zone.",
+    "Vergib Nickname und Form. Sphere/Ellipsoid werden über Mittelpunkt und Ausdehnung, Box/Cylinder über Linie und Breite platziert.",
+    "Lasse „Mit ausgewählter Feld-Zone verknüpfen“ aktiv. Bei Nebeln kannst du „Nebel-Fernweite“, Zone Shell, „Hüllen-Skalierung“, „Max. Alpha“ und „Exclusion-Farbton“ setzen.",
+    "Speichere im System-Editor und prüfe sowohl die neue [Zone] in der System-INI als auch [Exclusion Zones] in der verknüpften Field-INI.",
+    "Ergänze bei Asteroiden bei Bedarf exclude_billboards und exclude_dynamic_asteroids manuell; der aktuelle Dialog erzeugt diese Flags nicht."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Löschen, Undo und Referenzen",
+   "text": "Löschst du eine Ausschlusszone, verschwindet sie aus allen Felddateien, die sie nennen; Kommentare und andere Einträge bleiben. Anlegen und Löschen lassen sich rückgängig machen, zusammen mit der Änderung der Felddatei. Geschrieben wird beim Speichern. Texte werden nicht angelegt."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "asteroid-field/Exclusion Zones",
+    "nebula/Exclusion Zones"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.asteroid-nebula-fields",
+    "atlas.system-editor",
+    "atlas.ini-editor",
+    "modding.system-ini.basics"
+   ]
+  }
+ ]
+}

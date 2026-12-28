@@ -1,0 +1,75 @@
+{
+ "id": "modding.planet.create",
+ "language": "de",
+ "title": "Planeten manuell und mit FLAtlas erstellen",
+ "summary": "Planetenobjekt, IDS-Texte und Todeszone gemeinsam anlegen, archetypabhängige Radien prüfen und fehlende Basis- oder Lichtdaten bewusst ergänzen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "planet",
+  "object",
+  "death-zone",
+  "atmosphere",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "planet-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein einfacher Planet besteht mindestens aus einer [Object]-Section mit einem PLANET-Archetyp. Üblich ist eine gleich positionierte kugelförmige [Zone], die Schiffe nahe der Oberfläche beschädigt. Sichtbarer Name und Infocard kommen über ids_name und ids_info. solar_radius im Archetyp beschreibt die eigentliche Größe; atmosphere_range und die Todeszone sollten nicht kleiner sein."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Planet und Todeszone",
+   "text": "[Object]\nnickname = Li01_planet_example\npos = 25000, 0, -12000\nrotate = 0, 0, 0\narchetype = planet_earthgrncld_3000\nspin = 0, 0, 0\natmosphere_range = 3200\nids_name = 450010\nids_info = 450011\n\n[Zone]\nnickname = Zone_Li01_planet_example_death\npos = 25000, 0, -12000\nshape = SPHERE\nsize = 3100\ndamage = 2000000\nsort = 99.5\ndensity = 0\nrelief_time = 0\nids_info = 0"
+  },
+  {
+   "type": "checklist",
+   "title": "„Planet erstellen“ in FLAtlas",
+   "items": [
+    "Öffne das Zielsystem und wähle „Planet erstellen“.",
+    "Vergib einen eindeutigen Nickname ohne Bindestrich, einen sichtbaren Planetennamen und einen PLANET-Archetyp.",
+    "Prüfe den erkannten solar_radius. FLAtlas schlägt Todeszonenradius = Radius + 100 und „Atmosphärenreichweite“ = Radius + 200 vor.",
+    "Prüfe oder ersetze den Infocard-Vorschlag. Er stammt, wenn vorhanden, von einem anderen Planeten mit demselben Archetyp; dessen Eintrag wird nicht überschrieben.",
+    "Bestätige und klicke die Position auf der Karte. Danach kontrolliere Objekt und Zone und speichere den System-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Katalog und erzeugte Daten",
+   "text": "FLAtlas liest PLANET-Archetypen aus solararch.ini. Fehlt solar_radius, versucht es eine positive Zahl am Ende des Archetyp-Nicknames zu verwenden. Name und Infocard sind Pflicht; die Infocard wird als neuer ids_info-Eintrag angelegt. Das Objekt erhält X, 0, Z, rotate und spin 0, atmosphere_range sowie die neuen IDS-Nummern. Die Todeszone erhält denselben Mittelpunkt, SPHERE, den gewählten Radius und Schaden sowie die üblichen Dichte-/Sortierwerte."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo- und IDS-Grenze",
+   "text": "Planet und Todeszone werden als gemeinsames Undo-Makro in das geladene Dokument eingefügt und erst mit dem Speichern in die System-INI geschrieben. Name und Infocard werden jedoch vorher über das aktive IDS-Backend angelegt und gehören nicht zu diesem Undo. Scheitert beispielsweise die Infocard nach erfolgreichem Namen, kann ein unreferenzierter IDS-Eintrag zurückbleiben. Sichere Resource-DLL, freelancer.ini beziehungsweise REM-Lua-Datei und System-INI und prüfe den Gesamtdiff."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was noch fehlt",
+   "text": "„Planet erstellen“ erzeugt keine Basisregistrierung, Docking Rings, lokale LightSource, Atmosphäreneffekte außerhalb der Objektfelder, Bevölkerung oder Ausschlusszonen. Ein bewohnter Planet benötigt je nach Mod zusätzlich den Base-Workflow und einen korrekt verknüpften Docking Ring; Beleuchtung und weitere Zonen werden separat erstellt. Archetyp, Infocard-Vorschau und erfolgreiche Speicherung ersetzen keinen Test von Oberfläche, Kollision, Docking und Todeszone im Spiel."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "system/Object/atmosphere_range",
+    "system/Zone/damage"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.base-editor",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

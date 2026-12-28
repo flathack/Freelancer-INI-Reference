@@ -66,3 +66,33 @@ All texts are `{"en": "…", "de": "…"}`.
   from the name, say so with `"status": "unclear"`.
 - German with real umlauts; keep the usual English terms of the modding scene (Nickname, Loadout, Hardpoint, Infocard).
 - Facts come from the public source and from counting the original files. Do not copy texts from wikis or forums.
+
+# Help articles
+
+`help/articles/en/<id>.json` and `help/articles/de/<id>.json`, one file per language with the same blocks in the same
+order. Ids start with `atlas.` for a tool of FLAtlas and with `modding.` for a topic of modding.
+
+| Field | |
+|---|---|
+| `id`, `language` | as in the file name and folder |
+| `title`, `summary` | heading and one sentence, both also searched |
+| `category` | group in the list |
+| `tags` | words for the search |
+| `contexts` | names under which FLAtlas asks for the article with F1. Each belongs to one article only |
+| `blocks` | the text, see below. All except `reference` and `related` can have a `title` |
+
+| Block | |
+|---|---|
+| `paragraph` | `text`; `` `code` `` in backticks |
+| `checklist` | `items`: list of sentences |
+| `file-map` | `items`: `{"path": "DATA/…", "purpose": "…"}` |
+| `code` | `language`, `text`. Short, made-up examples, never text copied from the game files |
+| `reference` | `places`: links into the INI reference, `system`, `system/Zone` or `system/Zone/path_label`. The page there links back |
+| `related` | `articleIds`: other articles |
+
+Button names are written as the interface of FLAtlas shows them in that language.
+
+FLAtlas looks for a new version of the help on the website at every start. The copy that comes with the program is
+renewed with `scripts/sync_help.py` in the FLAtlas repository.
+
+`help/videos.json` lists the videos: `youtube` and `title` per language, `length`, and the `articles` that show the link.

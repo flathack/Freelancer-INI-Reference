@@ -1,0 +1,65 @@
+{
+ "id": "atlas.workspace-tools",
+ "language": "de",
+ "title": "Tastenkürzel, Aktivitätslog, Toolbox und Pfadfinder",
+ "summary": "Die zentralen Arbeitsflächen-Hilfen öffnen, kontextabhängige Systemeditor-Kürzel sicher verwenden und Routenberechnungen richtig einordnen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "shortcuts",
+  "activity",
+  "toolbox",
+  "path-finder",
+  "routes"
+ ],
+ "contexts": [
+  "workspace-tools"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "title": "Tastenkürzel nach Kontext",
+   "text": "Hilfe > Tastaturkürzel öffnet eine nicht-modale Übersicht, die auf einem zweiten Monitor bleiben kann. F1 öffnet anwendungsweit die kontextbezogene Hilfe. Ctrl+S, Ctrl+Z und Ctrl+Y (Windows) beziehungsweise Ctrl+Shift+Z gelten für den aktiven Editor, aber nur tatsächlich undo-fähige Aktionen landen auf dem Undo-Stack. Die zusätzlichen Systemeditor-Kürzel reagieren nur bei aktivem System-Editor; Werkzeug-, Bewegungs-, Dreh-, Fokus- und Abbruchaktionen benötigen außerdem den Fokus der 2D-Karte und werden beim Tippen in Eingabefeldern geschützt."
+  },
+  {
+   "type": "checklist",
+   "title": "2D-Systemeditor kompakt",
+   "items": [
+    "Q oder V: SELECT; W: MOVE; G: NavMap-Raster; F: Auswahl einrahmen oder ohne Auswahl die ganze Karte anpassen.",
+    "Delete: Auswahl löschen; Ctrl+D: duplizieren; Ctrl+C/Ctrl+V: interne Objekt-/Zonen-Zwischenablage.",
+    "Ctrl+A: aktuell sichtbare und filterbare Baumeinträge auswählen; Escape: Platzierung oder Lineal abbrechen, sonst zu SELECT wechseln.",
+    "Pfeiltasten: Auswahl um 100 Freelancer-Einheiten verschieben; Shift+Pfeiltasten: um 1000 verschieben.",
+    "Z/X: Auswahl um 15 Grad nach links/rechts drehen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Aktivitätslog",
+   "text": "Activity neben der Tableiste öffnet eine schreibgeschützte Ansicht von FLAtlas-Change.log. Bei aktivem Mod liegt die Datei im Mod-Root, sonst im FLAtlas-Konfigurationsordner. Protokolliert werden derzeit erfolgreiche Save-Wege für Systeme, allgemeine Dateien, Universe und Fraktionen sowie weitere Logger-Ausgaben, nicht jede Bearbeitungsaktion. Suche filtert ohne Beachtung der Groß-/Kleinschreibung; Kalender und Tagesliste springen zu datierten Zeilen. Refresh liest die Datei neu. Die Ansicht bietet weder Löschen noch Wiederherstellen und ersetzt kein Änderungsprotokoll von Git."
+  },
+  {
+   "type": "paragraph",
+   "title": "Toolbox",
+   "text": "Filtere die Toolbox nach Namen oder Beschreibung. Ein Klick auf eine Kachel öffnet das Werkzeug. „Freelancer starten“ kann das Spiel direkt mit der aktiven Mod starten. Prüfe vorher oben den Profilnamen. Für den kürzesten Pfad muss das Universum geöffnet sein. Die Suche unterscheidet das lokale Aktivitätsprotokoll vom Entwicklungsstatus des Projekts."
+  },
+  {
+   "type": "paragraph",
+   "title": "Kürzester-Pfad-Finder",
+   "text": "Öffne zuerst eine Universe-Datei und danach Tools > „Kürzester Pfad“ oder die Toolbox-Kachel. Wähle Start- und Zielsystem sowie optional je ein Objekt. FLAtlas baut den Systemgraphen aus den geladenen Universe-Verbindungen und wählt mit Dijkstra eine Route, deren Kanten nach der Entfernung der Universe-Kartenpositionen gewichtet sind. Für die Zeitschätzung scannt es [Object]-Sections der System-INIs: goto-Verbindungen, Positionen und Trade-Lane-Ringe; die Cruise-Geschwindigkeit kommt aus CRUISING_SPEED in constants.ini oder ist die 300 des Spiels, Trade-Lane- und Sprungzeiten sind feste Modellannahmen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Grenzen der Route",
+   "text": "Das Ergebnis zeigt Systempfad, Sprungzahl, Kartenentfernung, geschätzte Flugzeit und Segmente. Es ist schreibgeschützt und verändert keine Universe- oder Systemdatei. Fehlende oder asymmetrische goto-Objekte, nicht auflösbare Dateien, dynamische Spielregeln, Zugriffsrestriktionen und reale Flugmanöver können das Ergebnis verfälschen. Eine kürzeste Kartenroute ist daher nicht zwingend die praktisch schnellste oder im Spiel erreichbare Route."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.getting-started",
+    "atlas.system-editor",
+    "atlas.universe-editor",
+    "atlas.trade-routes"
+   ]
+  }
+ ]
+}

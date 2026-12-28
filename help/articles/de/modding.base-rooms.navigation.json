@@ -1,0 +1,76 @@
+{
+ "id": "modding.base-rooms.navigation",
+ "language": "de",
+ "title": "Basisräume und Room-Navigation aufbauen",
+ "summary": "Physische und virtuelle Räume unterscheiden, BaseInfo, Room-INIs, Hotspots und mbases-Fixtures konsistent verbinden und sicher testen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "base",
+  "rooms",
+  "navigation",
+  "hotspot",
+  "virtual-room",
+  "mbases",
+  "npc"
+ ],
+ "contexts": [
+  "base-rooms-navigation"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Die Basisdatei definiert in [BaseInfo] den start_room und listet jeden physischen [Room] mit seiner Room-INI. Diese Room-INI lädt THN-Szenen und beschreibt Navigation und Aktionen über [Hotspot]. mbases.ini ordnet NPCs und Fixtures den physischen Räumen zu. Ein Nickname wie Deck, Bar, Trader, Equipment, ShipDealer oder Cityscape muss über diese Ebenen hinweg dieselbe Bedeutung behalten."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Physischer Raum und Navigation",
+   "text": "; Basisdatei\n[BaseInfo]\nnickname = Li01_09_Base\nstart_room = Deck\n\n[Room]\nnickname = Deck\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_deck.ini\n\n[Room]\nnickname = Bar\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_bar.ini\n\n; li01_09_deck.ini\n[Room_Info]\nscene = ambient, Scripts\\Bases\\Li_01_Deck_ambi_int_01.thn\n\n[Hotspot]\nname = IDS_HOTSPOT_EXIT\nbehavior = ExitDoor\nroom_switch = Deck\n\n[Hotspot]\nname = IDS_HOTSPOT_BAR\nbehavior = ExitDoor\nroom_switch = Bar"
+  },
+  {
+   "type": "paragraph",
+   "title": "Physisch oder virtuell",
+   "text": "Ein physischer Raum besitzt eine eigene [Room]-Referenz und Room-INI. Ein virtueller Händlerraum wird nicht als physischer [Room] geschrieben; sein Ziel wird in einer vorhandenen physischen Room-INI mit behavior = VirtualRoom und room_switch = Equipment, Trader oder ShipDealer angeboten. Alte Mods können stattdessen set_virtual_room verwenden. Vermische VirtualRoom und ExitDoor nicht blind: Die Zielart muss zur vorhandenen Szenen- und Hotspot-Struktur passen."
+  },
+  {
+   "type": "checklist",
+   "title": "Rooms in FLAtlas bearbeiten",
+   "items": [
+    "Öffne eine Basis im System-Editor und wechsle zu Rooms. Aktiviere nur Räume, deren Szenen und Funktionen du wirklich bereitstellst.",
+    "Wähle einen aktiven physischen Start Room; FLAtlas bevorzugt Deck oder Cityscape, wenn die Auswahl ungültig ist.",
+    "Prüfe pro Raum Scene, Viewer, NPCs und gegebenenfalls eine Vorlage. Virtuelle Räume teilen die Szene ihres physischen Hosts und erhalten keine eigene Room-Datei.",
+    "Kontrolliere nach dem Anwenden alle erzeugten ExitDoor-/VirtualRoom-Ziele sowie Händleraktionen wie StartDealer, StartEquipDealer und StartShipDealer.",
+    "Speichere den System-Editor und teste jeden Weg in beide Richtungen, Launch/Land und jeden Händler im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Vorlagen und Normalisierung",
+   "text": "FLAtlas kann vorhandene Room-INIs als Vorlage übernehmen, Szenenwerte austauschen und die Navigation auf die aktive Raumliste normalisieren. Dabei bleiben nicht verwaltete Sections und vorhandene Aktions-Hotspots nach Möglichkeit bestehen; nicht mehr gültige Navigationsziele werden entfernt und fehlende Standardziele ergänzt. Prüfe trotzdem individuelle THN-Skripte, Kameras, PlayerShipPlacement, Sound, State-Übergänge und mod-spezifische Hotspots manuell."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz- und Löschgrenze",
+   "text": "Basis-INI, Room-INIs und mbases.ini werden im integrierten Workflow als ausstehende Textänderungen gespeichert. Das Deaktivieren eines Raums entfernt seine Referenzen aus Basis und mbases, löscht aber nicht automatisch jede alte Datei oder fremde Referenz. IDS-Namen für neu erzeugte NPCs können bereits außerhalb des System-Undo geschrieben sein. Sichere die gesamte Basisstruktur, erhalte Kommentare und CRLF und suche nach alten Raum-Nicknames, bevor du Dateien manuell entfernst."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "room",
+    "room/Hotspot",
+    "base/Room",
+    "mbases/MRoom"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.npc-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

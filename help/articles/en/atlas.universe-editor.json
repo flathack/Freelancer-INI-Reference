@@ -1,0 +1,94 @@
+{
+ "id": "atlas.universe-editor",
+ "language": "en",
+ "title": "Universe Editor: systems and connections",
+ "summary": "Load universe.ini, select and move systems on the map, inspect jump connections, and understand which actions save immediately.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "universe",
+  "systems",
+  "connections",
+  "sectors"
+ ],
+ "contexts": [
+  "universe-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Universe Editor loads [System] entries from universe.ini. When multiuniverse.ini is present, it also shows detected sectors and their system positions. To draw connection lines, FLAtlas scans goto entries in the registered system files and distinguishes gates, holes, and other connections. The map does not create missing jump objects; it visualizes the data that was found."
+  },
+  {
+   "type": "checklist",
+   "title": "Navigation and selection",
+   "items": [
+    "Select a system in the list or on the map; selection and the infocard preview stay synchronized.",
+    "Double-click a system in the list or map to open its registered system INI in System Editor.",
+    "Use Fit View to fit all visible systems in the active sector.",
+    "Use Shortest Path to highlight an available route based on the detected connections.",
+    "When multiuniverse.ini is detected, use the sector tabs to switch between Sirius and additional maps."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Moving positions and saving",
+   "text": "Enable “Move” before dragging system nodes. Releasing a moved node stages its new position in the loaded model, adds an asterisk to the tab, and enables “Save”. Only “Save” writes those map positions to universe.ini and, for additional sectors, multiuniverse.ini. Choosing the tool again keeps the staged moves; closing asks about them. These Universe changes do not have their own undo stack."
+  },
+  {
+   "type": "paragraph",
+   "title": "Dialogs that save immediately",
+   "text": "A system's context menu provides “Edit System” and “Edit Infocard”. “Edit System” can change the name, visit state, NavMapScale, and sector assignment; accepting it writes the IDS name and universe.ini immediately. The infocard dialog also saves to the associated resource DLL. These actions do not wait for Universe Editor's normal “Save” button and cannot be reversed with Universe undo."
+  },
+  {
+   "type": "checklist",
+   "title": "Checks before editing",
+   "items": [
+    "Verify the active editing context so universe.ini, system files, and resource DLLs come from the same installation.",
+    "Save staged map positions before opening a dialog that writes immediately.",
+    "Inspect both adjacent system files when a connection line is missing or unexpected.",
+    "Use Git or a backup before name, infocard, creation, and deletion operations.",
+    "Treat Erase All Systems as a separate destructive batch operation, not as a way to clear the current map view."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Data sources",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "System registrations and Sirius map positions"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Optional sector assignments and additional map positions"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "goto entries used to detect connection lines"
+    },
+    {
+     "path": "EXE/freelancer.ini and registered resource DLLs",
+     "purpose": "Resolution and editing of system names and infocards"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe",
+    "system-paths"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-create",
+    "atlas.system-delete",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

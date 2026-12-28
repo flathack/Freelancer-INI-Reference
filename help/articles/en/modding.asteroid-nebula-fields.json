@@ -1,0 +1,83 @@
+{
+ "id": "modding.asteroid-nebula-fields",
+ "language": "en",
+ "title": "Create asteroid and nebula field zones",
+ "summary": "Create the system zone, Asteroids/Nebula link, and separate field INI from a verified template and refine them safely.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "asteroid",
+  "nebula",
+  "field",
+  "zone",
+  "template",
+  "exclusion",
+  "system-editor"
+ ],
+ "contexts": [
+  "asteroid-nebula-fields"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "An asteroid or nebula field has three parts: a [Zone] in the system INI, an [Asteroids] or [Nebula] section linking the zone and reference file, and a separate INI below DATA\\SOLAR\\ASTEROIDS or DATA\\SOLAR\\NEBULA. The system zone controls position, size, and gameplay flags; the reference file controls shapes, fog, asteroids, loot, clouds, and exclusions."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "System INI link",
+   "text": "[Asteroids]\nfile = solar\\asteroids\\li01_example_field.ini\nzone = Zone_Li01_asteroid_example\n\n[Zone]\nnickname = Zone_Li01_asteroid_example\nids_name = 450130\npos = 30000, 0, -20000\nrotate = 0, 0, 0\nshape = ELLIPSOID\nsize = 18000, 12000, 22000\nproperty_flags = 66\nids_info = 0\nvisit = 32\ndamage = 0\nMusic = zone_field_asteroid_rock\nspacedust = asteroiddust\nspacedust_maxparticles = 50\nsort = 99"
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Separate asteroid reference file",
+   "text": "[TexturePanels]\nfile = solar\\asteroids\\rock_shapes.ini\n\n[Field]\ncube_size = 400\nfill_dist = 2500\ndiffuse_color = 150, 140, 130\nambient_color = 40, 40, 40\n\n[properties]\nflag = rock_objects\n\n[Cube]\nasteroid = asteroid60, 0.4, 0.1, -0.2, 20, 60, 10\n\n[AsteroidBillboards]\ncount = 200\nstart_dist = 1200\nfade_dist_percent = 0.5\nshape = asteroid_belt_01\nsize = 40, 100"
+  },
+  {
+   "type": "checklist",
+   "title": "Asteroid / Nebula in FLAtlas",
+   "items": [
+    "Choose Asteroid / Nebula, then select the type and a unique Zone nickname. A visible in-game name is optional; ids_info expects an existing numeric ID.",
+    "Deliberately select an existing reference INI of the same type. Review Music, Damage, Property Flags, Visit, Sort, Interference, and Space Dust; Nebula additionally offers Fog Color.",
+    "Click the center first and then the X/Z extent. FLAtlas creates an ELLIPSOID zone with at least 500 units per half-axis and Y equal to the smaller X/Z value.",
+    "Save System Editor. Only then are the system zone, [Asteroids]/[Nebula], and copied new reference file written.",
+    "Open the generated field INI in INI Editor afterwards, remove invalid template references, and test fog, asteroids, loot, damage, music, and performance in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Templates are not neutral presets",
+   "text": "FLAtlas copies the complete selected reference file into a newly named file and adds a source comment; the original remains unchanged. [Exclusion Zones], LootableZone, DynamicAsteroids, nebula shells, shapes, and nicknames from the source system are copied as well. These references can be wrong or dangerous in the new field. Inspect the entire copy and create required Exclusion Zones separately afterwards."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and IDS boundary",
+   "text": "The zone, its link, and the new field file are one step that you can undo; the files are written when you save. A name you enter is written as a text beforehand and stays. Check in the game that you see and hear the field as intended."
+  },
+  {
+   "type": "paragraph",
+   "title": "Distinguish asteroid and nebula",
+   "text": "Asteroid templates typically provide Field, Cube, Billboards, DynamicAsteroids, and loot; nebula templates provide Fog, Exterior, Clouds, and NebulaLight. property_flags, visit, Music, Dust, and color are mod-dependent rather than universal truth. Do not copy an asteroid reference into a [Nebula] section or vice versa, and treat suggested values only as a starting point."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Asteroids",
+    "system/Nebula",
+    "asteroid-field",
+    "nebula",
+    "asteroid-field/LootableZone"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "modding.system-ini.basics",
+    "modding.planet-sun-rings",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

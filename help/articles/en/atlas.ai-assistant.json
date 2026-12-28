@@ -1,0 +1,51 @@
+{
+ "id": "atlas.ai-assistant",
+ "language": "en",
+ "title": "AI assistant and AI suggestions",
+ "summary": "Have an AI agent work in the open editor or create texts and systems, and keep control of what is saved.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "ai",
+  "assistant",
+  "mcp",
+  "agent"
+ ],
+ "contexts": [
+  "ai-assistant"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The assistant hands a request to Claude Code or Codex on your computer. The agent works in the open editor and you can watch the changes. It saves nothing unless you ask for it, and Undo works as for your own changes."
+  },
+  {
+   "type": "checklist",
+   "title": "Use the assistant",
+   "items": [
+    "Install Claude Code or Codex and sign in there. “Detect” searches for them again.",
+    "Open the editor that the request is about and describe the result, for example “Add an asteroid field north of Planet Manhattan”.",
+    "Look at every change before you save. A Git checkpoint beforehand makes it easy to go back."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "AI in the editors",
+   "text": "Some editors have an AI button of their own: infocards, menu scenes, new systems, and translation. They use a profile from the settings, with a provider, a model, and a key. What you enter and the context of the task go to this provider."
+  },
+  {
+   "type": "paragraph",
+   "title": "Check the result",
+   "text": "A result can look right and still be wrong for the game. Check names, factions, and numbers with the error checker and in the game."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.settings",
+    "atlas.system-blueprint",
+    "atlas.infocard-editor",
+    "atlas.error-checker"
+   ]
+  }
+ ]
+}

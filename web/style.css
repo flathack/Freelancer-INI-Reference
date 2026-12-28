@@ -32,4 +32,6 @@ nav { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
 .options { margin: .2rem 0; padding-left: 1.2rem; }
 .facts, .aliases, .paths, small, footer { color: var(--dim); font-size: .85rem; overflow-wrap: anywhere; }
 .files dt { margin-top: .7rem; } .files dd { margin: 0; }
+.wide { overflow-x: auto; } table { border-collapse: collapse; } th, td { padding: .35rem .6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.video { margin: .3rem 0; }
 footer { padding: 2rem 1rem; text-align: center; }

@@ -1,0 +1,112 @@
+{
+ "id": "atlas.faction-editor",
+ "language": "en",
+ "title": "Faction Editor: factions, relationships, and references",
+ "summary": "Create and edit factions, inspect reputation and empathy, and safely handle deactivation, IDS, and multi-file saves.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "faction-editor",
+  "factions",
+  "reputation",
+  "empathy",
+  "ids",
+  "references",
+  "save"
+ ],
+ "contexts": [
+  "faction-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Faction Editor combines faction data from initialworld.ini, empathy.ini, and faction_prop.ini into one working world. Markers such as !IW, !EMP, and !FP show which of the three files does not contain a faction. Edits accumulate in memory and add an asterisk to the tab, except when an external reference rewrite is explicitly triggered."
+  },
+  {
+   "type": "checklist",
+   "title": "Editing a faction",
+   "items": [
+    "Select a faction through search and list and check its presence in all three global files.",
+    "General maintains ids_name, ids_info, and ids_short_name as numbers; the resolved text below them is for inspection only.",
+    "Check legality, plurality, msg_id_prefix, jump preference, NPC ships, voices, space costumes, and formations.",
+    "Set reputation and empathy rates with sliders ranging from -1 to 1.",
+    "Open “Validate” before saving. A ship or formation that no longer exists is a critical finding, because the game cannot create the ships of the faction then."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "New faction and IDS",
+   "text": "“New Faction” requires a unique nickname and ingame name. An existing FactionProps section can be used as a template; otherwise minimal defaults are generated. An empty short name or infocard uses the ingame name. Before the new faction is saved to the three INIs, the dialog requests three new IDS entries for name, short name, and infocard. Direct-DLL mode can immediately change a DLL and freelancer.ini; write-enabled REM Lua mode can create pending entries without final IDs. A later failure does not roll back earlier IDS writes."
+  },
+  {
+   "type": "paragraph",
+   "title": "Existing IDS text",
+   "text": "For existing factions, the General fields change only numeric IDS references. They do not edit the contents of an existing string or infocard. Use IDS Editor for that and then enter the correct global ID. Deleting a faction does not automatically remove its resource-DLL or REM Lua text."
+  },
+  {
+   "type": "paragraph",
+   "title": "Deactivate and Delete",
+   "text": "The reference dialog scans the global faction world and DATA for exact nickname tokens in INI, CFG, and TXT files. Without a replacement faction, Deactivate refuses to remove external references. With a replacement, those external files are changed when you save: Save replaces the nickname in their content at that time. Until then the global reputation, empathy, and FactionProps links and the deactivation itself remain in memory too. Delete is enabled only after blocking relationships are gone and then removes the faction only from the working world until Save runs."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save, undo, and validation boundaries",
+   "text": "Save writes initialworld.ini, empathy.ini, and faction_prop.ini in sequence with atomic replacement for each individual file and preserves comments where possible. There is no shared three-file rollback, so after an error an earlier file may already contain the new state. Validate reports findings but does not automatically block Save. The editor has no global undo stack. The central close prompt recognizes the asterisk, but cannot reverse external reference rewrites or IDS work that already happened."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "[Group], IDS references, and rep relationships"
+    },
+    {
+     "path": "DATA/MISSIONS/empathy.ini",
+     "purpose": "[RepChangeEffects], events, and empathy_rate"
+    },
+    {
+     "path": "DATA/MISSIONS/faction_prop.ini",
+     "purpose": "[FactionProps], affiliation, behavior, ships, voices, and formations"
+    },
+    {
+     "path": "DATA/**/*.ini, *.cfg, and *.txt",
+     "purpose": "External nickname references that Save rewrites after Deactivate with a replacement"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini, or configured REM Lua file",
+     "purpose": "Name, short name, and infocard for new factions"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Deactivating safely",
+   "items": [
+    "Save or protect all open work and create a Git checkpoint before opening the reference dialog.",
+    "Read every reported file and line and choose the replacement faction deliberately.",
+    "Inspect the project-wide diff after Save, including the files with replaced references.",
+    "Run Validate again and then save the three global faction files.",
+    "Finally search project-wide for the old nickname and test reputation, NPCs, zones, and news in the game."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "initialworld/Group",
+    "empathy/RepChangeEffects",
+    "faction-prop/FactionProps"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.factions.introduction",
+    "atlas.npc-editor",
+    "atlas.news-rumor-editor",
+    "atlas.ids-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

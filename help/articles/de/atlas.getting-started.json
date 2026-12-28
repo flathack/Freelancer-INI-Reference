@@ -1,0 +1,92 @@
+{
+ "id": "atlas.getting-started",
+ "language": "de",
+ "title": "Willkommen und erste Schritte",
+ "summary": "Freelancer-Installation auswählen, Bearbeitungskontext setzen und die ersten Werkzeuge sicher öffnen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "welcome",
+  "getting-started",
+  "installation",
+  "editing-context"
+ ],
+ "contexts": [
+  "overview",
+  "welcome"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Die Updateprüfung beim Start betrifft das Programm. Sprachen, Designs und Hilfe werden unabhängig davon abgerufen. Die mitgelieferte Hilfe funktioniert offline. Die Titelleiste zeigt den verwendeten Stand und die Artikelzahl über alle Sprachen."
+  },
+  {
+   "type": "paragraph",
+   "text": "FLAtlas arbeitet mit einer Freelancer-Installation oder einer separaten Mod-/Testinstallation als aktivem Bearbeitungskontext. Die Startseite hilft bei Sprache und Theme, öffnet häufig benötigte Werkzeuge und führt zum Mod-Manager. Bevor ein Editor Daten scannt oder speichert, sollte der gewünschte Arbeitsordner als Bearbeitungskontext gesetzt sein."
+  },
+  {
+   "type": "checklist",
+   "title": "Erste Einrichtung",
+   "items": [
+    "Öffne den Mod-Manager über die Startseite oder den angehefteten Tab.",
+    "Wähle „Direkte Installation hinzufügen …“ und gib den Installationswurzelordner an, nicht den EXE-Unterordner.",
+    "Markiere die hinzugefügte Installation in der Tabelle.",
+    "Klicke auf „Zum Bearbeiten öffnen“ und prüfe, ob der Status „Bearbeitung“ anzeigt.",
+    "Öffne danach zum Beispiel den INI-, Universe- oder System-Editor.",
+    "Nutze nach Möglichkeit eine Mod- oder Testinstallation statt einer unveränderten Referenzinstallation."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was der Bearbeitungskontext steuert",
+   "text": "Der aktive Kontext legt fest, unter welchem Wurzelpfad FLAtlas DATA-, EXE-, DLL- und Modelldateien sucht. Ein Wechsel wirkt deshalb auf Scanner, Editoren, IDS-Ziele und den Spielstart. Das bloße Markieren einer Tabellenzeile ändert den Kontext noch nicht; dafür ist „Zum Bearbeiten öffnen“ erforderlich. „Bearbeitungskontext leeren“ entfernt nur die Auswahl in FLAtlas und löscht keine Dateien."
+  },
+  {
+   "type": "file-map",
+   "title": "Erwartete Ordnerstruktur",
+   "items": [
+    {
+     "path": "<Freelancer>/EXE/Freelancer.exe",
+     "purpose": "Validierung der Installation und Start des Spiels"
+    },
+    {
+     "path": "<Freelancer>/DATA/",
+     "purpose": "INI-Dateien, Modelle, Texturen, Audio und weitere Spieldaten"
+    },
+    {
+     "path": "<Freelancer>/EXE/freelancer.ini",
+     "purpose": "Zentrale Pfade und Resource-DLL-Registrierung der Installation"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Startseite sinnvoll nutzen",
+   "items": [
+    "Wähle die Oberflächensprache; Guide-Artikel lassen sich später zusätzlich nach DE oder EN filtern.",
+    "Wähle ein Theme und entscheide, ob beim Start nach Updates gesucht wird.",
+    "Öffne eigenständige Werkzeuge wie Translator, BINI-Konverter oder Audio-Manager direkt über die Schnellzugriffe.",
+    "Aktualisiere die Hilfe, wenn neue Guide-Inhalte verfügbar sind.",
+    "Blende die Startseite beim nächsten Start nur aus, wenn der Mod-Manager als direkter Einstieg genügt."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Typische Stolpersteine",
+   "items": [
+    "EXE statt Installationswurzel gewählt: FLAtlas erwartet EXE/Freelancer.exe unterhalb des ausgewählten Ordners.",
+    "Editor zeigt keine Projektdaten: Prüfe, ob ein gültiger Bearbeitungskontext aktiv ist.",
+    "Falsche Installation bearbeitet: Kontrolliere vor dem Speichern Name, Quellpfad und Status im Mod-Manager.",
+    "Originaldaten überschrieben: Arbeite in einer Kopie und nutze Git oder eigene Backups."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.ini-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

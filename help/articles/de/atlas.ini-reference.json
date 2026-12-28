@@ -1,0 +1,69 @@
+{
+ "id": "atlas.ini-reference",
+ "language": "de",
+ "title": "INI-Referenz: Was jeder Key bewirkt",
+ "summary": "Sektionen und Keys der INI-Dateien von Freelancer nachschlagen, Hilfe beim Tippen bekommen und die Hinweise verstehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "ini-reference",
+  "ini-editor",
+  "keys",
+  "values",
+  "diagnostics"
+ ],
+ "contexts": [
+  "ini-reference"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Die INI-Referenz beschreibt die Sektionen und Keys der INI-Dateien von Freelancer: was ein Key bewirkt, welche Werte gültig sind, in welcher Reihenfolge sie stehen müssen, wie oft ein Key vorkommen darf und wie das Originalspiel ihn verwendet. Sie ist aus dem dekompilierten Quellcode des Spiels und durch Auszählen der Originaldateien entstanden."
+  },
+  {
+   "type": "checklist",
+   "title": "Nachschlagen",
+   "items": [
+    "Öffne Werkzeuge – INI-Referenz. Links stehen die Dateiarten, darunter ihre Sektionen und Keys.",
+    "Die Suche findet Dateien, Sektionen und Keys. Mehrere Wörter grenzen sie ein, zum Beispiel „zone damage“.",
+    "„Nach neuer Version suchen“ aktualisiert die Referenz; das macht FLAtlas auch beim Start. Die heruntergeladene Fassung funktioniert offline.",
+    "„Website öffnen“ zeigt dieselbe Referenz im Browser, mit Links zu den Stellen im Quellcode."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Hilfe im INI-Editor",
+   "items": [
+    "Das Feld „INI-Referenz“ rechts erklärt den Key oder die Sektion in der Zeile des Cursors.",
+    "Halte die Maus über eine Zeile, um dasselbe als Tooltip zu lesen.",
+    "Strg+Leertaste listet auf, was am Cursor passt: Sektionen, Keys oder die Wörter, die das Spiel für einen Wert kennt. Die Liste erscheint auch beim Tippen.",
+    "Wähle mit den Pfeiltasten und Enter aus. Tab übernimmt den ersten Eintrag, Escape schließt die Liste.",
+    "„In der INI-Referenz öffnen“ unter dem Text führt zum vollständigen Eintrag."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Die Hinweise verstehen",
+   "items": [
+    "„Das Originalspiel kennt diesen Key hier nicht“: oft ein Tippfehler. Gibt es einen ähnlichen Key, nennt FLAtlas ihn.",
+    "„Das Spiel benutzt diesen Key nicht“: Die Zeile schadet nicht, wirkt aber auch nicht. In den Originaldateien stehen viele davon.",
+    "„… gehört nicht zu den Wörtern, die das Spiel hier kennt“: Das Spiel übergeht den Wert oder nimmt seinen Standard.",
+    "„Von mehreren Zeilen mit diesem Key zählt nur die letzte“: Die Zeilen darüber mit demselben Key haben keine Wirkung.",
+    "Derselbe Hinweis erscheint je Datei einmal, mit der Zahl der Zeilen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Grenzen",
+   "text": "Die Referenz beschreibt das Originalspiel. Ein Mod mit eigenen DLLs kann mehr Keys und Werte kennen, deshalb sind die Hinweise keine Fehler. Einträge mit „Die Wirkung ist nicht sicher“ sind aus dem Namen oder dem Code geschlossen. Teste wichtige Änderungen im Spiel."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-editor",
+    "modding.ini.basics",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

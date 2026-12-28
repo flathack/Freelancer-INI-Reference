@@ -1,0 +1,73 @@
+{
+ "id": "modding.docking-ring.create",
+ "language": "de",
+ "title": "Docking Ring an einem Planeten anlegen",
+ "summary": "Planet, Docking Ring und Basis korrekt verknüpfen, den optionalen docking_fixture einordnen und den FLAtlas-Zwei-Klick-Workflow sicher speichern.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "docking-ring",
+  "planet",
+  "base",
+  "docking-fixture",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "docking-ring-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein planetarer Docking Ring ist ein eigenes [Object] in der System-INI. Sein dock_with verweist auf den Basis-Nickname. Der Planet selbst bleibt ein PLANET-Objekt und trägt base sowie visit = 1. Verknüpfe nie nur den Ring: Die Basis muss außerdem in universe.ini registriert sein und eine gültige Basis- und Raumkette besitzen."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Planet und Docking Ring",
+   "text": "[Object]\nnickname = Li01_planet_example\npos = 25000, 0, -12000\nArchetype = planet_earthgrncld_3000\nids_name = 450010\nids_info = 450011\nbase = Li01_09_Base\nreputation = li_p_grp\nvisit = 1\n\n[Object]\nnickname = Dock_Ring_Li01_09\nids_name = 450012\npos = 25000, 0, -8800\nrotate = 0, 0, 0\nArchetype = dock_ring\nids_info = 66141\ndock_with = Li01_09_Base\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\nloadout = docking_ring_li_01\npilot = pilot_solar_easiest"
+  },
+  {
+   "type": "checklist",
+   "title": "„Docking Ring erstellen“ in FLAtlas",
+   "items": [
+    "Öffne das System, wähle „Docking Ring erstellen“ und klicke zuerst den Zielplaneten. Nur Planeten werden als Host akzeptiert.",
+    "Bewege den zweiten Punkt auf dem vorgeschlagenen Kreis und klicke. Der Vorschlag liegt bei erkanntem Planetenradius plus 40; „Abstand zum Planetenkern“ kann im Dialog angepasst werden.",
+    "Prüfe eindeutigen Ring-Nickname, sichtbaren IDS-Namen, ids_info, Archetyp, Loadout, Reputation, Voice, Costume, Pilot und Difficulty.",
+    "Hat der Planet noch keine Basis, vergib Basis-Nickname und strid_name, aktiviere mindestens einen physischen Raum und wähle einen gültigen Start Room. Optional kann eine vorhandene Basis als Raumvorlage dienen.",
+    "Aktiviere docking_fixture nur, wenn die verwendete Docking-Geometrie es benötigt. Prüfe danach Planet, Ring und optional Fixture und speichere den System-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was FLAtlas normalisiert",
+   "text": "FLAtlas richtet den Ring radial zum Planeten aus und hält seine Y-Koordinate auf Planetenniveau. Beim Planet-Host entfernt es stationsartige Schlüssel wie dock_with, behavior, difficulty_level, loadout, pilot, voice und space_costume, setzt dafür base und visit = 1 und lässt Typ und Planetenarchetyp bestehen. Der Ring erhält dock_with, aber keinen base-Schlüssel. Ein optionales docking_fixture wird als separates Objekt mit demselben Basisziel, derselben Rotation und einem festen räumlichen Versatz erzeugt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Neue oder vorhandene Basis",
+   "text": "Besitzt der Planet bereits base, wird nur die Docking-Infrastruktur auf diese Basis ausgerichtet. Fehlt base, verwendet FLAtlas denselben Base-Service wie „Base erstellen“ und merkt universe.ini, Basis-INI, mbases.ini, Market-Dateien und physische Room-INIs zusätzlich vor. Der kurze Ring-Dialog ersetzt dann nicht die Prüfung der vollständigen Basis-, Raum- und Marktdaten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo-, IDS- und Speichergrenze",
+   "text": "Ring und Fixture werden als gemeinsamer Undo-Schritt in das geladene Systemdokument eingefügt; die Änderung erreicht die System-INI erst mit dem Speichern. Die vorgemerkten Dateien einer neuen Basis gehören zu diesem Schritt; bereits angelegte Texte bleiben. Sichere System-INI, universe.ini, mbases.ini, Basis-/Raum-/Market-Dateien und das IDS-Ziel, speichere bewusst und prüfe den Gesamtdiff sowie das Andocken im Spiel."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/dock_with",
+    "solararch/Solar"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.planet.create",
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

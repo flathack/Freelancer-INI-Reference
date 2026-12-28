@@ -1,0 +1,69 @@
+{
+ "id": "modding.quick-objects-wrecks",
+ "language": "de",
+ "title": "Buoys, Weapon Platforms, Depots und Wrecks anlegen",
+ "summary": "Spezialisierte Solarobjekte über die Schnell-Workflows erstellen und Archetype-, Loadout-, IDS- und Persistenzgrenzen richtig behandeln.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "buoy",
+  "weapon-platform",
+  "depot",
+  "wreck",
+  "surprise",
+  "solar",
+  "system-editor"
+ ],
+ "contexts": [
+  "quick-objects-wrecks"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Buoys, Weapon Platforms, Depots und Surprises/Wrecks sind [Object]-Sections der System-INI. Der archetype muss in solararch.ini existieren; ein loadout verweist auf eine vorhandene Loadout-Definition und erzeugt weder Waffen noch Fracht von selbst. reputation verweist auf eine bestehende Faction. FLAtlas bietet dafür getrennte Schnell-Dialoge, schreibt aber bewusst nur den jeweiligen Kern der Object-Section."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Typische Object-Sections",
+   "text": "[Object]\nnickname = Example_nav_buoy_001\nids_name = 261162\npos = 10000, 0, -5000\narchetype = nav_buoy\nids_info = 66147\n\n[Object]\nnickname = Example_small_wplatform_1\nids_name = 261164\npos = 20000, 0, 4000\nrotate = 0, 0, 0\narchetype = small_wplatform\nreputation = li_p_grp\nbehavior = NOTHING\nids_info = 66171\ndifficulty_level = 6\nloadout = small_weapon_platform_li_01\npilot = pilot_solar_hardest\nvisit = 0\n\n[Object]\nnickname = Example_wreck_1\nids_name = 450120\npos = -12000, 0, 8000\nrotate = 0, 0, 0\narchetype = suprise_li_elite\nids_info = 450121\nloadout = SECRET_example_wreck\nvisit = 0"
+  },
+  {
+   "type": "checklist",
+   "title": "Die vier FLAtlas-Workflows",
+   "items": [
+    "Create Buoy erzeugt eine Linie oder einen Kreis aus nav_buoy/hazard_buoy. Wähle feste Anzahl oder Abstand; die ganze Gruppe ist ein Undo-Makro. Die bekannten Vanilla-IDS werden automatisch verwendet.",
+    "„Waffenplattform erstellen“ setzt Archetype, Reputation, Behavior, Difficulty, Loadout und Pilot. Ohne eigenen Namen verwendet FLAtlas ids_name 261164; mit eigenem Namen wird sofort ein neuer IDS-Eintrag geschrieben.",
+    "„Depot erstellen“ setzt Archetype sowie optional Loadout, Reputation und eigenen IDS-Namen. Cargo, behavior, ids_info oder vanillaartige Depot-Details werden nicht automatisch ergänzt.",
+    "„Surprise erstellen“ setzt Wreck-/Surprise-Archetype, optional SECRET-Loadout, Kommentar, Name und Infocard. Beachte die in Vanilla verbreitete Schreibweise suprise im Archetype-Nickname.",
+    "Speichere das System, öffne die erzeugten [Object]-Sections und teste Modell, Fraktion, Waffen/Cargo, Name, Infocard und Sichtbarkeit im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Koordinaten und manuelle Nacharbeit",
+   "text": "Die aktuellen Quick-Workflows für Platform, Depot und Wreck platzieren auf Y=0, setzen rotate auf 0,0,0 und visit auf 0. Vanillaobjekte können andere Höhen, Rotationen und visit-Werte besitzen. Passe diese Werte bei Bedarf über Properties oder den INI-Editor an. Ein Depot benötigt einen passenden Archetype/Loadout für Inhalt; ein Wreck benötigt ein SECRET-Loadout für die gewünschte Beute. FLAtlas erzeugt oder prüft diese Definitionen nicht vollständig."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und IDS-Grenze",
+   "text": "Die Object-Sections bleiben bis zum Speichern des Systems im Systemdokument und werden per AddObjectCommand rückgängig gemacht; Buoy-Gruppen bilden ein gemeinsames Makro. Eigene Namen und Wreck-Infocards werden dagegen sofort in das aktive IDS-Backend geschrieben und liegen außerhalb des Object-Undo. Beim Wreck können Name und Infocard nacheinander geschrieben werden, sodass ein späterer Fehler bereits angelegte IDS-Ressourcen hinterlassen kann. Sichere System-INI sowie DLL/freelancer.ini oder REM-Lua-Ziel und prüfe verwaiste IDS nach Abbruch oder Undo."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

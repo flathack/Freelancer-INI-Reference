@@ -1,0 +1,103 @@
+{
+ "id": "atlas.settings",
+ "language": "en",
+ "title": "FLAtlas Settings: application, languages, AI, and config",
+ "summary": "Configure the FLAtlas application, manage languages and AI profiles, back up the JSON configuration, and understand immediate actions and reset boundaries.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "settings",
+  "config",
+  "language",
+  "theme",
+  "ai",
+  "backup",
+  "reset"
+ ],
+ "contexts": [
+  "settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "FLAtlas Settings controls the application, not the contents of the active Freelancer mod. General choices, theme colors, pinned tools, AI profiles, and external-tool registrations are stored in FLAtlas's JSON configuration. Use Mod Settings or the relevant editor for game-data changes."
+  },
+  {
+   "type": "checklist",
+   "title": "General and interface settings",
+   "items": [
+    "Choose the UI language and theme, then adjust optional UI and 2D/3D colors on the Theme tab.",
+    "Enable or disable the startup update check and restoration of previously open tabs.",
+    "Choose permanently pinned tool tabs; Mod Manager is mandatory and remains pinned.",
+    "Click OK to save these ordinary dialog fields. Cancel discards unsaved ordinary field changes."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Languages",
+   "text": "Update Languages downloads the current language catalog and JSON files into the application language cache. A custom language file must be a JSON object with a language code and translations object. Download and custom-file selection do not change Freelancer data. Network or per-file failures are reported and successfully cached files can remain when another download fails."
+  },
+  {
+   "type": "checklist",
+   "title": "AI profiles",
+   "items": [
+    "Create or select a provider profile and set display name, provider type, base URL, API key, default model, and Enabled state.",
+    "Assign enabled profiles separately as defaults for Translation, Text Cleanup, Speech-to-Text, and Text-to-Speech.",
+    "Review the Translation Context because Translator sends it to AI translation providers.",
+    "Use Test Connection for Ollama Local profiles. The current test lists Ollama models; other provider types are not tested by this button.",
+    "Click OK to keep profile edits. FLAtlas stores API keys in the JSON configuration, not in an encrypted secret store."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Config manager and backups",
+   "text": "Config shows the complete active JSON. Import replaces the active configuration with the imported JSON; Apply JSON replaces it with the edited object. Export writes a copy, and Create Backup writes a timestamped copy in a backups directory beside the active config. Normal saves also back up an existing active config and retain at most ten matching backups. Exported configs and backups include stored API keys, so treat them as sensitive."
+  },
+  {
+   "type": "paragraph",
+   "title": "Changing the config location",
+   "text": "Choose Location switches the configured path and writes the current configuration there immediately. It does not move or delete the old file. Keep track of which path is shown before editing raw JSON or restoring a backup."
+  },
+  {
+   "type": "paragraph",
+   "title": "Actions that do not wait for OK",
+   "text": "Config location changes, Import, Apply JSON, Create Backup, language downloads, FL Suite downloads/launches, and Factory Reset perform their action immediately. Cancel does not undo them. FL Suite ZIP installation replaces that tool's installation directory before extraction and the current downloader does not verify the separately published checksum asset; download only trusted official releases and retain your own recovery copy when needed."
+  },
+  {
+   "type": "paragraph",
+   "title": "Factory reset",
+   "text": "Reset Application to Defaults asks for confirmation, deletes the active and default FLAtlas config files when present, clears the small platform settings store, applies dark theme and English, closes the dialog, and returns the main UI to its default state. Registered profiles and application preferences are forgotten, but installation and mod directories on disk are not deleted. There is no Undo; export or back up the config first."
+  },
+  {
+   "type": "file-map",
+   "title": "Important storage locations",
+   "items": [
+    {
+     "path": "<application-config>/config.json",
+     "purpose": "Active FLAtlas settings, profiles, AI credentials, colors, and external-tool registrations"
+    },
+    {
+     "path": "<config-directory>/backups/<config>-<timestamp>.json",
+     "purpose": "Manual and automatic configuration backups; up to ten matching backups retained"
+    },
+    {
+     "path": "<application-data>/languages/*.json",
+     "purpose": "Downloaded language cache"
+    },
+    {
+     "path": "<generic-data>/FLAtlas-Tools/",
+     "purpose": "Downloaded and extracted FL Suite applications"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.getting-started",
+    "atlas.mod-manager",
+    "atlas.translator",
+    "atlas.audio-manager"
+   ]
+  }
+ ]
+}

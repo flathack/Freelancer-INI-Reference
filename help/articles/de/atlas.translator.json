@@ -1,0 +1,112 @@
+{
+ "id": "atlas.translator",
+ "language": "de",
+ "title": "Translator: IDS-Arbeitsstand und Sprach-DLLs",
+ "summary": "Verwendete IDS-Ressourcen scannen, ausgewählte Texte mit geschützten Tokens und Markup übersetzen, fortsetzbare Arbeitsstände speichern und Sprach-DLL-Kopien exportieren.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "translator",
+  "ids",
+  "translation",
+  "dll",
+  "glossary",
+  "rdl"
+ ],
+ "contexts": [
+  "translator"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Translator durchsucht eine gültige Freelancer-Installation nach verwendeten IDS-Namen und Infocards, löst sie über resources.dll und die in freelancer.ini registrierten DLLs auf und baut einen Übersetzungsarbeitsstand auf. Scannen und Übersetzen verändern keine Resource-DLLs."
+  },
+  {
+   "type": "checklist",
+   "title": "Übersetzungsarbeitsstand aufbauen",
+   "items": [
+    "Wähle einen Freelancer-Ordner mit EXE/Freelancer.exe und klicke auf 1. SCAN.",
+    "Wähle Quell- und Zielsprache sowie Kategorien und Texttypen in der Auswahlmatrix.",
+    "Filtere und markiere einzelne Ergebniszeilen, wenn nur eine Teilmenge verarbeitet werden soll.",
+    "Prüfe Einträge mit fehlender Ressource oder Typkonflikt; nur Ready-Einträge können übersetzt oder exportiert werden.",
+    "Wähle Google Translate oder ein aktiviertes KI-/lokales Übersetzungsprofil und führe vor einem großen Stapel „Provider testen“ aus.",
+    "Klicke auf 2. TRANSLATE für die Matrixauswahl, „Markierte übersetzen“ für markierte Zeilen oder „Diesen Eintrag übersetzen“ im Detailbereich."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Anbieter und geschützte Inhalte",
+   "text": "Wähle Google Translate oder ein aktiviertes Ollama- oder OpenAI-kompatibles Profil. Prüfe vor jedem Auftrag und Anbietertest die Zieladresse und die Anzahl der Textabschnitte. Bei KI-Profilen können zusätzlich Kontext, Glossar und Regeln übertragen werden. Eine lokale Adresse kann Anfragen weiterleiten. Prüfe die Ergebnisse vor dem Export."
+  },
+  {
+   "type": "paragraph",
+   "title": "Vorschau, manuelle Änderungen und Ausschlüsse",
+   "text": "Erzeugte und manuell bearbeitete Übersetzungen leben zunächst nur im Arbeitsstand. „Original verwenden“ speichert bewusst den Quelltext für ausgewählte Einträge. Globale und sprachbezogene Ausschlüsse bewirken, dass für diese Einträge der ursprüngliche Ressourcentext oder das ursprüngliche Markup statt einer Übersetzung geschrieben wird. „Neuübersetzung erzwingen“ überschreibt bereits gespeicherte Übersetzungen im gewählten Lauf."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern, pausieren und fortsetzen",
+   "text": "„Speichern“ speichert Übersetzungen und Sitzung der aktuellen Zielsprache unter .flatlas sowie Ausschlüsse und Glossardaten; dabei wird keine DLL geschrieben. Pause stoppt an der Grenze des Übersetzungsablaufs, speichert den Fortschritt und aktiviert Resume oder Stop. Eine gespeicherte unvollständige Sitzung wird nach einem Scan derselben Installation und Zielsprache wieder geladen. Fertige Ergebnisse bleiben erhalten, wenn eine spätere Anfrage fehlschlägt; prüfe deshalb das „Fehlerlog“ und setze bewusst fort."
+  },
+  {
+   "type": "checklist",
+   "title": "Sprach-DLL-Kopien exportieren",
+   "items": [
+    "Speichere und prüfe zuerst den aktuellen Arbeitsstand.",
+    "Klicke auf 3. SAVE .DLL AS, um übersetzte Ready-Einträge der aktuellen Matrixauswahl zu exportieren.",
+    "FLAtlas erzeugt DLLs mit Sprachsuffix neben ihrer Quelle, zum Beispiel resources_DE.dll.",
+    "Klicke auf 4. UPDATE .DLLs, um Sprach-DLLs aus allen gefundenen gespeicherten Sprachständen neu aufzubauen; fehlende Übersetzungen werden übersprungen und gemeldet.",
+    "Teste die erzeugten DLLs in einer separat startbaren Installation und bewahre den Arbeitsstand für spätere Aktualisierungen auf."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "DLL-Überschreibgrenze",
+   "text": "Für jede Ziel-Sprach-DLL baut der Export eine neue Kopie der Quell-DLL mit den übersetzten String- und HTML-Ressourcen und ersetzt ein vorhandenes Ziel erst, wenn sie vollständig ist. Texte aus einer REM-Infocards.lua werden nicht exportiert; FLAtlas nennt ihre Anzahl. Existiert eine benachbarte *_ORIGINAL.dll, wird sie als Quelle verwendet; andernfalls die Quell-DLL ohne Sprachsuffix. Die Quelle bleibt unverändert, aber es gibt keine automatische Sicherung einer überschriebenen Sprach-DLL und kein DLL-übergreifendes Rollback, wenn ein späterer Export fehlschlägt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Wiederverwendung und destruktiver Reset",
+   "text": "„Bestehende Übersetzung importieren“ liest ausgewählte Ready-Ressourcen aus einer anderen gültigen Freelancer-Installation in den aktuellen Arbeitsstand. Konfigurationsimport und -export können Translator-States, Ausschlüsse, Regeln und Glossardaten übertragen; der FLRocket-ZIP-Import kann übersetzte Resource-DLLs oder overlay.json-Daten lesen. Importierte Ergebnisse bleiben erst durch das Speichern erhalten. „Cache zurücksetzen“ löscht nach Bestätigung die gefundenen Translator-State-, Fehlerprotokoll- und Ausschluss-Cachedateien; Quell-DLLs werden nicht verändert."
+  },
+  {
+   "type": "file-map",
+   "title": "Arbeits- und Ausgabedateien",
+   "items": [
+    {
+     "path": "EXE/resources.dll und registrierte *.dll",
+     "purpose": "Vom Scan gelesene ursprüngliche IDS-Strings und HTML-/RDL-Ressourcen"
+    },
+    {
+     "path": ".flatlas/translator_state_<Sprache>.json",
+     "purpose": "Gespeicherte Übersetzungen, Originaltext-Entscheidungen und pausierte Sitzung einer Zielsprache"
+    },
+    {
+     "path": ".flatlas/translator_exclusions.json",
+     "purpose": "Globale und sprachbezogene Ausschlüsse"
+    },
+    {
+     "path": ".flatlas/translator_glossary.json",
+     "purpose": "Sprachbezogene geschützte Quell- und Zielbegriffe"
+    },
+    {
+     "path": ".flatlas/translator_errors_<Sprache>.log",
+     "purpose": "Anbieterfehler zur späteren Prüfung"
+    },
+    {
+     "path": "EXE/<Name>_<SPRACHE>.dll",
+     "purpose": "Erzeugte Sprach-DLL-Kopie; eine vorhandene Kopie wird ohne automatische Sicherung ersetzt"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.audio-manager",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

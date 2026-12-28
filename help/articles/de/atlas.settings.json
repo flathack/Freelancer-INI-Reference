@@ -1,0 +1,103 @@
+{
+ "id": "atlas.settings",
+ "language": "de",
+ "title": "FLAtlas-Einstellungen: Anwendung, Sprachen, KI und Config",
+ "summary": "Die FLAtlas-Anwendung konfigurieren, Sprachen und KI-Profile verwalten, die JSON-Konfiguration sichern und Grenzen sofortiger Aktionen sowie des Resets verstehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "settings",
+  "config",
+  "language",
+  "theme",
+  "ai",
+  "backup",
+  "reset"
+ ],
+ "contexts": [
+  "settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Die FLAtlas-Einstellungen steuern die Anwendung, nicht den Inhalt des aktiven Freelancer-Mods. Allgemeine Optionen, Theme-Farben, angeheftete Werkzeuge, KI-Profile und Registrierungen externer Tools liegen in der JSON-Konfiguration von FLAtlas. Verwende für Spieldaten Mod-Einstellungen oder den passenden Editor."
+  },
+  {
+   "type": "checklist",
+   "title": "Allgemeine und Oberflächen-Einstellungen",
+   "items": [
+    "Wähle UI-Sprache und Theme und passe danach im Theme-Tab optionale UI- sowie 2D-/3D-Farben an.",
+    "Aktiviere oder deaktiviere den Update-Check beim Start und das Wiederherstellen zuvor geöffneter Tabs.",
+    "Wähle dauerhaft angeheftete Werkzeug-Tabs; der Mod-Manager ist verpflichtend und bleibt angeheftet.",
+    "Klicke auf OK, um diese normalen Dialogfelder zu speichern. „Abbrechen“ verwirft noch nicht gespeicherte normale Feldänderungen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Sprachen",
+   "text": "„Sprachen aktualisieren“ lädt den aktuellen Sprachkatalog und JSON-Dateien in den Sprachcache der Anwendung. Eine eigene Sprachdatei muss ein JSON-Objekt mit Sprachcode und translations-Objekt sein. Download und Auswahl einer eigenen Datei verändern keine Freelancer-Daten. Netzwerk- oder Einzelfehler werden gemeldet; erfolgreich gecachte Dateien können bestehen bleiben, wenn ein anderer Download fehlschlägt."
+  },
+  {
+   "type": "checklist",
+   "title": "KI-Profile",
+   "items": [
+    "Erstelle oder wähle ein Anbieterprofil und setze Anzeigename, Anbietertyp, Basis-URL, API-Key, Standardmodell und Enabled-Status.",
+    "Ordne aktivierte Profile getrennt als Standards für Translation, „Textbereinigung“, Speech-to-Text und Text-to-Speech zu.",
+    "Prüfe den „Übersetzungskontext“, weil der Translator ihn an KI-Übersetzungsanbieter sendet.",
+    "Nutze „Verbindung testen“ für Ollama-Local-Profile. Der aktuelle Test listet Ollama-Modelle; andere Anbietertypen werden durch diese Schaltfläche nicht getestet.",
+    "Klicke auf OK, um Profiländerungen zu behalten. FLAtlas speichert API-Keys in der JSON-Konfiguration und nicht in einem verschlüsselten Secret Store."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Config-Manager und Sicherungen",
+   "text": "Config zeigt das vollständige aktive JSON. Import ersetzt die aktive Konfiguration durch das importierte JSON; „JSON Übernehmen“ ersetzt sie durch das bearbeitete Objekt. Export schreibt eine Kopie, und „Backup anlegen“ schreibt eine Kopie mit Zeitstempel in einen backups-Ordner neben der aktiven Config. Normales Speichern sichert ebenfalls eine vorhandene aktive Config und behält höchstens zehn passende Backups. Exportierte Configs und Backups enthalten gespeicherte API-Keys und müssen deshalb vertraulich behandelt werden."
+  },
+  {
+   "type": "paragraph",
+   "title": "Config-Speicherort ändern",
+   "text": "„Speicherort wählen“ wechselt den konfigurierten Pfad und schreibt die aktuelle Konfiguration sofort dorthin. Die alte Datei wird weder verschoben noch gelöscht. Kontrolliere den angezeigten Pfad, bevor du Roh-JSON bearbeitest oder eine Sicherung wiederherstellst."
+  },
+  {
+   "type": "paragraph",
+   "title": "Aktionen, die nicht auf OK warten",
+   "text": "Änderung des Config-Pfads, Import, „JSON Übernehmen“, „Backup anlegen“, Sprachdownloads, FL-Suite-Downloads/-Starts und Factory Reset führen ihre Aktion sofort aus. „Abbrechen“ macht sie nicht rückgängig. Bei einer FL-Suite-ZIP-Installation wird das Installationsverzeichnis dieses Tools vor dem Entpacken ersetzt; außerdem prüft der aktuelle Downloader das separat veröffentlichte Checksum-Asset nicht. Lade deshalb nur vertrauenswürdige offizielle Releases und bewahre bei Bedarf eine eigene Wiederherstellungskopie auf."
+  },
+  {
+   "type": "paragraph",
+   "title": "Werkseinstellungen",
+   "text": "„Programm auf Werkseinstellung zurücksetzen“ fragt nach Bestätigung, löscht vorhandene aktive und standardmäßige FLAtlas-Configdateien, leert den kleinen Plattformspeicher, aktiviert dunkles Theme und Englisch, schließt den Dialog und setzt die Hauptoberfläche zurück. Registrierte Profile und Anwendungseinstellungen werden vergessen, Installations- und Mod-Verzeichnisse auf der Festplatte aber nicht gelöscht. Es gibt kein Undo; exportiere oder sichere die Config vorher."
+  },
+  {
+   "type": "file-map",
+   "title": "Wichtige Speicherorte",
+   "items": [
+    {
+     "path": "<Anwendungs-Config>/config.json",
+     "purpose": "Aktive FLAtlas-Einstellungen, Profile, KI-Zugangsdaten, Farben und Registrierungen externer Tools"
+    },
+    {
+     "path": "<Config-Verzeichnis>/backups/<Config>-<Zeitstempel>.json",
+     "purpose": "Manuelle und automatische Config-Sicherungen; bis zu zehn passende Backups bleiben erhalten"
+    },
+    {
+     "path": "<Anwendungsdaten>/languages/*.json",
+     "purpose": "Heruntergeladener Sprachcache"
+    },
+    {
+     "path": "<Allgemeine-Daten>/FLAtlas-Tools/",
+     "purpose": "Heruntergeladene und entpackte FL-Suite-Anwendungen"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.getting-started",
+    "atlas.mod-manager",
+    "atlas.translator",
+    "atlas.audio-manager"
+   ]
+  }
+ ]
+}

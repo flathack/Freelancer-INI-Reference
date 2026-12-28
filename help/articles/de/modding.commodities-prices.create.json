@@ -1,0 +1,76 @@
+{
+ "id": "modding.commodities-prices.create",
+ "language": "de",
+ "title": "Commodities und Preise anlegen",
+ "summary": "Commodity-Good, Cargo-Daten, IDS und basisbezogene MarketGood-Preise manuell oder im Trade-Route-Editor konsistent anlegen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "commodity",
+  "goods",
+  "select-equip",
+  "marketgood",
+  "prices",
+  "ids",
+  "trade-routes"
+ ],
+ "contexts": [
+  "commodities-prices-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine neue Handelsware benötigt zwei globale Definitionen: [Good] in DATA\\EQUIPMENT\\goods.ini beschreibt Grundpreis und Händlerverhalten, [Commodity] in select_equip.ini beschreibt sichtbaren IDS-Namen, Infocard und Cargo-Eigenschaften. Erst ein basisbezogener MarketGood-Eintrag in market_commodities.ini macht die Ware an einem Ort kauf- oder verkaufbar. Verwende einen eindeutigen nickname mit Präfix commodity_ und denselben Nickname für Good, equipment, Commodity und MarketGood."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Globale Commodity-Definition",
+   "text": "; goods.ini\n[Good]\nnickname = commodity_example\nmsg_id_prefix = gcs_gen_commodity_example\nequipment = commodity_example\ncategory = commodity\nprice = 120\ncombinable = true\ngood_sell_price = 1.700000\nbad_buy_price = 1.700000\nbad_sell_price = 0.470000\ngood_buy_price = 0.470000\nshop_archetype = Equipment\\models\\commodities\\nn_icons\\cwire_industrial_2.3db\nitem_icon = Equipment\\models\\commodities\\nn_icons\\COMMOD_example.3db\njump_dist = 1\nvolume = 1\n\n; select_equip.ini\n[Commodity]\nnickname = commodity_example\nids_name = 450100\nids_info = 450101\nunits_per_container = 30\npod_appearance = cargopod_grey\nloot_appearance = lootcrate_grey\ndecay_per_second = 0\nvolume = 1\nhit_pts = 250"
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Explizite Basispreise",
+   "text": "[BaseGood]\nbase = Li01_09_Base\n; Source: Basis verkauft, Spieler kauft\nMarketGood = commodity_example, 0, 0, 0, 0, 0, 0.750000\n\n[BaseGood]\nbase = Li02_05_Base\n; Sink: Basis kauft, Spieler verkauft\nMarketGood = commodity_example, 0, 0, 0, 0, 1, 1.350000"
+  },
+  {
+   "type": "checklist",
+   "title": "Commodity und Preise in FLAtlas",
+   "items": [
+    "Öffne Handelsrouten, wähle „Ware hinzufügen“ und vergib einen eindeutigen commodity_-Nickname, sichtbaren Namen, Infocard-Text, Grundpreis und Volume.",
+    "Prüfe Equipment-/GCS-Nickname, combinable, Good-/Bad-Faktoren, Icon/Shop-Archetype, Jump Distance, Hit Points und Decay. Fehlende Commodity-Cargo-Werte erhalten FLAtlas-Standardwerte.",
+    "Wähle die Commodity und füge mit „Preis hinzufügen“ pro Basis höchstens einen expliziten Eintrag hinzu. Source bedeutet dort kaufen; Sink bedeutet dort verkaufen.",
+    "Stelle Faktor oder Endpreis ein. FLAtlas hält beide Werte über Grundpreis mal Faktor synchron. Implicit-Einträge sind nur Berechnungs-Fallbacks und nicht editierbar.",
+    "Speichere mit „Alle speichern“ und prüfe goods.ini, select_equip.ini und market_commodities.ini sowie Name, Infocard, Cargo und Preise im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Löschen und Referenzen",
+   "text": "„Ware löschen“ zeigt vor dem Entfernen die bekannten Good-, Commodity-, IDS-, Preis- und Routenreferenzen. Das Entfernen aus dem Workspace löscht beim nächsten „Alle speichern“ die verwalteten Commodity-Sections und expliziten Marktzeilen; Verwendungen in Loadouts, Asteroidenfeldern, Beute und den Waren je Fraktion nennt FLAtlas, berichtigen musst du sie selbst; Missionen und Skripte brauchen eine eigene Suche. IDS-Ressourcen werden dabei nicht automatisch zurückgenommen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und IDS-Grenze",
+   "text": "Add/Edit Commodity schreibt Name und Infocard sofort über das aktive IDS-Backend, noch bevor „Alle speichern“ ausgeführt wird. Die übrigen Änderungen bleiben zunächst im Trade-Workspace; es gibt dafür kein dateiübergreifendes Undo. „Alle speichern“ überschreibt nacheinander goods.ini, select_equip.ini und die bevorzugte market_commodities.ini und ist kein atomarer Drei-Dateien-Commit. Sichere alle drei INIs sowie DLL/freelancer.ini oder REM-Lua-Ziel, vermeide parallele Base-Editor-Änderungen und prüfe Kommentare, CRLF und den Gesamtdiff."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "goods/Good",
+    "equipment/Commodity",
+    "markets/BaseGood/MarketGood"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-equipment-ships",
+    "atlas.trade-routes",
+    "atlas.ids-editor",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "modding.quick-objects-wrecks",
+ "language": "en",
+ "title": "Create buoys, weapon platforms, depots, and wrecks",
+ "summary": "Create specialized solar objects through quick workflows and handle archetype, loadout, IDS, and persistence boundaries correctly.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "buoy",
+  "weapon-platform",
+  "depot",
+  "wreck",
+  "surprise",
+  "solar",
+  "system-editor"
+ ],
+ "contexts": [
+  "quick-objects-wrecks"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Buoys, weapon platforms, depots, and surprises/wrecks are [Object] sections in the system INI. The archetype must exist in solararch.ini; a loadout references an existing loadout definition and does not create weapons or cargo by itself. reputation references an existing faction. FLAtlas provides separate quick dialogs but intentionally writes only the relevant core of each Object section."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Typical Object sections",
+   "text": "[Object]\nnickname = Example_nav_buoy_001\nids_name = 261162\npos = 10000, 0, -5000\narchetype = nav_buoy\nids_info = 66147\n\n[Object]\nnickname = Example_small_wplatform_1\nids_name = 261164\npos = 20000, 0, 4000\nrotate = 0, 0, 0\narchetype = small_wplatform\nreputation = li_p_grp\nbehavior = NOTHING\nids_info = 66171\ndifficulty_level = 6\nloadout = small_weapon_platform_li_01\npilot = pilot_solar_hardest\nvisit = 0\n\n[Object]\nnickname = Example_wreck_1\nids_name = 450120\npos = -12000, 0, 8000\nrotate = 0, 0, 0\narchetype = suprise_li_elite\nids_info = 450121\nloadout = SECRET_example_wreck\nvisit = 0"
+  },
+  {
+   "type": "checklist",
+   "title": "The four FLAtlas workflows",
+   "items": [
+    "Create Buoy generates a line or circle of nav_buoy/hazard_buoy objects. Choose fixed count or spacing; the full group is one undo macro. Known vanilla IDS values are assigned automatically.",
+    "Create Weapon Platform sets archetype, reputation, behavior, difficulty, loadout, and pilot. Without a custom name FLAtlas uses ids_name 261164; a custom name is written immediately as a new IDS entry.",
+    "Create Depot sets archetype and optional loadout, reputation, and custom IDS name. Cargo, behavior, ids_info, and vanilla-style depot details are not added automatically.",
+    "Create Surprise sets a wreck/surprise archetype, optional SECRET loadout, comment, name, and infocard. Note the common vanilla spelling suprise in archetype nicknames.",
+    "Save the system, inspect the generated [Object] sections, and test model, faction, weapons/cargo, name, infocard, and visibility in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Coordinates and manual refinement",
+   "text": "The current Platform, Depot, and Wreck quick workflows place objects at Y=0, set rotate to 0,0,0, and visit to 0. Vanilla objects may use different heights, rotations, and visit values. Adjust them through Properties or INI Editor when needed. A depot needs a suitable archetype/loadout for contents; a wreck needs a SECRET loadout for the intended loot. FLAtlas does not create or fully validate those definitions."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and IDS boundary",
+   "text": "Object sections remain in the system document until System Save and are undoable through AddObjectCommand; buoy groups form one macro. Custom names and wreck infocards are instead written immediately to the active IDS backend and sit outside object undo. For a wreck, name and infocard are written in sequence, so a later error can leave an already-created IDS resource. Back up the system INI plus DLL/freelancer.ini or REM Lua target and inspect orphaned IDS after cancellation or undo."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

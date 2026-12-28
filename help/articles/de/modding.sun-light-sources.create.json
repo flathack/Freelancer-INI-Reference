@@ -1,0 +1,92 @@
+{
+ "id": "modding.sun-light-sources.create",
+ "language": "de",
+ "title": "Sonnen und Lichtquellen erstellen",
+ "summary": "Sonnenobjekt, Todeszone und getrennte LightSource-Sections manuell oder mit FLAtlas anlegen und Beleuchtungs- sowie Undo-Grenzen beachten.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "sun",
+  "light-source",
+  "stararch",
+  "death-zone",
+  "lighting",
+  "system-editor"
+ ],
+ "contexts": [
+  "sun-light-sources-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine Sonne und die Systembeleuchtung sind getrennte Datensätze. Die [Object]-Section mit einem SUN-Archetyp stellt den sichtbaren Stern dar; star verweist auf DATA/SOLAR/stararch.ini und eine kugelförmige Todeszone schützt die Oberfläche. Eine oder mehrere [LightSource]-Sections beleuchten das System. Das Erstellen einer Sonne erzeugt daher nicht automatisch das passende Licht."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Sonne, Todeszone und gerichtetes Licht",
+   "text": "[Object]\nnickname = Sun_Li01\npos = 0, 0, 0\narchetype = sun_2000\nids_info = 66162\nstar = med_white_sun\natmosphere_range = 5000\nburn_color = 255, 220, 160\n\n[Zone]\nnickname = Zone_Sun_Li01_death\npos = 0, 0, 0\nshape = SPHERE\nsize = 2100\ndamage = 200000\nids_info = 0\n\n[LightSource]\nnickname = System_LIGHT\npos = 1000, 0, 0\ncolor = 255, 255, 255\nrange = 120000\ntype = DIRECTIONAL\natten_curve = DYNAMIC_DIRECTION"
+  },
+  {
+   "type": "checklist",
+   "title": "„Sonne erstellen“ in FLAtlas",
+   "items": [
+    "Wähle „Sonne erstellen“, prüfe den eindeutigen Nickname und einen aus solararch.ini gefilterten Sonnen-Archetyp.",
+    "Gib optional Ingame-Name und ids_info-Text an und wähle star aus stararch.ini sowie eine „Brennfarbe“.",
+    "Setze atmosphere_range, Radius und Schaden der Todeszone passend zur solar_radius des Archetyps; die Dialogwerte sind allgemeine Startwerte, nicht archetypspezifisch berechnet.",
+    "Bestätige und klicke die Sonnenposition auf der Karte. FLAtlas fügt Objekt und Todeszone als ein Undo-Makro ein.",
+    "Erstelle danach separat mindestens die vom Lichtkonzept benötigte LightSource und speichere den System-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "„Lichtquelle erstellen“",
+   "text": "Der Light-Source-Dialog legt nach einem Kartenklick eine [LightSource]-Section mit nickname, X/0/Z, RGB color, range, type und atten_curve an. DIRECTIONAL und POINT werden immer angeboten; weitere Typen und Kurven stammen nur aus bereits geladenen LightSource-Sections des aktuellen Systems und sind keine globale Gültigkeitsprüfung. In Vanilla-Dateien verwenden POINT-Lichter häufig stattdessen den Schlüssel attenuation. Prüfe daher den erzeugten Abschnitt und passe ihn im Object-/INI-Editor an, wenn der aktive Mod eine andere Dämpfungsform erwartet."
+  },
+  {
+   "type": "paragraph",
+   "title": "IDS-, Undo- und Vorschaugrenzen",
+   "text": "Benutzerdefinierte Sonnennamen und -texte können vor der Platzierung das aktive IDS-Backend ändern. Diese Schritte werden durch Undo nicht zurückgenommen; schlägt ein späterer Schritt fehl, können unreferenzierte IDS-Einträge verbleiben. Sonne, Todeszone und Lichtquelle lassen sich rückgängig machen und stehen nach dem Speichern in der Systemdatei. Die 2D-/3D-Darstellung nähert Freelancer-Licht nur an und ersetzt keinen Test von Farbe, Reichweite, Glare und Todeszone im Spiel."
+  },
+  {
+   "type": "file-map",
+   "title": "Datenquellen",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Sonnen-[Object], Todes-[Zone] und [LightSource]"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "SUN-Archetyp, Modell und solar_radius"
+    },
+    {
+     "path": "DATA/SOLAR/stararch.ini",
+     "purpose": "star-Nicknames und Stern-/Glare-Definitionen"
+    },
+    {
+     "path": "EXE/*.dll oder konfigurierte REM-Lua-Datei",
+     "purpose": "Optionale ids_name- und ids_info-Texte"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/LightSource",
+    "stararch",
+    "light-anim"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.system-3d-flight-mode",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

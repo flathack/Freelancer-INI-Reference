@@ -1,0 +1,92 @@
+{
+ "id": "atlas.getting-started",
+ "language": "en",
+ "title": "Welcome and getting started",
+ "summary": "Select a Freelancer installation, set the editing context, and safely open your first tools.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "welcome",
+  "getting-started",
+  "installation",
+  "editing-context"
+ ],
+ "contexts": [
+  "overview",
+  "welcome"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The startup update check applies to the application. Languages, themes and guides are fetched independently. Bundled help works offline. The help window title shows the active version and the article count across languages."
+  },
+  {
+   "type": "paragraph",
+   "text": "FLAtlas uses a Freelancer installation or a separate mod/test installation as its active editing context. The Welcome page provides language and theme choices, shortcuts to common tools, and access to Mod Manager. Before an editor scans or saves data, make sure the intended working folder is set as the editing context."
+  },
+  {
+   "type": "checklist",
+   "title": "First setup",
+   "items": [
+    "Open Mod Manager from the Welcome page or its pinned tab.",
+    "Choose “Add Direct Installation…” and select the installation root, not its EXE subfolder.",
+    "Select the added installation in the table.",
+    "Click “Open for Editing” and verify that the status changes to “Editing”.",
+    "Then open an editor such as INI, Universe, or System Editor.",
+    "Prefer a mod or test installation over an untouched reference installation."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What the editing context controls",
+   "text": "The active context defines the root under which FLAtlas resolves DATA, EXE, DLL, and model files. Switching it therefore affects scanners, editors, IDS targets, and game launch. Merely selecting a table row does not change the context; use “Open for Editing”. “Clear Editing Context” only clears the FLAtlas selection and does not delete files."
+  },
+  {
+   "type": "file-map",
+   "title": "Expected folder structure",
+   "items": [
+    {
+     "path": "<Freelancer>/EXE/Freelancer.exe",
+     "purpose": "Installation validation and game launch"
+    },
+    {
+     "path": "<Freelancer>/DATA/",
+     "purpose": "INI files, models, textures, audio, and other game data"
+    },
+    {
+     "path": "<Freelancer>/EXE/freelancer.ini",
+     "purpose": "Central paths and Resource DLL registration for the installation"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Use the Welcome page effectively",
+   "items": [
+    "Choose the interface language; Guide articles can also be filtered by DE or EN later.",
+    "Choose a theme and decide whether FLAtlas should check for updates on startup.",
+    "Open standalone tools such as Translator, BINI Converter, or Audio Manager from the shortcuts.",
+    "Update Help when new Guide content is available.",
+    "Hide the Welcome page on the next launch only when Mod Manager is sufficient as your direct entry point."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Common pitfalls",
+   "items": [
+    "Selected EXE instead of the installation root: FLAtlas expects EXE/Freelancer.exe below the selected folder.",
+    "Editor shows no project data: verify that a valid editing context is active.",
+    "Editing the wrong installation: check name, source path, and status in Mod Manager before saving.",
+    "Overwriting original data: work in a copy and use Git or your own backups."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.ini-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

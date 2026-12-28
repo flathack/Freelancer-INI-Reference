@@ -1,0 +1,111 @@
+{
+ "id": "atlas.npc-editor",
+ "language": "de",
+ "title": "NPC-Editor: Räume, Bestechungen und Gerüchte",
+ "summary": "NPCs pro Basis und Raum bearbeiten und dabei mbases-, IDS-, REM-Lua-, Vorschau- und Undo-Grenzen sicher handhaben.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "npc-editor",
+  "npc",
+  "mbases",
+  "bribes",
+  "rumors",
+  "ids",
+  "save"
+ ],
+ "contexts": [
+  "npc-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der NPC-Editor benötigt einen aktiven Bearbeitungskontext mit universe.ini und mbases.ini. System- und Basisfilter führen zu den Räumen der Basis und den dort zugeordneten NPCs. Der Editor liest Fraktionen aus initialworld.ini, Räume aus den Basis-INIs sowie Körperteile und Stimmen aus den zugehörigen DATA-Dateien."
+  },
+  {
+   "type": "checklist",
+   "title": "NPC bearbeiten oder anlegen",
+   "items": [
+    "Wähle System, Basis und Raum; ein aus dem Basen-Dialog geöffneter NPC-Editor kann bereits auf Basis und Raum fokussiert sein.",
+    "Mit „Neuer NPC“ entsteht ein eindeutiger Vorschlags-Nickname im aktuell gewählten Raum.",
+    "Prüfe Raum, Fixture-NPC, BaseFaction und Gewicht, Affiliation, Körper, Kopf, Hände und Stimme.",
+    "Kontrolliere „IDS-Namens-ID“ und „NPC-Name“ gemeinsam; der sichtbare Text ist die gewünschte IDS-Zeichenfolge, nicht nur eine lokale Beschriftung.",
+    "Speichere mit dem grünen „Speichern“-Button, bevor du „Neu laden“ verwendest oder den Tab schließt."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Bestechungen, Gerüchte und Kartenwissen",
+   "text": "„Bribe hinzufügen“ wählt eine Fraktion und einen der lokalen resources.dll-Texte 16100 oder 16101; neue Einträge erhalten den Preis der globalen NPC-Bribe-Einstellung, vorhandene behalten ihren. „Rumor suchen“ übernimmt einen bereits in mbases.ini vorhandenen Gerüchte-Text mit Typ, Story-Abschnitten, Ansehensstufe und IDS. „New“ erzeugt neuen Gerüchtetext über das IDS-Backend. Im Knowledge-Tab kombiniert „Map-Info hinzufügen“ vorhandenen Angebots-IDS-Text mit einem Ziel aus DATA/INTERFACE/knowledgemap.ini, Preis und Reputationsstufe. Die Textfelder unter Bestechung und Gerücht sind nur Vorschauen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speichern und IDS-Reihenfolge",
+   "text": "Vor dem Schreiben prüft „Speichern“ leere und innerhalb einer Basis doppelte NPC-Nicknames. Danach werden geänderte oder neue NPC-Namen über das IDS-Backend verarbeitet und erst anschließend die betroffenen MBase-Blöcke in mbases.ini geschrieben. Ein neu angelegtes Gerücht kann seine IDS-Datei bereits beim Bestätigen des Gerüchtedialogs ändern. Im direkten DLL-Modus sind daher DLL- und gegebenenfalls freelancer.ini-Schreibvorgänge möglich, bevor mbases.ini erfolgreich gespeichert ist; diese Schritte bilden keine atomare Transaktion."
+  },
+  {
+   "type": "paragraph",
+   "title": "REM Lua, Undo und ungespeicherte Änderungen",
+   "text": "Im schreibenden REM-Lua-Modus können neue Namen oder Gerüchte als ausstehende Einträge ohne endgültige globale ID erscheinen; eine spätere IDS-Zuordnung aktualisiert den geöffneten NPC-Datensatz. Der NPC-Editor besitzt keinen anwendungsweiten Undo-Stack. Löschen, Entfernen und Feldänderungen bleiben bis zum Speichern im Arbeitsspeicher, bereits erzeugte IDS-/REM-Lua-Einträge jedoch nicht. Beim Schließen und bei „Neu laden“ fragt FLAtlas nach ungespeicherten Änderungen. „Speichern“ liest mbases.ini neu ein und schreibt nur die hier bearbeiteten Basen."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "[MBase], [BaseFaction], [MRoom], [GF_NPC], Bribes, Rumors und Knowledge"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini und Basis-INIs",
+     "purpose": "System-/Basisauswahl und verfügbare Räume"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Verfügbare Faction-Nicknames und Anzeigenamen"
+    },
+    {
+     "path": "DATA/CHARACTERS/bodyparts.ini und DATA/AUDIO/*.ini",
+     "purpose": "Körper-, Kopf-, Hand- und Stimmenauswahl"
+    },
+    {
+     "path": "DATA/INTERFACE/knowledgemap.ini",
+     "purpose": "Ziele und Ergebnis-IDS für Kartenwissen"
+    },
+    {
+     "path": "EXE/resources.dll, registrierte *.dll, freelancer.ini oder REM-Lua-Datei",
+     "purpose": "Bestechungsvorschau, NPC-Namen und neue Gerüchtetexte"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Sicherheitscheck",
+   "items": [
+    "Sichere mbases.ini und die IDS-Ziele vor Änderungen.",
+    "Prüfe Fixture-Rolle und Raumzuordnung besonders bei Bar-, Händler- und Dealer-Räumen.",
+    "Erhalte Freelancer-Platzhalter in vorhandenen Texten unverändert.",
+    "Kontrolliere nach dem Speichern den mbases-Diff; Kommentare werden soweit möglich beibehalten.",
+    "Prüfe DLL, freelancer.ini und ausstehende REM-Lua-Benachrichtigungen getrennt vom mbases-Ergebnis."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC",
+    "mbases/MRoom",
+    "mbases/BaseFaction"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.base-editor",
+    "atlas.faction-editor",
+    "atlas.ids-editor",
+    "atlas.news-rumor-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "atlas.universe-editor",
+ "language": "de",
+ "title": "Universe-Editor: Systeme und Verbindungen",
+ "summary": "Universe.ini laden, Systeme auf der Karte auswählen und verschieben, Jump-Verbindungen prüfen und Änderungen mit den richtigen Speichergrenzen bearbeiten.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "universe",
+  "systems",
+  "connections",
+  "sectors"
+ ],
+ "contexts": [
+  "universe-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Universe-Editor lädt die [System]-Einträge aus universe.ini. Wenn multiuniverse.ini vorhanden ist, erscheinen zusätzlich erkannte Sektoren und deren Systempositionen. Für die Verbindungslinien scannt FLAtlas die goto-Einträge der registrierten Systemdateien und unterscheidet Gates, Holes und andere Verbindungen. Die Karte erzeugt keine fehlenden Jump-Objekte; sie visualisiert die gefundenen Daten."
+  },
+  {
+   "type": "checklist",
+   "title": "Navigation und Auswahl",
+   "items": [
+    "Wähle ein System in der Liste oder auf der Karte aus; die Auswahl und die Infocard-Vorschau werden synchronisiert.",
+    "Doppelklicke ein System in Liste oder Karte, um seine registrierte System-INI im System-Editor zu öffnen.",
+    "Nutze „Ansicht einpassen“, um alle sichtbaren Systeme des aktiven Sektors einzupassen.",
+    "Nutze „Kürzester Pfad“, um einen vorhandenen Pfad auf Basis der erkannten Verbindungen hervorzuheben.",
+    "Wechsle bei einer erkannten multiuniverse.ini über die Sektor-Tabs zwischen Sirius und weiteren Karten."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Positionen verschieben und speichern",
+   "text": "Aktiviere „Verschieben“, bevor du Systemknoten ziehst. Nach dem Loslassen wird die neue Position im geladenen Modell vorgemerkt, der Tab erhält einen Stern und „Speichern“ wird aktiv. Erst „Speichern“ schreibt diese Kartenpositionen nach universe.ini und, bei zusätzlichen Sektoren, nach multiuniverse.ini. Wählst du das Werkzeug erneut, bleiben vorgemerkte Verschiebungen erhalten; beim Schließen fragt FLAtlas nach. Für diese Universe-Änderungen gibt es keinen eigenen Undo-Stack."
+  },
+  {
+   "type": "paragraph",
+   "title": "Direkt speichernde Dialoge",
+   "text": "Das Kontextmenü eines Systems bietet „System bearbeiten“ und „Infocard bearbeiten“. „System bearbeiten“ kann Name, Visit, NavMapScale und Sektorzuordnung ändern; nach Bestätigung werden der IDS-Name und universe.ini direkt geschrieben. Der Infocard-Dialog speichert ebenfalls in die zugehörige Resource-DLL. Diese Aktionen warten nicht auf die normale „Speichern“-Schaltfläche des Universe-Editors und sind nicht per Universe-Undo rückgängig zu machen."
+  },
+  {
+   "type": "checklist",
+   "title": "Vor Änderungen prüfen",
+   "items": [
+    "Kontrolliere den aktiven Bearbeitungskontext, damit universe.ini, Systemdateien und Resource-DLLs aus derselben Installation stammen.",
+    "Speichere vorgemerkte Kartenpositionen, bevor du einen direkt schreibenden Dialog öffnest.",
+    "Prüfe Verbindungslinien in beiden angrenzenden Systemdateien, wenn eine Linie fehlt oder unerwartet erscheint.",
+    "Nutze Git oder ein Backup vor Namens-, Infocard-, Erstell- und Löschoperationen.",
+    "Behandle „Alle Systeme löschen“ als eigenständige destruktive Stapeloperation, nicht als normales Leeren der Kartenansicht."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Datenquellen",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Systemregistrierungen und Positionen der Sirius-Karte"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Optionale Sektorzuordnungen und zusätzliche Kartenpositionen"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "goto-Einträge, aus denen die Verbindungslinien erkannt werden"
+    },
+    {
+     "path": "EXE/freelancer.ini und registrierte Resource-DLLs",
+     "purpose": "Auflösung und Bearbeitung von Systemnamen und Infocards"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe",
+    "system-paths"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-create",
+    "atlas.system-delete",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

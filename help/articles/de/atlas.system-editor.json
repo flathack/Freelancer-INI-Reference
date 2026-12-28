@@ -1,0 +1,108 @@
+{
+ "id": "atlas.system-editor",
+ "language": "de",
+ "title": "System-Editor: Karte, Auswahl und Speichern",
+ "summary": "Systemdateien auf der 2D-Karte bearbeiten, Objekt- und Zonenabschnitte anwenden, Vorschauen nutzen und Änderungen sicher speichern.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "objects",
+  "zones",
+  "map",
+  "undo",
+  "save"
+ ],
+ "contexts": [
+  "system-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der System-Editor lädt eine einzelne Freelancer-System-INI und verbindet Objektliste, 2D-Karte, Objekt-Editor und Aktionsleiste. Objekte, Zonen und LightSource-Einträge können in Liste und Karte ausgewählt werden; eine Mehrfachauswahl wird in beiden Ansichten synchron gehalten. Ein Stern im Tabtitel und die hervorgehobene Speichern-Schaltfläche zeigen noch nicht gespeicherte Änderungen an."
+  },
+  {
+   "type": "checklist",
+   "title": "Typischer Arbeitsablauf",
+   "items": [
+    "Öffne das gewünschte System aus dem Universe-Editor per Doppelklick oder direkt über seine System-INI.",
+    "Suche links nach Nickname oder Ingame-Name und wähle den Eintrag in der Liste oder auf der Karte aus.",
+    "Nutze SELECT zum Auswählen und MOVE zum Verschieben; Focus und Zoom Fit richten die Karte neu aus.",
+    "Schalte Grid nur für die Darstellung ein oder aus und passe Anzeigefilter an, wenn die Karte zu dicht wird.",
+    "Prüfe nach Änderungen den Stern im Tabtitel und speichere die Systemdatei bewusst."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Objekt-Editor und „Anwenden“",
+   "text": "Der Objekt-Editor zeigt für genau eine Auswahl den zugehörigen [Object]-, [Zone]- oder [LightSource]-Abschnitt. Bei zusammengehörigen Parent-/Child-Objekten werden alle Abschnitte der Gruppe angezeigt und müssen beim Anwenden vollständig erhalten bleiben. „Anwenden“ prüft Abschnittstyp und Nicknames und übernimmt den Text in das geladene Dokument; erst „Speichern“ schreibt die System-INI. „System-INI öffnen“ öffnet dagegen die Datei im externen Standardprogramm."
+  },
+  {
+   "type": "checklist",
+   "title": "Karte, Rotation und Vorschau",
+   "items": [
+    "Ziehen oder die Verschiebeaktionen ändern Positionen von Objekten und Zonen; verknüpfte Objektgruppen werden gemeinsam behandelt.",
+    "Der Yaw-Regler dreht ein ausgewähltes Objekt von -180 bis 180 Grad mit sofortiger Vorschau; eine Reglerbewegung erzeugt einen Undo-Schritt.",
+    "3D öffnet die Systemansicht; „3D-Vorschau“ ist für eine geeignete Objekt- oder Objektgruppenauswahl verfügbar.",
+    "Platzierungswerkzeuge zeigen ihre Geometrie zunächst auf der Karte; Escape oder Abbrechen beendet die laufende Platzierung.",
+    "Anzeigefilter blenden Darstellungen aus, löschen aber keine Einträge aus der Systemdatei."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo-Grenzen",
+   "text": "Alles, was du im offenen System änderst, lässt sich rückgängig machen: Objekte, Zonen, Lichtquellen, Felder, Population, Ringe, Einstellungen und die vorgemerkten Dateien neuer Basen. Zwei Dinge nicht: Anlegen und Löschen einer Sprungverbindung schreibt beide Systeme sofort. Und Namen und Infocards landen in einer DLL oder der Lua-Datei, sobald du sie bestätigst. Hat die Mod ein Git-Repository, legt FLAtlas vor dem Löschen eines Systems oder einer Sprungverbindung einen Sicherungspunkt an."
+  },
+  {
+   "type": "paragraph",
+   "title": "Reparatur und Vergleich",
+   "text": "Beim Löschen repariert der Editor, was zusammengehört: Die Nachbarn eines entfernten Trade-Lane-Rings werden verbunden, die Nummern eines Patrouillenwegs geschlossen, und ein Planetenring geht mit seiner Zone. „Änderungen anzeigen“ markiert auf der Karte, was seit einem früheren Stand neu, geändert, verschoben oder gelöscht ist, und „Frühere Versionen“ holt eine ältere Datei zurück."
+  },
+  {
+   "type": "paragraph",
+   "title": "Was „Speichern“ schreibt",
+   "text": "„Speichern“ schreibt zuerst vorgemerkte neue oder geänderte Referenzdateien, danach die System-INI und anschließend vorgemerkte Dateilöschungen. Erst bei erfolgreichem Abschluss wird der Änderungszustand zurückgesetzt. Die Systempersistenz erhält bestehende Kommentare und die geladene Abschnittsreihenfolge soweit möglich. Wenn eine Fehlermeldung erscheint, prüfe den angegebenen Pfad; bereits gestartete Mehrdatei-Änderungen sind kein Ersatz für eine Versionskontrolle."
+  },
+  {
+   "type": "file-map",
+   "title": "Wichtige Dateien",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "SystemInfo, Objects, Zones, LightSources und Feldreferenzen"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Systemregistrierung, Kartenposition und NavMapScale"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Archetypen und Modellreferenzen für Anzeige und Vorschau"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini und DATA/SOLAR/nebula/*.ini",
+     "purpose": "Verknüpfte Feld- und Nebeldaten, die bei entsprechenden Editoraktionen separat gespeichert werden können"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system",
+    "system/Object",
+    "system/Zone",
+    "system/LightSource"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "atlas.system-delete",
+    "atlas.ini-editor",
+    "modding.ini.basics"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "modding.ini-safe-persistence",
+ "language": "de",
+ "title": "INI-Kommentare, Zeilenenden und sicher speichern",
+ "summary": "Freelancer-INIs ohne Kommentarverlust, doppelte CR-Zeichen, wachsende Leerzeilen oder unbemerkte Mehrdateien-Teilstände bearbeiten.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "ini",
+  "comments",
+  "crlf",
+  "line-endings",
+  "backup",
+  "persistence"
+ ],
+ "contexts": [
+  "ini-safe-persistence"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Freelancer-INIs sind keine einfachen Schlüsselwörterbücher: Sections und Keys dürfen sich wiederholen, Reihenfolge kann fachliche Paarungen ausdrücken und Kommentare dokumentieren Vorlagen oder absichtliche Abweichungen. Sichere Speicherung bedeutet deshalb, nur den beabsichtigten Datensatz zu ändern und den Rohdiff zu prüfen. Arbeite ausschließlich in einer Mod-/Testkopie, nie in der Referenzinstallation."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Alle drei Kommentarpositionen erhalten",
+   "text": "; Kommentar oberhalb der Section\n[Object]\n; Kommentar vor einem Key\nnickname = Example ; Inline-Kommentar mit Semikolon\npos = 0, 0, 0\n\n// freistehender Kommentar zwischen Sections\n\n[Zone]\nnickname = Zone_Example"
+  },
+  {
+   "type": "checklist",
+   "title": "Sicherer Arbeitsablauf",
+   "items": [
+    "Erstelle vor dem Öffnen eine bytegenaue Sicherung oder einen Git-Commit und notiere Encoding sowie LF/CRLF der Originaldatei.",
+    "Bearbeite dieselbe Datei nicht gleichzeitig im INI-, System-, Base-, Trade- oder NPC-Editor; ein älterer geladener Rohstand kann sonst spätere Änderungen überschreiben.",
+    "Ändere nur die identifizierte Section und beachte wiederholte Keys wie faction, MarketGood, rep, fixture oder rumor als geordnete Mehrfachwerte.",
+    "Speichere einmal, prüfe den vollständigen Diff einschließlich Kommentarzeilen, Section-Reihenfolge, Encoding und Zeilenenden und lade die Datei erneut.",
+    "Speichere ohne weitere Änderung ein zweites Mal: Der zweite Byte-Diff muss leer bleiben; suche in rohen Bytes nach \\r\\r\\n und nach unerwartet wachsenden Leerzeilen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was FLAtlas erhält",
+   "text": "IniParser erkennt ganze Kommentarzeilen mit ; oder // und Semikolon-Inline-Kommentare. serializePreservingComments ordnet originale Rohblöcke über Section-Typ und Identitätsschlüssel wie nickname, base oder file dem strukturierten Dokument zu. Unveränderte Blöcke bleiben weitgehend roh; bei geänderten Blöcken werden bekannte Werte in ihren Zeilen ersetzt, neue Keys eingefügt und entfernte Keys gelöscht. Tests decken Kommentare oberhalb, innerhalb und zwischen Sections sowie Inline-Kommentare ab. Gelöschte Sections verlieren jedoch ihren Block, und stark umbenannte, neu sortierte oder nicht eindeutig identifizierbare Sections können Kommentare anders zuordnen."
+  },
+  {
+   "type": "paragraph",
+   "title": "CRLF-, Encoding- und BINI-Grenze",
+   "text": "Die strukturerhaltende Serialisierung normalisiert eingelesene CRLF- und einzelne CR-Zeilen intern auf LF und schreibt derzeit LF; sie garantiert also nicht, den ursprünglichen Zeilenendtyp bytegleich zu bewahren. Entscheidend ist, dass kein trailing CR als Inhalt stehen bleibt und dadurch \\r\\r\\n oder zusätzliche Leerzeilen entstehen. Text wird als UTF-8 gelesen, bei Fehlern als Latin-1 interpretiert und beim strukturierten Schreiben meist als UTF-8 ausgegeben; prüfe ältere CP1252-Dateien mit Umlauten besonders. BINI enthält keine Textkommentare, daher können Decoder sie nicht rekonstruieren."
+  },
+  {
+   "type": "paragraph",
+   "title": "Transaktions- und Backup-Grenze",
+   "text": "Einige FLAtlas-Pfade schreiben eine einzelne Datei atomisch über QSaveFile, andere verwenden normales QFile, und Mehrdateien-Workflows schreiben Ziele nacheinander. Ein erfolgreicher „Speichern“ eines frühen Ziels bedeutet daher nicht, dass System-INI, universe.ini, Field-/Market-Dateien und IDS gemeinsam committed wurden. Editor-Undo deckt direkte DLL-/REM-Schritte, externe Referenz-Rewrites und bereits gespeicherte Dateien häufig nicht ab. Verlasse dich für Rollback auf Git/Backup, prüfe jeden beteiligten Pfad und starte erst danach den Ingame-Test."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.ini.basics",
+    "atlas.ini-editor",
+    "modding.system-ini.basics",
+    "atlas.bini-converter"
+   ]
+  }
+ ]
+}

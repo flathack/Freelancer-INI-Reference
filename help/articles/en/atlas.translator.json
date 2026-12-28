@@ -1,0 +1,112 @@
+{
+ "id": "atlas.translator",
+ "language": "en",
+ "title": "Translator: IDS workspace and language DLLs",
+ "summary": "Scan used IDS resources, translate selected text with protected tokens and markup, save resumable workspaces, and export language DLL copies.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "translator",
+  "ids",
+  "translation",
+  "dll",
+  "glossary",
+  "rdl"
+ ],
+ "contexts": [
+  "translator"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Translator scans a valid Freelancer installation for used IDS names and infocards, resolves them through resources.dll and the DLLs registered in freelancer.ini, and builds a translation workspace. Scanning and translating do not edit the resource DLLs."
+  },
+  {
+   "type": "checklist",
+   "title": "Build a translation workspace",
+   "items": [
+    "Choose a Freelancer root containing EXE/Freelancer.exe and click 1. SCAN.",
+    "Select source and target languages and choose categories and text types in the selection matrix.",
+    "Filter and mark individual result rows when only a subset should be processed.",
+    "Review missing-resource and type-mismatch rows; only Ready entries can be translated or exported.",
+    "Choose Google Translate or an enabled AI/local translation profile and run Test Provider before a large batch.",
+    "Click 2. TRANSLATE for the selected matrix, Translate Marked for marked rows, or Translate This Entry in the detail panel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Providers and protected content",
+   "text": "Choose Google Translate or an enabled Ollama or OpenAI-compatible profile. Review the destination and segment count before each batch and provider test. AI requests can also include context, glossary entries and rules. A local endpoint may forward requests. Review the results before export."
+  },
+  {
+   "type": "paragraph",
+   "title": "Preview, manual edits, and exclusions",
+   "text": "Generated and manually edited translations first live in the workspace. Use Original deliberately stores the source text for selected entries. Global and language exclusions cause the original resource text or markup to be written for those entries instead of a translation. Force retranslate overwrites already stored translations in the selected run."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save, pause, and resume",
+   "text": "Save stores the current target language's translations and session under .flatlas together with exclusions and glossary data; it does not write a DLL. Pause waits at the translation workflow boundary, saves progress, and enables Resume or Stop. A saved incomplete session is reloaded after scanning the same installation and target language. Completed results are retained when a later request fails, so inspect the Error Log and resume deliberately."
+  },
+  {
+   "type": "checklist",
+   "title": "Export language DLL copies",
+   "items": [
+    "Save and review the current workspace first.",
+    "Click 3. SAVE .DLL AS to export translated Ready entries selected by the current matrix.",
+    "FLAtlas creates language-suffixed DLLs beside their source, for example resources_DE.dll.",
+    "Click 4. UPDATE .DLLs to rebuild language DLLs from all discovered saved language states; missing translations are skipped and reported.",
+    "Test the generated DLLs in a separate launchable installation and keep the workspace state for later updates."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "DLL overwrite boundary",
+   "text": "For every target language DLL, export builds a new copy of the source DLL with the translated string and HTML resources and replaces an existing target only when it is complete. Texts from a REM Infocards.lua are not exported; FLAtlas reports how many there are. It uses a sibling *_ORIGINAL.dll as the source when one exists; otherwise it uses the unsuffixed source DLL. The source remains unchanged, but there is no automatic backup of an overwritten language DLL and no multi-DLL rollback if a later export fails."
+  },
+  {
+   "type": "paragraph",
+   "title": "Reuse and destructive reset",
+   "text": "Import Existing Translation reads selected Ready resources from another valid Freelancer installation into the current workspace. Configuration import/export can carry translator states, exclusions, rules, and glossary data; FLRocket ZIP import can read translated resource DLLs or overlay.json data. Imported results are not kept until Save. Reset Cache deletes the discovered translator state, error-log, and exclusion cache files after confirmation; it does not modify source DLLs."
+  },
+  {
+   "type": "file-map",
+   "title": "Workspace and output files",
+   "items": [
+    {
+     "path": "EXE/resources.dll and registered *.dll",
+     "purpose": "Original IDS strings and HTML/RDL resources read by the scan"
+    },
+    {
+     "path": ".flatlas/translator_state_<language>.json",
+     "purpose": "Saved translations, original-text choices, and paused session for one target language"
+    },
+    {
+     "path": ".flatlas/translator_exclusions.json",
+     "purpose": "Global and language-specific exclusions"
+    },
+    {
+     "path": ".flatlas/translator_glossary.json",
+     "purpose": "Language-specific protected source and target terms"
+    },
+    {
+     "path": ".flatlas/translator_errors_<language>.log",
+     "purpose": "Provider failures for review"
+    },
+    {
+     "path": "EXE/<name>_<LANG>.dll",
+     "purpose": "Generated language DLL copy; an existing copy is replaced without an automatic backup"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.audio-manager",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

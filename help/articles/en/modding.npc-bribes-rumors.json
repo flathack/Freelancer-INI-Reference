@@ -1,0 +1,70 @@
+{
+ "id": "modding.npc-bribes-rumors",
+ "language": "en",
+ "title": "Create NPC bribes and rumors",
+ "summary": "Maintain bribe offers and state-dependent rumors in GF_NPC with valid factions, IDS text, and safe persistence boundaries.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "npc",
+  "bribe",
+  "rumor",
+  "mbases",
+  "ids",
+  "faction",
+  "states"
+ ],
+ "contexts": [
+  "npc-bribes-rumors"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Bribes and rumors are repeatable keys in a [GF_NPC] section of DATA\\MISSIONS\\mbases.ini. bribe contains target faction, price, and IDS text. rumor or rumor_type2 contains the first and last story stage, the reputation level, and the IDS text. The IDS resource holds the visible sentence; placeholders such as %F0v1 for faction and %d0 for price must remain unchanged."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Vanilla-style GF_NPC entries",
+   "text": "[GF_NPC]\nnickname = example_bartender\nindividual_name = 450200\naffiliation = li_p_grp\nvoice = atc_leg_m01\n\n; faction, price, IDS string\nbribe = li_p_grp, 10000, 16100\nbribe = co_hsp_grp, 10000, 16101\n\n; from state, to state, weight, IDS string\nrumor = base_0_rank, mission_end, 1, 450210\nrumor_type2 = mission_01a_loaded, mission_01a_accepted, 1, 450211\n\n; optional: targets revealed by the preceding normal rumor\nrumorknowdb = Li01, Li01_01_Base"
+  },
+  {
+   "type": "checklist",
+   "title": "In NPC Editor",
+   "items": [
+    "Select an NPC and Bribes. Add Bribe offers loaded factions and only the vanilla text templates 16100 or 16101.",
+    "FLAtlas gives new bribes the most common bribe price found in the mod; without a template it is 10000. Existing bribes keep their price.",
+    "Add Rumor reuses an existing rumor with its type, stages, level, and IDS. New Rumor immediately creates an IDS resource for new text.",
+    "Choose the story stages from the list, for example base_0_rank to mission_end for the whole game. The game does not show a rumor with a stage it does not know. Use rumor_type2 only for rumors that reveal something on the map.",
+    "Save mbases.ini and test availability, price, faction effect, state window, and placeholders in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Reference it correctly by hand",
+   "text": "The faction in a bribe line must exist as a valid Group, and its IDS text must fit the offer type. Multiple lines enlarge the offer pool but do not guarantee dialog order. In a rumor, the first two values are story stages, not base nicknames. The third is the reputation level from 0 to 3: how well the faction of the NPC has to like the player. It is not a weight. A directly following rumorknowdb belongs to the preceding normal rumor and references valid Knowledge Map targets; FLAtlas preserves that pairing when writing."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and IDS boundary",
+   "text": "Add/Remove Bribe and Add/Remove Rumor first change only the NPC workspace; there is no application-wide undo stack. Save rebuilds the dirty MBase block in mbases.ini. New Rumor, however, writes its text through the active IDS backend during creation; later cancellation, Reload, or a failed mbases save does not remove that resource. In REM Lua mode, a pending assignment to the concrete GF_NPC section may be created instead. Back up mbases.ini, DLL/freelancer.ini or REM Lua, and inspect orphaned IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC/rumor",
+    "mbases/GF_NPC/bribe",
+    "mbases/GF_NPC/rumorknowdb"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.mbases-npcs",
+    "atlas.npc-editor",
+    "atlas.ids-editor",
+    "modding.factions.introduction"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "modding.commodities-prices.create",
+ "language": "en",
+ "title": "Create commodities and prices",
+ "summary": "Create the commodity Good, cargo data, IDS, and base-specific MarketGood prices consistently by hand or in Trade Route Editor.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "commodity",
+  "goods",
+  "select-equip",
+  "marketgood",
+  "prices",
+  "ids",
+  "trade-routes"
+ ],
+ "contexts": [
+  "commodities-prices-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A new trade commodity needs two global definitions: [Good] in DATA\\EQUIPMENT\\goods.ini describes base price and dealer behavior, while [Commodity] in select_equip.ini describes visible IDS name, infocard, and cargo properties. Only a base-specific MarketGood entry in market_commodities.ini makes the commodity available to buy or sell somewhere. Use a unique nickname prefixed with commodity_ and the same nickname for Good, equipment, Commodity, and MarketGood."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Global commodity definition",
+   "text": "; goods.ini\n[Good]\nnickname = commodity_example\nmsg_id_prefix = gcs_gen_commodity_example\nequipment = commodity_example\ncategory = commodity\nprice = 120\ncombinable = true\ngood_sell_price = 1.700000\nbad_buy_price = 1.700000\nbad_sell_price = 0.470000\ngood_buy_price = 0.470000\nshop_archetype = Equipment\\models\\commodities\\nn_icons\\cwire_industrial_2.3db\nitem_icon = Equipment\\models\\commodities\\nn_icons\\COMMOD_example.3db\njump_dist = 1\nvolume = 1\n\n; select_equip.ini\n[Commodity]\nnickname = commodity_example\nids_name = 450100\nids_info = 450101\nunits_per_container = 30\npod_appearance = cargopod_grey\nloot_appearance = lootcrate_grey\ndecay_per_second = 0\nvolume = 1\nhit_pts = 250"
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Explicit base prices",
+   "text": "[BaseGood]\nbase = Li01_09_Base\n; Source: base sells, player buys\nMarketGood = commodity_example, 0, 0, 0, 0, 0, 0.750000\n\n[BaseGood]\nbase = Li02_05_Base\n; Sink: base buys, player sells\nMarketGood = commodity_example, 0, 0, 0, 0, 1, 1.350000"
+  },
+  {
+   "type": "checklist",
+   "title": "Commodity and prices in FLAtlas",
+   "items": [
+    "Open Trade Routes, choose Add Commodity, and enter a unique commodity_ nickname, visible name, infocard text, base price, and volume.",
+    "Review equipment/GCS nickname, combinable, good/bad factors, icon/shop archetype, jump distance, hit points, and decay. Missing commodity cargo fields receive FLAtlas defaults.",
+    "Select the commodity and use Add Price to add at most one explicit entry per base. Source means buy there; Sink means sell there.",
+    "Set either factor or final price. FLAtlas keeps both synchronized as base price multiplied by factor. Implicit entries are calculation fallbacks only and cannot be edited.",
+    "Use Save All, then inspect goods.ini, select_equip.ini, and market_commodities.ini and test name, infocard, cargo, and prices in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Deletion and references",
+   "text": "Delete Commodity reports known Good, Commodity, IDS, price, and route references before removal. Removing it from the workspace deletes the managed commodity sections and explicit market rows on the next Save All; FLAtlas names uses in loadouts, asteroid fields, loot, and the goods per faction, but leaves them for you to correct; missions and scripts need a search of their own. IDS resources are not removed automatically."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence, undo, and IDS boundary",
+   "text": "Add/Edit Commodity writes the name and infocard immediately through the active IDS backend, before Save All. Other changes remain in the Trade workspace at first, with no cross-file undo. Save All overwrites goods.ini, select_equip.ini, and the preferred market_commodities.ini sequentially and is not an atomic three-file commit. Back up all three INIs plus the DLL/freelancer.ini or REM Lua target, avoid parallel Base Editor changes, and inspect comments, CRLF, and the complete diff."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "goods/Good",
+    "equipment/Commodity",
+    "markets/BaseGood/MarketGood"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-equipment-ships",
+    "atlas.trade-routes",
+    "atlas.ids-editor",
+    "modding.base-station.create"
+   ]
+  }
+ ]
+}

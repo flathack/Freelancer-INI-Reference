@@ -1,0 +1,72 @@
+{
+ "id": "atlas.git",
+ "language": "de",
+ "title": "Git: Verlauf, Sicherungspunkte, Branches und Versionen einer Mod",
+ "summary": "Den Verlauf einer Mod behalten, riskante Aktionen zurücknehmen, Varianten ausprobieren und die Mod mit einem Server austauschen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "git",
+  "history",
+  "checkpoint",
+  "branch",
+  "version"
+ ],
+ "contexts": [
+  "git"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Git merkt sich jeden Stand einer Mod, den du festhältst. FLAtlas benutzt das Git, das auf dem Rechner installiert ist. Der Bereich ist im Mod-Manager und arbeitet mit der ausgewählten Installation."
+  },
+  {
+   "type": "checklist",
+   "title": "Einrichten",
+   "items": [
+    "Wähle die Installation im Mod-Manager und aktiviere die Git-Unterstützung.",
+    "Lege das Repository an. FLAtlas nimmt die Dateien auf und macht einen ersten Commit; bei einer großen Mod dauert das einige Minuten.",
+    "Mache nach jedem fertigen Stück Arbeit einen Commit. FLAtlas schlägt aus den Änderungen eine Nachricht vor, zum Beispiel „Li01: 2 × Object neu“."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Verlauf und Vergleich",
+   "text": "Der Verlauf zeigt die letzten 100 Commits. Öffne einen, um seine Dateien zu sehen, beide Fassungen nebeneinander zu vergleichen und einzelne Dateien oder die ganze Mod darauf zurückzusetzen. FLAtlas sichert vorher den aktuellen Stand. Binäre INI-Dateien werden als Text verglichen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Sicherungspunkte",
+   "text": "Vor Aktionen, die „Rückgängig“ nicht zurücknehmen kann, zum Beispiel vor dem Löschen eines Systems oder einer Sprungverbindung, legt FLAtlas einen Sicherungspunkt an. Die letzten 50 stehen in der Liste und lassen sich wiederherstellen. Sie werden nie an einen Server gesendet. Du kannst auch selbst einen anlegen oder die Funktion abschalten."
+  },
+  {
+   "type": "paragraph",
+   "title": "In den Editoren",
+   "text": "Im Datei-Editor und im System-Editor zeigt „Frühere Versionen“ die Commits und Sicherungspunkte, in denen die offene Datei anders war, und stellt eine Fassung wieder her. Im System-Editor markiert „Änderungen anzeigen“ auf der Karte, was seit einem früheren Stand neu, geändert, verschoben oder gelöscht ist. Ungespeicherte Änderungen zählen mit."
+  },
+  {
+   "type": "paragraph",
+   "title": "Branches",
+   "text": "Ein Branch ist eine Variante der Mod, in der du etwas ausprobieren kannst, ohne den Hauptstand anzufassen. Vor einem Wechsel fragt FLAtlas nach ungespeichertem Text, schließt die Editoren der Mod und öffnet sie mit den neuen Dateien wieder. Vor dem Zusammenführen siehst du die Commits und Dateien. Haben beide Seiten eine Datei an derselben Stelle geändert, entscheidest du für die ganze Datei, wessen Fassung gilt. Haben beide Branches eigene Commits, ist Git 2.38 oder neuer nötig."
+  },
+  {
+   "type": "paragraph",
+   "title": "Server: Push und Pull",
+   "text": "Lege auf GitHub, Gitea oder einem anderen Server ein leeres Repository an und trage seine Adresse unter „Server“ ein. „Push“ sendet die Commits des aktuellen Branches, „Pull“ holt neue; beide zeigen vorher den Inhalt. FLAtlas ersetzt nie Commits auf dem Server: Ist er dir voraus, hole zuerst. Um die Anmeldung kümmert sich Git. Ist nichts eingerichtet, fragt ein Fenster nach Benutzername und Passwort oder Zugangstoken; FLAtlas speichert beides nicht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Versionen und Updates",
+   "text": "Markiere einen Commit als Version, zum Beispiel v1.2. Zwischen zwei Versionen exportiert FLAtlas die geänderten Dateien als ZIP- oder FLMOD-Update, dazu eine Änderungsliste, die du bearbeiten kannst und die auch die gelöschten Dateien nennt."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.mod-export",
+    "atlas.system-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

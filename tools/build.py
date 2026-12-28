@@ -3,7 +3,8 @@
 
 reference.json   the whole reference in one file, for programs such as FLAtlas
 index.json       version, size and checksum of reference.json
-en/ de/          one page per file type
+en/ de/          one page per file type and per help article
+help/            the help articles as FLAtlas reads them, with their list and checksums
 """
 import hashlib
 import html
@@ -15,6 +16,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import guides
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = "https://github.com/FreelancerDecomp/Freelancer-Decomp/blob/"
 AREAS = [("universe", "Universe", "Universum"), ("solar", "Space objects", "Objekte im All"), ("ships", "Ships", "Schiffe"),
@@ -24,7 +27,7 @@ AREAS = [("universe", "Universe", "Universum"), ("solar", "Space objects", "Obje
          ("saves", "Saves and settings", "Spielstände und Einstellungen"), ("engine", "Game and engine", "Spiel und Engine")]
 WORDS = {
     "title": ("Freelancer INI Reference", "Freelancer-INI-Referenz"),
-    "search": ("Search files, sections and keys", "Dateien, Sektionen und Keys suchen"),
+    "search": ("Search guides, files, sections and keys", "Anleitungen, Dateien, Sektionen und Keys suchen"),
     "found": ("How the game finds the file", "Wie das Spiel die Datei findet"),
     "order": ("Order", "Reihenfolge"), "example": ("Example", "Beispiel"),
     "ignored": ("not used by the game", "vom Spiel nicht benutzt"), "unclear": ("effect not certain", "Wirkung nicht sicher"),
@@ -39,6 +42,12 @@ WORDS = {
     "more": ("the last value can be repeated", "der letzte Wert kann wiederholt werden"),
     "about": ("What every section and key in the INI files of Freelancer (2003) does. Written from the decompiled source and by counting the original files.",
               "Was jede Sektion und jeder Key in den INI-Dateien von Freelancer (2003) bewirkt. Entstanden aus dem dekompilierten Quellcode und durch Auszählen der Originaldateien."),
+    "help": ("Guides and FLAtlas help", "Anleitungen und FLAtlas-Hilfe"),
+    "help_about": ("How to build systems, bases, factions and more, by hand and with FLAtlas. The same articles open in FLAtlas with F1.",
+                   "Systeme, Basen, Fraktionen und mehr bauen, von Hand und mit FLAtlas. Dieselben Artikel öffnen sich in FLAtlas mit F1."),
+    "guides": ("Guides", "Anleitungen"), "related": ("Related articles", "Verwandte Artikel"),
+    "in_reference": ("In the INI reference", "In der INI-Referenz"), "path": ("Path", "Pfad"), "purpose": ("Purpose", "Zweck"),
+    "playlist": ("All videos on YouTube", "Alle Videos auf YouTube"),
     "none": ("Nothing found.", "Nichts gefunden."), "to": ("to", "bis"), "at_least": ("at least", "mindestens"), "at_most": ("at most", "höchstens"),
 }
 
@@ -95,7 +104,23 @@ def reference():
                 result["usual"] = [fact["name"] for name, fact in block["keys"].items() if name in read]
             entry["sections"].append(result)
         files.append(entry)
+    add_guides(files)
     return files
+
+
+def add_guides(files):
+    """The other direction of the "reference" blocks: every file and section names the articles about it."""
+    titles = {language: {article["id"]: article["title"] for article in guides.articles(language).values()} for language in guides.LANGUAGES}
+    for article in guides.articles("en").values():
+        link = {"id": article["id"], "title": {language: titles[language][article["id"]] for language in guides.LANGUAGES}}
+        for place in (place for block in article["blocks"] for place in block.get("places", [])):
+            file_id, section_name, _ = guides.split_place(place)
+            entry = next(entry for entry in files if entry["id"] == file_id)
+            targets = [entry] + [section for section in entry["sections"] if section_name
+                                 and section_name.lower() in [name.lower() for name in [section["name"]] + section.get("aliases", [])]]
+            for target in targets:
+                if link not in target.setdefault("guides", []):
+                    target["guides"].append(link)
 
 
 def anchor(*names):
@@ -105,6 +130,7 @@ def anchor(*names):
 class Pages:
     def __init__(self, language, files, commit, version):
         self.language, self.files, self.commit, self.version = language, files, commit, version
+        self.articles = list(guides.articles(language).values())
 
     def word(self, name):
         return WORDS[name][self.language == "de"]
@@ -130,6 +156,7 @@ class Pages:
 <header><a class="home" href="index.html">{self.word("title")}</a>
 <input id="search" type="search" placeholder="{self.word("search")}" aria-label="{self.word("search")}" data-none="{self.word("none")}" autocomplete="off">
 <a href="../{other}/{name}" hreflang="{other}">{'Deutsch' if other == 'de' else 'English'}</a>
+<a href="help.html">{self.word("guides")}</a>
 <ul id="results" hidden></ul></header>
 <main>
 {body}
@@ -140,7 +167,8 @@ class Pages:
 """
 
     def index(self):
-        body = [f"<h1>{self.word('title')}</h1><p>{self.word('about')}</p>"]
+        body = [f"<h1>{self.word('title')}</h1><p>{self.word('about')}</p>",
+                f"<h2><a href='help.html'>{self.word('help')}</a></h2><p>{self.word('help_about')}</p>"]
         for area, *titles in AREAS:
             files = [entry for entry in self.files if entry["area"] == area]
             body.append(f"<h2>{titles[self.language == 'de']}</h2><dl class='files'>")
@@ -149,6 +177,59 @@ class Pages:
                             f"<dd>{self.text(entry['summary'])}</dd>")
             body.append("</dl>")
         return self.page(self.word("title"), "\n".join(body), "index.html")
+
+    def guide_links(self, thing):
+        links = [f"<a href='help-{link['id']}.html'>{self.text(link['title'])}</a>" for link in thing.get("guides", [])]
+        return f"<p class='facts'>{self.word('guides')}: {', '.join(links)}</p>" if links else ""
+
+    def video_links(self, article=None):
+        """The videos of an article, or all of them."""
+        found = [video for video in guides.videos()["videos"] if article is None or article in video["articles"]]
+        return "".join(f"<p class='video'>▶ <a href='https://www.youtube.com/watch?v={video['youtube'][self.language]}'>{self.text(video['title'])}</a>"
+                       f" <small>YouTube, {video['length']}</small></p>" for video in found)
+
+    def help(self):
+        body = [f"<h1>{self.word('help')}</h1><p>{self.word('help_about')}</p>"]
+        for category in dict.fromkeys(article["category"] for article in self.articles):
+            body.append(f"<h2>{html.escape(category)}</h2><dl class='files'>")
+            body += [f"<dt><a href='help-{article['id']}.html'>{html.escape(article['title'])}</a></dt><dd>{html.escape(article['summary'])}</dd>"
+                     for article in self.articles if article["category"] == category]
+            body.append("</dl>")
+        playlist = guides.videos()["playlist"][self.language]
+        body.append(f"<h2>Videos</h2>{self.video_links()}<p><a href='https://www.youtube.com/playlist?list={playlist}'>{self.word('playlist')}</a></p>")
+        return self.page(f"{self.word('help')} – {self.word('title')}", "\n".join(body), "help.html")
+
+    def place(self, place):
+        file_id, section, key = guides.split_place(place)
+        title = next(self.text(entry["title"]) for entry in self.files if entry["id"] == file_id)
+        if not section:
+            return f"<a href='{file_id}.html'>{title}</a>"
+        return f"<a href='{file_id}.html#{anchor(*filter(None, (section, key)))}'><code>[{html.escape(section)}]{' ' + html.escape(key) if key else ''}</code></a> <small>{title}</small>"
+
+    def block(self, block, titles):
+        kind = block["type"]
+        lines = [f"<h2>{html.escape(block['title'])}</h2>" if block.get("title") else ""]
+        if kind == "paragraph":
+            lines.append(f"<p>{self.text({self.language: block['text']})}</p>")
+        elif kind == "checklist":
+            lines.append("<ul>" + "".join(f"<li>{self.text({self.language: item})}</li>" for item in block["items"]) + "</ul>")
+        elif kind == "code":
+            lines.append(f"<pre>{html.escape(block['text'])}</pre>")
+        elif kind == "file-map":
+            lines.append(f"<div class='wide'><table><tr><th>{self.word('path')}</th><th>{self.word('purpose')}</th></tr>" + "".join(
+                f"<tr><td><code>{html.escape(item['path'])}</code></td><td>{self.text({self.language: item['purpose']})}</td></tr>" for item in block["items"]) + "</table></div>")
+        elif kind == "reference":
+            lines.append(f"<h2>{self.word('in_reference')}</h2><ul>" + "".join(f"<li>{self.place(place)}</li>" for place in block["places"]) + "</ul>")
+        elif kind == "related":
+            lines.append(f"<h2>{self.word('related')}</h2><ul>" + "".join(f"<li><a href='help-{other}.html'>{html.escape(titles[other])}</a></li>" for other in block["articleIds"]) + "</ul>")
+        return "".join(lines)
+
+    def article(self, article):
+        titles = {other["id"]: other["title"] for other in self.articles}
+        body = [f"<p><small><a href='help.html'>{self.word('help')}</a> · {html.escape(article['category'])}</small></p>",
+                f"<h1>{html.escape(article['title'])}</h1><p>{html.escape(article['summary'])}</p>{self.video_links(article['id'])}"]
+        body += [self.block(block, titles) for block in article["blocks"]]
+        return self.page(f"{article['title']} – {self.word('title')}", "\n".join(body), f"help-{article['id']}.html")
 
     def value(self, value):
         parts = [f"<b>{self.text(value['label'])}</b>" if "label" in value else "", html.escape(value["type"])]
@@ -213,11 +294,11 @@ class Pages:
     def file(self, entry):
         body = [f"<h1>{self.text(entry['title'])}</h1>",
                 "<p class='paths'>" + " ".join(f"<code>{html.escape(path)}</code>" for path in entry["paths"]) + "</p>",
-                f"<p>{self.text(entry['summary'])}</p><p><b>{self.word('found')}:</b> {self.text(entry['found'])}</p>",
+                f"<p>{self.text(entry['summary'])}</p><p><b>{self.word('found')}:</b> {self.text(entry['found'])}</p>{self.guide_links(entry)}",
                 "<nav>" + " ".join(f"<a href='#{anchor(section['name'])}'>[{html.escape(section['name'])}]</a>" for section in entry["sections"]) + "</nav>"]
         for section in entry["sections"]:
             names = " ".join(f"[{html.escape(name)}]" for name in [section["name"]] + section.get("aliases", []))
-            body.append(f"<section id='{anchor(section['name'])}'><h2>{names}</h2><p>{self.text(section['summary'])}</p>")
+            body.append(f"<section id='{anchor(section['name'])}'><h2>{names}</h2><p>{self.text(section['summary'])}</p>{self.guide_links(section)}")
             if section.get("order"):
                 body.append(f"<p class='notes'><b>{self.word('order')}:</b> {self.text(section['order'])}</p>")
             if section.get("example"):
@@ -231,7 +312,7 @@ class Pages:
 
     def search(self):
         """[page and anchor, name, where, summary] for the search box."""
-        rows = []
+        rows = [[f"help-{article['id']}.html", article["title"], article["category"], article["summary"]] for article in self.articles]
         for entry in self.files:
             title = entry["title"][self.language]
             rows.append([f"{entry['id']}.html", title, " ".join(entry["paths"]), entry["summary"][self.language]])
@@ -265,7 +346,11 @@ def main():
         (target / language / "search.json").write_text(pages.search(), "utf-8")
         for entry in files:
             (target / language / f"{entry['id']}.html").write_text(pages.file(entry), "utf-8")
-    print(f"{len(files)} files, {sum(len(s['keys']) for f in files for s in f['sections'])} keys, {len(package) // 1024} KiB, version {version}")
+        (target / language / "help.html").write_text(pages.help(), "utf-8")
+        for article in pages.articles:
+            (target / language / f"help-{article['id']}.html").write_text(pages.article(article), "utf-8")
+    articles = guides.publish(target / "help")
+    print(f"{articles} help articles, {len(files)} files, {sum(len(s['keys']) for f in files for s in f['sections'])} keys, {len(package) // 1024} KiB, version {version}")
 
 
 main()

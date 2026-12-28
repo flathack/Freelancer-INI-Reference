@@ -1,0 +1,92 @@
+{
+ "id": "atlas.infocard-editor",
+ "language": "de",
+ "title": "Infocard-Editor: XML/RDL prüfen und formatieren",
+ "summary": "Infocard-Quelltext formatieren, validieren und in der Vorschau kontrollieren – mit klarer Grenze zur DLL-Persistenz.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "infocard-editor",
+  "infocard",
+  "xml",
+  "rdl",
+  "preview",
+  "ids"
+ ],
+ "contexts": [
+  "infocard-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Infocard-Editor ist ein Arbeits- und Prüfwerkzeug für Freelancer-Infocard-Quelltext. Er zeigt „XML-Quelle“ und eine daraus erzeugte Preview. „Datei öffnen“ lädt Text aus einer Datei; Änderungen aktualisieren die Vorschau und markieren den Inhalt als geändert."
+  },
+  {
+   "type": "checklist",
+   "title": "Quelltext bearbeiten",
+   "items": [
+    "Lade eine Textdatei oder füge den vorhandenen Infocard-Quelltext in „XML-Quelle“ ein.",
+    "Nutze „Als Infocard erzeugen“, wenn reiner Text noch keine XML-Struktur besitzt.",
+    "Markiere Text und verwende Bold, Italic, Gold, „Standardformat“ sowie die Ausrichtungsaktionen gezielt.",
+    "Wechsle zwischen „XML-Quelle“ und Preview und prüfe Absätze, Umbrüche und Formatwechsel.",
+    "Führe „Validieren“ aus, bevor der Inhalt an anderer Stelle gespeichert wird."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Validierung und Vorschau",
+   "text": "„Validieren“ prüft, ob die XML/RDL-Struktur verarbeitet werden kann. „Als Infocard erzeugen“ umschließt nur Text, der nicht bereits mit einem XML-Element beginnt. Die Formataktionen fügen TRA- beziehungsweise JUST-Strukturen ein und maskieren markierten Klartext. Die HTML-Vorschau ist eine Kontrollansicht von FLAtlas und keine Garantie dafür, dass Schrift, Umbruch und Layout im Freelancer-Client exakt gleich erscheinen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Wichtige Speichergrenze",
+   "text": "Diese Editoransicht besitzt keinen Save-Befehl und schreibt weder die geöffnete Datei noch eine Resource-DLL oder REM-Lua-Datei zurück. Auch ein erfolgreiches „Validieren“ oder eine korrekte Preview persistiert nichts. Übernimm den geprüften Quelltext in den IDS-Editor oder in den fachlichen Dialog, der die betreffende ids_info verwaltet."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo und Sicherheit",
+   "text": "Das Quelltextfeld kann lokale Texteingaben rückgängig machen, ist aber nicht an den globalen Undo-Stack anderer Editoren gekoppelt. Sobald der Inhalt im IDS-Editor, Basen-Dialog oder Waren-Editor gespeichert wird, gelten deren direkte DLL-/REM-Lua- und INI-Schreibgrenzen. Bewahre deshalb den Ausgangstext separat auf und validiere erneut, bevor du ihn dort übernimmst."
+  },
+  {
+   "type": "file-map",
+   "title": "Wo Infocards tatsächlich liegen",
+   "items": [
+    {
+     "path": "EXE/resources.dll und registrierte *.dll",
+     "purpose": "Persistente ids_info-Einträge im direkten DLL-Modus"
+    },
+    {
+     "path": "Konfigurierte REM-Lua-Datei",
+     "purpose": "Optionales IDS-Backend für bestehende oder ausstehende Infocards"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "ids_info-Referenzen; die eigentlichen Texte stehen normalerweise nicht in diesen Feldern"
+    },
+    {
+     "path": "Beliebige mit „Open File...“ geladene Textdatei",
+     "purpose": "Nur Eingabe für die Arbeitsansicht; wird hier nicht zurückgeschrieben"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Häufige Irrtümer",
+   "items": [
+    "Preview sichtbar: Der Text ist noch nicht gespeichert.",
+    "Validate erfolgreich: Die Darstellung im Spiel muss trotzdem geprüft werden.",
+    "Datei geöffnet und bearbeitet: Der Infocard-Editor überschreibt diese Datei nicht.",
+    "IDS-Nummer bekannt: Persistenz erfolgt weiterhin über IDS-Editor oder den zuständigen Fachdialog."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

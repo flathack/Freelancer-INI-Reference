@@ -1,0 +1,116 @@
+{
+ "id": "atlas.trade-routes",
+ "language": "en",
+ "title": "Trade routes: commodities, prices, and market files",
+ "summary": "Edit commodities and explicit market prices, calculate routes, and understand Save All, IDS, undo, and distributed-market boundaries.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "trade-routes",
+  "commodities",
+  "markets",
+  "routes",
+  "ids",
+  "save"
+ ],
+ "contexts": [
+  "trade-routes"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Trade Routes loads commodities from goods.ini and select_equip.ini, prices from discovered market files, and bases, jump connections, and trade lanes from the universe and systems. “Reload” reloads the editing context. “Recalculate” and changes to search, commodity, cargo, maximum jumps, or maximum routes only calculate and filter the view; they do not save files."
+  },
+  {
+   "type": "checklist",
+   "title": "Evaluating routes",
+   "items": [
+    "Choose a commodity and cargo capacity and optionally limit jumps and result count.",
+    "Enable “Local only” when source and destination must be in the same system.",
+    "Check profit per unit, total profit, travel time, profit per minute, distance, and score.",
+    "Review the system path, segments, and every plausibility warning.",
+    "Treat the result as analysis of the loaded data and also test prices and reachability in the game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Editing prices and routes",
+   "text": "Add/Edit/Remove Price changes explicit MarketGood entries in the workspace. Implicit price rows generated from a commodity's base price cannot be edited or removed directly; add an explicit price instead. Add/Edit Route does not save a separate route file—it creates or replaces a source-and-sink price pair. After confirmation, Remove Route removes those explicit prices and can make implicit base-price rows visible again. Prices are cut to whole credits like in the game."
+  },
+  {
+   "type": "paragraph",
+   "title": "Commodities and IDS",
+   "text": "Add/Edit Commodity edits fields for goods.ini and select_equip.ini, but writes the name and infocard through the configured IDS backend when the commodity dialog is accepted. Direct-DLL mode can immediately change a resource DLL and freelancer.ini; write-enabled REM Lua mode can create pending IDS entries. The commodity INI edit remains only in the workspace until “Save All”. Undo or closing without “Save All” does not reverse IDS work that already happened. If you rename a commodity, saving also changes its name in loadouts, asteroid fields, loot, and the goods per faction."
+  },
+  {
+   "type": "paragraph",
+   "title": "Deleting a commodity",
+   "text": "“Delete Commodity” remains disabled until “Scan” runs. Its report lists affected Good and Commodity sections, explicit MarketGood entries, generated price rows, and currently calculated routes. It also names other places that use the commodity: loadouts, asteroid fields, loot, and the goods per faction. These lines stay; correct them yourself. Missions and scripts are not searched. Only “Save All” writes the removal. IDS strings or infocards are not automatically removed from a DLL or REM Lua."
+  },
+  {
+   "type": "paragraph",
+   "title": "What Save All actually writes",
+   "text": "“Save All” reads goods.ini, select_equip.ini, and the market files again and writes only what you added, changed, or removed. What other editors saved meanwhile stays; the page shows it after “Reload”. Structured INI updates preserve comments where possible. Each price is saved in the market file that already has its line; new prices go to the preferred market file (normally market_commodities.ini, otherwise the first one found). The writes are not an atomic transaction and have no rollback; if a later step fails, earlier files may already be changed."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/EQUIPMENT/goods.ini",
+     "purpose": "[Good] definitions, base price, and commodity metadata"
+    },
+    {
+     "path": "DATA/EQUIPMENT/select_equip.ini",
+     "purpose": "[Commodity] equipment, ids_name, ids_info, volume, and appearance"
+    },
+    {
+     "path": "DATA/**/market_*.ini and *_market.ini",
+     "purpose": "Read [BaseGood]/MarketGood prices; Save All writes each price to the file it came from"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini and system INIs",
+     "purpose": "Bases, systems, jump objects, and trade lanes used for route calculation"
+    },
+    {
+     "path": "DATA/constants.ini",
+     "purpose": "Travel parameters such as cruise speed"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini, or configured REM Lua file",
+     "purpose": "Commodity name and infocard according to the IDS backend"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Saving safely",
+   "items": [
+    "Work in a test installation and back up goods.ini, select_equip.ini, all market files, and IDS targets.",
+    "Before Save All, check the title asterisk plus commodity, price, and route tables.",
+    "Also search INIs and scripts project-wide before deleting a commodity.",
+    "After Save All, check the diff of every changed market file.",
+    "After an error, inspect every file written earlier in the sequence; Undo does not restore them."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "goods/Good",
+    "markets/BaseGood",
+    "equipment/Commodity",
+    "commodities-per-faction"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.base-editor",
+    "atlas.universe-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

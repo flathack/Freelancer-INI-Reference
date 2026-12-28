@@ -1,0 +1,75 @@
+{
+ "id": "modding.base-equipment-ships",
+ "language": "de",
+ "title": "Ausrüstung, Waren und Schiffe auf Basen verkaufen",
+ "summary": "BaseGood- und MarketGood-Einträge in den drei Marktdateien korrekt pflegen, Warenpreise verstehen und Schiffspakete begrenzen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "base",
+  "equipment",
+  "commodities",
+  "ships",
+  "marketgood",
+  "prices",
+  "trade"
+ ],
+ "contexts": [
+  "base-equipment-ships"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Basisangebote liegen nicht in der Basis-INI. DATA\\EQUIPMENT\\market_misc.ini enthält verkaufte Ausrüstung, market_commodities.ini die Waren und market_ships.ini vollständige Schiffspakete. Jede Datei besitzt pro Basis einen [BaseGood]-Block; jede MarketGood-Zeile verweist auf einen in den Goods-Dateien definierten Nickname. Für Schiffe wird das category = ship-Paket mit _package verwendet, nicht ein shiphull-Good oder der Ship-Nickname."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Drei Marktarten",
+   "text": "; market_misc.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = li_gun01_mark01, 0, -1, 10, 10, 0, 1, 1\n\n; market_commodities.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = commodity_water, 0, -1, 150, 500, 0, 0.75\nMarketGood = commodity_gold, 0, -1, 0, 0, 1, 1.20\n\n; market_ships.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = lf_package, 4, -1, 1, 1, 0, 1, 1"
+  },
+  {
+   "type": "paragraph",
+   "title": "MarketGood-Felder",
+   "text": "FLAtlas behandelt Warenzeilen als Nickname, Level, Reputation, „Min-Bestand“, „Max-Bestand“, „Handelsmodus“ und „Preisfaktor“. „Handelsmodus“ 0 bedeutet: Die Basis verkauft, solange der Bestand über 0 liegt, und der Spieler kann kaufen. Mode 1 bedeutet: Die Basis kauft nur an. Der Preis ist der Grundpreis aus dem Good mal „Preisfaktor“, auf ganze Credits abgeschnitten. Equipment- und Ship-Zeilen können ein achtes Feld besitzen; FLAtlas erhält vorhandene Zusatzwerte und verwendet für neue Zeilen passende Standardwerte."
+  },
+  {
+   "type": "checklist",
+   "title": "„Ausrüstung & Schiffe“ in FLAtlas",
+   "items": [
+    "Öffne die Basis und den Tab „Ausrüstung & Schiffe“. FLAtlas liest gültige equipment-, commodity- und category = ship/_package-Goods aus der aktiven DATA-Struktur.",
+    "Füge nur die Ausrüstung hinzu, die der Händler anbieten soll. Entfernen löscht nur von FLAtlas verwaltete Goods des Basisblocks; unbekannte MarketGood-Zeilen bleiben erhalten.",
+    "Stelle für jede Ware Level, Reputation, Min/Max Stock, „Handelsmodus“ und „Preisfaktor“ ein und prüfe den berechneten Preis.",
+    "Wähle höchstens drei Schiffspakete und setze ihr Level zwischen 0 und 100. Mehr als drei lehnt der Service ab.",
+    "Wende an, speichere den System-Editor und kontrolliere alle drei Market-Dateien sowie Händler, Preise und Verfügbarkeit im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Händlerraum und Angebot sind getrennt",
+   "text": "Ein MarketGood-Eintrag allein erzeugt keinen erreichbaren Händler. Die Room-Navigation benötigt Trader, Equipment oder ShipDealer als physischen oder virtuellen Raum und die passende Aktion StartDealer, StartEquipDealer oder StartShipDealer. Umgekehrt zeigt ein funktionsfähiger Händlerraum ohne passenden [BaseGood]-Block kein gewünschtes Angebot."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speicher- und Sicherheitsgrenze",
+   "text": "Im Base-Dialog werden die drei vollständigen Markttexte als ausstehende Änderungen des System-Editors vorgemerkt und erst mit dem Speichern geschrieben. Sie sind nicht Teil des Kartenobjekt-Undo. Bestehende Kommentare und nicht verwaltete Goods sollen erhalten bleiben; sichere die Marktdateien trotzdem, prüfe den Diff auf doppelte Basisblöcke, CRLF-/Leerzeilenfehler und ungewollt entfernte Angebote. Handelsrouten arbeitet ebenfalls mit market_commodities.ini: vermeide parallele ungespeicherte Bearbeitungen."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "markets/BaseGood/MarketGood",
+    "goods/Good",
+    "shiparch/Ship"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ids-editor"
+   ]
+  }
+ ]
+}

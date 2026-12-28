@@ -1,0 +1,74 @@
+{
+ "id": "modding.universe-system-entry",
+ "language": "en",
+ "title": "Maintain universe system entries manually",
+ "summary": "Create and edit the system file, System section, map position, IDS, and optional sector assignment as one consistent universe reference chain.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "universe",
+  "system",
+  "registration",
+  "ids",
+  "multiuniverse",
+  "position"
+ ],
+ "contexts": [
+  "universe-system-entry"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A system INI becomes part of the Sirius map only through a [System] section in DATA\\UNIVERSE\\universe.ini. nickname is the technical reference target, file is relative to the UNIVERSE directory, pos is the two-dimensional map position, and strid_name or ids_name provides the visible name. ids_info references an RDL infocard. This universe entry replaces neither [SystemInfo] in the system file nor jump objects in neighboring systems."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Vanilla-style system entry",
+   "text": "; DATA\\UNIVERSE\\universe.ini\n[System]\nnickname = Ex01\nfile = Systems\\Ex01\\Ex01.ini\npos = 7, 8\nmsg_id_prefix = gcs_refer_system_Ex01\nvisit = 0\nstrid_name = 450500\nids_info = 450501\nNavMapScale = 1.360000\n\n; optional in DATA\\UNIVERSE\\multiuniverse.ini\n[Sector]\nmapping = sector1\nlabel = 450502\nsystem = Ex01, 7, 8"
+  },
+  {
+   "type": "checklist",
+   "title": "Manual workflow",
+   "items": [
+    "First create Systems\\Ex01\\Ex01.ini with valid [SystemInfo], background, music, and at least one LightSource.",
+    "Create an IDS string for the name and an IDS infocard; use ids_name or strid_name consistently and record the global IDs.",
+    "Add exactly one [System] section with a unique nickname, existing file path, pos, visit, IDS, and optional NavMapScale/msg_id_prefix.",
+    "In Multi-Universe mods, add the system only to the intended [Sector] sections. universe.ini remains the primary system registration.",
+    "Create jump connections separately in both system INIs and test map name, infocard, visibility, scale, and loading of the system."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Bases above the systems",
+   "text": "A [Base] section has to stand above the [system] it belongs to. Otherwise the game does not link the base with its object in space, and it is missing among the bases that sell a commodity. FLAtlas writes new bases there and moves an edited one if needed."
+  },
+  {
+   "type": "paragraph",
+   "title": "Visit, position, and name",
+   "text": "The FLAtlas dialog offers visit 0 as normal, 1 as always visible, and 128 as hidden; mods may use other values. pos in universe.ini consists of X and Y on the universe map and is not a three-dimensional system-object position. When loading, FLAtlas prefers ids_name over strid_name; when editing, it updates the variant already in use. NavMapScale affects the system navigation map, not the universe-node position. At a NavMapScale of 1 the navigation map shows an area of about 267 km edge length, with fields of about 33 km; at 2 it is half of that. Without the key, the game uses 1."
+  },
+  {
+   "type": "paragraph",
+   "title": "Atlas, transaction, and undo boundary",
+   "text": "Node moves remain in the model until Universe Save and have no dedicated undo stack. Edit System writes the IDS name and then universe.ini directly. New System first creates the folder/system file, then IDS, and finally universe.ini; after a late failure it removes the file and empty folder where possible but does not roll back IDS. UniverseSerializer preserves unknown system keys and other sections where possible, but writes universe.ini and multiuniverse.ini sequentially rather than as one atomic transaction. Back up both INIs, the system folder, and IDS target, and avoid concurrent editor changes."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/system",
+    "universe/system/NavMapScale",
+    "universe/Base"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "modding.system-ini.basics",
+    "modding.ids-infocards.manual"
+   ]
+  }
+ ]
+}

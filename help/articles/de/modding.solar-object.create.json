@@ -1,0 +1,96 @@
+{
+ "id": "modding.solar-object.create",
+ "language": "de",
+ "title": "Solar-Objekte manuell und mit FLAtlas anlegen",
+ "summary": "Ein allgemeines Solarobjekt als [Object]-Section erstellen, Archetyp und optionale Referenzen prüfen und die Grenzen des generischen FLAtlas-Dialogs beachten.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "solar-object",
+  "object",
+  "archetype",
+  "loadout",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "solar-object-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Ein platziertes Solarobjekt ist eine eigene [Object]-Section in der System-INI. nickname identifiziert das Objekt, pos und rotate legen seine Lage fest und archetype verweist auf eine [Solar]-Definition, normalerweise in DATA/SOLAR/solararch.ini. Zusätzliche Schlüssel bestimmen sichtbaren Text, Ausrüstung, Fraktion oder spezielle Spielfunktionen. Der Archetyp muss zur beabsichtigten Rolle passen; ein beliebiges Modell allein macht noch keine funktionsfähige Station, Basis oder Sprungverbindung."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Allgemeines Beispiel",
+   "text": "[Object]\nnickname = Li01_example_depot\npos = 12000, 0, -8000\nrotate = 0, 45, 0\narchetype = depot\nids_name = 450001\nloadout = depot_loadout\nreputation = li_p_grp"
+  },
+  {
+   "type": "checklist",
+   "title": "Mit „Objekt hinzufügen“ im System-Editor",
+   "items": [
+    "Öffne das Zielsystem und wähle „Objekt hinzufügen“.",
+    "Übernimm den eindeutigen Nickname-Vorschlag oder vergib einen Nickname aus Buchstaben, Zahlen, Unterstrich und Bindestrich.",
+    "Wähle einen Archetyp aus solararch.ini; die 3D-Vorschau zeigt nur auflösbare Modelle.",
+    "Gib optional einen Ingame-Namen, ein Loadout und eine Reputation an. Der solararch-Standardloadout wird vorgeschlagen, kann aber überschrieben werden.",
+    "Bestätige den Dialog und klicke die Position auf der 2D-Karte; Escape oder Rechtsklick bricht die Platzierung ab.",
+    "Prüfe die erzeugte [Object]-Section und speichere danach bewusst den System-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Was der Dialog erzeugt",
+   "text": "Die Kartenposition wird als X, 0, Z und die Rotation als 0, 0, 0 angelegt. FLAtlas schreibt nickname, pos, Archetype sowie optional ids_name, loadout und reputation. Die interne Objektart wird nur heuristisch aus dem Archetypnamen für die Editor-Darstellung abgeleitet. Eigene Archetyp-Nicknames sind erlaubt, auch wenn sie nicht im Katalog gefunden oder in der Vorschau geladen werden; der Dialog beweist daher weder Referenzgültigkeit noch Docking-, Basis-, KI- oder Kampfverhalten. Ergänze benötigte Spezialschlüssel anschließend im Objekt-Editor oder INI-Editor."
+  },
+  {
+   "type": "paragraph",
+   "title": "IDS-, Undo- und Spezialobjekt-Grenzen",
+   "text": "Ein eingegebener Ingame-Name wird über das aktive IDS-Backend angelegt. Scheitert dieser Schritt, kann das Objekt trotzdem ohne ids_name erzeugt werden. Das Objekt selbst nutzt den Undo-Stack und wird erst mit dem Speichern in die System-INI geschrieben; ein bereits ausgeführter DLL-, freelancer.ini- oder REM-Lua-Schritt wird durch Undo oder Abbrechen der späteren Arbeit nicht automatisch zurückgenommen. Für Planeten, Sonnen, Sprungverbindungen, Basen und andere zusammengesetzte Strukturen nutze die spezialisierten FLAtlas-Aktionen, weil „Objekt hinzufügen“ keine Todeszone, Gegenseite, Base-Dateien oder sonstige Begleitdaten erzeugt."
+  },
+  {
+   "type": "file-map",
+   "title": "Referenzen prüfen",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Platzierte [Object]-Section"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Archetyp, Modell, Radius und möglicher Standardloadout"
+    },
+    {
+     "path": "DATA/SOLAR/loadouts.ini sowie DATA/SHIPS/loadouts*.ini",
+     "purpose": "Optionale Loadout-Nicknames"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Fraktions-Nicknames für reputation"
+    },
+    {
+     "path": "EXE/*.dll oder konfigurierte REM-Lua-Datei",
+     "purpose": "Optionaler sichtbarer Name über ids_name"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "solararch/Solar",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.system-ini.basics",
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

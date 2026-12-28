@@ -1,0 +1,75 @@
+{
+ "id": "modding.planet.create",
+ "language": "en",
+ "title": "Create planets manually and with FLAtlas",
+ "summary": "Create the planet object, IDS text, and death zone together, verify archetype-dependent radii, and deliberately add missing base or lighting data.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "planet",
+  "object",
+  "death-zone",
+  "atmosphere",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "planet-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A simple planet consists at minimum of an [Object] section using a PLANET archetype. A co-located spherical [Zone] that damages ships near the surface is customary. The visible name and infocard come from ids_name and ids_info. solar_radius in the archetype describes the actual size; atmosphere_range and the death zone should not be smaller."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Planet and death zone",
+   "text": "[Object]\nnickname = Li01_planet_example\npos = 25000, 0, -12000\nrotate = 0, 0, 0\narchetype = planet_earthgrncld_3000\nspin = 0, 0, 0\natmosphere_range = 3200\nids_name = 450010\nids_info = 450011\n\n[Zone]\nnickname = Zone_Li01_planet_example_death\npos = 25000, 0, -12000\nshape = SPHERE\nsize = 3100\ndamage = 2000000\nsort = 99.5\ndensity = 0\nrelief_time = 0\nids_info = 0"
+  },
+  {
+   "type": "checklist",
+   "title": "Create Planet in FLAtlas",
+   "items": [
+    "Open the target system and choose Create Planet.",
+    "Enter a unique nickname without hyphens, a visible planet name, and a PLANET archetype.",
+    "Check the detected solar_radius. FLAtlas suggests death-zone radius = radius + 100 and Atmosphere Range = radius + 200.",
+    "Review or replace the infocard suggestion. When available, it comes from another planet with the same archetype; that existing entry is not overwritten.",
+    "Confirm and click the map position. Then inspect the object and zone and save System Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Catalog and generated data",
+   "text": "FLAtlas reads PLANET archetypes from solararch.ini. If solar_radius is absent, it tries to use a positive number at the end of the archetype nickname. Name and infocard are required, and the infocard is created as a new ids_info entry. The object receives X, 0, Z, zero rotate and spin, atmosphere_range, and the new IDS numbers. The death zone receives the same center, SPHERE, selected radius and damage, and the customary density/sort values."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo and IDS boundary",
+   "text": "The planet and death zone are inserted into the loaded document as one undo macro and reach the system INI only on Save. The name and infocard, however, are created through the active IDS backend first and are not part of this undo. If the infocard fails after the name succeeds, for example, an unreferenced IDS entry can remain. Back up the resource DLL, freelancer.ini or REM Lua file, and system INI, then review the complete diff."
+  },
+  {
+   "type": "paragraph",
+   "title": "What is still missing",
+   "text": "Create Planet creates no base registration, docking rings, local LightSource, atmospheric effects beyond the object fields, population, or exclusion zones. Depending on the mod, an inhabited planet additionally needs the Base workflow and a correctly linked docking ring; lighting and further zones are created separately. Archetype selection, infocard preview, and a successful save do not replace in-game testing of surface, collision, docking, and death zone."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object",
+    "system/Object/atmosphere_range",
+    "system/Zone/damage"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.solar-object.create",
+    "modding.system-ini.basics",
+    "atlas.base-editor",
+    "atlas.ids-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

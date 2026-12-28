@@ -1,0 +1,117 @@
+{
+ "id": "atlas.base-editor",
+ "language": "en",
+ "title": "Editing bases: rooms, markets, and linked files",
+ "summary": "Create or edit bases in System Editor while respecting the real save, undo, IDS, room, NPC, and market boundaries.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "base-editor",
+  "bases",
+  "rooms",
+  "markets",
+  "ids",
+  "save",
+  "undo"
+ ],
+ "contexts": [
+  "base-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The complete base workflow currently lives in System Editor: “New Base” enters map placement after the dialog, while “Edit Base” opens the dialog for the selected base object. Its General, Rooms, Equipment & Ships, and Commodities tabs edit data spread across several Freelancer files. A separate BaseEditorPage also has “New Base...” and “Apply Changes”; there, “Apply Changes” only updates the loaded model and is not a substitute for saving a file."
+  },
+  {
+   "type": "checklist",
+   "title": "Creating a base in System Editor",
+   "items": [
+    "Open the target system and choose “New Base”.",
+    "Enter unique base and system-object nicknames and check the name, archetype, loadout, reputation, and pilot.",
+    "Configure rooms, select the start room, and enable only rooms whose files should actually be created.",
+    "Review NPCs, equipment offers, and commodities; a base can offer at most three ship packages.",
+    "Accept the dialog and then click the map to place the base object.",
+    "Deliberately save System Editor afterwards; that step writes the staged INI files."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Rooms, NPCs, and Base Builder",
+   "text": "The Rooms tab can copy templates, enable or disable room files, set start and landing rooms, and open NPC editing. Room Preview and the 3D preview help with inspection but do not replace an in-game test. Changes to Base Builder child objects are grouped into an undo macro in System Editor; linked external files and IDS writes are outside that undo operation."
+  },
+  {
+   "type": "paragraph",
+   "title": "Saving and side effects",
+   "text": "After OK, the integrated dialog prepares universe.ini, base, room, mbases, and market files as pending text changes. “Save” in System Editor writes those files before the system INI. IDS names, infocards, and NPC names have a separate boundary: direct-DLL mode can modify a resource DLL and possibly freelancer.ini while the dialog is being processed; write-enabled REM Lua mode creates pending entries that still need a section and ID. Cancel or Undo does not automatically reverse those DLL or REM Lua steps."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo and safety boundaries",
+   "text": "The newly placed base object and Base Builder child objects use System Editor's undo stack. Editing an existing base, pending linked-file changes, resource-DLL writes, and REM Lua actions must not be treated as one fully undoable transaction. Work in a test installation, save other open changes first, and inspect the Git diff for every involved file afterwards."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "Base object and position in the system"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "[Base] registration and system link"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/BASES/<base>.ini",
+     "purpose": "[BaseInfo] and [Room] references"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/BASES/ROOMS/*.ini",
+     "purpose": "Enabled physical rooms and scenes"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Base, rooms, NPCs, and mission-related data"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_misc.ini, market_commodities.ini, market_ships.ini",
+     "purpose": "Equipment, commodities, and up to three ship packages"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini, or configured REM Lua file",
+     "purpose": "Names, infocards, and NPC names according to the IDS backend"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Check before accepting",
+   "items": [
+    "Nicknames and references are unique and match the target system.",
+    "Start room, landing room, room files, and NPC assignments are complete.",
+    "Market offers have no duplicates and contain no more than three ships.",
+    "The intended IDS backend and target DLL or REM Lua configuration are correct.",
+    "After saving the system, inspect every changed INI, DLL, and configuration file in the diff."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "base",
+    "room",
+    "mbases",
+    "markets"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

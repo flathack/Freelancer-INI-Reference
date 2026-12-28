@@ -1,0 +1,73 @@
+{
+ "id": "modding.docking-ring.create",
+ "language": "en",
+ "title": "Create a Docking Ring on a planet",
+ "summary": "Link the planet, Docking Ring, and base correctly, understand the optional docking_fixture, and save FLAtlas's two-click workflow safely.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "docking-ring",
+  "planet",
+  "base",
+  "docking-fixture",
+  "ids",
+  "system-editor"
+ ],
+ "contexts": [
+  "docking-ring-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "A planetary Docking Ring is a separate [Object] in the system INI. Its dock_with points to the base nickname. The planet itself remains a PLANET object and carries base plus visit = 1. Never link only the ring: the base must also be registered in universe.ini and have a valid base and room chain."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Planet and Docking Ring",
+   "text": "[Object]\nnickname = Li01_planet_example\npos = 25000, 0, -12000\nArchetype = planet_earthgrncld_3000\nids_name = 450010\nids_info = 450011\nbase = Li01_09_Base\nreputation = li_p_grp\nvisit = 1\n\n[Object]\nnickname = Dock_Ring_Li01_09\nids_name = 450012\npos = 25000, 0, -8800\nrotate = 0, 0, 0\nArchetype = dock_ring\nids_info = 66141\ndock_with = Li01_09_Base\nreputation = li_p_grp\nbehavior = NOTHING\ndifficulty_level = 1\nloadout = docking_ring_li_01\npilot = pilot_solar_easiest"
+  },
+  {
+   "type": "checklist",
+   "title": "Create Docking Ring in FLAtlas",
+   "items": [
+    "Open the system, choose Create Docking Ring, and first click the target planet. Only planets are accepted as hosts.",
+    "Move the second point on the suggested circle and click. The suggestion uses the detected planet radius plus 40; Distance to Planet Core can be adjusted in the dialog.",
+    "Verify the unique ring nickname, visible IDS name, ids_info, archetype, loadout, reputation, voice, costume, pilot, and difficulty.",
+    "If the planet has no base, enter a base nickname and strid_name, enable at least one physical room, and select a valid Start Room. An existing base can optionally supply room templates.",
+    "Enable docking_fixture only when the docking geometry in use needs it. Then inspect planet, ring, and optional fixture and save System Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What FLAtlas normalizes",
+   "text": "FLAtlas orients the ring radially toward the planet and keeps its Y coordinate at planet level. On the planet host it removes station-like keys such as dock_with, behavior, difficulty_level, loadout, pilot, voice, and space_costume, sets base and visit = 1 instead, and preserves the planet type and archetype. The ring receives dock_with but no base key. An optional docking_fixture is created as a separate object with the same base target and rotation and a fixed spatial offset."
+  },
+  {
+   "type": "paragraph",
+   "title": "New or existing base",
+   "text": "If the planet already carries base, only the docking infrastructure is aimed at that base. If base is missing, FLAtlas uses the same Base service as Create Base and additionally stages universe.ini, the base INI, mbases.ini, market files, and physical room INIs. The shorter ring dialog does not remove the need to inspect the full base, room, and market data."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo, IDS, and save boundary",
+   "text": "The ring and fixture are inserted into the loaded system document as one undo step and reach the system INI only on Save. The files of a new base that wait for saving belong to this step; texts already created stay. Back up the system INI, universe.ini, mbases.ini, base/room/market files, and IDS target, save deliberately, then review the complete diff and test docking in game."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/Object/dock_with",
+    "solararch/Solar"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.planet.create",
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

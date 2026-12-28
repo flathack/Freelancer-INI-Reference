@@ -1,0 +1,92 @@
+{
+ "id": "atlas.infocard-editor",
+ "language": "en",
+ "title": "Infocard Editor: checking and formatting XML/RDL",
+ "summary": "Format and validate infocard source and inspect its preview while keeping the DLL persistence boundary clear.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "infocard-editor",
+  "infocard",
+  "xml",
+  "rdl",
+  "preview",
+  "ids"
+ ],
+ "contexts": [
+  "infocard-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Infocard Editor is a workspace and checking tool for Freelancer infocard source. It displays XML Source and a generated Preview. “Open File...” loads text from a file; edits refresh the preview and mark the content as modified."
+  },
+  {
+   "type": "checklist",
+   "title": "Editing source",
+   "items": [
+    "Load a text file or paste existing infocard source into XML Source.",
+    "Use “Wrap as Infocard” when plain text does not yet have an XML structure.",
+    "Select text and apply Bold, Italic, Gold, Default Format, or alignment actions deliberately.",
+    "Switch between XML Source and Preview and inspect paragraphs, line breaks, and formatting transitions.",
+    "Run “Validate” before handing the content to another editor for saving."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Validation and preview",
+   "text": "“Validate” checks whether the XML/RDL structure can be processed. “Wrap as Infocard” wraps only text that does not already begin with an XML element. Formatting actions insert TRA or JUST structures and escape selected plain text. The HTML preview is an FLAtlas inspection view, not a guarantee that fonts, wrapping, and layout will appear exactly the same in the Freelancer client."
+  },
+  {
+   "type": "paragraph",
+   "title": "Important save boundary",
+   "text": "This editor view has no Save command and writes neither the opened file nor a resource DLL or REM Lua file. A successful “Validate” or correct Preview also persists nothing. Transfer the checked source to IDS Editor or to the feature dialog that owns the relevant ids_info entry."
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo and safety",
+   "text": "The source field can undo local text edits, but it is not connected to the application-wide undo stack used by other editors. Once content is saved in IDS Editor, the base dialog, or the commodity editor, their direct DLL, REM Lua, and INI write boundaries apply. Keep the original source separately and validate again before transferring it."
+  },
+  {
+   "type": "file-map",
+   "title": "Where infocards actually live",
+   "items": [
+    {
+     "path": "EXE/resources.dll and registered *.dll",
+     "purpose": "Persistent ids_info entries in direct-DLL mode"
+    },
+    {
+     "path": "Configured REM Lua file",
+     "purpose": "Optional IDS backend for existing or pending infocards"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "ids_info references; the actual text is normally not stored in those fields"
+    },
+    {
+     "path": "Any text file loaded with “Open File...”",
+     "purpose": "Input for the workspace only; this view does not write it back"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Common misconceptions",
+   "items": [
+    "Preview is visible: the text has not been saved yet.",
+    "Validation succeeds: the rendering still needs an in-game check.",
+    "A file was opened and edited: Infocard Editor does not overwrite that file.",
+    "The IDS number is known: persistence still happens in IDS Editor or the responsible feature dialog."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ids-editor",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

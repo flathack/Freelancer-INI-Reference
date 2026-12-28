@@ -1,0 +1,106 @@
+{
+ "id": "atlas.model-viewer",
+ "language": "de",
+ "title": "3D-Modellbetrachter: Modelle, Materialien und Vorschau",
+ "summary": "CMP- und 3DB-Modelle aus dem aktiven Mod suchen, laden und visuell prüfen, ohne die Vorschau mit einem Editor oder Spieltest zu verwechseln.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "model-viewer",
+  "3d",
+  "cmp",
+  "3db",
+  "textures",
+  "preview"
+ ],
+ "contexts": [
+  "model-viewer"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der 3D-Modellbetrachter durchsucht den DATA-Ordner des aktiven Bearbeitungskontexts nach Freelancer-Modellen. Er verknüpft referenzierte Archetypen aus solararch.ini, shiparch.ini und st_equip.ini mit ihren DA_archetype-Dateien und ergänzt lose gefundene CMP- und 3DB-Dateien. IDS-Namen aus dem EXE-Kontext werden angezeigt, wenn sie aufgelöst werden können."
+  },
+  {
+   "type": "checklist",
+   "title": "Modell finden und laden",
+   "items": [
+    "Setze zuerst den richtigen Bearbeitungskontext; „Aktualisieren“ scannt dessen DATA-Ordner erneut.",
+    "Suche nach Modell, Archetyp, Kategorie oder Pfad und öffne die Gruppen Solar, Ships, Equipment oder Models.",
+    "Wähle einen Eintrag für Details und lade ihn per Doppelklick in den Viewport.",
+    "Mit „Modelldatei öffnen“ kannst du eine vorhandene .cmp- oder .3db-Datei außerhalb der erkannten Liste direkt laden.",
+    "Warte auf „Loaded“ oder die konkrete Fehlermeldung; Decodierung und Texturauflösung laufen teilweise im Hintergrund."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Ansicht kontrollieren",
+   "text": "„Kamera zurücksetzen“ richtet die Ansicht am geladenen Modell neu aus. „Begrenzungsrahmen“, Wireframe, Mesh und Textures schalten nur Darstellungsebenen um. „Weißer Hintergrund“ ändert den Hintergrund; Light, Intensity und Color beeinflussen ausschließlich das Vorschau-Licht. „Separate Vorschau öffnen“ öffnet eine zweite, vereinfachte Ansicht desselben Modellpfads. Keine dieser Einstellungen verändert das Modell oder wird in Freelancer-Dateien gespeichert."
+  },
+  {
+   "type": "paragraph",
+   "title": "Aus Systemobjekten öffnen",
+   "text": "Andere FLAtlas-Werkzeuge können einen aufgelösten Modellpfad an den Modellbetrachter übergeben, etwa eine 3D-Vorschau eines Systemobjekts. Der Betrachter verwendet dann denselben Dateipfad und wählt einen passenden Katalogeintrag, falls vorhanden. Er übernimmt keine Systemposition, Loadout-, Docking- oder Gameplay-Logik in die Modellprüfung."
+  },
+  {
+   "type": "paragraph",
+   "title": "Material- und Vorschaugrenzen",
+   "text": "FLAtlas decodiert CMP/3DB-Geometrie, Parts und verfügbare Material-/Texturhinweise. Nicht aufgelöste Texturen oder Materialien können als Ersatzfarben erscheinen; ein erfolgreich geladenes Mesh beweist daher nicht, dass alle MAT- und Texturressourcen vollständig oder im Spiel korrekt gebunden sind. Animationen, Hardpoints, LOD-Umschaltung, Beleuchtung und Renderzustände des Freelancer-Clients werden durch diese Ansicht nicht vollständig validiert."
+  },
+  {
+   "type": "paragraph",
+   "title": "Keine Save- oder Undo-Funktion",
+   "text": "Der Modellbetrachter ist strikt lesend. Er besitzt keinen Save-Befehl, keinen Modified-Status und keinen Undo-Stack. „Quell-INI öffnen“ und „Modelldatei öffnen“ übergeben die vorhandene Datei an die Standardanwendung des Betriebssystems; der Modellbetrachter selbst schreibt weder INI, CMP, 3DB, MAT noch Texturen."
+  },
+  {
+   "type": "file-map",
+   "title": "Gelesene Quellen",
+   "items": [
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Solar-Archetypen, ids_name, type und DA_archetype"
+    },
+    {
+     "path": "DATA/SHIPS/shiparch.ini",
+     "purpose": "Schiffsarchetypen und Modellpfade"
+    },
+    {
+     "path": "DATA/EQUIPMENT/st_equip.ini",
+     "purpose": "Ausrüstungsarchetypen mit DA_archetype"
+    },
+    {
+     "path": "DATA/**/*.cmp und DATA/**/*.3db",
+     "purpose": "Referenzierte und lose gefundene Freelancer-Geometrie"
+    },
+    {
+     "path": "Modellnahe MAT- und Texturressourcen",
+     "purpose": "Material- und Texturauflösung für die Vorschau, soweit vom Modell referenziert"
+    },
+    {
+     "path": "EXE/resources.dll und registrierte *.dll",
+     "purpose": "Optionale Anzeigenamen für IDS-referenzierte Archetypen"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Bei fehlerhafter Darstellung",
+   "items": [
+    "Prüfe, ob der Modellpfad existiert und wirklich auf .cmp oder .3db zeigt.",
+    "Öffne Source INI und kontrolliere DA_archetype und Groß-/Kleinschreibung des Pfads.",
+    "Schalte Textures aus, um Geometrie von Materialproblemen zu unterscheiden.",
+    "Nutze „Begrenzungsrahmen“ und Wireframe, um leere, extrem skalierte oder fehlerhaft decodierte Geometrie zu erkennen.",
+    "Bestätige das Ergebnis anschließend im Freelancer-Client; die Vorschau ist kein Schreib- oder Reparaturwerkzeug."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.base-editor",
+    "atlas.getting-started",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "atlas.mod-settings",
+ "language": "en",
+ "title": "Mod Settings: IDS, bribes, and EXE patches",
+ "summary": "Configure mod-specific IDS targets and REM Lua, set global bribe prices, and understand the backup boundaries of direct EXE edits.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "mod-settings",
+  "ids",
+  "rem-lua",
+  "mbases",
+  "exe",
+  "offsets",
+  "backup"
+ ],
+ "contexts": [
+  "mod-settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Mod Settings always operates on the active Mod Manager editing context. IDS and REM Lua options are disabled without a valid mod profile; the global bribe price cannot be saved without DATA/MISSIONS/mbases.ini. The sections have separate Save buttons and do not form one rollback-capable transaction."
+  },
+  {
+   "type": "checklist",
+   "title": "IDS target and REM Lua",
+   "items": [
+    "Under Target DLL, select only the DLL file name for new IDS strings and infocards; an empty value or Use FLAtlas DLL restores the mod-specific FLAtlas default target.",
+    "When changing to another DLL, Import FLAtlas Entries offers a selection of existing FLAtlas entries and creates copies with new IDs; original DLL entries and freelancer.ini lines remain in place.",
+    "REM Lua reading resolves existing IDs in editors; staging holds automatically created entries until a section and IDS number are chosen.",
+    "The Infocards.lua path must be relative to the active mod root. Reading or staging can only be enabled when the file actually exists."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Global bribe price",
+   "text": "FLAtlas displays the most common bribe price in the [GF_NPC] sections of mbases.ini, including zero. Check the entry count and the number of different prices on the NPC Bribes tab. Changing the price enables the global action. If prices differ, both this action and Ctrl+S ask for confirmation. No backup is created. Check local prices in the NPC Editor. Reload on the EXE offsets tab refreshes only that table."
+  },
+  {
+   "type": "paragraph",
+   "title": "EXE versions and known offsets",
+   "text": "Save Version replaces the Windows version resource in Freelancer.exe or FLServer.exe. Save Offsets writes selected int8, int32, or float32 values directly into Freelancer.exe, including chat limits, display thresholds, trade lane speed, and scanner values. The table reads the current mod file; Trade Lane Speed uses a byte anchor when possible, while the other entries rely on known fixed offsets. A compatible file size alone does not prove that a different EXE build uses the same offsets."
+  },
+  {
+   "type": "paragraph",
+   "title": "Backup and undo boundary",
+   "text": "Before version or offset patches, FLAtlas creates a file with the .old suffix beside the EXE. If it already exists, it is reused and is not overwritten with the latest state. Several later edits therefore still have only that first backup; multiple offset writes have no transactional rollback if a later write fails. Keep an additional clean EXE or Git/file backup, modify only the active mod installation, and test client or server separately. Launch starts the selected EXE but does not validate the patch."
+  },
+  {
+   "type": "file-map",
+   "title": "Affected targets",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Global prices in existing bribe lines"
+    },
+    {
+     "path": "EXE/<target DLL>",
+     "purpose": "New or imported IDS/infocard entries"
+    },
+    {
+     "path": "<relative REM path>/Infocards.lua",
+     "purpose": "Optional reading and staging for REM mods"
+    },
+    {
+     "path": "EXE/Freelancer.exe and EXE/FLServer.exe",
+     "purpose": "Direct version-resource or offset patches"
+    },
+    {
+     "path": "EXE/*.exe.old",
+     "purpose": "One-time original backup for each EXE"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "constants",
+    "freelancer-ini"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.mod-manager",
+    "atlas.ids-editor",
+    "atlas.infocard-editor",
+    "atlas.npc-editor"
+   ]
+  }
+ ]
+}

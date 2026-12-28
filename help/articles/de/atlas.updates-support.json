@@ -1,0 +1,44 @@
+{
+ "id": "atlas.updates-support",
+ "language": "de",
+ "title": "Updates und Unterstützung",
+ "summary": "FLAtlas, die Hilfe und die INI-Referenz aktuell halten und Protokolle für eine Fehlermeldung sammeln.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "update",
+  "support",
+  "logs",
+  "error-report"
+ ],
+ "contexts": [
+  "updates-support"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Beim Start sucht FLAtlas nach neuen Fassungen der Hilfe und der INI-Referenz und behält sie auf dem Rechner. Ohne Verbindung benutzt es, was da ist; die Hilfe steckt außerdem im Programm."
+  },
+  {
+   "type": "paragraph",
+   "title": "Nach Updates suchen",
+   "text": "Hilfe > Nach Updates suchen fragt nach Hilfe, Themes, Sprachen und einer neuen FLAtlas-Version auf GitHub. Eine neue Version wird nur installiert, wenn du es bestätigst. Speichere vorher deine Arbeit."
+  },
+  {
+   "type": "checklist",
+   "title": "Einen Fehler melden",
+   "items": [
+    "Wähle Hilfe > Support-ZIP erstellen und beschreibe, was passiert ist und welche Schritte dahin führen.",
+    "Sieh dir das ZIP an, bevor du es weitergibst: Protokolle können Pfade und Daten der Mod enthalten, ein Absturzabbild Teile des Arbeitsspeichers.",
+    "FLAtlas speichert die Datei nur. Nichts wird automatisch gesendet."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.settings",
+    "atlas.workspace-tools"
+   ]
+  }
+ ]
+}

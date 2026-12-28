@@ -1,0 +1,72 @@
+{
+ "id": "modding.mbases-npcs",
+ "language": "de",
+ "title": "NPCs in mbases.ini anlegen",
+ "summary": "GF_NPC, BaseFaction, Raumzuordnung, Händler-Fixtures und individual_name manuell oder im NPC-Editor konsistent anlegen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "npc",
+  "mbases",
+  "gf-npc",
+  "mroom",
+  "fixture",
+  "ids",
+  "base"
+ ],
+ "contexts": [
+  "mbases-npcs"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "mbases.ini ist blockorientiert: Eine [MBase]-Section eröffnet den Block einer Basis; die folgenden [BaseFaction]-, [GF_NPC]- und [MRoom]-Sections gehören bis zur nächsten [MBase] zu ihr. Ein NPC braucht einen innerhalb dieses Blocks eindeutigen nickname. body, head, Hände, voice, affiliation und npc_type müssen auf vorhandene Ressourcen/Nicknames des Mods zeigen. individual_name ist eine IDS-Nummer, kein Klartext."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Normaler Bar-NPC und Händler-Fixture",
+   "text": "[MBase]\nnickname = Example_01_Base\n\n[BaseFaction]\nfaction = li_p_grp\nweight = 10\nnpc = example_barfly_01\n\n[GF_NPC]\nnickname = example_barfly_01\nbody = li_male_guard_body\nhead = li_captain_head\nlefthand = benchmark_male_hand_left\nrighthand = benchmark_male_hand_right\nindividual_name = 450200\naffiliation = li_p_grp\nvoice = atc_leg_m01\nroom = Bar\n\n[GF_NPC]\nnickname = example_trader_01\nbody = pl_male3_peasant_body\nhead = ge_male3_head\nindividual_name = 450201\naffiliation = li_p_grp\nvoice = atc_leg_m01\n\n[MRoom]\nnickname = Bar\ncharacter_density = 7\nfixture = example_trader_01, Zs/NPC/Trader/01/A/Stand, scripts\\vendors\\li_commtrader_fidget.thn, trader"
+  },
+  {
+   "type": "checklist",
+   "title": "Im NPC-Editor",
+   "items": [
+    "Öffne NPC-Editor im richtigen Bearbeitungskontext, wähle System, Basis und Raum und klicke „Neuer NPC“. FLAtlas vergibt einen freien Basis-Nickname.",
+    "Setze sichtbaren Namen, Körper, Kopf, Hände, Stimme, Affiliation und BaseFaction. Verwende nur im aktiven Mod vorhandene Nicknames.",
+    "Ordne normale NPCs einem Raum zu. Die Rollen bartender, trader, equipment und shipdealer stehen an einem festen Platz und bekommen eine fixture-Zeile im [MRoom]; FLAtlas schreibt Pose und Skript dazu. BarFly und NewsVendor sind Gäste: Sie bekommen room = Bar und keine fixture, denn das Spiel stellt sie selbst auf.",
+    "Pflege Bribes, Rumors und Knowledge nur mit gültigen Factions, IDS und Zielobjekten. Ein einfacher NPC benötigt diese optionalen Zeilen nicht.",
+    "Speichere und prüfe den vollständigen [MBase]-Block, den IDS-Eintrag sowie die tatsächliche Raumdarstellung und Händlerfunktion im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Raum-, Faction- und Fixture-Grenze",
+   "text": "Normale NPCs werden über room in [GF_NPC] und meist npc in [BaseFaction] zugeordnet. Stationäre Händler werden über fixture in [MRoom] platziert; FLAtlas führt die Rollen bartender, trader, equipment und shipdealer nicht zusätzlich wie normale NPCs in [BaseFaction]. Eine Fixture besteht aus NPC-Nickname, Hardpoint/Pose, THN-Fidget und Rolle. Raumname, Fixture-Rolle und vorhandene Room-Szene müssen zueinander passen."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und IDS-Grenze",
+   "text": "Der eigenständige NPC-Editor sammelt neue, geänderte und gelöschte NPCs zunächst im Workspace und baut beim „Speichern“ nur die als geändert markierten MBase-Blöcke unter Erhalt ihrer Reihenfolge neu auf. Es gibt kein dateiübergreifendes Undo für diesen „Speichern“. Vor dem Schreiben von mbases.ini werden geänderte sichtbare NPC-Namen in das aktive IDS-Backend geschrieben; scheitert danach die INI, kann der IDS-Eintrag bereits bestehen. Beim System-/Base-Dialog können NPC-/Fixture-Änderungen andere Save-Grenzen haben. Vermeide parallele Bearbeitung, sichere mbases.ini und IDS-Ziel und prüfe Kommentare, Blockzuordnung und verwaiste IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC",
+    "mbases/MRoom/fixture",
+    "mbases/BaseFaction",
+    "bodyparts",
+    "costumes"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.npc-editor",
+    "modding.base-rooms.navigation",
+    "modding.base-station.create",
+    "modding.factions.introduction"
+   ]
+  }
+ ]
+}

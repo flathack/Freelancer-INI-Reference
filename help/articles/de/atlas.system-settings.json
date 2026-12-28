@@ -1,0 +1,102 @@
+{
+ "id": "atlas.system-settings",
+ "language": "de",
+ "title": "Systemeinstellungen: Audio, Umgebung und Hintergrund",
+ "summary": "Metadaten-Sections des aktuellen Systems bearbeiten, RGB-Werte validieren, bewusst speichern und die Section-Reihenfolge nur bei sauberer Datei standardisieren.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "system-settings",
+  "music",
+  "background",
+  "faction",
+  "section-order"
+ ],
+ "contexts": [
+  "system-settings"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System-Einstellungen bearbeitet Metadaten in der aktuell geladenen System-INI. Gesteuert werden Musik für space/danger/battle, Weltraum- und Umgebungsfarbe, lokale Fraktion, Staub sowie basic-/complex-/nebula-Hintergrundressourcen. Universe-Werte wie Visit und NavMapScale bleiben im Universum-Editor. Der System-Nickname wird nur als Kontext angezeigt und kann hier nicht bearbeitet werden."
+  },
+  {
+   "type": "file-map",
+   "title": "Gesteuerte INI-Einträge",
+   "items": [
+    {
+     "path": "[SystemInfo] space_color, local_faction",
+     "purpose": "Weltraum-RGB-Farbe und Fraktions-Nickname"
+    },
+    {
+     "path": "[Music] space, danger, battle",
+     "purpose": "Musik-Nicknames für die drei Systemzustände"
+    },
+    {
+     "path": "[Ambient] color",
+     "purpose": "Umgebungs-RGB-Farbe"
+    },
+    {
+     "path": "[Dust] spacedust",
+     "purpose": "Nickname des Staubeffekts"
+    },
+    {
+     "path": "[Background] basic_stars, complex_stars, nebulae",
+     "purpose": "Starsphere- und Nebel-Modellpfade"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Einstellungen bearbeiten",
+   "items": [
+    "Öffne System-Einstellungen aus einem geladenen Dokument im System-Editor.",
+    "Wähle einen bekannten Wert aus einer editierbaren Liste oder tippe exakt den vom Mod benötigten Freelancer-Nickname/-Pfad ein.",
+    "Gib Farben als R-, G-, B-Ganzzahlen von 0 bis 255 ein oder nutze „Farbe wählen“.",
+    "Prüfe „Lokale Fraktion“; die Anzeige kann einen per IDS aufgelösten Namen enthalten, gespeichert wird aber nur der Nickname vor ' - '.",
+    "Lasse Standardize Section Order bei normalen Metadatenänderungen deaktiviert.",
+    "Klicke auf OK und danach im System-Editor auf „Speichern“, um das geänderte Dokument auf die Festplatte zu schreiben."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Herkunft der Vorschläge",
+   "text": "Die editierbaren Listen sammeln Werte aus System-INIs unter DATA/UNIVERSE/SYSTEMS, Modellen direkt unter DATA/SOLAR/STARSPHERE, eingebauten und in DATA/FX/effects.ini gefundenen Staubnamen sowie Fraktionen aus DATA/initialworld.ini mit optionalen IDS-Namen. Dies sind Vorschläge und keine Validierung: Außer RGB-Syntax und -Wertebereich beweist der Dialog nicht, dass ein manuell eingegebener Musik-Nickname, Modellpfad, Staubeffekt oder eine Fraktion existiert."
+  },
+  {
+   "type": "paragraph",
+   "title": "Leere Werte und Erhaltung",
+   "text": "Das Leeren eines gesteuerten Felds entfernt diesen Schlüssel. Eine gesteuerte Section wird nur entfernt, wenn danach keine Einträge mehr enthalten sind; fremde Schlüssel in Music, Ambient, Dust, Background und SystemInfo bleiben erhalten. Das Anwenden ist ein Schritt, den du rückgängig machen kannst; geschrieben wird die Datei beim Speichern. „Abbrechen“ ändert das Dokument nicht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Section-Reihenfolge standardisieren",
+   "text": "Diese Checkbox ist ein separater direkter Dateivorgang. Sie wird nur akzeptiert, wenn das Dokument zuvor keine ungespeicherten Änderungen hatte und im selben Dialoglauf keine Metadatenfelder geändert wurden. FLAtlas ordnet dann vollständige rohe Section-Blöcke in die Standardreihenfolge, übernimmt die System-INI atomar und lädt sie neu. Rohe Zeilen und Kommentare innerhalb dieser Blöcke bleiben erhalten. BINI-Dateien werden abgelehnt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Grenze des direkten Schreibens",
+   "text": "Die Standardisierung der Section-Reihenfolge besitzt kein automatisches Backup, kein Undo und kein Stapel-Rollback. Speichere oder verwirf zuerst alle normalen Änderungen, bewahre eine Git- oder externe Sicherung auf, öffne System-Einstellungen erneut, wähle ausschließlich Standardize Section Order und prüfe danach die neu geladene Datei. Ist die Reihenfolge bereits nahezu standardmäßig, wird kein Dateiinhalt geändert."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system/SystemInfo",
+    "system/Music",
+    "system/Ambient",
+    "system/Dust",
+    "system/Background"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-display-filters",
+    "atlas.universe-editor",
+    "atlas.faction-editor"
+   ]
+  }
+ ]
+}

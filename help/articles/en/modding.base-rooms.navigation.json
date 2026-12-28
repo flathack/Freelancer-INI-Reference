@@ -1,0 +1,76 @@
+{
+ "id": "modding.base-rooms.navigation",
+ "language": "en",
+ "title": "Build base rooms and room navigation",
+ "summary": "Distinguish physical and virtual rooms, connect BaseInfo, room INIs, hotspots, and mbases fixtures consistently, and test them safely.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "base",
+  "rooms",
+  "navigation",
+  "hotspot",
+  "virtual-room",
+  "mbases",
+  "npc"
+ ],
+ "contexts": [
+  "base-rooms-navigation"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The base file defines start_room in [BaseInfo] and lists every physical [Room] with its room INI. That room INI loads THN scenes and describes navigation and actions through [Hotspot]. mbases.ini assigns NPCs and fixtures to the physical rooms. A nickname such as Deck, Bar, Trader, Equipment, ShipDealer, or Cityscape must keep the same meaning across these layers."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Physical room and navigation",
+   "text": "; Base file\n[BaseInfo]\nnickname = Li01_09_Base\nstart_room = Deck\n\n[Room]\nnickname = Deck\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_deck.ini\n\n[Room]\nnickname = Bar\nfile = Universe\\Systems\\Li01\\Bases\\ROOMS\\li01_09_bar.ini\n\n; li01_09_deck.ini\n[Room_Info]\nscene = ambient, Scripts\\Bases\\Li_01_Deck_ambi_int_01.thn\n\n[Hotspot]\nname = IDS_HOTSPOT_EXIT\nbehavior = ExitDoor\nroom_switch = Deck\n\n[Hotspot]\nname = IDS_HOTSPOT_BAR\nbehavior = ExitDoor\nroom_switch = Bar"
+  },
+  {
+   "type": "paragraph",
+   "title": "Physical or virtual",
+   "text": "A physical room has its own [Room] reference and room INI. A virtual dealer room is not written as a physical [Room]; its target is offered in an existing physical room INI using behavior = VirtualRoom and room_switch = Equipment, Trader, or ShipDealer. Older mods may use set_virtual_room instead. Do not blindly mix VirtualRoom and ExitDoor: the target kind must match the existing scene and hotspot structure."
+  },
+  {
+   "type": "checklist",
+   "title": "Edit Rooms in FLAtlas",
+   "items": [
+    "Open a base in System Editor and switch to Rooms. Enable only rooms whose scenes and functions you actually provide.",
+    "Select an active physical Start Room; FLAtlas prefers Deck or Cityscape when the selection is invalid.",
+    "Review Scene, Viewer, NPCs, and any template for each room. Virtual rooms share their physical host's scene and receive no separate room file.",
+    "After applying, inspect every generated ExitDoor/VirtualRoom target and dealer actions such as StartDealer, StartEquipDealer, and StartShipDealer.",
+    "Save System Editor and test every path in both directions, launch/land, and every dealer in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Templates and normalization",
+   "text": "FLAtlas can copy existing room INIs as templates, replace scene values, and normalize navigation to the active room list. Unmanaged sections and existing action hotspots are preserved where possible; invalid navigation targets are removed and missing standard targets are added. Still inspect custom THN scripts, cameras, PlayerShipPlacement, sound, state transitions, and mod-specific hotspots manually."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistence and deletion boundary",
+   "text": "The base INI, room INIs, and mbases.ini are stored as pending text changes in the integrated workflow. Disabling a room removes its references from the base and mbases but does not automatically delete every old file or foreign reference. IDS names for newly generated NPCs may already have been written outside System Editor undo. Back up the complete base structure, preserve comments and CRLF, and search for old room nicknames before deleting files manually."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "room",
+    "room/Hotspot",
+    "base/Room",
+    "mbases/MRoom"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.npc-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "modding.npc-bribes-rumors",
+ "language": "de",
+ "title": "Bribes und Rumors für NPCs anlegen",
+ "summary": "Bestechungsangebote und zustandsabhängige Gerüchte in GF_NPC mit gültigen Fraktionen, IDS-Texten und sicheren Speichergrenzen pflegen.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "npc",
+  "bribe",
+  "rumor",
+  "mbases",
+  "ids",
+  "faction",
+  "states"
+ ],
+ "contexts": [
+  "npc-bribes-rumors"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Bribes und Rumors stehen als wiederholbare Schlüssel in einer [GF_NPC]-Section von DATA\\MISSIONS\\mbases.ini. bribe enthält Ziel-Fraktion, Preis und IDS-Text. rumor beziehungsweise rumor_type2 enthält den ersten und letzten Story-Abschnitt, die Ansehensstufe und den IDS-Text. Die IDS-Ressource enthält den sichtbaren Satz; Platzhalter wie %F0v1 für die Fraktion und %d0 für den Preis müssen unverändert bleiben."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Vanillanahe GF_NPC-Einträge",
+   "text": "[GF_NPC]\nnickname = example_bartender\nindividual_name = 450200\naffiliation = li_p_grp\nvoice = atc_leg_m01\n\n; faction, price, IDS string\nbribe = li_p_grp, 10000, 16100\nbribe = co_hsp_grp, 10000, 16101\n\n; from state, to state, weight, IDS string\nrumor = base_0_rank, mission_end, 1, 450210\nrumor_type2 = mission_01a_loaded, mission_01a_accepted, 1, 450211\n\n; optional: targets revealed by the preceding normal rumor\nrumorknowdb = Li01, Li01_01_Base"
+  },
+  {
+   "type": "checklist",
+   "title": "Im NPC-Editor",
+   "items": [
+    "Wähle NPC und Bribes. „Bribe hinzufügen“ bietet nur geladene Factions und die Vanilla-Textvorlagen 16100 oder 16101 an.",
+    "FLAtlas gibt neuen Bribes den im Mod am häufigsten gefundenen Preis; ohne Vorlage sind es 10000. Vorhandene Bribes behalten ihren Preis.",
+    "Add Rumor übernimmt einen vorhandenen Rumor samt Typ, Abschnitten, Stufe und IDS. New Rumor erzeugt für neuen Text sofort eine IDS-Ressource.",
+    "Wähle die Story-Abschnitte aus der Liste, zum Beispiel base_0_rank bis mission_end für das ganze Spiel. Ein Gerücht mit einem unbekannten Abschnitt zeigt das Spiel nicht. Nutze rumor_type2 nur für Gerüchte, die etwas auf der Karte aufdecken.",
+    "Speichere mbases.ini und teste Verfügbarkeit, Preis, Fraktionswirkung, Zustandsfenster und Platzhalter im Spiel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Manuell richtig referenzieren",
+   "text": "Die Fraktion einer bribe-Zeile muss als gültige Group existieren; der IDS-Text muss zum Angebotstyp passen. Mehrere Zeilen erhöhen das Angebotspool, sind aber keine garantierte Dialogreihenfolge. Bei einem Gerücht sind die ersten beiden Werte Story-Abschnitte, keine Basis-Nicknames. Der dritte ist die Ansehensstufe von 0 bis 3: wie gut die Fraktion des NPC auf den Spieler zu sprechen sein muss. Er ist kein Gewicht. Ein direkt folgendes rumorknowdb gehört zum vorherigen normalen rumor und verweist auf gültige Knowledge-Map-Ziele; FLAtlas erhält diese Paarung beim Schreiben."
+  },
+  {
+   "type": "paragraph",
+   "title": "Persistenz-, Undo- und IDS-Grenze",
+   "text": "Add/Remove Bribe und Add/Remove Rumor verändern zunächst nur den NPC-Workspace; es gibt dafür keinen anwendungsweiten Undo-Stack. „Speichern“ baut den geänderten MBase-Block in mbases.ini neu auf. New Rumor schreibt den Text jedoch schon beim Anlegen über das aktive IDS-Backend; ein späterer Abbruch, „Neu laden“ oder fehlgeschlagener mbases-Save nimmt diese Ressource nicht zurück. Im REM-Lua-Modus kann stattdessen eine ausstehende Zuordnung zur konkreten GF_NPC-Section entstehen. Sichere mbases.ini, DLL/freelancer.ini beziehungsweise REM-Lua und prüfe verwaiste IDS."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC/rumor",
+    "mbases/GF_NPC/bribe",
+    "mbases/GF_NPC/rumorknowdb"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.mbases-npcs",
+    "atlas.npc-editor",
+    "atlas.ids-editor",
+    "modding.factions.introduction"
+   ]
+  }
+ ]
+}

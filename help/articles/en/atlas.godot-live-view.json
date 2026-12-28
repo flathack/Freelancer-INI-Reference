@@ -1,0 +1,50 @@
+{
+ "id": "atlas.godot-live-view",
+ "language": "en",
+ "title": "Live view: see and play the system while you edit it",
+ "summary": "Show the open system in Freelancer Open Skies, follow your edits in the picture, and start a test flight.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "live-view",
+  "godot",
+  "test-flight",
+  "3d"
+ ],
+ "contexts": [
+  "godot-live-view"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The live view shows the open system in the engine of the project Freelancer Open Skies. It is an own implementation, not the original game: it shows whether a system looks and flies as intended, but does not replace a test in Freelancer."
+  },
+  {
+   "type": "paragraph",
+   "title": "Follow your edits",
+   "text": "Changes in the System Editor appear in the picture without saving. What needs a rebuild is shown a moment later; the view tells you so. During a flight the changes wait until it ends."
+  },
+  {
+   "type": "checklist",
+   "title": "Play",
+   "items": [
+    "Choose a ship package under the loadout, or keep the default ship.",
+    "F8 starts and ends the flight at the camera. “Set Spawn Point on Map” starts it where you click.",
+    "Switch on No-Clip or God Mode to look around undisturbed, and change the cruise speed during the flight.",
+    "NPC traffic and music can be switched off, and the asteroid distance reduced if the picture stutters."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Views",
+   "text": "F7 switches to the editor view with zones, trade lanes, and the navigation grid. “Follow 2D map” moves the camera to what is selected there. “Use Qt3D View” changes to the built-in 3D view with all editing tools."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-3d-flight-mode",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

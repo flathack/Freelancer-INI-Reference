@@ -1,0 +1,71 @@
+{
+ "id": "atlas.wav-converter",
+ "language": "de",
+ "title": "WAV-Konverter: Freelancer-Audio vorbereiten",
+ "summary": "PCM-WAV-Dateien stapelweise in das Freelancer-Profil mit 22.050 Hz, Mono und 16 Bit umwandeln, ohne die Quellen zu verändern.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "wav-converter",
+  "audio",
+  "pcm",
+  "batch",
+  "conversion"
+ ],
+ "contexts": [
+  "wav-converter"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der WAV-Konverter erzeugt Freelancer-taugliche PCM-Kopien in einem separaten Zielordner. Das einzige Zielprofil ist PCM mit 22.050 Hz, Mono und 16 Bit. Quelldateien werden nie verändert."
+  },
+  {
+   "type": "checklist",
+   "title": "Stapel konvertieren",
+   "items": [
+    "Füge eine oder mehrere WAV-Dateien hinzu; doppelte Quellpfade werden ignoriert.",
+    "Wähle einen bereits vorhandenen Zielordner.",
+    "Prüfe Quellformat und erzeugten Ausgabepfad in der Tabelle.",
+    "Klicke auf „WAV-Dateien konvertieren“ und entscheide einmal, ob vorhandene Ausgabedateien überschrieben werden dürfen.",
+    "Kontrolliere Result und Details für jede Datei sowie die Summen für erfolgreich, übersprungen und fehlgeschlagen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Unterstützte Quelle und Umwandlung",
+   "text": "Der Konverter akzeptiert unkomprimierte PCM-WAV-Quellen mit 8- oder 16-Bit-Samples. Er resampelt linear und mittelt Stereokanäle bei der Umwandlung zu Mono. Eine Datei im exakten Zielformat wird bytegenau kopiert. Ein WAV-Container mit MPEG-Layer-3-Audio kann erkannt werden, die Umwandlung wird jedoch abgelehnt, weil dieses Werkzeug keinen MP3-Decoder besitzt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Ausgabe- und Fehlergrenzen",
+   "text": "Jede Ausgabe behält den Basisnamen der Quelle und wird atomar geschrieben. Zwei ausgewählte Quellen, die denselben Ausgabenamen erzeugen würden, schlagen beide fehl. Quelle und Ziel dürfen nicht dieselbe Datei sein. Es gibt kein Stapel-Rollback: Ein Fehler bei einer späteren Datei entfernt frühere erfolgreiche Ausgaben nicht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Kein „Speichern“ oder Undo",
+   "text": "Die Konvertierung schreibt Ausgabedateien direkt nach der Bestätigung. Die Seite besitzt keinen Modified-Status, keinen Save-Befehl und keinen Undo-Stack. Bewahre die Quellen auf und verwende einen eigenen Zielordner, wenn du leicht manuell zurückrollen möchtest."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "<Quelle>/*.wav",
+     "purpose": "Nur gelesene PCM-Quelldateien"
+    },
+    {
+     "path": "<Ziel>/<Quellname>.wav",
+     "purpose": "Freelancer-PCM-Ausgabe; vorhandene Dateien werden gemäß Stapelabfrage übersprungen oder ersetzt"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.audio-manager",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "atlas.system-create",
+ "language": "de",
+ "title": "System im Universe-Editor erstellen",
+ "summary": "Ein neues System konfigurieren, auf der Universe-Karte platzieren und die unmittelbar geschriebenen Dateien verstehen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system",
+  "create",
+  "ids",
+  "placement"
+ ],
+ "contexts": [
+  "system-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "„System hinzufügen“ im Universe-Editor erzeugt nicht nur einen Kartenpunkt. FLAtlas legt eine neue System-INI an, reserviert einen Namen in einer Resource-DLL und registriert das System in universe.ini. Bei einem zusätzlichen Sektor wird auch dessen Position über multiuniverse.ini gespeichert. Arbeite deshalb in einer Mod-/Testinstallation und sichere die beteiligten Dateien vorher."
+  },
+  {
+   "type": "checklist",
+   "title": "System anlegen",
+   "items": [
+    "Öffne die richtige universe.ini im Universe-Editor und prüfe den aktiven Bearbeitungskontext.",
+    "Wähle „System hinzufügen“ und gib mindestens „Systemname“ und „Systempräfix“ an.",
+    "Prüfe Systemgröße, Farben, Musik, Starspheres, Nebulae, lokale Fraktion und den Zielsektor.",
+    "Bestätige den Dialog; FLAtlas wechselt anschließend in den Platzierungsmodus.",
+    "Klicke genau einmal auf die gewünschte Position der Universe-Karte.",
+    "Nach erfolgreicher Erstellung öffnet FLAtlas die neue System-INI im System-Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Nickname und Zielpfad",
+   "text": "Der Prefix wird in Großbuchstaben übernommen. FLAtlas sucht vorhandene System-Nicknames mit diesem Prefix und erzeugt die nächste freie fortlaufende Nummer, zum Beispiel LI01 und danach LI02. Die Systemdatei liegt unter SYSTEMS/<nickname>/<nickname>.ini. Der Kartenklick liefert die pos-Koordinaten für universe.ini und gegebenenfalls für den gewählten zusätzlichen Sektor."
+  },
+  {
+   "type": "paragraph",
+   "title": "Kein Vorschau- oder Undo-Schritt nach dem Kartenklick",
+   "text": "Der Formular-Dialog und der sichtbare Platzierungsmodus sind die einzigen vorbereitenden Schritte. Der Klick auf die Karte ist die Ausführung: Es folgt keine weitere Zusammenfassung oder Bestätigungsfrage. Die Erstellung wird direkt auf Datenträger geschrieben, setzt keinen normalen Undo-Befehl und wartet nicht auf „Speichern“ im Universe-Editor. Wenn die Position falsch ist, verschiebe das neue System anschließend mit „Verschieben“ und speichere die Korrektur; für eine vollständige Entfernung nutze den geprüften Löschdialog."
+  },
+  {
+   "type": "checklist",
+   "title": "Nach der Erstellung prüfen",
+   "items": [
+    "Kontrolliere den automatisch erzeugten Nickname und die Position im Universe-Editor.",
+    "Öffne die neue System-INI und prüfe Systemgröße, Hintergrund, Musik, LightSource und lokale Fraktion.",
+    "Prüfe, ob der sichtbare Systemname aus der Resource-DLL korrekt aufgelöst wird.",
+    "Erstelle Jump-Verbindungen erst danach und prüfe immer beide Gegenstücke.",
+    "Kontrolliere den Git-Diff: universe.ini, optional multiuniverse.ini, die neue System-INI sowie Resource-DLL/freelancer.ini können betroffen sein."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Geschriebene Ziele",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nickname>/<nickname>.ini",
+     "purpose": "Neu erzeugte Grundstruktur des Systems"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "Neuer [System]-Eintrag und Kartenposition"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Zusätzliche Sektorposition, falls ein Multiverse-Sektor gewählt wurde"
+    },
+    {
+     "path": "EXE/freelancer.ini und Resource-DLL",
+     "purpose": "Registrierung beziehungsweise Speicherung des sichtbaren Systemnamens"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-editor",
+    "atlas.system-delete",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "atlas.system-editor",
+ "language": "en",
+ "title": "System Editor: map, selection, and saving",
+ "summary": "Edit system files on the 2D map, apply object and zone sections, use previews, and save changes safely.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "objects",
+  "zones",
+  "map",
+  "undo",
+  "save"
+ ],
+ "contexts": [
+  "system-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "System Editor loads one Freelancer system INI and connects the object list, 2D map, Object Editor, and action bar. Objects, zones, and LightSource entries can be selected in the list or map; multi-selection stays synchronized between both views. An asterisk in the tab title and the highlighted save button indicate unsaved changes."
+  },
+  {
+   "type": "checklist",
+   "title": "Typical workflow",
+   "items": [
+    "Open the required system by double-clicking it in Universe Editor or by opening its system INI directly.",
+    "Search by nickname or ingame name on the left and select the entry in the list or map.",
+    "Use SELECT for selection and MOVE for dragging; Focus and Zoom Fit reposition the map view.",
+    "Toggle Grid for display only and adjust Display Filters when the map becomes crowded.",
+    "After editing, check the asterisk in the tab title and deliberately save the system file."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Object Editor and Apply",
+   "text": "Object Editor shows the selected [Object], [Zone], or [LightSource] section when exactly one entry is selected. For linked parent/child objects, it shows the complete group and all of those sections must remain present when applying the text. “Apply” validates the section type and nicknames, then updates the loaded document; only “Save” writes the system INI. “Open System INI” instead opens the file in the operating system's default application."
+  },
+  {
+   "type": "checklist",
+   "title": "Map, rotation, and previews",
+   "items": [
+    "Dragging or the move actions change object and zone positions; linked object groups are handled together.",
+    "The Yaw slider rotates one selected object from -180 to 180 degrees with an immediate preview; one drag creates one undo step.",
+    "3D opens the system view; “3D Preview” is available for a suitable object or object-group selection.",
+    "Placement tools first show their geometry on the map; Escape or Cancel ends the active placement.",
+    "Display Filters hide rendered entries but do not delete them from the system file."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Undo boundaries",
+   "text": "Everything you change in the open system can be undone: objects, zones, light sources, fields, population, rings, settings, and the files of new bases that wait for saving. Two things cannot. Creating and deleting a jump connection writes both systems at once. Names and infocards go into a DLL or the Lua file as soon as you confirm them. If the mod has a Git repository, FLAtlas saves a checkpoint before it deletes a system or a jump connection."
+  },
+  {
+   "type": "paragraph",
+   "title": "Repairs and comparison",
+   "text": "Deleting repairs what belongs together: the neighbors of a removed trade lane ring are linked, the numbers of a patrol path are closed, and a planet ring goes with its zone. “Show Changes” marks on the map what is new, changed, moved, or deleted since an earlier state, and “Previous Versions” brings an older file back."
+  },
+  {
+   "type": "paragraph",
+   "title": "What Save writes",
+   "text": "“Save” writes staged new or modified reference files first, then the system INI, followed by staged file deletions. The modified state is cleared only after successful completion. System persistence retains existing comments and the loaded section order where possible. If an error is shown, inspect the reported path; a multi-file edit in progress is not a substitute for version control."
+  },
+  {
+   "type": "file-map",
+   "title": "Important files",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "SystemInfo, Objects, Zones, LightSources, and field references"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "System registration, map position, and NavMapScale"
+    },
+    {
+     "path": "DATA/SOLAR/solararch.ini",
+     "purpose": "Archetypes and model references used for display and previews"
+    },
+    {
+     "path": "DATA/SOLAR/asteroids/*.ini and DATA/SOLAR/nebula/*.ini",
+     "purpose": "Linked field and nebula data that relevant editor actions may save separately"
+    }
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "system",
+    "system/Object",
+    "system/Zone",
+    "system/LightSource"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "atlas.system-delete",
+    "atlas.ini-editor",
+    "modding.ini.basics"
+   ]
+  }
+ ]
+}

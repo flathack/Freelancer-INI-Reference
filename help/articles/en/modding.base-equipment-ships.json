@@ -1,0 +1,75 @@
+{
+ "id": "modding.base-equipment-ships",
+ "language": "en",
+ "title": "Sell equipment, commodities, and ships at bases",
+ "summary": "Maintain BaseGood and MarketGood entries in the three market files correctly, understand commodity prices, and limit ship packages.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "base",
+  "equipment",
+  "commodities",
+  "ships",
+  "marketgood",
+  "prices",
+  "trade"
+ ],
+ "contexts": [
+  "base-equipment-ships"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Base inventory is not stored in the base INI. DATA\\EQUIPMENT\\market_misc.ini contains equipment for sale, market_commodities.ini contains commodities, and market_ships.ini contains complete ship packages. Each file has one [BaseGood] block per base; every MarketGood line references a nickname defined in the goods files. Ships use the category = ship package ending in _package, not a shiphull good or the ship nickname."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Three market kinds",
+   "text": "; market_misc.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = li_gun01_mark01, 0, -1, 10, 10, 0, 1, 1\n\n; market_commodities.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = commodity_water, 0, -1, 150, 500, 0, 0.75\nMarketGood = commodity_gold, 0, -1, 0, 0, 1, 1.20\n\n; market_ships.ini\n[BaseGood]\nbase = Li01_09_Base\nMarketGood = lf_package, 4, -1, 1, 1, 0, 1, 1"
+  },
+  {
+   "type": "paragraph",
+   "title": "MarketGood fields",
+   "text": "FLAtlas treats commodity rows as nickname, level, reputation, minimum stock, maximum stock, trade mode, and price factor. Trade Mode 0 means the base sells and the player can buy, as long as the stock is above 0. Mode 1 means the base only buys. The price is the base price of the Good multiplied by Price Factor, cut to whole credits. Equipment and ship rows may carry an eighth field; FLAtlas preserves existing extra values and uses suitable defaults for new rows."
+  },
+  {
+   "type": "checklist",
+   "title": "Equipment & Ships in FLAtlas",
+   "items": [
+    "Open the base and the Equipment & Ships tab. FLAtlas reads valid equipment, commodity, and category = ship/_package goods from the active DATA tree.",
+    "Add only equipment the dealer should offer. Removing an item deletes only FLAtlas-managed goods from the base block; unknown MarketGood rows are preserved.",
+    "For each commodity, set level, reputation, minimum/maximum stock, trade mode, and price factor, then verify the calculated price.",
+    "Select no more than three ship packages and set each level from 0 through 100. The service rejects more than three.",
+    "Apply, save System Editor, and inspect all three market files plus dealers, prices, and availability in game."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Dealer room and inventory are separate",
+   "text": "A MarketGood entry alone does not create a reachable dealer. Room navigation needs Trader, Equipment, or ShipDealer as a physical or virtual room and the matching StartDealer, StartEquipDealer, or StartShipDealer action. Conversely, a working dealer room without the matching [BaseGood] block does not show the intended inventory."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save and safety boundary",
+   "text": "In the Base dialog, the three complete market texts are staged as pending System Editor changes and written only on Save. They are not part of map-object undo. Existing comments and unmanaged goods should be preserved, but still back up the market files and inspect the diff for duplicate base blocks, CRLF/blank-line damage, or unintended inventory removal. Trade Routes also works on market_commodities.ini, so avoid parallel unsaved edits."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "markets/BaseGood/MarketGood",
+    "goods/Good",
+    "shiparch/Ship"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-station.create",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ids-editor"
+   ]
+  }
+ ]
+}

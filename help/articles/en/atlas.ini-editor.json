@@ -1,0 +1,117 @@
+{
+ "id": "atlas.ini-editor",
+ "language": "en",
+ "title": "INI Editor: project, search, and recovery",
+ "summary": "Open INI files from the project tree, edit them in tabs, review diagnostics, and safely handle autosave data.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "ini-editor",
+  "project",
+  "search",
+  "diagnostics",
+  "autosave",
+  "recovery"
+ ],
+ "contexts": [
+  "ini-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Double-click a THN in the project tree to switch to the THN editor. Global search indexes text in plain THN files and finds compiled scenes by file name."
+  },
+  {
+   "type": "paragraph",
+   "text": "INI Editor is a workspace for Freelancer INI-like files. With an active editing context, the project tree shows the matching data root. Every open file gets its own sub-tab with syntax highlighting, section and key navigation, a minimap, and an independent modified state."
+  },
+  {
+   "type": "checklist",
+   "title": "Typical workflow",
+   "items": [
+    "Set the correct editing context in Mod Manager.",
+    "Open a readable INI, CFG, TXT, or BINI file by double-clicking it in the project tree or using “Open”.",
+    "Switch between open files with the sub-tabs; a modified marker identifies unsaved text.",
+    "Filter sections and keys on the right, or jump to an entry by double-clicking or using its context menu.",
+    "Use the minimap and collapsible sections to navigate long files.",
+    "Review diagnostics before saving the current file or all modified tabs."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Sections, keys, and comments",
+   "text": "Freelancer uses repeated sections and keys, so matching names are not automatically duplicate errors. Comments and ordering often contain important modding information. Change only the intended lines and be especially careful with repeated entries during find and replace. “Copy Section” and Clipboard Collector help transfer related blocks between files without retyping them."
+  },
+  {
+   "type": "checklist",
+   "title": "Search and diagnostics",
+   "items": [
+    "“Find / Replace” works in the active document and supports case sensitivity and regular expressions.",
+    "Global Search scans the project root and shows file, line, section, key, and preview.",
+    "Double-clicking a global search result opens the file at the matching location.",
+    "Diagnostics distinguish information, warnings, and errors; double-click an entry to jump to its line.",
+    "Diagnostics are hints about the analyzed structure and do not replace testing in the game.",
+    "Hints from the INI reference name unknown keys, wrong words and lines without effect. The panel on the right explains the key at the cursor, and Ctrl+Space suggests what fits."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Autosave, Time Machine, and Recovery",
+   "items": [
+    "FLAtlas periodically writes recovery snapshots for modified open files; this is not a replacement for Save.",
+    "When opening a file with a newer autosave, choose whether to restore it or keep the version from disk.",
+    "Use the Recovery tab to restore or deliberately discard available autosave data.",
+    "Time Machine shows saved states and their diff; double-click a snapshot to activate it.",
+    "After a successful save, the recovery snapshot for that file is removed."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Typical files",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "System and base registrations"
+    },
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<system>/<system>.ini",
+     "purpose": "SystemInfo, Objects, Zones, and other system data"
+    },
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "Bases, rooms, NPCs, rumors, and bribes"
+    },
+    {
+     "path": "DATA/EQUIPMENT/market_*.ini",
+     "purpose": "Commodity and ship offers at bases"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Saving and BINI",
+   "text": "“Save As” writes the currently visible text to a new path. BINI-encoded files can be read, but text-based saving converts them to editable INI text. Work in a mod/test installation and review larger changes with Git or an external diff."
+  },
+  {
+   "type": "checklist",
+   "title": "Common pitfalls",
+   "items": [
+    "Wrong project tree: check the active editing context in Mod Manager.",
+    "Global Search finds nothing: check the search text, regex options, and project root.",
+    "A restored autosave is not permanent yet: explicitly save the file after reviewing it.",
+    "Bulk replacement changes repeated keys: review the result list and Git diff before committing.",
+    "A BINI file must remain binary: do not save it as text through INI Editor."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-reference",
+    "atlas.getting-started",
+    "atlas.mod-manager",
+    "modding.ini.basics",
+    "atlas.system-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "modding.engine-rules",
+ "language": "en",
+ "title": "Rules and limits of the game that are easy to miss",
+ "summary": "Order, numbers, and limits that decide whether the game accepts a file, ignores a line, or crashes.",
+ "category": "Modding Basics",
+ "tags": [
+  "modding",
+  "rules",
+  "limits",
+  "crash",
+  "order"
+ ],
+ "contexts": [
+  "engine-rules"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The game reports hardly any mistakes in its INI files: it ignores the line, uses a default, or crashes later in another place. These rules come from its decompiled source. The editors of FLAtlas follow them, and the error checker finds violations in existing files."
+  },
+  {
+   "type": "checklist",
+   "title": "How a line is read",
+   "items": [
+    "Only a semicolon starts a comment. Two slashes behind a value belong to the value.",
+    "[;Name] is a section of its own that the game does not know: the whole section is switched off, up to the next header.",
+    "Upper and lower case do not matter in sections, keys, and nicknames."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Order matters",
+   "items": [
+    "universe.ini: a [Base] has to stand above its [system]. Otherwise the game does not link it with its object.",
+    "Zones: each faction line belongs to the encounter line directly above it.",
+    "Effects: a [VisEffect] has to be read before the [Effect] that names it.",
+    "initialworld.ini: the ids lines of a [Group] count by their place, not by their name.",
+    "freelancer.ini: the DLL lines under [Resources] are numbered. An IDS number contains the place of its DLL, so a new DLL goes to the end."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Limits that lead to a crash or a hang",
+   "items": [
+    "A zone needs an [EncounterParameters] section in the same system for each encounter it names.",
+    "The numbers of a patrol path run from 1 without a gap.",
+    "A trade lane ring must not name a ring that does not exist: the game follows the chain without end.",
+    "A system has room for 10 objects with goto.",
+    "The zone of a planet ring has to exist, and its nickname has at most 31 characters.",
+    "A dynamic asteroid must not stand in the [Cube] of a field."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/Base",
+    "system/Zone/path_label",
+    "system/EncounterParameters",
+    "system/Object/goto",
+    "system/Object/next_ring",
+    "initialworld/Group",
+    "freelancer-ini/Resources",
+    "effects/Effect",
+    "asteroid-field/Cube"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.error-checker",
+    "modding.ini.basics",
+    "modding.patrol-population",
+    "modding.jump-connections"
+   ]
+  }
+ ]
+}

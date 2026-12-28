@@ -1,0 +1,88 @@
+{
+ "id": "atlas.system-create",
+ "language": "en",
+ "title": "Creating a system in Universe Editor",
+ "summary": "Configure a new system, place it on the universe map, and understand which files are written immediately.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "universe-editor",
+  "system",
+  "create",
+  "ids",
+  "placement"
+ ],
+ "contexts": [
+  "system-create"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "“Add System” in Universe Editor does more than add a map node. FLAtlas creates a system INI, allocates a name in a resource DLL, and registers the system in universe.ini. When an additional sector is selected, its position is also saved through multiuniverse.ini. Work in a mod/test installation and protect the involved files first."
+  },
+  {
+   "type": "checklist",
+   "title": "Create the system",
+   "items": [
+    "Open the correct universe.ini in Universe Editor and verify the active editing context.",
+    "Choose “Add System” and enter at least System Name and System Prefix.",
+    "Review system size, colors, music, starspheres, nebulae, local faction, and target sector.",
+    "Accept the dialog; FLAtlas then enters placement mode.",
+    "Click exactly once at the required position on the universe map.",
+    "After successful creation, FLAtlas opens the new system INI in System Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Nickname and target path",
+   "text": "The prefix is converted to uppercase. FLAtlas scans existing system nicknames with that prefix and generates the next sequential number, for example LI01 followed by LI02. The system file is placed at SYSTEMS/<nickname>/<nickname>.ini. The map click supplies the pos coordinates for universe.ini and, when applicable, the selected additional sector."
+  },
+  {
+   "type": "paragraph",
+   "title": "No preview or undo step after the map click",
+   "text": "The form dialog and visible placement mode are the only preparatory steps. Clicking the map executes the operation; no additional summary or confirmation follows. Creation writes directly to disk, does not create an ordinary undo command, and does not wait for Universe Editor's “Save” action. If the position is wrong, move the new system and save that correction; to remove it completely, use the prechecked deletion dialog."
+  },
+  {
+   "type": "checklist",
+   "title": "Checks after creation",
+   "items": [
+    "Verify the generated nickname and position in Universe Editor.",
+    "Open the new system INI and review system size, background, music, LightSource, and local faction.",
+    "Check that the visible system name resolves correctly from the resource DLL.",
+    "Create jump connections only afterward and always inspect both counterparts.",
+    "Review the Git diff: universe.ini, optional multiuniverse.ini, the new system INI, and resource DLL/freelancer.ini may be affected."
+   ]
+  },
+  {
+   "type": "file-map",
+   "title": "Written targets",
+   "items": [
+    {
+     "path": "DATA/UNIVERSE/SYSTEMS/<nickname>/<nickname>.ini",
+     "purpose": "Newly generated base structure of the system"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini",
+     "purpose": "New [System] entry and map position"
+    },
+    {
+     "path": "DATA/UNIVERSE/multiuniverse.ini",
+     "purpose": "Additional sector position when a multiverse sector was selected"
+    },
+    {
+     "path": "EXE/freelancer.ini and resource DLL",
+     "purpose": "Registration or storage of the visible system name"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-editor",
+    "atlas.system-delete",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

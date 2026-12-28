@@ -1,0 +1,154 @@
+{
+ "id": "atlas.audio-manager",
+ "language": "de",
+ "title": "Audio-Manager: Audio prüfen, ersetzen und lokalisieren",
+ "summary": "Lose WAV- und UTF-Audiodaten scannen, unterstützte Samples vorhören, Inhalte ersetzen, Laufzeiten synchronisieren und Sprachassets sicher übertragen.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "audio-manager",
+  "wav",
+  "utf",
+  "localization",
+  "duration",
+  "speech"
+ ],
+ "contexts": [
+  "audio-manager"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Audio-Manager durchsucht den aktiven Freelancer-Ordner oder ein DATA/AUDIO-Verzeichnis nach losen WAV-Dateien und Audio-Nodes in UTF-Archiven. Er liest außerdem passende [Sound]-Einträge, damit Sample-Laufzeiten und Lokalisierungsarbeit gemeinsam geprüft werden können."
+  },
+  {
+   "type": "checklist",
+   "title": "Audio über die Spielwelt finden",
+   "items": [
+    "Wähle den Freelancer-Hauptordner und klicke auf Scan.",
+    "Wähle im Reiter Spielwelt eine Fraktion, eine Basis oder einen NPC.",
+    "Wähle eine Stimme. Die Spalte Verwendet von zeigt, wie viele Besitzer sie teilen.",
+    "Wähle eine Sprachzeile, um sie bei unterstütztem Format abzuspielen und zu exportieren. „Durch WAV ersetzen“ und „Audio erzeugen“ funktionieren bei jeder unterstützten Zeile; MP3-Zeilen werden beim Speichern zu unkomprimiertem PCM.",
+    "Wähle eine Stimme und klicke auf „Neue Zeile“, um eine Dialogzeile anzulegen (siehe unten).",
+    "Der Reiter Dateien enthält weiterhin die Datei- und Node-Ansicht sowie die Lokalisierungsübertragung."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Audio prüfen und exportieren",
+   "items": [
+    "Wähle den richtigen Freelancer- oder DATA/AUDIO-Ordner und klicke auf Scan.",
+    "Wähle ein Asset; beim Öffnen eines UTF-Archivs werden dessen Audio-Nodes und Unterstützungsstatus geladen.",
+    "Wähle einen unterstützten WAV-Node, um Format, Laufzeit und den passenden [Sound]-Eintrag zu prüfen.",
+    "Nutze Play, Pause, Stop und die Positionsleiste für die Vorschau. Windows nutzt den eigenen Player, andere Plattformen nutzen Qt Multimedia.",
+    "Mit „WAV exportieren“ schreibst du den gewählten unterstützten UTF-Node als eigenständige WAV-Datei."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Aus dem Systemeditor hierher springen",
+   "items": [
+    "Öffne eine Basis im Systemeditor im Bearbeitungsmodus und wähle den Reiter Audio. Er listet die Stimmen der Basis, wer sie verwendet und wie viele Sprachzeilen jede hat. Die Liste zeigt die Daten auf der Festplatte.",
+    "Klicke auf „Im Audio-Manager öffnen“. Hat der Basisdialog noch nicht angewendete Änderungen, kannst du sie anwenden, verwerfen oder abbrechen. Angewendete, aber noch nicht gespeicherte Änderungen erscheinen im Audio-Manager erst, nachdem das System gespeichert wurde.",
+    "Der Audio-Manager öffnet sich im Reiter Spielwelt mit der gewählten Basis. Bei Bedarf startet ein Scan, nicht aber während eine Lokalisierungsübertragung läuft."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "UTF-Node ersetzen und speichern",
+   "text": "„Durch WAV ersetzen“ konvertiert die Ersatzdatei in unkomprimiertes 16-Bit-PCM mit Samplerate und Kanalzahl des vorhandenen Nodes (ein PCM-Node mit 8 Bit behält 8 Bit) und ändert zunächst nur das Archiv im Speicher. Das gilt auch für MP3-Nodes: Nach dem Speichern sind sie PCM-Nodes, und die Datei wird größer, bei 11.025 Hz mono zum Beispiel von 2.500 auf 22.050 Bytes pro Sekunde. Nodes mit anderen nicht unterstützten Formaten bleiben gesperrt. Das Archiv wird als geändert markiert; Kontextwechsel oder erneutes Scannen fragen vor dem Verwerfen nach. „UTF speichern“ schreibt das vollständige Archiv atomar, erstellt <Archiv>.flatlas-bak, falls diese Sicherung noch nicht existiert, und aktualisiert danach die duration des [Sound]-Abschnitts der Zeile, sofern dieser Abschnitt einen duration-Schlüssel hat; ein Schlüssel wird nicht hinzugefügt. Lädt die Spielwelt noch, werden die Dauern aktualisiert, sobald sie geladen ist; lädt sie für diesen Ordner nicht, weist eine Warnung darauf hin. Ein DATA/AUDIO-Ordner ohne Spielwelt aktualisiert keine Dauer. Es gibt kein Undo."
+  },
+  {
+   "type": "paragraph",
+   "title": "Laufzeiten synchronisieren",
+   "text": "„Dauer synchronisieren“ misst alle bekannten unterstützten WAV-Samples und aktualisiert ausschließlich passende duration-Werte in Audio-INIs. Jede geänderte INI wird atomar geschrieben und erhält einmalig eine .flatlas-bak-Kopie, wenn noch keine existiert. Der Bericht unterscheidet Treffer, Aktualisierungen und fehlende Einträge; ein fehlender Treffer wird nicht automatisch angelegt."
+  },
+  {
+   "type": "checklist",
+   "title": "Lokalisierte Audiodaten übertragen",
+   "items": [
+    "Belasse das aktuelle Verzeichnis als Zielinstallation und wähle eine lokalisierte Quellinstallation.",
+    "Klicke auf „Transfer scannen“ und prüfe Replace, „Nur Ziel“, „Nur Quelle“, Unsupported, Conflict und Error.",
+    "Deaktiviere Replace-Zeilen, die nicht angewendet werden sollen, und bestätige dann „Transfer anwenden“.",
+    "Nutze bei Bedarf Pause oder Stop; Fortschritt und JSON-Bericht werden im .flatlas-Ordner des Ziels gespeichert.",
+    "Setze nur einen Plan mit derselben Quelle, demselben Ziel und Fingerprint fort; fertiggestellte Zielarchive bleiben geändert.",
+    "Prüfe Fehler und teste das Ergebnis nach der automatischen Laufzeitsynchronisierung in Freelancer."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Transfer- und Rollback-Grenzen",
+   "text": "Transfereinträge werden nach Ziel-UTF-Archiv gruppiert; jedes Archiv wird atomar und mit einer einmaligen .flatlas-bak-Sicherung gespeichert. Pause und Stop erhalten den Fortschritt, rollen fertiggestellte Archive aber nicht zurück. Nicht unterstützte, nur in Quelle oder Ziel vorhandene, konfliktbehaftete, deaktivierte oder fehlgeschlagene Zeilen werden nicht stillschweigend geschrieben."
+  },
+  {
+   "type": "paragraph",
+   "title": "Spracherkennung, Übersetzung und erzeugte Stimme",
+   "text": "Quell- und Zieltext können manuell eingegeben werden und werden pro ausgewähltem Sample in .flatlas/audio_text_state.json gespeichert. „Text erkennen“ benötigt ein aktiviertes Speech-to-Text-Profil und funktioniert auch bei MP3-Nodes; „Text übersetzen“ verwendet den gewählten Standard-Übersetzungsanbieter; „Audio erzeugen“ benötigt ein aktiviertes MiniMax-Text-to-Speech-Profil und eine Voice-ID. „Audio erzeugen“ spricht den Zieltext und greift auf den Quelltext zurück, wenn es keinen Zieltext gibt. Die Voice-ID wird je Freelancer-Stimme gemerkt: Wählst du eine Zeile dieser Stimme, wird das Feld wieder gefüllt; der globale Wert bleibt die Rückfalloption. Erzeugtes Audio wird wie ein Ersatz als PCM gespeichert. Dabei werden Text oder Audio an den konfigurierten Netzwerkdienst gesendet. Erzeugtes Audio für einen UTF-Node bleibt bis zum Speichern UTF ungespeichert; erzeugtes Audio für eine lose WAV ersetzt diese Datei sofort und erhält keine automatische WAV-Sicherung."
+  },
+  {
+   "type": "checklist",
+   "title": "Neue Dialogzeile anlegen",
+   "items": [
+    "Wähle im Reiter Spielwelt eine Stimme mit UTF-Datei. „Neue Zeile“ ist aktiv, wenn das Archiv keine ungespeicherten Änderungen hat und keine Übertragung läuft.",
+    "Gib den msg-Namen ein (Buchstaben, Ziffern und _, höchstens 64 Zeichen; vorgeschlagen wird flatlas_<Stimme>_<Nummer>) und wähle, ob das Audio aus dem Text erzeugt oder aus einer WAV-Datei übernommen wird.",
+    "Zuerst wird der Name geprüft: Keine Zeile einer Stimme darf ihn schon verwenden, und die UTF-Datei der Stimme darf den Node nicht enthalten.",
+    "Das Audio wird in 16-Bit-Mono-PCM mit der Samplerate umgewandelt, die die vorhandenen Nodes der Stimme am häufigsten nutzen. Ein neuer Node 0x<Hash des msg> kommt in die UTF-Datei der Stimme.",
+    "Der [Sound]-Abschnitt wird in DATA/AUDIO/voices_flatlas.ini unter einem Block [Voice] extend = <Stimme> geschrieben, mit msg, duration sowie attenuation und priority, wenn die meisten Zeilen der Stimme sie haben. Ist die Datei neu, wird voices = audio\\voices_flatlas.ini im Abschnitt [Data] der EXE/freelancer.ini ergänzt.",
+    "Vorhandene Kommentare, Zeilenenden und die Reihenfolge bleiben erhalten. Jede vorhandene Datei erhält einmalig eine .flatlas-bak-Kopie. Schlägt ein Schreibvorgang fehl, werden bereits geschriebene Dateien wiederhergestellt.",
+    "Danach ist die neue Zeile ausgewählt. Missionsskripte und andere Verweise auf die Zeile werden nicht bearbeitet, und Zeilen lassen sich nicht löschen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "MCP-Werkzeuge",
+   "text": "KI-Clients können die Audiodaten der Spielwelt mit drei Werkzeugen lesen: atlas.audio_catalog listet Fraktionen, Basen, NPCs und Pilotenstimmen (optional mit filter), atlas.audio_voice liefert eine Stimme mit UTF-Datei, Besitzern und Zeilen (optional offset und limit, Standard 200), und atlas.audio_open öffnet den Audio-Manager auf einer Fraktion, Basis oder einem NPC, optional auf einer Stimme und Zeile. Ersetzen, Erzeugen und Speichern bleiben in der Oberfläche mit ihren Rückfragen; Clients bedienen sie über die allgemeinen UI-Werkzeuge. Die Spielwelt hinter diesen Werkzeugen wird neu gelesen, wenn sich eine Datei, aus der sie gelesen wurde, ändert, hinzukommt oder verschwindet."
+  },
+  {
+   "type": "file-map",
+   "title": "Schreibziele und Sicherungen",
+   "items": [
+    {
+     "path": "DATA/AUDIO/**/*.utf",
+     "purpose": "Nach Node-Ersatz oder neuer Zeile gespeichertes UTF-Archiv; einmalige benachbarte .flatlas-bak-Datei"
+    },
+    {
+     "path": "DATA/AUDIO/voices_flatlas.ini",
+     "purpose": "[Voice]-extend-Blöcke mit den [Sound]-Abschnitten neuer Zeilen; wird bei Bedarf angelegt"
+    },
+    {
+     "path": "EXE/freelancer.ini",
+     "purpose": "voices = audio\\voices_flatlas.ini wird unter [Data] ergänzt, wenn die Datei angelegt wird"
+    },
+    {
+     "path": "DATA/AUDIO/**/*.wav",
+     "purpose": "Lose, per Text-to-Speech erzeugte WAV wird sofort und ohne automatische WAV-Sicherung ersetzt"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "Passende duration-Werte; geänderte Dateien erhalten einmalig .flatlas-bak"
+    },
+    {
+     "path": ".flatlas/audio_text_state.json",
+     "purpose": "Quelltext, Zieltext, Sprachen und Voice-ID, auch die Voice-ID je Freelancer-Stimme"
+    },
+    {
+     "path": ".flatlas/audio_localization_transfer_state.json",
+     "purpose": "Transferauswahl und fortsetzbarer Fortschritt"
+    },
+    {
+     "path": ".flatlas/audio_localization_transfer_report.json",
+     "purpose": "Transferzusammenfassung und Ergebnis pro Eintrag"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.wav-converter",
+    "atlas.translator",
+    "atlas.ini-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

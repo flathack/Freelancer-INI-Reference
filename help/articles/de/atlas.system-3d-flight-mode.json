@@ -1,0 +1,116 @@
+{
+ "id": "atlas.system-3d-flight-mode",
+ "language": "de",
+ "title": "3D-Systemansicht und Flugmodus",
+ "summary": "Systemobjekte in 3D prüfen, Kamera und Flugmodus bedienen und echte MOVE-Änderungen sicher vom Vorschauzustand unterscheiden.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "system-editor",
+  "3d",
+  "flight-mode",
+  "camera",
+  "move",
+  "save"
+ ],
+ "contexts": [
+  "system-3d-flight-mode"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Wähle links unter „Grafik“ eine Stufe von Niedrig bis Ultra. Niedrig zeigt das System ohne Texturen und Umgebungseffekte. Mittel aktiviert Texturen, Sternenhimmel, Sonnenglühen und Objekteffekte. Hoch ergänzt Nebel und Asteroidenfelder. Ultra zeigt Modelle und Texturen aus größerer Entfernung. Wenn du einzelne Schalter änderst, erscheint „Benutzerdefiniert“. Atlas merkt sich die Einstellungen für neue 3D-Tabs. Mit „In Godot spielen“ startest du einen Testflug im aktuellen System. Die Standardansicht bleibt unverändert."
+  },
+  {
+   "type": "paragraph",
+   "text": "Blende das Raster mit G aus. Der Schalter „Zonen“ blendet zusätzlich Zonen und Atmosphären aus. Die Auswahlmarkierung bleibt sichtbar. Im freien Kameramodus bewegst du dich mit W, A, S und D, mit Leertaste nach oben und mit Strg nach unten."
+  },
+  {
+   "type": "paragraph",
+   "text": "Die Schaltfläche 3D im System-Editor öffnet pro Systemdatei einen eigenen 3D-Tab. Objekt- und Zonenauswahl werden mit Baum und Ansicht synchronisiert. Suche, Zoom, Wireframes, Texturen und Anzeigefilter beeinflussen die Darstellung; ausgefilterte Einträge bleiben im Baum gedimmt sichtbar und werden weder aus dem Dokument noch aus der INI entfernt. „Auf Objekt zentrieren“ funktioniert nur für Objekte."
+  },
+  {
+   "type": "checklist",
+   "title": "Kamera bedienen",
+   "items": [
+    "Im Orbit-Modus wählt ein Linksklick ein Objekt, Rechtsziehen dreht, Mittelziehen verschiebt und das Mausrad zoomt.",
+    "Aktiviere „Freie Kamera“; Linkziehen ändert die Blickrichtung, W/S bewegt vor/zurück, A/D seitlich und Space/Ctrl nach oben/unten.",
+    "Außerhalb des Flugmodus ändert das Mausrad in „Freie Kamera“ die Bewegungsgeschwindigkeit.",
+    "Aktiviere Textures nur bei Bedarf: Das Umschalten baut die Szene neu auf und kann bei großen Systemen kurz dauern."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Flugmodus",
+   "text": "„Flugmodus aktivieren“ erzwingt „Freie Kamera“, blendet Zonen aus und deaktiviert Wireframes sowie MOVE. Wähle ein Schiffspaket aus goods.ini und optional ein Systemobjekt als Startpunkt. FLAtlas versucht Modell, Engine-Geschwindigkeit, Cruise-Geschwindigkeit, Ladezeit und Third-Person-Kamera aus dem aktiven Mod zu lösen; fehlende Daten führen zu Standardwerten oder einem Platzhaltermodell. W bewegt vorwärts, A/D seitlich, Space/Ctrl vertikal. C beziehungsweise Cruise startet oder beendet Cruise; S beendet Cruise und fliegt im Flugmodus nicht rückwärts. HUD, Geschwindigkeit, Kompass und Position sind eine lokale Vorschau, keine Freelancer-Spielsimulation mit Docking, Kampf oder Autopilot."
+  },
+  {
+   "type": "paragraph",
+   "title": "Platzieren und kopieren",
+   "text": "Wähle die Arbeitshöhe und bewege die Maus in die Ansicht. Bild auf und Bild ab ändern die Höhe beim Platzieren um 100 m, mit Umschalt um 1.000 m. Der Rasterfang wirkt auf X und Z. Strg kehrt ihn vorübergehend um. Bei der Objektvorschau drehen Z und X in 15°-Schritten. Strg+D dupliziert die Auswahl, Strg+V platziert eine Kopie. Klicke mit gedrückter Umschalttaste, um weitere Kopien zu setzen. Esc beendet den Vorgang. Die Überlappungswarnung vergleicht Hüllkugeln."
+  },
+  {
+   "type": "paragraph",
+   "title": "Handelsrouten mit Steigung",
+   "text": "Setze den ersten Ring, ändere die Arbeitshöhe und klicke auf den Endpunkt. Im Dialog kannst du Start Y und Ende Y unabhängig ändern. Die Vorschau zeigt die geneigte Kette. Gib die gewünschte Ringzahl oder den Abstand ein. Die Berechnung verwendet die räumliche Länge."
+  },
+  {
+   "type": "paragraph",
+   "title": "3D-Werkzeuge",
+   "text": "Klicke auf eine Würfelfläche oder wähle eine Kamerarichtung. Ein Rechtsklick zeigt die Gegenseite. Du kannst drei Ansichten pro System speichern. Die Bewegungssperre schützt vor Transformationen in 3D. Isolieren blendet andere Einträge aus. Ausrichten übernimmt die Koordinate der ersten Auswahl. Verteilen hält die beiden äußeren Positionen fest."
+  },
+  {
+   "type": "paragraph",
+   "title": "REM-Planetenoberfläche",
+   "text": "Wähle einen Planeten oder Mond und öffne unter 3D-Werkzeuge → REM-Welten „Ausgewählten Planeten bearbeiten“. Ziehe die Kugel zum Drehen und zoome mit dem Mausrad. Die Vorschau zeigt Gelände, Meere und Farben, wie REM sie berechnet, auch mit Oberflächenkarte. Bei einem Wasserstand ab 2 hat ein Planet mit Atmosphäre keine Landefläche. OK übernimmt den Abschnitt [PlanetSurface] mit der aktuellen Objektposition. Wenn du das Objekt verschiebst, folgt die Landefläche beim Speichern mit Strg+S."
+  },
+  {
+   "type": "paragraph",
+   "title": "Bauen auf Planeten",
+   "text": "Wähle einen festen Planeten mit [PlanetSurface] und öffne 3D-Werkzeuge → REM-Welten → Auf Planet bauen. Die 3D-Ansicht zeigt den Planeten vom Orbit bis zum Boden mit demselben Gelände wie im Spiel. Das Mausrad zoomt zum Zeiger, die mittlere Taste verschiebt, die rechte dreht den Blick. WASD bewegt die Kamera, Q und E ändern die Höhe, F springt zur Auswahl. Mit dem Werkzeug Auswählen klickst du ein Gebäude an, auch ein schon vorhandenes, und verschiebst es durch Ziehen. R dreht, Entf löscht, Strg+Z macht rückgängig, Esc bricht ab. „Gehe zu“ springt zu Orten und Gebäuden. Der Landeanflug fliegt zum Punkt unter der Kamera und hält vor Hindernissen an."
+  },
+  {
+   "type": "paragraph",
+   "title": "Städte und Ruinen",
+   "text": "Mit „Objekt platzieren“ setzt ein Linksklick das Modell, dessen Bild rechts erscheint. Die Schnellauswahl nutzt installierte Archetypen mit dem Präfix city_. Im Werkzeug Stadtviertel bestimmt der Archetyp den Baustil. Für ein gewähltes Gebäude übernimmt „Auswahl übernehmen“ Höhe, Drehung und Maßstab. Eine Baufläche ebnet auf Welten mit Atmosphäre den Boden, 0 bedeutet keine. Mit einem Ortsnamen erscheint der Ort auf der Planetenkarte. REM-Stadtmodelle mit passender 3DB und SUR erhalten beim Skalieren eigene Modelle und Kollisionshüllen. Gruppiere Objekte im Pinselradius, um sie gemeinsam zu bewegen, zu drehen oder als Vorlage zu speichern."
+  },
+  {
+   "type": "paragraph",
+   "title": "Gelände und Bewohner",
+   "text": "Klicke oder ziehe einen Pinsel über den Planeten, + und − ändern seinen Radius. Die Stärke gilt für einen Durchgang, egal wie schnell du ziehst. Der erste Punkt beim Einebnen bestimmt die Höhe. Ein Krater entsteht pro Klick. Wald, Gras, Sand und Fels ändern Feuchte, Rauheit und bei kompatiblen Karten die TXM-Textur. Ein Flussbett ist eine Geländevertiefung, Flüsse und Bewuchs berechnet REM. Auf Welten ohne Höhenkarte fragt FLAtlas vor dem ersten Pinselstrich und überträgt dann das vorhandene Gelände in eine neue Karte. Einzelheiten, die kleiner als deren Raster sind, sehen danach anders aus. Die Farben luftloser Welten kommen als Textur dazu. Häfen brauchen eine vorhandene Andockbasis. Für einen NPC-Wechsel gib die Nicknames des bisherigen und eines freien NPCs derselben Basis ein. Raum, Animation und Rolle bleiben erhalten."
+  },
+  {
+   "type": "paragraph",
+   "title": "Projekt und Spieltest",
+   "text": "„Ins System übernehmen“ überträgt alles in einem Schritt in das offene System, den du dort rückgängig machen kannst. Die Dateien schreibt FLAtlas erst, wenn du das System speicherst. Beim nächsten Öffnen sind Gebäude und Pinselstriche weiter bearbeitbar. Bekommt ein Planet dabei seine erste Karte, weist FLAtlas vorher auf die Unterschiede in REM hin: andere Flughöhen, um 90° verschobene Längengrade und das alte Modell aus sehr großer Entfernung. Entfernst du später alle Änderungen, löscht FLAtlas auch die eigenen Kartendateien. Der REM-Export schreibt dieselben Änderungen stattdessen in einen eigenen Ordner Atlas_<Planet> und lässt das System unverändert. Ein Bauprojekt lässt sich als JSON speichern und auf demselben Planeten wieder öffnen. Installiere identische Dateien in Testkopien von Client und Server und starte beide neu. Prüfe Kollision und Andocken im Spiel. Auf luftlosen Welten ebnet REM keine Bauflächen ein."
+  },
+  {
+   "type": "paragraph",
+   "title": "Milchstraßenkatalog",
+   "text": "Öffne unter REM-Welten den Milchstraßenkatalog. FLAtlas liest DATA/UNIVERSE/GALAXY/stars.csv oder fragt nach der Datei. Suche nach Name oder #ID. Die Ansicht zeigt die ersten 100 Treffer zur Auswahl. Die Koordinaten sind in Lichtjahren angegeben. Exportiere eine Kopie, bevor du den Stern wechselst. Nur die Position des ausgewählten Sterns wird in die Kopie übernommen. Vom Server erzeugte Sterne und gespeicherte Systeme bleiben unverändert."
+  },
+  {
+   "type": "paragraph",
+   "title": "Modell prüfen",
+   "text": "Wähle ein Objekt und prüfe sein Modell. Hardpoints erscheinen als Kreuze. Linien verbinden benannte Andockpunkte mit ihrer Halterung. Wähle eine vorhandene Animation und spiele sie ab. An Handelsringen kannst du einen Energieimpuls auslösen. Aktiviere dafür die Objekteffekte und zoome an den Ring heran."
+  },
+  {
+   "type": "paragraph",
+   "title": "Änderungen speichern",
+   "text": "Bestätigte Transformationen ändern das gemeinsam genutzte Systemdokument und lassen sich rückgängig machen. Strg+S schreibt die Änderungen in die Datei. Kamera, Isolation, Modellprüfung und Animationen verändern die Systemdatei nicht."
+  },
+  {
+   "type": "paragraph",
+   "title": "Darstellungsgrenzen",
+   "text": "Die Ansicht löst Archetypen, Modelle, Texturen und Systemlichter aus dem aktiven Kontext, bildet Freelancer-Rendering aber nur näherungsweise nach. Nicht auflösbare Modelle werden durch einfache Formen ersetzt. Ohne die optionale Qt3D-Unterstützung zeigt der Tab lediglich den Hinweis, dass Qt3D nicht verfügbar ist. Eine optische Prüfung in dieser Ansicht beweist daher weder korrekte Ressourcen noch korrektes Verhalten im Spiel."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.system-editor",
+    "atlas.system-display-filters",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

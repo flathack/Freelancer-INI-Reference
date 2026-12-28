@@ -1,0 +1,48 @@
+{
+ "id": "atlas.search",
+ "language": "de",
+ "title": "Globale Suche: Systeme, Objekte, Dateien und Texte finden",
+ "summary": "Die ganze Mod mit Strg+K durchsuchen, Treffer eingrenzen und sehen, wo etwas verwendet wird.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "search",
+  "references",
+  "usages"
+ ],
+ "contexts": [
+  "global-search"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Strg+K öffnet die Suche von überall. Sie findet Systeme, Objekte, Basen, Zonen, Fraktionen, NPCs, Schiffe, Ausrüstung, Modelle, Dateien, Texte und Werkzeuge von FLAtlas. Enter öffnet den Treffer im passenden Editor."
+  },
+  {
+   "type": "checklist",
+   "title": "Eingrenzen",
+   "items": [
+    "Setze eine Art davor: system:, object:, zone:, base:, file:, ids:, ship:, equipment:, model:, faction: oder npc:.",
+    "in:li01 sucht nur in diesem System, zum Beispiel „base:Manhattan in:li01“.",
+    "Alt+Links und Alt+Rechts wechseln die Trefferart."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Wo wird es verwendet?",
+   "text": "„Verweise suchen“ zeigt die Zeilen der INI-Dateien, die einen Eintrag nennen, „Verwendungen anzeigen“ dasselbe für eine IDS-Nummer. Nutze beides, bevor du etwas umbenennst oder löschst. „Ergebnisse geöffnet halten“ legt die Liste in einen eigenen Tab."
+  },
+  {
+   "type": "paragraph",
+   "text": "Die Suche braucht eine aktive Installation aus dem Mod-Manager. Ohne sie findet sie nur Werkzeuge."
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-editor",
+    "atlas.ids-editor",
+    "atlas.workspace-tools"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "atlas.npc-editor",
+ "language": "en",
+ "title": "NPC Editor: rooms, bribes, and rumors",
+ "summary": "Edit NPCs by base and room while safely handling mbases, IDS, REM Lua, preview, and undo boundaries.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "npc-editor",
+  "npc",
+  "mbases",
+  "bribes",
+  "rumors",
+  "ids",
+  "save"
+ ],
+ "contexts": [
+  "npc-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "NPC Editor requires an active editing context containing universe.ini and mbases.ini. System and base filters lead to the base's rooms and the NPCs assigned to them. The editor reads factions from initialworld.ini, rooms from base INIs, and body parts and voices from their corresponding DATA files."
+  },
+  {
+   "type": "checklist",
+   "title": "Editing or creating an NPC",
+   "items": [
+    "Choose a system, base, and room; an NPC Editor opened from the base dialog can already be focused on a base and room.",
+    "“New NPC” creates a unique suggested nickname in the currently selected room.",
+    "Check the room, Fixture NPC option, base faction and weight, affiliation, body, head, hands, and voice.",
+    "Review IDS Name ID and NPC Name together; the visible text is the desired IDS string, not merely a local label.",
+    "Use the green “Save” button before using Reload or closing the tab."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Bribes, rumors, and map knowledge",
+   "text": "“Add Bribe” selects a faction and one of the local resources.dll texts 16100 or 16101; new entries get the price of the global NPC bribe setting, existing ones keep theirs. “Find Rumor...” reuses a rumor already present in mbases.ini with its type, story stages, reputation level, and IDS. “New” creates new rumor text through the IDS backend. In Knowledge, “Add Map Info” combines an existing offer IDS text with a target from DATA/INTERFACE/knowledgemap.ini, a price, and a reputation level. The text areas below bribes and rumors are previews only."
+  },
+  {
+   "type": "paragraph",
+   "title": "Save and IDS ordering",
+   "text": "Before writing, Save rejects empty NPC nicknames and duplicates within one base. It then processes changed or new NPC names through the IDS backend before writing the affected MBase blocks to mbases.ini. A newly created rumor can change its IDS target as soon as its dialog is accepted. In direct-DLL mode, DLL and possibly freelancer.ini writes can therefore happen before mbases.ini saves successfully; these steps are not an atomic transaction."
+  },
+  {
+   "type": "paragraph",
+   "title": "REM Lua, undo, and unsaved changes",
+   "text": "In write-enabled REM Lua mode, new names or rumors can become pending entries without a final global ID; a later IDS assignment updates the open NPC dataset. NPC Editor has no application-wide undo stack. Deletions, removals, and field edits remain in memory until Save, but already created IDS or REM Lua entries do not. Closing and Reload ask about unsaved changes. Save reads mbases.ini again and writes only the bases edited here."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "DATA/MISSIONS/mbases.ini",
+     "purpose": "[MBase], [BaseFaction], [MRoom], [GF_NPC], bribes, rumors, and knowledge"
+    },
+    {
+     "path": "DATA/UNIVERSE/universe.ini and base INIs",
+     "purpose": "System/base selection and available rooms"
+    },
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "Available faction nicknames and display names"
+    },
+    {
+     "path": "DATA/CHARACTERS/bodyparts.ini and DATA/AUDIO/*.ini",
+     "purpose": "Body, head, hand, and voice choices"
+    },
+    {
+     "path": "DATA/INTERFACE/knowledgemap.ini",
+     "purpose": "Targets and result IDS values for map knowledge"
+    },
+    {
+     "path": "EXE/resources.dll, registered *.dll, freelancer.ini, or REM Lua file",
+     "purpose": "Bribe previews, NPC names, and new rumor text"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Safety check",
+   "items": [
+    "Back up mbases.ini and IDS targets before editing.",
+    "Check the fixture role and room assignment especially for bar, trader, and dealer rooms.",
+    "Keep Freelancer substitution tokens unchanged in existing text.",
+    "Inspect the mbases diff after Save; comments are preserved where possible.",
+    "Check the DLL, freelancer.ini, and pending REM Lua notifications separately from the mbases result."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "mbases/GF_NPC",
+    "mbases/MRoom",
+    "mbases/BaseFaction"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.base-editor",
+    "atlas.faction-editor",
+    "atlas.ids-editor",
+    "atlas.news-rumor-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

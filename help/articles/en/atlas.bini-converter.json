@@ -1,0 +1,71 @@
+{
+ "id": "atlas.bini-converter",
+ "language": "en",
+ "title": "BINI Converter: decode binary INI files",
+ "summary": "Find BINI-encoded INI files and replace them in place with editable text while understanding the backup and rollback limits.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "bini-converter",
+  "bini",
+  "ini",
+  "decode",
+  "in-place"
+ ],
+ "contexts": [
+  "bini-converter"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "BINI Converter recursively scans a selected Freelancer installation or mod directory for files named *.ini and identifies binary files by their BINI header. Conversion replaces every found BINI file in place with decoded INI text. Characters outside ASCII keep the Windows encoding of the game (CP1252)."
+  },
+  {
+   "type": "checklist",
+   "title": "Convert safely",
+   "items": [
+    "Select the intended installation or mod directory; the active editing context is used initially.",
+    "Click Scan and review the complete list of found BINI files.",
+    "Create your own copy, Git commit, or external backup before continuing.",
+    "Click Convert BINI to INI and confirm the in-place replacement warning.",
+    "After completion or cancellation, review the rescan and open converted files in INI Editor."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "What decoding preserves",
+   "text": "Sections, keys, and supported integer, floating-point, and string values are decoded to text. String decoding includes the converter's CP1252 mappings. Comments are not stored in BINI and therefore cannot be recovered. Formatting and the original binary representation are not preserved."
+  },
+  {
+   "type": "paragraph",
+   "title": "Destructive operation and cancellation",
+   "text": "The converter creates no backup and offers no Undo. Each file is replaced atomically, so a failed write leaves that file intact. Files are processed one after another; Cancel stops before a later file, but files already converted remain text INIs. There is no rollback for the batch."
+  },
+  {
+   "type": "paragraph",
+   "title": "Selection limit",
+   "text": "All BINI files found by the scan are conversion candidates. The current list has no per-file checkbox or subset selection. To convert only part of an installation, work on a separately prepared directory or use another controlled workflow."
+  },
+  {
+   "type": "file-map",
+   "title": "Files involved",
+   "items": [
+    {
+     "path": "<installation>/**/*.ini",
+     "purpose": "Recursively scanned; only files beginning with the BINI signature are listed"
+    },
+    {
+     "path": "<same path>.ini",
+     "purpose": "Binary content is atomically replaced by decoded INI text (encoding CP1252 as in the game)"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.ini-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

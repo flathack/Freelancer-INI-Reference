@@ -1,0 +1,63 @@
+{
+ "id": "atlas.equipment",
+ "language": "en",
+ "title": "Equipment: effects, comparison, damage factors, and icons",
+ "summary": "Look at weapons and their effects, compare equipment, check loadouts, and edit weapon and shield factors and icons.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "equipment",
+  "weapon",
+  "shield",
+  "loadout",
+  "icon"
+ ],
+ "contexts": [
+  "equipment"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "The equipment editor reads the equipment, goods, loadout, and ship files that freelancer.ini names under [Data]. It has four tabs. The first two only show; the last two write files with “Save”."
+  },
+  {
+   "type": "paragraph",
+   "title": "Details and effects",
+   "text": "Choose a weapon to see its model, projectile, rate of fire, speed, lifetime, and damage, with the names of its flash, flight, and hit effects. A click on an effect opens it in the ALE editor. The test shot is a placeholder and does not show what the game shows."
+  },
+  {
+   "type": "paragraph",
+   "title": "Compare, spawns, and loadouts",
+   "text": "Compare lists all values of one kind of equipment, with derived ones such as damage per second. Spawns shows which factions fly where and takes you to the population of a zone. Loadouts checks whether every item fits the hardpoints of the ship."
+  },
+  {
+   "type": "paragraph",
+   "title": "Weapon x shield",
+   "text": "The table shows the damage factor of each weapon type against each shield type from weaponmoddb.ini. An empty cell means that there is no line, so the factor is 1."
+  },
+  {
+   "type": "paragraph",
+   "title": "Icons",
+   "text": "Icons are named by item_icon in the [Good] entries. Choose an image for an item; it is written when you save. If other goods use the same icon, the item gets a file of its own."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "equipment/Gun",
+    "equipment/Munition",
+    "weaponmoddb/WeaponType",
+    "goods/Good",
+    "loadouts/Loadout"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.base-equipment-ships",
+    "atlas.ale-editor",
+    "modding.patrol-population",
+    "atlas.model-viewer"
+   ]
+  }
+ ]
+}

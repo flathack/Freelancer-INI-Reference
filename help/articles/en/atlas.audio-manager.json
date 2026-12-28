@@ -1,0 +1,154 @@
+{
+ "id": "atlas.audio-manager",
+ "language": "en",
+ "title": "Audio Manager: inspect, replace, and localize audio",
+ "summary": "Scan loose WAV and UTF audio, preview supported samples, replace content, synchronize durations, and transfer localized voice assets safely.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "audio-manager",
+  "wav",
+  "utf",
+  "localization",
+  "duration",
+  "speech"
+ ],
+ "contexts": [
+  "audio-manager"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Audio Manager scans the active Freelancer root or a DATA/AUDIO directory for loose WAV files and audio nodes in UTF archives. It also reads matching [Sound] entries so sample durations and localization work can be checked together."
+  },
+  {
+   "type": "checklist",
+   "title": "Find audio through the game world",
+   "items": [
+    "Select the Freelancer main folder and click Scan.",
+    "On the Game World tab, select a faction, base, or NPC.",
+    "Select a voice. The Used By column shows how many owners share it.",
+    "Select a voice line to play and export it when its format is supported. Replace and Generate Audio work on every supported line; MP3 lines become uncompressed PCM when saved.",
+    "Select a voice and click New Line... to add a dialogue line (see below).",
+    "The Files tab still contains the file and node view and the localization transfer."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Inspect and export audio",
+   "items": [
+    "Select the correct Freelancer or DATA/AUDIO directory and click Scan.",
+    "Choose an asset; opening a UTF archive loads its audio nodes and support status.",
+    "Select a supported WAV node to inspect format, duration, and its matching [Sound] entry.",
+    "Use Play, Pause, Stop, and seek for preview. Windows uses its own player; other platforms use Qt Multimedia.",
+    "Use Export WAV to write the selected supported UTF node as a standalone WAV file."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Jump here from a base in the system editor",
+   "items": [
+    "Open a base in the System Editor in edit mode and select its Audio tab. It lists the voices of the base, who uses them, and how many voice lines each has. The list shows the data on disk.",
+    "Click Open in Audio Manager. If the base dialog has unapplied changes, you can apply them, discard them, or cancel. Applied changes that are not saved yet appear in the Audio Manager after the system is saved.",
+    "The Audio Manager opens on the Game World tab with the base selected. Scanning starts if needed, but not while a localization transfer is running."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Replace and save a UTF node",
+   "text": "Replace with WAV converts the selected replacement to uncompressed 16-bit PCM with the node's sample rate and channel count (an 8-bit PCM node keeps 8 bits), then changes only the archive held in memory. This also applies to MP3 nodes: after saving they are PCM nodes, and the file grows, for example from 2,500 to 22,050 bytes per second for 11,025 Hz mono. Nodes with other unsupported formats stay blocked. The archive becomes dirty; changing context or rescanning asks before discarding it. Save UTF writes the complete archive atomically, creates <archive>.flatlas-bak if that backup does not already exist, and then updates the duration of the line's [Sound] section wherever that section has a duration key; no key is added. If the game world is still loading, the durations are updated once it has loaded; if it does not load for this folder, a warning says so. A DATA/AUDIO folder without a game world updates no duration. There is no Undo."
+  },
+  {
+   "type": "paragraph",
+   "title": "Duration synchronization",
+   "text": "Sync Durations measures all supported known WAV samples and updates only matching audio INI duration values. Every changed INI is written atomically and receives a one-time .flatlas-bak copy when none exists. The report distinguishes matched, updated, and missing entries; a missing match is not created automatically."
+  },
+  {
+   "type": "checklist",
+   "title": "Transfer localized audio",
+   "items": [
+    "Keep the current directory as the target installation and select a localized source installation.",
+    "Click Scan Transfer and review Replace, Target only, Source only, Unsupported, Conflict, and Error rows.",
+    "Disable any Replace rows that should not be applied, then confirm Apply Transfer.",
+    "Pause or Stop when needed; progress and a JSON report are stored under the target's .flatlas directory.",
+    "Resume only a plan with the same source, target, and fingerprint; completed target archives remain changed.",
+    "Review errors and test the result in Freelancer after automatic duration synchronization."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Transfer and rollback limits",
+   "text": "Transfer entries are grouped by target UTF archive and each archive is saved atomically with a one-time .flatlas-bak. Pause and Stop preserve progress but do not roll back completed archives. Unsupported, source-only, target-only, conflict, disabled, or failed rows are not silently written."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speech recognition, translation, and generated voice",
+   "text": "Source and target text can be entered manually and is stored per selected sample in .flatlas/audio_text_state.json. Recognize Text requires an enabled speech-to-text profile and also works on MP3 nodes; Translate Text uses the selected default translation provider; Generate Audio requires an enabled MiniMax text-to-speech profile and a voice ID. Generate Audio speaks the target text and falls back to the source text when there is no target text. The voice ID is remembered for each Freelancer voice: selecting a line of that voice fills the field again, and the global value remains the fallback. Generated audio is stored as PCM like a replacement. These operations send text or audio to the configured network service. Generated audio for a UTF node remains unsaved until Save UTF; generated audio for a loose WAV replaces that file immediately and has no automatic WAV backup."
+  },
+  {
+   "type": "checklist",
+   "title": "Create a new dialogue line",
+   "items": [
+    "On the Game World tab, select a voice that has a UTF file. New Line... is enabled when the archive has no unsaved changes and no transfer is running.",
+    "Enter the msg name (letters, digits and _, at most 64 characters; the suggestion is flatlas_<voice>_<number>), then choose either audio generated from the text or a WAV file.",
+    "The name is checked first: no line of any voice may already use it, and the voice's UTF file must not contain the node.",
+    "The audio is converted to 16-bit mono PCM at the sample rate most used by the voice's existing nodes. A new node 0x<hash of msg> is added to the voice's UTF file.",
+    "The [Sound] section is written to DATA/AUDIO/voices_flatlas.ini under a [Voice] extend = <voice> block, with msg, duration, and attenuation and priority when most lines of the voice have them. If the file is new, voices = audio\\voices_flatlas.ini is added to the [Data] section of EXE/freelancer.ini.",
+    "Existing comments, line endings and order are kept. Every existing file receives a one-time .flatlas-bak copy. If one write fails, the files already written are restored.",
+    "Afterwards the new line is selected. Mission scripts and other references to the line are not edited, and lines cannot be deleted."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "MCP tools",
+   "text": "AI clients can read the game world audio through three tools: atlas.audio_catalog lists factions, bases, NPCs and pilot voices (optional filter), atlas.audio_voice returns one voice with its UTF file, owners and lines (optional offset and limit, default 200), and atlas.audio_open opens the Audio Manager on a faction, base or NPC, optionally on a voice and line. Replace, generate and save stay in the interface with their confirmations; clients operate them through the generic UI tools. The game world behind these tools is read again when a file it was read from changes, appears or disappears."
+  },
+  {
+   "type": "file-map",
+   "title": "Writes and backups",
+   "items": [
+    {
+     "path": "DATA/AUDIO/**/*.utf",
+     "purpose": "UTF archive saved after node replacement or a new line; one-time sibling .flatlas-bak is created"
+    },
+    {
+     "path": "DATA/AUDIO/voices_flatlas.ini",
+     "purpose": "[Voice] extend blocks with the [Sound] sections of new lines; created if missing"
+    },
+    {
+     "path": "EXE/freelancer.ini",
+     "purpose": "voices = audio\\voices_flatlas.ini is added under [Data] when the file is created"
+    },
+    {
+     "path": "DATA/AUDIO/**/*.wav",
+     "purpose": "Loose WAV generated by text-to-speech is replaced immediately without an automatic WAV backup"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "Matching duration values; changed files receive a one-time .flatlas-bak"
+    },
+    {
+     "path": ".flatlas/audio_text_state.json",
+     "purpose": "Source text, target text, languages, and voice ID, including the voice ID per Freelancer voice"
+    },
+    {
+     "path": ".flatlas/audio_localization_transfer_state.json",
+     "purpose": "Transfer selection and resumable progress"
+    },
+    {
+     "path": ".flatlas/audio_localization_transfer_report.json",
+     "purpose": "Transfer summary and per-entry result"
+    }
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.wav-converter",
+    "atlas.translator",
+    "atlas.ini-editor",
+    "atlas.mod-manager"
+   ]
+  }
+ ]
+}

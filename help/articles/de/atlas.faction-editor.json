@@ -1,0 +1,112 @@
+{
+ "id": "atlas.faction-editor",
+ "language": "de",
+ "title": "Faction-Editor: Fraktionen, Beziehungen und Referenzen",
+ "summary": "Fraktionen anlegen und bearbeiten, Reputationen und Empathy prüfen sowie Deaktivierung, IDS und Mehrdateien-Saves sicher handhaben.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "faction-editor",
+  "factions",
+  "reputation",
+  "empathy",
+  "ids",
+  "references",
+  "save"
+ ],
+ "contexts": [
+  "faction-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Der Faction-Editor fasst die Fraktionsdaten aus initialworld.ini, empathy.ini und faction_prop.ini in einer gemeinsamen Arbeitswelt zusammen. Marker wie !IW, !EMP und !FP zeigen, in welcher der drei Dateien eine Fraktion fehlt. Änderungen werden im Arbeitsspeicher gesammelt und mit einem Stern im Tab markiert, sofern nicht ausdrücklich ein externer Referenz-Rewrite ausgelöst wird."
+  },
+  {
+   "type": "checklist",
+   "title": "Fraktion bearbeiten",
+   "items": [
+    "Wähle eine Fraktion über Suche und Liste und kontrolliere ihre Anwesenheit in allen drei globalen Dateien.",
+    "Im General-Tab werden ids_name, ids_info und ids_short_name als Nummern gepflegt; die aufgelösten Texte darunter dienen nur zur Kontrolle.",
+    "Prüfe Legality, Plurality, msg_id_prefix, Jump Preference sowie NPC-Schiffe, Stimmen, Space Costumes und Formationen.",
+    "Stelle Reputationen und Empathy-Raten mit den Slidern zwischen -1 und 1 ein.",
+    "Öffne vor dem Speichern „Validieren“. Ein Schiff oder eine Formation, die es nicht mehr gibt, ist ein kritischer Befund: Das Spiel kann die Schiffe der Fraktion dann nicht erzeugen."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Neue Fraktion und IDS",
+   "text": "„Neue Fraktion“ verlangt einen eindeutigen Nickname und Ingame-Namen. Eine bestehende FactionProps-Section kann als Vorlage dienen; andernfalls werden minimale Vorgaben erzeugt. Leerer Short Name und leere Infocard verwenden den Ingame-Namen. Noch bevor die neue Fraktion in die drei INIs gespeichert wird, fordert der Dialog drei neue IDS-Einträge für Name, Kurzname und Infocard an. Im direkten DLL-Modus können DLL und freelancer.ini sofort geändert werden; im schreibenden REM-Lua-Modus können ausstehende Einträge ohne endgültige IDs entstehen. Ein Fehler in einem späteren Schritt rollt frühere IDS-Schreibvorgänge nicht zurück."
+  },
+  {
+   "type": "paragraph",
+   "title": "Bestehende IDS-Texte",
+   "text": "Die General-Felder ändern bei bestehenden Fraktionen nur die numerischen IDS-Referenzen. Sie bearbeiten nicht den Inhalt des vorhandenen Strings oder der Infocard. Nutze dafür den IDS-Editor und trage anschließend die richtige globale ID ein. Beim Löschen einer Fraktion werden ihre Resource-DLL- oder REM-Lua-Texte nicht automatisch entfernt."
+  },
+  {
+   "type": "paragraph",
+   "title": "Deactivate und Delete",
+   "text": "Der Referenzdialog durchsucht die globale Fraktionswelt und zusätzlich DATA nach exakten Nickname-Tokens in INI-, CFG- und TXT-Dateien. Ohne Ersatzfraktion darf Deactivate externe Referenzen nicht entfernen. Mit Ersatzfraktion werden diese externen Dateien beim Speichern angepasst: „Speichern“ ersetzt den Nickname in ihrem dann aktuellen Inhalt. Bis dahin bleiben auch die globalen Reputation-, Empathy- und FactionProps-Verknüpfungen und die Deaktivierung selbst im Arbeitsspeicher. Delete wird erst ohne blockierende Beziehungen freigegeben und entfernt die Fraktion anschließend ebenfalls nur aus der Arbeitswelt, bis zum Speichern ausgeführt wird."
+  },
+  {
+   "type": "paragraph",
+   "title": "Speicher-, Undo- und Validierungsgrenzen",
+   "text": "„Speichern“ schreibt initialworld.ini, empathy.ini und faction_prop.ini nacheinander mit atomarem Austausch pro Einzeldatei und erhält Kommentare soweit möglich. Es gibt jedoch keinen gemeinsamen Drei-Dateien-Rollback; nach einem Fehler kann eine frühere Datei bereits den neuen Stand enthalten. Validate zeigt Befunde, blockiert „Speichern“ aber nicht automatisch. Der Editor besitzt keinen globalen Undo-Stack. Die zentrale Schließen-Abfrage erkennt den Stern, kann aber bereits ausgeführte externe Referenz-Rewrites oder IDS-Schritte nicht rückgängig machen."
+  },
+  {
+   "type": "file-map",
+   "title": "Beteiligte Dateien",
+   "items": [
+    {
+     "path": "DATA/initialworld.ini",
+     "purpose": "[Group], IDS-Referenzen und rep-Beziehungen"
+    },
+    {
+     "path": "DATA/MISSIONS/empathy.ini",
+     "purpose": "[RepChangeEffects], Events und empathy_rate"
+    },
+    {
+     "path": "DATA/MISSIONS/faction_prop.ini",
+     "purpose": "[FactionProps], Affiliation, Verhalten, Schiffe, Stimmen und Formationen"
+    },
+    {
+     "path": "DATA/**/*.ini, *.cfg und *.txt",
+     "purpose": "Externe Nickname-Referenzen, die „Speichern“ nach Deactivate mit Ersatz umschreibt"
+    },
+    {
+     "path": "EXE/*.dll, EXE/freelancer.ini oder konfigurierte REM-Lua-Datei",
+     "purpose": "Name, Kurzname und Infocard neuer Fraktionen"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Sicher deaktivieren",
+   "items": [
+    "Speichere oder sichere alle offenen Änderungen und erstelle einen Git-Stand vor dem Referenzdialog.",
+    "Lies jede gefundene Datei und Zeile und wähle die Ersatzfraktion bewusst.",
+    "Kontrolliere nach dem Speichern den projektweiten Diff, auch in den Dateien mit ersetzten Referenzen.",
+    "Führe Validate erneut aus und speichere danach die drei globalen Fraktionsdateien.",
+    "Suche abschließend projektweit nach dem alten Nickname und teste Reputation, NPCs, Zonen und News im Spiel."
+   ]
+  },
+  {
+   "type": "reference",
+   "places": [
+    "initialworld/Group",
+    "empathy/RepChangeEffects",
+    "faction-prop/FactionProps"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "modding.factions.introduction",
+    "atlas.npc-editor",
+    "atlas.news-rumor-editor",
+    "atlas.ids-editor",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "atlas.ids-editor",
+ "language": "en",
+ "title": "IDS Editor: text, infocards, and missing assignments",
+ "summary": "Find, edit, and assign resource-DLL and REM Lua text without overlooking direct writes or the lack of undo.",
+ "category": "FLAtlas Usage",
+ "tags": [
+  "atlas",
+  "ids-editor",
+  "ids",
+  "dll",
+  "rem-lua",
+  "infocard",
+  "assignments"
+ ],
+ "contexts": [
+  "ids-editor"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "IDS Editor loads the registered resource DLLs from the active Freelancer context, scans DATA INIs for usages and missing text assignments, and can include a configured REM Lua file. Search plus type and DLL filters narrow the entry list; “Reload Context” reloads DLLs, references, and checks."
+  },
+  {
+   "type": "checklist",
+   "title": "Editing an existing entry",
+   "items": [
+    "Select a string or ids_info entry and check its global ID, current source, and target DLL.",
+    "Edit plain text directly; check ids_info source with “Validate” and optionally “Pretty Print”.",
+    "Review every INI location referencing the same ID in the Usage tab.",
+    "Click “Save” only after that review; the write is immediate and has no application-wide undo.",
+    "Reload the context afterwards and verify the changed entry and its usages."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "New strings and infocards",
+   "text": "“New String” and “New ids_info” enter creation mode. In DLL mode, the target DLL and free local or global ID must agree; FLAtlas checks collisions. If the FLAtlas target DLL does not exist, it can be created and registered in freelancer.ini. Invalid XML/RDL is not saved for ids_info. Carefully inspect the preview ID before choosing “Save”."
+  },
+  {
+   "type": "paragraph",
+   "title": "The REM Lua boundary",
+   "text": "Existing REM Lua entries can be written back to the configured file. New entries in write-enabled REM Lua mode do not receive a final global ID in IDS Editor: they become pending IDS notifications and still require a section and ID. In that case, “Create + Assign” does not immediately write the INI assignment. If an entry already exists in both a DLL and REM Lua, saving its DLL form can also update the REM Lua copy."
+  },
+  {
+   "type": "paragraph",
+   "title": "Missing assignments",
+   "text": "The “Missing Assignments” tab lists empty or missing fields such as ids_name, ids_info, or strid_name. “Assign Selected Entry” writes the chosen ID directly to the concrete INI location. “Create + Assign” needs a visible new entry of the matching kind (name or infocard); without one it opens it first. It can then change a DLL or REM Lua first and then write the INI. These steps are neither one atomic write nor reversible through the global undo stack. Open the affected INI from the list and inspect its diff."
+  },
+  {
+   "type": "paragraph",
+   "title": "A CSV import reaches the DLL when saved",
+   "text": "“Import CSV...” first adds the rows only to the loaded working dataset; the tab then counts as changed. “Export CSV...” exports the currently loaded dataset. Saving writes all imported rows into the resource DLLs; rows that could not be written are listed and stay marked as unsaved."
+  },
+  {
+   "type": "file-map",
+   "title": "Sources and write targets",
+   "items": [
+    {
+     "path": "EXE/freelancer.ini",
+     "purpose": "Registered resource-DLL slots; may be extended when creating the FLAtlas DLL"
+    },
+    {
+     "path": "EXE/resources.dll and registered *.dll",
+     "purpose": "IDS strings and ids_info infocards"
+    },
+    {
+     "path": "DATA/**/*.ini",
+     "purpose": "Usages and missing ids_name, ids_info, or strid_name assignments"
+    },
+    {
+     "path": "Configured REM Lua file",
+     "purpose": "Optional source and write target; new entries may remain pending first"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Working safely",
+   "items": [
+    "Use the correct editing context and a test installation.",
+    "Back up the DLL, freelancer.ini, REM Lua file, and affected INIs before editing.",
+    "Check the target DLL, ID slot, collisions, and every listed usage.",
+    "Validate ids_info before saving.",
+    "Treat Save and Assign as direct file writes without global undo."
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.infocard-editor",
+    "atlas.base-editor",
+    "atlas.trade-routes",
+    "atlas.ini-editor"
+   ]
+  }
+ ]
+}

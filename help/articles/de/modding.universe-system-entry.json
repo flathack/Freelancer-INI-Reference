@@ -1,0 +1,74 @@
+{
+ "id": "modding.universe-system-entry",
+ "language": "de",
+ "title": "Universe-Systemeinträge manuell pflegen",
+ "summary": "Systemdatei, System-Section, Kartenposition, IDS und optionale Sektorzuordnung als konsistente Universe-Referenzkette anlegen und ändern.",
+ "category": "Modding Grundlagen",
+ "tags": [
+  "modding",
+  "universe",
+  "system",
+  "registration",
+  "ids",
+  "multiuniverse",
+  "position"
+ ],
+ "contexts": [
+  "universe-system-entry"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "Eine System-INI wird erst durch eine [System]-Section in DATA\\UNIVERSE\\universe.ini Teil der Sirius-Karte. nickname ist das technische Referenzziel, file ist relativ zum UNIVERSE-Verzeichnis, pos ist die zweidimensionale Kartenposition und strid_name beziehungsweise ids_name liefert den sichtbaren Namen. ids_info verweist auf eine RDL-Infocard. Dieser Universe-Eintrag ersetzt weder [SystemInfo] in der Systemdatei noch die Jump-Objekte benachbarter Systeme."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "title": "Vanillanaher Systemeintrag",
+   "text": "; DATA\\UNIVERSE\\universe.ini\n[System]\nnickname = Ex01\nfile = Systems\\Ex01\\Ex01.ini\npos = 7, 8\nmsg_id_prefix = gcs_refer_system_Ex01\nvisit = 0\nstrid_name = 450500\nids_info = 450501\nNavMapScale = 1.360000\n\n; optional in DATA\\UNIVERSE\\multiuniverse.ini\n[Sector]\nmapping = sector1\nlabel = 450502\nsystem = Ex01, 7, 8"
+  },
+  {
+   "type": "checklist",
+   "title": "Manueller Ablauf",
+   "items": [
+    "Lege zuerst Systems\\Ex01\\Ex01.ini mit gültigem [SystemInfo], Hintergrund, Musik und mindestens einer LightSource an.",
+    "Erzeuge einen IDS-String für den Namen und eine IDS-Infocard; verwende ids_name oder strid_name konsistent und notiere die globalen IDs.",
+    "Füge genau eine [System]-Section mit eindeutigem nickname, existierendem file-Pfad, pos, visit, IDS und optional NavMapScale/msg_id_prefix hinzu.",
+    "Bei Multi-Universe-Mods ergänze das System nur in den gewünschten [Sector]-Sections. universe.ini bleibt trotzdem die primäre Systemregistrierung.",
+    "Erzeuge Jump-Verbindungen in beiden System-INIs separat und teste Kartenname, Infocard, Sichtbarkeit, Skalierung und Laden des Systems."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Basen über den Systemen",
+   "text": "Eine Sektion [Base] muss über dem [system] stehen, zu dem sie gehört. Sonst verknüpft das Spiel die Basis nicht mit ihrem Objekt im All, und sie fehlt unter den Basen, die eine Ware verkaufen. FLAtlas schreibt neue Basen dorthin und verschiebt eine bearbeitete, wenn es nötig ist."
+  },
+  {
+   "type": "paragraph",
+   "title": "Visit, Position und Name",
+   "text": "Der FLAtlas-Dialog bietet visit 0 als normal, 1 als immer sichtbar und 128 als verborgen an; Mods können weitere Werte verwenden. pos in universe.ini besteht aus X und Y der Universe-Karte und ist nicht die dreidimensionale Position eines Systemobjekts. Beim Laden bevorzugt FLAtlas ids_name vor strid_name; beim Editieren aktualisiert es die bereits verwendete Variante. NavMapScale beeinflusst die System-Navigationskarte, nicht die Universe-Knotenposition. Bei einem NavMapScale von 1 zeigt die Navigationskarte ein Gebiet von etwa 267 km Kantenlänge mit Feldern von etwa 33 km, bei 2 die Hälfte davon. Fehlt der Key, nimmt das Spiel 1."
+  },
+  {
+   "type": "paragraph",
+   "title": "Atlas-, Transaktions- und Undo-Grenze",
+   "text": "Knotenverschiebungen bleiben bis Universe „Speichern“ im Modell und besitzen keinen eigenen Undo-Stack. „System bearbeiten“ schreibt den IDS-Namen und danach universe.ini direkt. „Neues System“ erstellt zuerst Ordner/Systemdatei, dann IDS und zuletzt universe.ini; bei einem späten Fehler werden Datei und leerer Ordner soweit möglich entfernt, die IDS-Ressource aber nicht zurückgenommen. UniverseSerializer erhält unbekannte Systemschlüssel und andere Sections soweit möglich, schreibt universe.ini und multiuniverse.ini jedoch nacheinander und nicht als gemeinsame atomare Transaktion. Sichere beide INIs, Systemordner und IDS-Ziel und vermeide parallele Editoränderungen."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "universe/system",
+    "universe/system/NavMapScale",
+    "universe/Base"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.universe-editor",
+    "atlas.system-create",
+    "modding.system-ini.basics",
+    "modding.ids-infocards.manual"
+   ]
+  }
+ ]
+}
