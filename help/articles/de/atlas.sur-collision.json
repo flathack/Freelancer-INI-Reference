@@ -1,0 +1,92 @@
+{
+ "id": "atlas.sur-collision",
+ "language": "de",
+ "title": "CMP, SUR & MAT: Kollisionshülle erstellen und prüfen",
+ "summary": "Erstelle in FLAtlas eine SUR für dein Schiff, prüfe die Passform und teste die eingebaute Datei.",
+ "category": "FLAtlas Bedienung",
+ "tags": [
+  "atlas",
+  "collision",
+  "cmp",
+  "sur",
+  "mat",
+  "shiparch"
+ ],
+ "contexts": [],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "title": "Was muss übereinstimmen?",
+   "text": "Die .sur gehört neben die .cmp und braucht denselben Basisnamen. Eine .mat darf anders heißen und in einem anderen Ordner liegen. Der Auszug zum Liberty-Jäger aus Freelancer HD zeigt die Zuordnung. Er ist keine vollständige Schiffsdefinition."
+  },
+  {
+   "type": "code",
+   "language": "ini",
+   "text": "[Ship]\nnickname = li_fighter\nDA_archetype = ships\\liberty\\li_fighter\\li_fighter.cmp\nmaterial_library = ships\\liberty\\li_playerships.mat\nmaterial_library = fx\\envmapbasic.mat"
+  },
+  {
+   "type": "checklist",
+   "title": "1. Schiff registrieren",
+   "items": [
+    "Öffne eine Testkopie der Mod in FLAtlas. Verwende einen vollständigen [Ship]-Eintrag in einer Datei, die freelancer.ini unter [Data] mit ships lädt. Setze DA_archetype auf dein Modell, relativ zu DATA.",
+    "Beispiel für ein eigenes Modell: DATA\\SHIPS\\Custom\\Scout.cmp. Trage SHIPS\\Custom\\Scout.cmp ein. Das Ziel für die Kollision ist DATA\\SHIPS\\Custom\\Scout.sur.",
+    "Öffne Models → Collision und suche mit Filter ships nach dem nickname. Die Liste zeigt registrierte Schiffe. Eine lose CMP oder ein [Solar]-Eintrag allein genügt hier nicht."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "2. Form der Kollisionshülle wählen",
+   "items": [
+    "Wähle das Schiff aus. Bei einem neuen Modell ist eine Meldung über die fehlende SUR zu erwarten. Falls die CMP nicht geladen wird, prüfe zuerst Pfad und Schreibweise.",
+    "Beginne unter Shape mit Convex pieces close to the mesh und Quality Medium. One hull per part ist einfacher, kann aber Lücken zwischen Flügeln überbrücken. One hull per mesh island trennt unverbundene Geometrie.",
+    "Wähle für bewegliche Teile bewusst eigene Körper, die feste Position in der Elternhülle oder das Auslassen. Prüfe danach, welche Teile fehlen. Lass List equipment hardpoints (hpid) bei Ausrüstung mit eigener SUR zunächst ausgeschaltet."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "3. Außerhalb der Mod erzeugen",
+   "items": [
+    "Wähle unter Export folder einen leeren Ordner außerhalb der Installation. Klicke auf Generate .sur für das ausgewählte Schiff. Generate All verarbeitet alle Schiffsmodelle.",
+    "Prüfe den Pfad bei Written und die Anzahl der Hüllen pro Teil. Im Beispiel entsteht SHIPS\\Custom\\Scout.sur unter dem Exportordner. FLAtlas liest die neue Datei zur Prüfung wieder ein. Die Mod bleibt unverändert."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "4. Überlagerung prüfen",
+   "items": [
+    "Aktiviere Model und Hulls. Vergleiche Top, Side und Front. Schalte Model aus, um die Hüllen einzeln zu sehen. Prüfe Nase, Flügelspitzen, Triebwerke und freie Zwischenräume.",
+    "Prüfe Level, Part und Problem. Bei unbekannten Teilen vergleiche die internen CMP-Namen einschließlich Leerzeichen und Suffixen. [CollisionGroup] obj muss das richtige Modellteil benennen.",
+    "Inside hulls misst den Anteil der LOD0-Eckpunkte in oder nahe den Hüllen. Auch 100 % können eine zu große Hülle bedeuten. Wenn freie Bereiche gefüllt sind, wähle eine feinere Zerlegung und erzeuge die SUR erneut."
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "5. Einbauen und testen",
+   "items": [
+    "Sichere eine vorhandene SUR. Kopiere die geprüfte Scout.sur neben Scout.cmp in die Testmod. Wähle ein anderes Schiff und dann wieder den Scout. Jetzt prüfst du die installierte Datei. Check All Ships und Only problems helfen bei der Kontrolle der gesamten Mod.",
+    "Teste im Spiel Treffer auf Rumpf und Flügel sowie Schüsse durch freie Bereiche. Bei abtrennbaren Teilen teste vor und nach dem Abtrennen. Bei Fehlern stelle die Sicherung wieder her."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "title": "Fehlende Texturen?",
+   "text": "Jede material_library-Zeile lädt eine Bibliothek relativ zu DATA. Vergleiche die Material-ID in VMeshData mit der CRC des Materialnamens. Folge Dt_name zur diffusen Textur. Umbenennen der MAT repariert keine internen Verweise. Bei CMP-Solarobjekten bestimmt solar_radius nicht die Kollisionsform."
+  },
+  {
+   "type": "reference",
+   "places": [
+    "shiparch/Ship/DA_archetype",
+    "shiparch/Ship/material_library",
+    "shiparch/CollisionGroup/obj",
+    "solararch/Solar/solar_radius"
+   ]
+  },
+  {
+   "type": "related",
+   "articleIds": [
+    "atlas.model-viewer",
+    "atlas.rem-tools"
+   ]
+  }
+ ]
+}

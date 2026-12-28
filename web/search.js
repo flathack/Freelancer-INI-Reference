@@ -27,3 +27,57 @@ box.addEventListener("keydown", event => {
   if (event.key === "Escape") { box.value = ""; list.hidden = true; }
 });
 list.addEventListener("click", event => { if (event.target.tagName === "A") list.hidden = true; });
+
+const de = document.documentElement.lang === "de";
+for (const viewer of document.querySelectorAll(".viewer")) {
+  const switches = viewer.querySelector(".switches");
+  switches.hidden = false;
+  switches.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    for (const option of switches.children)
+      option.setAttribute("aria-pressed", String(option === button));
+    viewer.querySelector("img").src = "../scout.svg#" + button.dataset.layer;
+    viewer.querySelector("p").textContent = button.dataset.caption;
+  });
+}
+for (const block of document.querySelectorAll("pre")) {
+  if (!navigator.clipboard) break;
+  const copy = document.createElement("button");
+  copy.className = "copy";
+  const label = de ? "Code kopieren" : "Copy code";
+  copy.textContent = label;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      copy.textContent = de ? "Kopiert" : "Copied";
+    } catch {
+      copy.textContent = de ? "Bitte manuell kopieren" : "Copy manually";
+    }
+    setTimeout(() => { copy.textContent = label; }, 2000);
+  };
+  block.after(copy);
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== box) {
+    event.preventDefault();
+    box.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("header")) list.hidden = true;
+});
+const progress = document.querySelector(".progress");
+const up = document.createElement("a");
+up.href = "#top";
+up.textContent = "↑";
+up.className = "up";
+up.setAttribute("aria-label", de ? "Nach oben" : "Back to top");
+document.body.append(up);
+function position() {
+  const extent = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = "scaleX(" + (extent > 0 ? scrollY / extent : 0) + ")";
+  up.hidden = scrollY < 550;
+}
+window.addEventListener("scroll", position, {passive:true});
+position();

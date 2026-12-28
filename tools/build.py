@@ -7,6 +7,7 @@ en/ de/          one page per file type and per help article
 help/            the help articles as FLAtlas reads them, with their list and checksums
 """
 import hashlib
+import visual
 import html
 import json
 import re
@@ -153,12 +154,13 @@ class Pages:
 <script src="../search.js" defer></script>
 </head>
 <body>
+<div class="progress"></div>
 <header><a class="home" href="index.html">{self.word("title")}</a>
 <input id="search" type="search" placeholder="{self.word("search")}" aria-label="{self.word("search")}" data-none="{self.word("none")}" autocomplete="off">
 <a href="../{other}/{name}" hreflang="{other}">{'Deutsch' if other == 'de' else 'English'}</a>
 <a href="help.html">{self.word("guides")}</a>
 <ul id="results" hidden></ul></header>
-<main>
+<main id="top">
 {body}
 </main>
 <footer>{self.version} · <a href="https://github.com/flathack/Freelancer-INI-Reference">GitHub</a> · <a href="../reference.json">reference.json</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></footer>
@@ -167,14 +169,18 @@ class Pages:
 """
 
     def index(self):
-        body = [f"<h1>{self.word('title')}</h1><p>{self.word('about')}</p>",
-                f"<h2><a href='help.html'>{self.word('help')}</a></h2><p>{self.word('help_about')}</p>"]
+        de = self.language == "de"
+        count = sum(len(sec["keys"]) for f in self.files for sec in f["sections"])
+        stats = f"{len(self.files)} {'Dateitypen' if de else 'file types'} · {count} {'Schlüssel' if de else 'keys'} · {len(self.articles)} {self.word('guides')}"
+        body = [f"<div class='intro'><small>{stats}</small><h1>{self.word('title')}</h1><p>{self.word('about')}</p></div>",
+                visual.display(de, landing=True),
+                "<nav class='areas'>" + "".join(f"<a href='#{area}'>{titles[de]}</a>" for area, *titles in AREAS) + "</nav>"]
         for area, *titles in AREAS:
             files = [entry for entry in self.files if entry["area"] == area]
-            body.append(f"<h2>{titles[self.language == 'de']}</h2><dl class='files'>")
+            body.append(f"<h2 id='{area}'>{titles[de]} <small>{len(files):02}</small></h2><dl class='files'>")
             for entry in files:
-                body.append(f"<dt><a href='{entry['id']}.html'>{self.text(entry['title'])}</a> <small>{html.escape(entry['paths'][0])}</small></dt>"
-                            f"<dd>{self.text(entry['summary'])}</dd>")
+                body.append(f"<div><dt><a href='{entry['id']}.html'>{self.text(entry['title'])}</a> <small>{html.escape(entry['paths'][0])}</small></dt>"
+                            f"<dd>{self.text(entry['summary'])}</dd></div>")
             body.append("</dl>")
         return self.page(self.word("title"), "\n".join(body), "index.html")
 
@@ -190,9 +196,10 @@ class Pages:
 
     def help(self):
         body = [f"<h1>{self.word('help')}</h1><p>{self.word('help_about')}</p>"]
+        body.append(visual.display(self.language == "de", landing=True))
         for category in dict.fromkeys(article["category"] for article in self.articles):
             body.append(f"<h2>{html.escape(category)}</h2><dl class='files'>")
-            body += [f"<dt><a href='help-{article['id']}.html'>{html.escape(article['title'])}</a></dt><dd>{html.escape(article['summary'])}</dd>"
+            body += [f"<div><dt><a href='help-{article['id']}.html'>{html.escape(article['title'])}</a></dt><dd>{html.escape(article['summary'])}</dd></div>"
                      for article in self.articles if article["category"] == category]
             body.append("</dl>")
         playlist = guides.videos()["playlist"][self.language]
@@ -228,6 +235,8 @@ class Pages:
         titles = {other["id"]: other["title"] for other in self.articles}
         body = [f"<p><small><a href='help.html'>{self.word('help')}</a> · {html.escape(article['category'])}</small></p>",
                 f"<h1>{html.escape(article['title'])}</h1><p>{html.escape(article['summary'])}</p>{self.video_links(article['id'])}"]
+        if article["id"] == "atlas.sur-collision":
+            body.append(visual.display(self.language == "de"))
         body += [self.block(block, titles) for block in article["blocks"]]
         return self.page(f"{article['title']} – {self.word('title')}", "\n".join(body), f"help-{article['id']}.html")
 
