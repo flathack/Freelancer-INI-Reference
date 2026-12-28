@@ -1,0 +1,1607 @@
+{
+ "id": "shiparch",
+ "title": {
+  "en": "Ships",
+  "de": "Schiffe"
+ },
+ "summary": {
+  "en": "Describes every ship: model, flight behaviour, hull, hardpoints, cargo hold, camera and the parts that can be shot off. Player and NPC ships use the same sections.",
+  "de": "Beschreibt jedes Schiff: Modell, Flugverhalten, Hülle, Hardpoints, Frachtraum, Kamera und die Teile, die abgeschossen werden können. Spieler- und NPC-Schiffe benutzen dieselben Sektionen."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], one line \"ships = ...\" per file. Files are read in this order. The game also accepts [Explosion] sections in these files; they are the same as in explosions.ini. Unknown sections are skipped without a message.",
+  "de": "freelancer.ini, [Data], je Datei eine Zeile „ships = ...“. Die Dateien werden in dieser Reihenfolge gelesen. Das Spiel nimmt darin auch [Explosion]-Sektionen an, sie entsprechen denen in explosions.ini. Unbekannte Sektionen werden ohne Meldung übergangen."
+ },
+ "sections": [
+  {
+   "name": "Ship",
+   "summary": {
+    "en": "One ship. If a nickname exists twice, the first ship counts.",
+    "de": "Ein Schiff. Gibt es einen Nickname doppelt, zählt das erste Schiff."
+   },
+   "order": {
+    "en": "nickname first, then inherit if used. The [CollisionGroup] and [LOD] sections of a ship follow directly below it.",
+    "de": "Zuerst nickname, danach gegebenenfalls inherit. Die Sektionen [CollisionGroup] und [LOD] eines Schiffs folgen direkt darunter."
+   },
+   "include": [
+    "archetype",
+    "lod"
+   ],
+   "keys": [
+    {
+     "name": "inherit",
+     "summary": {
+      "en": "Copies almost everything from another ship. Lines after it change the copy.",
+      "de": "Übernimmt fast alles von einem anderen Schiff. Die folgenden Zeilen ändern die Kopie."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "notes": {
+      "en": "Put it directly after nickname: it overwrites what was read before. The template has to be loaded already. Not copied: fuse, shield_link, nomad and docking_camera. Traps: a LODranges line in the copy also changes the original. Lines that can repeat (hp_type, docking_sphere, material_library, surface_hit_effects) are added to the inherited ones instead of replacing them. Own [CollisionGroup] sections clash with the inherited ones. Not used in the original game files.",
+      "de": "Direkt nach nickname schreiben: Alles vorher Gelesene wird überschrieben. Die Vorlage muss schon geladen sein. Nicht übernommen werden fuse, shield_link, nomad und docking_camera. Fallen: Eine LODranges-Zeile in der Kopie ändert auch das Original. Zeilen, die mehrfach stehen dürfen (hp_type, docking_sphere, material_library, surface_hit_effects), kommen zu den geerbten hinzu, statt sie zu ersetzen. Eigene [CollisionGroup]-Sektionen kollidieren mit den geerbten. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_archetypeloader.cpp#L304",
+      "src/freelancer/Client/client_cliobj.cpp#L2558"
+     ]
+    },
+    {
+     "name": "ship_class",
+     "summary": {
+      "en": "Class name shown at the ship dealer.",
+      "de": "Klassenname, der beim Schiffshändler steht."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "0",
+       "options": [
+        {
+         "value": "0",
+         "en": "light fighter",
+         "de": "leichter Jäger"
+        },
+        {
+         "value": "1",
+         "en": "heavy fighter",
+         "de": "schwerer Jäger"
+        },
+        {
+         "value": "2",
+         "en": "freighter",
+         "de": "Frachter"
+        },
+        {
+         "value": "3",
+         "en": "very heavy fighter",
+         "de": "sehr schwerer Jäger"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Only text. It decides neither which equipment fits nor how others treat the ship; other numbers are shown like 0.",
+      "de": "Nur Text. Weder die passende Ausrüstung noch das Verhalten anderer hängt davon ab; andere Zahlen werden wie 0 angezeigt."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1111",
+      "src/freelancer/Client/nn_ship_trader.cpp#L55"
+     ]
+    },
+    {
+     "name": "ids_info1",
+     "summary": {
+      "en": "Description of the ship at the ship dealer and in the inventory.",
+      "de": "Beschreibung des Schiffs beim Schiffshändler und im Inventar."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1093",
+      "src/freelancer/Client/nn_ship_trader.cpp#L834"
+     ]
+    },
+    {
+     "name": "ids_info2",
+     "summary": {
+      "en": "Left column of the statistics: the labels.",
+      "de": "Linke Spalte der technischen Daten: die Bezeichnungen."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1099",
+      "src/freelancer/Client/nn_ship_trader.cpp#L835"
+     ]
+    },
+    {
+     "name": "ids_info3",
+     "summary": {
+      "en": "Right column of the statistics: the values.",
+      "de": "Rechte Spalte der technischen Daten: die Werte."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "notes": {
+      "en": "Pure text. The numbers are not taken from the ship, so change them by hand when you change hold_size, hit_pts and so on.",
+      "de": "Reiner Text. Die Zahlen kommen nicht aus dem Schiff, bei Änderungen an hold_size, hit_pts usw. also von Hand anpassen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1105",
+      "src/freelancer/Client/nn_ship_trader.cpp#L836"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Start of the voice lines with which pilots and stations name this ship over the radio.",
+      "de": "Anfang der Sprachzeilen, mit denen Piloten und Stationen dieses Schiff im Funk nennen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "At most 63 characters. Without it nobody says the name of the ship.",
+      "de": "Höchstens 63 Zeichen. Ohne den Key nennt niemand den Namen des Schiffs."
+     },
+     "source": [
+      "src/Common/common_watchable.cpp#L81"
+     ]
+    },
+    {
+     "name": "mission_property",
+     "summary": {
+      "en": "Which docking places the ship may use, see docking_sphere.",
+      "de": "Welche Andockplätze das Schiff benutzen darf, siehe docking_sphere."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "can_use_berths",
+         "en": "hangars and docking rings",
+         "de": "Hangars und Andockringe"
+        },
+        {
+         "value": "can_use_med_moors",
+         "en": "medium mooring points",
+         "de": "mittlere Ankerpunkte"
+        },
+        {
+         "value": "can_use_large_moors",
+         "en": "large mooring points",
+         "de": "große Ankerpunkte"
+        }
+       ]
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only read from ships\\shiparch.ini. A ship in another ship file has no docking rights at bases. Other words are ignored without a message.",
+      "de": "Wird nur aus ships\\shiparch.ini gelesen. Ein Schiff in einer anderen Schiffsdatei hat keine Andockrechte an Basen. Andere Wörter werden ohne Meldung übergangen."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L787",
+      "src/Content/Encounters.cpp#L567",
+      "src/Content/DockQueues.cpp#L63"
+     ]
+    },
+    {
+     "name": "mass",
+     "summary": {
+      "en": "Mass. It sets how quickly the ship reaches its speed, but not the top speed.",
+      "de": "Masse. Sie bestimmt, wie schnell das Schiff seine Geschwindigkeit erreicht, aber nicht die Höchstgeschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype.cpp#L524",
+      "src/Common/common_cship.cpp#L1889"
+     ]
+    },
+    {
+     "name": "linear_drag",
+     "summary": {
+      "en": "Drag that slows the ship down. More drag means a lower top speed.",
+      "de": "Widerstand, der das Schiff bremst. Mehr Widerstand bedeutet weniger Höchstgeschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100"
+      }
+     ],
+     "notes": {
+      "en": "Top speed = max_force of the engine / (linear_drag of the ship + linear_drag of the engine). Player ships have a tiny value here because the engine brings the drag. Cruise speed does not depend on it.",
+      "de": "Höchstgeschwindigkeit = max_force des Triebwerks / (linear_drag des Schiffs + linear_drag des Triebwerks). Spielerschiffe haben hier winzige Werte, weil das Triebwerk den Widerstand mitbringt. Die Reisegeschwindigkeit hängt nicht davon ab."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1053",
+      "src/Common/common_cship.cpp#L1472"
+     ]
+    },
+    {
+     "name": "steering_torque",
+     "summary": {
+      "en": "Turning force of the ship around its three axes.",
+      "de": "Drehkraft des Schiffs um seine drei Achsen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Pitch",
+        "de": "Nicken"
+       },
+       "default": "2000"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Yaw",
+        "de": "Gieren"
+       },
+       "default": "2000"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Roll",
+        "de": "Rollen"
+       },
+       "default": "2000"
+      }
+     ],
+     "notes": {
+      "en": "Works only together with angular_drag and rotation_inertia. Fastest turn in radians per second = steering_torque / angular_drag; times 57.3 gives degrees per second.",
+      "de": "Wirkt nur zusammen mit angular_drag und rotation_inertia. Schnellste Drehung im Bogenmaß pro Sekunde = steering_torque / angular_drag; mal 57,3 ergibt Grad pro Sekunde."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1067",
+      "src/Common/common_csteering.cpp#L271",
+      "src/Common/common_cship.cpp#L1530"
+     ]
+    },
+    {
+     "name": "angular_drag",
+     "summary": {
+      "en": "Drag against turning. More drag lowers the turn rate and stops a turn sooner.",
+      "de": "Widerstand gegen das Drehen. Mehr Widerstand senkt die Drehrate und beendet eine Drehung schneller."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Pitch",
+        "de": "Nicken"
+       },
+       "default": "0.75"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Yaw",
+        "de": "Gieren"
+       },
+       "default": "0.75"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Roll",
+        "de": "Rollen"
+       },
+       "default": "0.75"
+      }
+     ],
+     "notes": {
+      "en": "To make a ship turn faster, raise steering_torque or lower angular_drag. Lowering angular_drag also makes the ship swing on longer.",
+      "de": "Soll ein Schiff schneller drehen, steering_torque erhöhen oder angular_drag senken. Ein kleinerer angular_drag lässt das Schiff aber auch länger nachdrehen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1059",
+      "src/Common/common_cship.cpp#L1902"
+     ]
+    },
+    {
+     "name": "rotation_inertia",
+     "summary": {
+      "en": "Inertia when turning: how sluggishly a turn starts and ends. It does not change the fastest turn rate.",
+      "de": "Trägheit beim Drehen: wie zäh eine Drehung beginnt und endet. Die größte Drehrate ändert sich dadurch nicht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Pitch",
+        "de": "Nicken"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Yaw",
+        "de": "Gieren"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Roll",
+        "de": "Rollen"
+       }
+      }
+     ],
+     "notes": {
+      "en": "rotation_inertia / angular_drag is roughly the time in seconds until 63 % of the turn rate is reached. Without the key the game computes the inertia from the shape and the mass.",
+      "de": "rotation_inertia / angular_drag ist ungefähr die Zeit in Sekunden, bis 63 % der Drehrate erreicht sind. Ohne den Key berechnet das Spiel die Trägheit aus Form und Masse."
+     },
+     "source": [
+      "src/Common/common_archetype.cpp#L530",
+      "src/Common/common_cship.cpp#L206"
+     ]
+    },
+    {
+     "name": "nudge_force",
+     "summary": {
+      "en": "Force for small corrections by the autopilot, for example when docking or in formation, and the drive force inside trade lanes.",
+      "de": "Kraft für kleine Korrekturen des Autopiloten, z. B. beim Andocken oder in Formation, und Antriebskraft in Handelsrouten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without a value the ship cannot be nudged into place. Heavy ships need more.",
+      "de": "Ohne Wert lässt sich das Schiff nicht in Position schieben. Schwere Schiffe brauchen mehr."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1075",
+      "src/Common/common_csteering.cpp#L411",
+      "src/Common/common_cship.cpp#L1130"
+     ]
+    },
+    {
+     "name": "strafe_force",
+     "summary": {
+      "en": "Force of sideways movement (strafing).",
+      "de": "Kraft der seitlichen Bewegung (Strafen)."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the ship cannot strafe. Top sideways speed = strafe_force / (linear_drag of ship + engine).",
+      "de": "Ohne den Key kann das Schiff nicht seitlich ausweichen. Höchste Seitwärtsgeschwindigkeit = strafe_force / (linear_drag von Schiff + Triebwerk)."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1081",
+      "src/Common/common_csteering.cpp#L544"
+     ]
+    },
+    {
+     "name": "strafe_power_usage",
+     "summary": {
+      "en": "Thruster energy that strafing uses per second.",
+      "de": "Schubdüsen-Energie, die seitliches Ausweichen pro Sekunde verbraucht."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "When the thruster energy is used up, strafing stops.",
+      "de": "Ist die Schubdüsen-Energie verbraucht, endet das Ausweichen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1087",
+      "src/Common/common_csteering.cpp#L504"
+     ]
+    },
+    {
+     "name": "max_bank_angle",
+     "summary": {
+      "en": "How far the ship leans into a turn when the autopilot or the AI is flying.",
+      "de": "Wie weit sich das Schiff in die Kurve legt, wenn Autopilot oder KI fliegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "max": 180,
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1129",
+      "src/Common/common_aisteer.cpp#L877"
+     ]
+    },
+    {
+     "name": "hold_size",
+     "summary": {
+      "en": "Size of the cargo hold.",
+      "de": "Größe des Frachtraums."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Mounted equipment counts too: the volume of weapons, shields and so on takes up space in the hold.",
+      "de": "Auch montierte Ausrüstung zählt: Das volume von Waffen, Schilden usw. belegt Platz im Frachtraum."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1047",
+      "src/Common/common_cship.cpp#L494"
+     ]
+    },
+    {
+     "name": "nanobot_limit",
+     "summary": {
+      "en": "Most nanobots the ship can carry.",
+      "de": "Höchstzahl an Nanobots, die das Schiff tragen kann."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "-1 or no key: no limit.",
+      "de": "-1 oder kein Key: keine Grenze."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1117",
+      "src/Common/common_cship.cpp#L519"
+     ]
+    },
+    {
+     "name": "shield_battery_limit",
+     "summary": {
+      "en": "Most shield batteries the ship can carry.",
+      "de": "Höchstzahl an Schildbatterien, die das Schiff tragen kann."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "-1 or no key: no limit.",
+      "de": "-1 oder kein Key: keine Grenze."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1123",
+      "src/Common/common_cship.cpp#L546"
+     ]
+    },
+    {
+     "name": "hp_type",
+     "summary": {
+      "en": "Allows a class of equipment on the hardpoints listed after it.",
+      "de": "Erlaubt eine Klasse von Ausrüstung auf den danach genannten Hardpoints."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Class",
+        "de": "Klasse"
+       },
+       "options": [
+        {
+         "value": "hp_gun"
+        },
+        {
+         "value": "hp_turret"
+        },
+        {
+         "value": "hp_thruster"
+        },
+        {
+         "value": "hp_mine_dropper"
+        },
+        {
+         "value": "hp_countermeasure_dropper"
+        },
+        {
+         "value": "hp_torpedo"
+        },
+        {
+         "value": "hp_cargo_pod",
+         "en": "cargo containers of transports",
+         "de": "Frachtcontainer von Transportern"
+        },
+        {
+         "value": "hp_shield_generator"
+        },
+        {
+         "value": "hp_fighter_shield_generator"
+        },
+        {
+         "value": "hp_elite_shield_generator"
+        },
+        {
+         "value": "hp_freighter_shield_generator"
+        },
+        {
+         "value": "hp_gun_special_1",
+         "en": "gun class 1",
+         "de": "Waffenklasse 1"
+        },
+        {
+         "value": "hp_gun_special_2",
+         "en": "gun class 2",
+         "de": "Waffenklasse 2"
+        },
+        {
+         "value": "hp_gun_special_3",
+         "en": "gun class 3",
+         "de": "Waffenklasse 3"
+        },
+        {
+         "value": "hp_gun_special_4",
+         "en": "gun class 4",
+         "de": "Waffenklasse 4"
+        },
+        {
+         "value": "hp_gun_special_5",
+         "en": "gun class 5",
+         "de": "Waffenklasse 5"
+        },
+        {
+         "value": "hp_gun_special_6",
+         "en": "gun class 6",
+         "de": "Waffenklasse 6"
+        },
+        {
+         "value": "hp_gun_special_7",
+         "en": "gun class 7",
+         "de": "Waffenklasse 7"
+        },
+        {
+         "value": "hp_gun_special_8",
+         "en": "gun class 8",
+         "de": "Waffenklasse 8"
+        },
+        {
+         "value": "hp_gun_special_9",
+         "en": "gun class 9",
+         "de": "Waffenklasse 9"
+        },
+        {
+         "value": "hp_gun_special_10",
+         "en": "gun class 10",
+         "de": "Waffenklasse 10"
+        },
+        {
+         "value": "hp_turret_special_1",
+         "en": "turret class 1",
+         "de": "Geschützturmklasse 1"
+        },
+        {
+         "value": "hp_turret_special_2",
+         "en": "turret class 2",
+         "de": "Geschützturmklasse 2"
+        },
+        {
+         "value": "hp_turret_special_3",
+         "en": "turret class 3",
+         "de": "Geschützturmklasse 3"
+        },
+        {
+         "value": "hp_turret_special_4",
+         "en": "turret class 4",
+         "de": "Geschützturmklasse 4"
+        },
+        {
+         "value": "hp_turret_special_5",
+         "en": "turret class 5",
+         "de": "Geschützturmklasse 5"
+        },
+        {
+         "value": "hp_turret_special_6",
+         "en": "turret class 6",
+         "de": "Geschützturmklasse 6"
+        },
+        {
+         "value": "hp_turret_special_7",
+         "en": "turret class 7",
+         "de": "Geschützturmklasse 7"
+        },
+        {
+         "value": "hp_turret_special_8",
+         "en": "turret class 8",
+         "de": "Geschützturmklasse 8"
+        },
+        {
+         "value": "hp_turret_special_9",
+         "en": "turret class 9",
+         "de": "Geschützturmklasse 9"
+        },
+        {
+         "value": "hp_turret_special_10",
+         "en": "turret class 10",
+         "de": "Geschützturmklasse 10"
+        },
+        {
+         "value": "hp_torpedo_special_1",
+         "en": "torpedoes",
+         "de": "Torpedos"
+        },
+        {
+         "value": "hp_torpedo_special_2",
+         "en": "cruise disruptors",
+         "de": "Cruise Disruptors"
+        },
+        {
+         "value": "hp_fighter_shield_special_1",
+         "en": "light fighter shield class 1",
+         "de": "Schildklasse 1 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_2",
+         "en": "light fighter shield class 2",
+         "de": "Schildklasse 2 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_3",
+         "en": "light fighter shield class 3",
+         "de": "Schildklasse 3 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_4",
+         "en": "light fighter shield class 4",
+         "de": "Schildklasse 4 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_5",
+         "en": "light fighter shield class 5",
+         "de": "Schildklasse 5 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_6",
+         "en": "light fighter shield class 6",
+         "de": "Schildklasse 6 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_7",
+         "en": "light fighter shield class 7",
+         "de": "Schildklasse 7 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_8",
+         "en": "light fighter shield class 8",
+         "de": "Schildklasse 8 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_9",
+         "en": "light fighter shield class 9",
+         "de": "Schildklasse 9 für leichte Jäger"
+        },
+        {
+         "value": "hp_fighter_shield_special_10",
+         "en": "light fighter shield class 10",
+         "de": "Schildklasse 10 für leichte Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_1",
+         "en": "heavy fighter shield class 1",
+         "de": "Schildklasse 1 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_2",
+         "en": "heavy fighter shield class 2",
+         "de": "Schildklasse 2 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_3",
+         "en": "heavy fighter shield class 3",
+         "de": "Schildklasse 3 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_4",
+         "en": "heavy fighter shield class 4",
+         "de": "Schildklasse 4 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_5",
+         "en": "heavy fighter shield class 5",
+         "de": "Schildklasse 5 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_6",
+         "en": "heavy fighter shield class 6",
+         "de": "Schildklasse 6 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_7",
+         "en": "heavy fighter shield class 7",
+         "de": "Schildklasse 7 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_8",
+         "en": "heavy fighter shield class 8",
+         "de": "Schildklasse 8 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_9",
+         "en": "heavy fighter shield class 9",
+         "de": "Schildklasse 9 für schwere Jäger"
+        },
+        {
+         "value": "hp_elite_shield_special_10",
+         "en": "heavy fighter shield class 10",
+         "de": "Schildklasse 10 für schwere Jäger"
+        },
+        {
+         "value": "hp_freighter_shield_special_1",
+         "en": "freighter shield class 1",
+         "de": "Schildklasse 1 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_2",
+         "en": "freighter shield class 2",
+         "de": "Schildklasse 2 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_3",
+         "en": "freighter shield class 3",
+         "de": "Schildklasse 3 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_4",
+         "en": "freighter shield class 4",
+         "de": "Schildklasse 4 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_5",
+         "en": "freighter shield class 5",
+         "de": "Schildklasse 5 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_6",
+         "en": "freighter shield class 6",
+         "de": "Schildklasse 6 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_7",
+         "en": "freighter shield class 7",
+         "de": "Schildklasse 7 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_8",
+         "en": "freighter shield class 8",
+         "de": "Schildklasse 8 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_9",
+         "en": "freighter shield class 9",
+         "de": "Schildklasse 9 für Frachter"
+        },
+        {
+         "value": "hp_freighter_shield_special_10",
+         "en": "freighter shield class 10",
+         "de": "Schildklasse 10 für Frachter"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoints",
+        "de": "Hardpoints"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Every class needs its own line: a hardpoint for class 10 does not take classes 1 to 9 on its own. The same hardpoint may stand in several lines. Write all hardpoints of a class on one line, because some checks only look at the first line of a class. A misspelled class drops the line without a message. The server also compares equipment with the best gun or turret class and the best shield class of the whole ship; better equipment counts as cheating.",
+      "de": "Jede Klasse braucht eine eigene Zeile: Ein Hardpoint für Klasse 10 nimmt nicht von selbst Klasse 1 bis 9. Derselbe Hardpoint darf in mehreren Zeilen stehen. Alle Hardpoints einer Klasse in eine Zeile schreiben, denn manche Prüfungen sehen nur die erste Zeile einer Klasse. Eine falsch geschriebene Klasse lässt die Zeile ohne Meldung wegfallen. Der Server vergleicht Ausrüstung außerdem mit der besten Waffen- oder Turmklasse und der besten Schildklasse des ganzen Schiffs; Besseres gilt als Schummeln."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1157",
+      "src/Common/common_archetype.cpp#L48",
+      "src/Server/server_classes.cpp#L862"
+     ]
+    },
+    {
+     "name": "fuse",
+     "summary": {
+      "en": "Fuse (chain of effects, for example smoke, fire, explosions) that is lit when the object has only this many hit points left.",
+      "de": "Fuse (Kette von Effekten, z. B. Rauch, Feuer, Explosionen), die gezündet wird, sobald das Objekt nur noch so viele Trefferpunkte hat."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Fuse",
+        "de": "Fuse"
+       },
+       "of": "fuse"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Start position on the fuse, 0 to 1",
+        "de": "Startposition auf der Fuse, 0 bis 1"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Hit points",
+        "de": "Trefferpunkte"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The order is easy to mix up: the start position comes first, the hit points second. The hit points are an absolute number, not a percentage. Repair above the value puts the fuse out. -1 never fires through damage; such fuses are lit by missions or scripts. From its start position a fuse burns in both directions, so 0.5 halves its time.",
+      "de": "Die Reihenfolge wird leicht verwechselt: erst die Startposition, dann die Trefferpunkte. Die Trefferpunkte sind ein fester Wert, keine Prozentangabe. Wird über den Wert hinaus repariert, erlischt die Fuse. -1 zündet nie durch Schaden, solche Fuses starten Missionen oder Skripte. Eine Fuse brennt von ihrer Startposition aus in beide Richtungen, 0.5 halbiert also ihre Dauer."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L763"
+     ]
+    },
+    {
+     "name": "docking_sphere",
+     "summary": {
+      "en": "Place where other ships can dock: a berth, a mooring point, a docking ring or a jump point.",
+      "de": "Stelle, an der andere Schiffe andocken können: Liegeplatz, Ankerpunkt, Andockring oder Sprungpunkt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Kind",
+        "de": "Art"
+       },
+       "options": [
+        {
+         "value": "berth",
+         "en": "hangar; ships with can_use_berths",
+         "de": "Hangar; Schiffe mit can_use_berths"
+        },
+        {
+         "value": "moor_small",
+         "en": "no ship can ever use it",
+         "de": "kann kein Schiff benutzen"
+        },
+        {
+         "value": "moor_medium",
+         "en": "mooring point; ships with can_use_med_moors",
+         "de": "Ankerpunkt; Schiffe mit can_use_med_moors"
+        },
+        {
+         "value": "moor_large",
+         "en": "mooring point; ships with can_use_large_moors",
+         "de": "Ankerpunkt; Schiffe mit can_use_large_moors"
+        },
+        {
+         "value": "ring",
+         "en": "docking ring; ships with can_use_berths",
+         "de": "Andockring; Schiffe mit can_use_berths"
+        },
+        {
+         "value": "pad",
+         "en": "same as ring",
+         "de": "dasselbe wie ring"
+        },
+        {
+         "value": "jump",
+         "en": "jump gate or jump hole; any ship",
+         "de": "Sprungtor oder Sprungloch; jedes Schiff"
+        },
+        {
+         "value": "airlock",
+         "en": "any ship",
+         "de": "jedes Schiff"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint",
+        "de": "Hardpoint"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Radius",
+        "de": "Radius"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Animation of the door",
+        "de": "Animation des Tors"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The hardpoint has to be called HpDockMountX. The last letter leads to the approach points HpDockPointX01 and HpDockPointX02 with the same letter. Docking is complete when the HpMount of the ship is closer than the radius. An unknown kind gives a place nobody can use, without a message. mission_property in shiparch.ini decides which ship may use which kind.",
+      "de": "Der Hardpoint muss HpDockMountX heißen. Der letzte Buchstabe führt zu den Anflugpunkten HpDockPointX01 und HpDockPointX02 mit demselben Buchstaben. Angedockt ist, wessen HpMount näher als der Radius ist. Eine unbekannte Art ergibt ohne Meldung einen Platz, den niemand nutzen kann. Welches Schiff welche Art nutzen darf, legt mission_property in shiparch.ini fest."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L737",
+      "src/Content/DockQueues.cpp#L63",
+      "src/Common/common_iobjinspectimpl.cpp#L1285",
+      "src/Server/server_gameobject.cpp#L2539"
+     ]
+    },
+    {
+     "name": "docking_camera",
+     "summary": {
+      "en": "0 or false: no separate camera view while docking here.",
+      "de": "0 oder false: keine eigene Kameraansicht beim Andocken an diesem Objekt."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L731",
+      "src/freelancer/Client/client_land_action.cpp#L98"
+     ]
+    },
+    {
+     "name": "shield_link",
+     "summary": {
+      "en": "Connects a shield with the places where its generators are mounted. As soon as a generator sits on one of these hardpoints, the shield exists.",
+      "de": "Verbindet einen Schild mit den Stellen, an denen seine Generatoren montiert sind. Sobald auf einem dieser Hardpoints ein Generator sitzt, gibt es den Schild."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Shield",
+        "de": "Schild"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint of the shield",
+        "de": "Hardpoint des Schilds"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoints of the generators",
+        "de": "Hardpoints der Generatoren"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Without a third value there is no shield. If the shield does not exist, the following shield_link lines are skipped too.",
+      "de": "Ohne dritten Wert gibt es keinen Schild. Fehlt der genannte Schild, werden auch die folgenden shield_link-Zeilen übergangen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L778",
+      "src/Common/common_ceqobj.cpp#L296"
+     ]
+    },
+    {
+     "name": "nomad",
+     "summary": {
+      "en": "Drawn as a Nomad object, partly transparent and glowing, and treated as Nomad in the contact list.",
+      "de": "Wird als Nomaden-Objekt gezeichnet, teils durchsichtig und leuchtend, und in der Kontaktliste als Nomade behandelt."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L803",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L1264",
+      "src/freelancer/Client/hud_contact_list.cpp#L179"
+     ]
+    },
+    {
+     "name": "num_exhaust_nozzles",
+     "summary": {
+      "en": "Number of engine nozzles that show a flame.",
+      "de": "Anzahl der Triebwerksdüsen, an denen eine Flamme erscheint."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "9"
+      }
+     ],
+     "notes": {
+      "en": "The hardpoints have to be called HpEngine01, HpEngine02 and so on.",
+      "de": "Die Hardpoints müssen HpEngine01, HpEngine02 usw. heißen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1041",
+      "src/Common/common_ceengine.cpp#L77"
+     ]
+    },
+    {
+     "name": "HP_tractor_source",
+     "summary": {
+      "en": "Hardpoint where the tractor beam starts.",
+      "de": "Hardpoint, an dem der Traktorstrahl beginnt."
+     },
+     "values": [
+      {
+       "type": "text",
+       "default": "HpHeadlight"
+      }
+     ],
+     "notes": {
+      "en": "If the model has no such hardpoint, the beam starts at the centre of the ship.",
+      "de": "Fehlt der Hardpoint am Modell, beginnt der Strahl in der Schiffsmitte."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1035",
+      "src/Common/common_cetractor.cpp#L91"
+     ]
+    },
+    {
+     "name": "bay_door_anim",
+     "summary": {
+      "en": "Animation of the cargo bay doors.",
+      "de": "Animation der Frachtraumtore."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "The shields of the ship are off while the bay is open.",
+      "de": "Solange der Frachtraum offen ist, sind die Schilde des Schiffs aus."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1017",
+      "src/Common/common_cship.cpp#L255",
+      "src/Common/common_cship.cpp#L2036"
+     ]
+    },
+    {
+     "name": "bay_doors_open_snd",
+     "summary": {
+      "en": "Sound when the cargo bay opens.",
+      "de": "Geräusch beim Öffnen des Frachtraums."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2452"
+     ]
+    },
+    {
+     "name": "bay_doors_close_snd",
+     "summary": {
+      "en": "Sound when the cargo bay closes.",
+      "de": "Geräusch beim Schließen des Frachtraums."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2458"
+     ]
+    },
+    {
+     "name": "HP_bay_surface",
+     "summary": {
+      "en": "Hardpoint at the opening of the cargo bay. Jettisoned cargo starts here, and the bay sounds come from here.",
+      "de": "Hardpoint an der Öffnung des Frachtraums. Hier startet abgeworfene Fracht, und von hier kommen die Geräusche der Tore."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Needs HP_bay_external as well. If one of the two is missing, cargo is dropped downwards from the centre of the ship.",
+      "de": "Braucht auch HP_bay_external. Fehlt einer der beiden, fällt Fracht aus der Schiffsmitte nach unten."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1023",
+      "src/Server/server_gameobject.cpp#L5211",
+      "src/freelancer/Client/client_gameobj.cpp#L2530"
+     ]
+    },
+    {
+     "name": "HP_bay_external",
+     "summary": {
+      "en": "Hardpoint outside the cargo bay. Jettisoned cargo flies from HP_bay_surface towards it.",
+      "de": "Hardpoint außerhalb des Frachtraums. Abgeworfene Fracht fliegt von HP_bay_surface in seine Richtung."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L1029",
+      "src/Server/server_gameobject.cpp#L5211"
+     ]
+    },
+    {
+     "name": "cockpit",
+     "summary": {
+      "en": "File with the cockpit, see \"Cockpits\".",
+      "de": "Datei mit dem Cockpit, siehe „Cockpits“."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to the DATA folder. Without the key the game uses cockpits\\cockpit.ini.",
+      "de": "Relativ zum DATA-Ordner. Ohne den Key nimmt das Spiel cockpits\\cockpit.ini."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2465"
+     ]
+    },
+    {
+     "name": "pilot_mesh",
+     "summary": {
+      "en": "Model of the pilot in the cockpit, seen from outside: a [Simple] section.",
+      "de": "Modell des Piloten im Cockpit, von außen gesehen: eine [Simple]-Sektion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "simple"
+      }
+     ],
+     "notes": {
+      "en": "The ship needs the hardpoint HpPilot, the pilot model HpConnect.",
+      "de": "Das Schiff braucht den Hardpoint HpPilot, das Pilotenmodell HpConnect."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2471",
+      "src/freelancer/Client/client_gameobj.cpp#L2834"
+     ]
+    },
+    {
+     "name": "camera_offset",
+     "summary": {
+      "en": "Position of the chase camera: height above and distance behind the ship.",
+      "de": "Position der Verfolgerkamera: Höhe über und Abstand hinter dem Schiff."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Height",
+        "de": "Höhe"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Distance",
+        "de": "Abstand"
+       },
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the camera sits inside the ship.",
+      "de": "Ohne den Key sitzt die Kamera im Schiff."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2477"
+     ]
+    },
+    {
+     "name": "camera_angular_acceleration",
+     "summary": {
+      "en": "How quickly the chase camera picks up speed when it follows a turn.",
+      "de": "Wie schnell die Verfolgerkamera Fahrt aufnimmt, wenn sie einer Drehung folgt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.07"
+      }
+     ],
+     "notes": {
+      "en": "Small values make the camera lag behind.",
+      "de": "Kleine Werte lassen die Kamera hinterherhängen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2490",
+      "src/freelancer/Client/space_camera_third.cpp#L888"
+     ]
+    },
+    {
+     "name": "camera_angular_slerp_multiplier",
+     "summary": {
+      "en": "Largest share of the remaining angle the chase camera catches up with in one frame.",
+      "de": "Größter Anteil des Restwinkels, den die Verfolgerkamera in einem Bild aufholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.04"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2484",
+      "src/freelancer/Client/space_camera_third.cpp#L893"
+     ]
+    },
+    {
+     "name": "camera_horizontal_turn_angle",
+     "summary": {
+      "en": "How far the chase camera swings sideways around the ship in a full turn.",
+      "de": "Wie weit die Verfolgerkamera bei voller Drehung seitlich um das Schiff schwenkt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "11.5",
+       "min": 0,
+       "max": 90,
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2496",
+      "src/freelancer/Client/ship_camera_params.cpp#L26"
+     ]
+    },
+    {
+     "name": "camera_vertical_turn_up_angle",
+     "summary": {
+      "en": "How far the chase camera swings around the ship when it pitches up.",
+      "de": "Wie weit die Verfolgerkamera um das Schiff schwenkt, wenn es die Nase hebt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "11.5",
+       "min": 0,
+       "max": 90,
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2502",
+      "src/freelancer/Client/ship_camera_params.cpp#L26"
+     ]
+    },
+    {
+     "name": "camera_vertical_turn_down_angle",
+     "summary": {
+      "en": "How far the chase camera swings around the ship when it pitches down.",
+      "de": "Wie weit die Verfolgerkamera um das Schiff schwenkt, wenn es die Nase senkt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "11.5",
+       "min": 0,
+       "max": 90,
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2508",
+      "src/freelancer/Client/ship_camera_params.cpp#L26"
+     ]
+    },
+    {
+     "name": "camera_turn_look_ahead_slerp_amount",
+     "summary": {
+      "en": "Whether the view turns along when the chase camera swings (see the three turn angles): 0 turns it fully, 1 only moves the camera and keeps the view straight ahead.",
+      "de": "Ob der Blick mitdreht, wenn die Verfolgerkamera schwenkt (siehe die drei Winkel): Bei 0 dreht er voll mit, bei 1 verschiebt sich nur die Kamera und der Blick bleibt geradeaus."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2514",
+      "src/freelancer/Client/space_camera_third.cpp#L926"
+     ]
+    },
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Materials or textures (.mat, .txm) the model needs. One file per line.",
+      "de": "Materialien oder Texturen (.mat, .txm), die das Modell braucht. Eine Datei je Zeile."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1984"
+     ]
+    },
+    {
+     "name": "envmap_material",
+     "summary": {
+      "en": "Switches on the reflection of the surroundings on the surface. The original files always use envmapbasic.",
+      "de": "Schaltet die Spiegelung der Umgebung auf der Oberfläche ein. Die Originaldateien verwenden immer envmapbasic."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Needs fx\\envmapbasic.mat as material_library. Only drawn nearby and if the graphics settings allow it.",
+      "de": "Braucht fx\\envmapbasic.mat als material_library. Wird nur in der Nähe gezeichnet und wenn die Grafikeinstellungen es zulassen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2003",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L2364"
+     ]
+    },
+    {
+     "name": "surface_hit_effects",
+     "summary": {
+      "en": "Effects on the hull when it is hit, graded by the damage of the hit. One of the effects on the line is picked at random.",
+      "de": "Effekte auf der Hülle bei einem Treffer, abgestuft nach dem Schaden des Treffers. Aus den Effekten der Zeile wird zufällig einer gewählt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From this damage on",
+        "de": "Ab diesem Schaden"
+       }
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Effects",
+        "de": "Effekte"
+       },
+       "of": "effect"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Write the lines in ascending order: the last line whose damage is reached counts. Below the first value nothing is shown, so start with 0.",
+      "de": "Zeilen aufsteigend schreiben: Es zählt die letzte Zeile, deren Schaden erreicht ist. Unter dem ersten Wert erscheint nichts, deshalb mit 0 beginnen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2009",
+      "src/freelancer/Client/client_gameobj.cpp#L540"
+     ]
+    },
+    {
+     "name": "distance_render",
+     "summary": {
+      "en": "Read, but not used. How far away the object is drawn is decided by LODranges.",
+      "de": "Wird gelesen, aber nicht benutzt. Wie weit das Objekt sichtbar ist, bestimmt LODranges."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1997"
+     ]
+    }
+   ],
+   "example": "[Ship]\nnickname = my_fighter\ntype = FIGHTER\nids_name = 458753\nids_info = 458754\nship_class = 1\nDA_archetype = ships\\mymod\\my_fighter.cmp\nmaterial_library = ships\\mymod\\my_fighter.mat\nLODranges = 0, 80, 200, 1500\nmission_property = can_use_berths\nmass = 120\nhit_pts = 2400\nhold_size = 45\nlinear_drag = 1\nsteering_torque = 24000, 24000, 60000\nangular_drag = 16000, 16000, 36000\nrotation_inertia = 3000, 3000, 1100\nnudge_force = 30000\nstrafe_force = 20000\nstrafe_power_usage = 2\nexplosion_arch = my_ship_explosion\nfuse = my_smoke_fuse, 0.0, 800\ncamera_offset = 9, 34\nnum_exhaust_nozzles = 2\nshield_link = my_shield, HpMount, HpShield01\nhp_type = hp_gun_special_4, HpWeapon01, HpWeapon02\nhp_type = hp_gun_special_3, HpWeapon01, HpWeapon02\nhp_type = hp_fighter_shield_special_4, HpShield01\nhp_type = hp_thruster, HpThruster01"
+  },
+  {
+   "name": "CollisionGroup",
+   "summary": {
+    "en": "A part of the ship above with its own hit points, for example a wing that can be shot off.",
+    "de": "Ein Teil des Schiffs darüber mit eigenen Trefferpunkten, z. B. ein Flügel, der abgeschossen werden kann."
+   },
+   "order": {
+    "en": "Directly below its [Ship]. At most 29 groups per object work. Further ones are read without a message but do not behave as parts.",
+    "de": "Direkt unter dem zugehörigen [Ship]. Höchstens 29 Gruppen je Objekt funktionieren. Weitere werden ohne Meldung gelesen, verhalten sich aber nicht wie Teile."
+   },
+   "include": [
+    "collision-group"
+   ],
+   "keys": [
+    {
+     "name": "------------------------------------------",
+     "summary": {
+      "en": "Separator line in the original files, not a key.",
+      "de": "Trennlinie in den Originaldateien, kein Key."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[CollisionGroup]\nobj = port_wing_lod1\ntype = Port_Wing\nhit_pts = 700\nroot_health_proxy = true\nseparable\nparent_impulse = 60\nchild_impulse = 10\nmass = 5\ndebris_type = debris_small_ship\nseparation_explosion = my_breakoff_explosion\ndmg_hp = DpPort_Wing\ndmg_obj = my_fighter_dmg_port_wing"
+  },
+  {
+   "name": "Simple",
+   "summary": {
+    "en": "A plain model without behaviour of its own: the damage models that cover broken edges (dmg_obj) and the pilot (pilot_mesh). If a nickname exists twice, the first one counts.",
+    "de": "Ein einfaches Modell ohne eigenes Verhalten: die Schadensmodelle, die Bruchkanten verdecken (dmg_obj), und der Pilot (pilot_mesh). Gibt es einen Nickname doppelt, zählt der erste."
+   },
+   "include": [
+    "archetype",
+    "lod"
+   ],
+   "keys": [
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Materials or textures (.mat, .txm) the model needs. One file per line.",
+      "de": "Materialien oder Texturen (.mat, .txm), die das Modell braucht. Eine Datei je Zeile."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1984"
+     ]
+    },
+    {
+     "name": "envmap_material",
+     "summary": {
+      "en": "Switches on the reflection of the surroundings on the surface. The original files always use envmapbasic.",
+      "de": "Schaltet die Spiegelung der Umgebung auf der Oberfläche ein. Die Originaldateien verwenden immer envmapbasic."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Needs fx\\envmapbasic.mat as material_library. Only drawn nearby and if the graphics settings allow it.",
+      "de": "Braucht fx\\envmapbasic.mat als material_library. Wird nur in der Nähe gezeichnet und wenn die Grafikeinstellungen es zulassen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2003",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L2364"
+     ]
+    },
+    {
+     "name": "surface_hit_effects",
+     "summary": {
+      "en": "Effects on the hull when it is hit, graded by the damage of the hit. One of the effects on the line is picked at random.",
+      "de": "Effekte auf der Hülle bei einem Treffer, abgestuft nach dem Schaden des Treffers. Aus den Effekten der Zeile wird zufällig einer gewählt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From this damage on",
+        "de": "Ab diesem Schaden"
+       }
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Effects",
+        "de": "Effekte"
+       },
+       "of": "effect"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Write the lines in ascending order: the last line whose damage is reached counts. Below the first value nothing is shown, so start with 0.",
+      "de": "Zeilen aufsteigend schreiben: Es zählt die letzte Zeile, deren Schaden erreicht ist. Unter dem ersten Wert erscheint nichts, deshalb mit 0 beginnen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2009",
+      "src/freelancer/Client/client_gameobj.cpp#L540"
+     ]
+    }
+   ],
+   "example": "[Simple]\nnickname = my_fighter_dmg_port_wing\nDA_archetype = ships\\mymod\\my_fighter_dmg_port_wing.3db\nmaterial_library = ships\\mymod\\my_fighter.mat\nmass = 5\nLODranges = 0, 100, 700"
+  },
+  {
+   "name": "LOD",
+   "summary": {
+    "en": "Own levels of detail for a single part of the ship above. LODranges in the main section covers all other parts. Not used in the original game files.",
+    "de": "Eigene Detailstufen für ein einzelnes Teil des Schiffs darüber. LODranges in der Hauptsektion gilt für alle übrigen Teile. In den Originaldateien nicht benutzt."
+   },
+   "order": {
+    "en": "Directly below its main section. Inside, obj comes before LODranges.",
+    "de": "Direkt unter der zugehörigen Hauptsektion. Darin steht obj vor LODranges."
+   },
+   "include": [
+    "lod"
+   ],
+   "keys": [
+    {
+     "name": "obj",
+     "summary": {
+      "en": "Name of the part in the .cmp file.",
+      "de": "Name des Teils in der .cmp-Datei."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "repeat": "last",
+     "notes": {
+      "en": "One section per part: if obj stands there several times, only the last one counts.",
+      "de": "Je Teil eine Sektion: Steht obj mehrfach da, zählt nur das letzte."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L161"
+     ]
+    }
+   ]
+  }
+ ]
+}

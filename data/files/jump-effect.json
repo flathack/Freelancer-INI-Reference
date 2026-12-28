@@ -1,0 +1,503 @@
+{
+ "id": "jump-effect",
+ "title": {
+  "en": "Jump effects",
+  "de": "Sprungeffekte"
+ },
+ "summary": {
+  "en": "What a jump through a gate or jump hole looks like and how long it takes.",
+  "de": "Wie ein Sprung durch Tor oder Sprungloch aussieht und wie lange er dauert."
+ },
+ "found": {
+  "en": "Listed with \"jump_effect = ...\" in the [Data] section of freelancer.ini. Read every time a system is entered.",
+  "de": "Steht mit „jump_effect = ...“ in der Sektion [Data] der freelancer.ini. Wird bei jedem Eintritt in ein System gelesen."
+ },
+ "sections": [
+  {
+   "name": "JumpShipEffect",
+   "summary": {
+    "en": "Effects on the jumping ship, the same for all gates.",
+    "de": "Effekte am springenden Schiff, für alle Tore gleich."
+   },
+   "order": {
+    "en": "If the section exists more than once, only the last one counts.",
+    "de": "Gibt es die Sektion mehrmals, zählt nur die letzte."
+   },
+   "keys": [
+    {
+     "name": "jump_out_effect",
+     "summary": {
+      "en": "Effect when the ship enters the tunnel.",
+      "de": "Effekt, wenn das Schiff in den Tunnel eintritt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L394"
+     ]
+    },
+    {
+     "name": "jump_in_effect",
+     "summary": {
+      "en": "Effect when the ship appears in the new system.",
+      "de": "Effekt, wenn das Schiff im neuen System erscheint."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L398"
+     ]
+    },
+    {
+     "name": "jump_done_effect_player",
+     "summary": {
+      "en": "Effect on your own ship at the end of the jump.",
+      "de": "Effekt am eigenen Schiff am Ende des Sprungs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L402",
+      "src/freelancer/Client/jump_effect.cpp#L792"
+     ]
+    },
+    {
+     "name": "jump_done_effect_nonplayer",
+     "summary": {
+      "en": "Effect on all other ships at the end of the jump.",
+      "de": "Effekt an allen anderen Schiffen am Ende des Sprungs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L406",
+      "src/freelancer/Client/jump_effect.cpp#L792"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "JumpGateEffect",
+   "summary": {
+    "en": "The course of a jump: glowing rings at the gate, times and the tunnel. A gate or jump hole picks it with jump_effect.",
+    "de": "Der Ablauf eines Sprungs: leuchtende Ringe am Tor, Zeiten und der Tunnel. Ein Tor oder Sprungloch wählt ihn mit jump_effect."
+   },
+   "order": {
+    "en": "Fill in every section completely: a missing time or colour is taken from the section before it.",
+    "de": "Jede Sektion vollständig ausfüllen: Fehlt eine Zeit oder Farbe, gilt die der vorherigen Sektion weiter."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the jump effect.",
+      "de": "Name des Sprungeffekts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "jump effect"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "jump_effect_default has to exist: gates without jump_effect use it. If the named one is missing, the game crashes at the jump.",
+      "de": "jump_effect_default muss es geben: Tore ohne jump_effect benutzen ihn. Fehlt der genannte, stürzt das Spiel beim Sprung ab."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L271"
+     ]
+    },
+    {
+     "name": "glow_ring_effect",
+     "summary": {
+      "en": "Effects of the glowing rings.",
+      "de": "Effekte der leuchtenden Ringe."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Ring 1",
+        "de": "Ring 1"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Ring 2",
+        "de": "Ring 2"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Ring 3",
+        "de": "Ring 3"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Ring 4",
+        "de": "Ring 4"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Ring 5",
+        "de": "Ring 5"
+       },
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "At most 5. The number of rings follows from the shortest of the three glow_ lists.",
+      "de": "Höchstens 5. Wie viele Ringe es gibt, bestimmt die kürzeste der drei glow_-Listen."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L275"
+     ]
+    },
+    {
+     "name": "glow_ring_hp",
+     "summary": {
+      "en": "Hardpoints of the gate where the rings appear.",
+      "de": "Hardpoints des Tors, an denen die Ringe erscheinen."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Ring 1",
+        "de": "Ring 1"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Ring 2",
+        "de": "Ring 2"
+       },
+       "optional": true
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Ring 3",
+        "de": "Ring 3"
+       },
+       "optional": true
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Ring 4",
+        "de": "Ring 4"
+       },
+       "optional": true
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Ring 5",
+        "de": "Ring 5"
+       },
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L289"
+     ]
+    },
+    {
+     "name": "glow_create_time",
+     "summary": {
+      "en": "When each ring appears.",
+      "de": "Wann der jeweilige Ring erscheint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Ring 1",
+        "de": "Ring 1"
+       },
+       "unit": "s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Ring 2",
+        "de": "Ring 2"
+       },
+       "unit": "s",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Ring 3",
+        "de": "Ring 3"
+       },
+       "unit": "s",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Ring 4",
+        "de": "Ring 4"
+       },
+       "unit": "s",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Ring 5",
+        "de": "Ring 5"
+       },
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L302"
+     ]
+    },
+    {
+     "name": "jump_out_time",
+     "summary": {
+      "en": "Time from the start of the jump until the tunnel begins.",
+      "de": "Zeit vom Beginn des Sprungs bis zum Tunnel."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Always 0 for jump holes.",
+      "de": "Bei Sprunglöchern immer 0."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L314",
+      "src/freelancer/Client/client_gameobj.cpp#L3102",
+      "src/freelancer/Client/jump_effect.cpp#L531"
+     ]
+    },
+    {
+     "name": "jump_out_tunnel_time",
+     "summary": {
+      "en": "Time in the tunnel before the system changes.",
+      "de": "Zeit im Tunnel vor dem Wechsel des Systems."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The screen turns white over the last 1.5 s.",
+      "de": "In den letzten 1.5 s wird der Bildschirm weiß."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L318",
+      "src/freelancer/Client/client_gameobj.cpp#L3088"
+     ]
+    },
+    {
+     "name": "jump_in_tunnel_time",
+     "summary": {
+      "en": "Shortest time in the tunnel after the system change.",
+      "de": "Mindestzeit im Tunnel nach dem Wechsel des Systems."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "It takes longer if loading is not finished.",
+      "de": "Dauert länger, wenn noch geladen wird."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L322"
+     ]
+    },
+    {
+     "name": "jump_in_time",
+     "summary": {
+      "en": "Time in which the ship comes out of the tunnel.",
+      "de": "Zeit, in der das Schiff aus dem Tunnel kommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L326"
+     ]
+    },
+    {
+     "name": "kill_time_before_done",
+     "summary": {
+      "en": "How long before the end of jump_in_time the tunnel effect is stopped.",
+      "de": "Wie lange vor dem Ende von jump_in_time der Tunneleffekt beendet wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L330",
+      "src/freelancer/Client/jump_effect.cpp#L849"
+     ]
+    },
+    {
+     "name": "jump_tunnel_effect",
+     "summary": {
+      "en": "Effect on the ship while it is in the tunnel.",
+      "de": "Effekt am Schiff, während es im Tunnel ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L334"
+     ]
+    },
+    {
+     "name": "jump_tunnel",
+     "summary": {
+      "en": "The tunnel from gate_tunnel.ini.",
+      "de": "Der Tunnel aus gate_tunnel.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "gate tunnel"
+      }
+     ],
+     "notes": {
+      "en": "Only shown for your own ship.",
+      "de": "Wird nur beim eigenen Schiff gezeigt."
+     },
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L338"
+     ]
+    },
+    {
+     "name": "jump_ambient",
+     "summary": {
+      "en": "Ambient light in the tunnel.",
+      "de": "Umgebungslicht im Tunnel."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L342"
+     ]
+    },
+    {
+     "name": "jump_background_color",
+     "summary": {
+      "en": "Background colour in the tunnel.",
+      "de": "Hintergrundfarbe im Tunnel."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/jump_effect.cpp#L351"
+     ]
+    }
+   ],
+   "example": "[JumpGateEffect]\nnickname = my_jump_effect\nglow_ring_effect = my_ring, my_ring, my_ring_end\nglow_ring_hp = HpFX1, HpFX2, HpFX3\nglow_create_time = 1, 2.5, 4\njump_out_time = 2\njump_out_tunnel_time = 5\njump_in_tunnel_time = 3\njump_in_time = 1\nkill_time_before_done = 0.6\njump_tunnel = my_blue_tunnel\njump_ambient = 20, 20, 60"
+  }
+ ]
+}

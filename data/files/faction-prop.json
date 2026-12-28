@@ -1,0 +1,619 @@
+{
+ "id": "faction-prop",
+ "title": {
+  "en": "Faction properties",
+  "de": "Fraktionseigenschaften"
+ },
+ "summary": {
+  "en": "What the NPCs of a faction are: which ships they fly, how they look, sound and are called, and what their patrols look for in your cargo. Friends and enemies are set in initialworld.ini and empathy.ini instead.",
+  "de": "Woraus die NPCs einer Fraktion bestehen: welche Schiffe sie fliegen, wie sie aussehen, klingen und heißen und wonach ihre Patrouillen in der Fracht suchen. Freund und Feind stehen dagegen in initialworld.ini und empathy.ini."
+ },
+ "found": {
+  "en": "Fixed name missions\\faction_prop.ini, read by the server.",
+  "de": "Fester Name missions\\faction_prop.ini, vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "FactionProps",
+   "summary": {
+    "en": "One faction. Every faction that appears in space or offers missions needs this section.",
+    "de": "Eine Fraktion. Jede Fraktion, die im Weltraum auftaucht oder Missionen anbietet, braucht diese Sektion."
+   },
+   "keys": [
+    {
+     "name": "affiliation",
+     "summary": {
+      "en": "The faction, a nickname from [Group] in initialworld.ini.",
+      "de": "Die Fraktion, ein Nickname aus [Group] in initialworld.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a faction has two sections, the first one counts.",
+      "de": "Hat eine Fraktion zwei Sektionen, zählt die erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L383"
+     ]
+    },
+    {
+     "name": "npc_ship",
+     "summary": {
+      "en": "One NPC ship ([NPCShipArch]) the faction can fly. Encounters and missions only choose from this list.",
+      "de": "Ein NPC-Schiff ([NPCShipArch]), das die Fraktion fliegen kann. Encounter und Missionen wählen nur aus dieser Liste."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "npc ship"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Every line needs an existing ship: an unknown nickname crashes the game as soon as an encounter looks for ships. For each class and level a zone asks for, the list has to contain a fitting ship, otherwise the faction does not appear there. A ship listed twice is chosen twice as often.",
+      "de": "Jede Zeile braucht ein vorhandenes Schiff: Ein unbekannter Nickname lässt das Spiel abstürzen, sobald ein Encounter Schiffe sucht. Für jede Klasse und Stufe, die eine Zone verlangt, muss ein passendes Schiff in der Liste stehen, sonst erscheint die Fraktion dort nicht. Ein doppelt genanntes Schiff wird doppelt so oft gewählt."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L774",
+      "src/Content/Cargo.cpp#L196"
+     ]
+    },
+    {
+     "name": "formation",
+     "summary": {
+      "en": "Translates a formation word from encounter files into a formation of this faction.",
+      "de": "Übersetzt ein Formationswort aus Encounter-Dateien in eine Formation dieser Fraktion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "formation class",
+       "label": {
+        "en": "Word for formation_by_class",
+        "de": "Wort für formation_by_class"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "formation",
+       "label": {
+        "en": "Formation",
+        "de": "Formation"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The original words are fighters, freighters, freighters2, transports, transports2 and gunboats. The first line per word counts. The formation has to exist in formations.ini, otherwise the game crashes when such a group appears.",
+      "de": "Die Originalwörter sind fighters, freighters, freighters2, transports, transports2 und gunboats. Je Wort zählt die erste Zeile. Die Formation muss in formations.ini stehen, sonst stürzt das Spiel ab, sobald eine solche Gruppe erscheint."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L762",
+      "src/Content/EncounterParams.cpp#L1033"
+     ]
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice of the pilots, one line per voice.",
+      "de": "Stimme der Piloten, eine Zeile pro Stimme."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The voice also decides whether the pilot is a man or a woman, so each voice needs an entry in voice_properties.ini. More female voices mean more female pilots.",
+      "de": "Die Stimme entscheidet auch, ob der Pilot ein Mann oder eine Frau ist, jede Stimme braucht also einen Eintrag in voice_properties.ini. Mehr weibliche Stimmen bedeuten mehr Pilotinnen."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L825",
+      "src/Content/FactionProps.cpp#L305"
+     ]
+    },
+    {
+     "name": "space_costume",
+     "summary": {
+      "en": "Look of the pilots in the comm window, one line per person.",
+      "de": "Aussehen der Piloten im Funkfenster, eine Zeile pro Person."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "head",
+       "label": {
+        "en": "Head",
+        "de": "Kopf"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "body",
+       "label": {
+        "en": "Body",
+        "de": "Körper"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "accessory",
+       "label": {
+        "en": "Accessories",
+        "de": "Accessoires"
+       },
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "The sex of the body has to match the voice. A faction with female voices but no female costume has pilots without a picture.",
+      "de": "Das Geschlecht des Körpers muss zur Stimme passen. Eine Fraktion mit weiblichen Stimmen, aber ohne weibliches Kostüm hat Pilotinnen ohne Bild."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L812"
+     ]
+    },
+    {
+     "name": "mc_costume",
+     "summary": {
+      "en": "Look of the person who comments on random missions of this faction by radio.",
+      "de": "Aussehen der Person, die Zufallsmissionen dieser Fraktion über Funk kommentiert."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "A complete costume from costumes.ini.",
+      "de": "Ein fertiges Kostüm aus costumes.ini."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L808",
+      "src/Content/RandomMissionMachine.cpp#L1108"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Beginning of the voice lines with which the faction is named by radio.",
+      "de": "Anfang der Sprachzeilen, mit denen die Fraktion im Funk genannt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice line"
+      }
+     ],
+     "source": [
+      "src/Common/common_watchable.cpp#L81"
+     ]
+    },
+    {
+     "name": "legality",
+     "summary": {
+      "en": "Whether the faction counts as lawful. Decides which mission_type zones its random missions use and which players its patrols scan.",
+      "de": "Ob die Fraktion als gesetzestreu gilt. Bestimmt, welche mission_type-Zonen ihre Zufallsmissionen nutzen und welche Spieler ihre Patrouillen scannen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "lawful"
+        },
+        {
+         "value": "unlawful"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Without this key the faction finds no zone for random missions. It also names the kind of faction in texts.",
+      "de": "Ohne diesen Key findet die Fraktion keine Zone für Zufallsmissionen. Er liefert in Texten auch die Art der Fraktion."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L854",
+      "src/Content/DestroyMission.cpp#L979"
+     ]
+    },
+    {
+     "name": "jump_preference",
+     "summary": {
+      "en": "Whether the way to a random mission in another system leads through jump gates or jump holes.",
+      "de": "Ob der Weg zu einer Zufallsmission in einem anderen System durch Sprungtore oder Sprunglöcher führt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "any",
+       "options": [
+        {
+         "value": "jumpgate",
+         "en": "gates only",
+         "de": "nur Tore"
+        },
+        {
+         "value": "jumphole",
+         "en": "holes only",
+         "de": "nur Löcher"
+        },
+        {
+         "value": "any",
+         "en": "both",
+         "de": "beides"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L834",
+      "src/Content/DestroyMission.cpp#L890"
+     ]
+    },
+    {
+     "name": "nickname_plurality",
+     "summary": {
+      "en": "Grammatical number of the faction name. Selects the matching text variant of mission offers.",
+      "de": "Numerus des Fraktionsnamens. Wählt die passende Textvariante der Missionsangebote."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "singular",
+       "options": [
+        {
+         "value": "singular"
+        },
+        {
+         "value": "plural"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Content/FactionProps.cpp#L861"
+     ]
+    },
+    {
+     "name": "scan_for_cargo",
+     "summary": {
+      "en": "A commodity that patrols demand from other ships.",
+      "de": "Eine Ware, die Patrouillen von anderen Schiffen verlangen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good",
+       "label": {
+        "en": "Good",
+        "de": "Ware"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Importance",
+        "de": "Wichtigkeit"
+       },
+       "default": "0",
+       "min": 0,
+       "max": 2
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "If several goods are found, the one with the highest importance is demanded. Other values than 0, 1 and 2 count as 0. Only patrols (behavior = patrol_path) scan, and only if their loadout contains a scanner with a cargo scan range above 500 m. The player has 20 seconds to drop the cargo.",
+      "de": "Werden mehrere Waren gefunden, wird die mit der höchsten Wichtigkeit verlangt. Andere Werte als 0, 1 und 2 zählen als 0. Nur Patrouillen (behavior = patrol_path) scannen, und nur, wenn ihr Loadout einen Scanner mit mehr als 500 m Frachtreichweite enthält. Der Spieler hat 20 Sekunden, um die Fracht abzuwerfen."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L779",
+      "src/Content/PatrolGuides.cpp#L870",
+      "src/Content/PatrolGuides.cpp#L419"
+     ]
+    },
+    {
+     "name": "scan_announce",
+     "summary": {
+      "en": "The patrol announces the scan by radio.",
+      "de": "Die Patrouille kündigt den Scan über Funk an."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Content/FactionProps.cpp#L758",
+      "src/Content/PatrolGuides.cpp#L844"
+     ]
+    },
+    {
+     "name": "scan_chance",
+     "summary": {
+      "en": "Chance that a patrol scans a ship it meets, 0 to 1.",
+      "de": "Wahrscheinlichkeit, dass eine Patrouille ein getroffenes Schiff scannt, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.0"
+      }
+     ],
+     "source": [
+      "src/Content/FactionProps.cpp#L770"
+     ]
+    },
+    {
+     "name": "firstname_male",
+     "summary": {
+      "en": "First names of male pilots and bar visitors.",
+      "de": "Vornamen männlicher Piloten und Barbesucher."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "First text",
+        "de": "Erster Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Last text",
+        "de": "Letzter Text"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The whole range is used, so every number in between needs a text in the resource DLLs. Without a last text only the first one is used.",
+      "de": "Der ganze Bereich wird benutzt, jede Nummer dazwischen braucht also einen Text in den Ressourcen-DLLs. Ohne letzten Text gilt nur der erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L391"
+     ]
+    },
+    {
+     "name": "firstname_female",
+     "summary": {
+      "en": "First names of female pilots and bar visitors.",
+      "de": "Vornamen weiblicher Piloten und Barbesucher."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "First text",
+        "de": "Erster Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Last text",
+        "de": "Letzter Text"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Needed as soon as the faction has a female voice.",
+      "de": "Nötig, sobald die Fraktion eine weibliche Stimme hat."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L396"
+     ]
+    },
+    {
+     "name": "lastname",
+     "summary": {
+      "en": "Last names.",
+      "de": "Nachnamen."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "First text",
+        "de": "Erster Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Last text",
+        "de": "Letzter Text"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The whole range is used, so every number in between needs a text in the resource DLLs. Without a last text only the first one is used.",
+      "de": "Der ganze Bereich wird benutzt, jede Nummer dazwischen braucht also einen Text in den Ressourcen-DLLs. Ohne letzten Text gilt nur der erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L401"
+     ]
+    },
+    {
+     "name": "rank_desig",
+     "summary": {
+      "en": "Three ranks in front of the pilot name and the levels from which the second and third one apply.",
+      "de": "Drei Ränge vor dem Pilotennamen und die Stufen, ab denen der zweite und dritte gilt."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "Low rank",
+        "de": "Niedriger Rang"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Middle rank",
+        "de": "Mittlerer Rang"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "High rank",
+        "de": "Hoher Rang"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Level for middle",
+        "de": "Stufe für mittel"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Level for high",
+        "de": "Stufe für hoch"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Compared with level of the NPC ship, not with the level of the zone.",
+      "de": "Verglichen wird mit level des NPC-Schiffs, nicht mit der Stufe der Zone."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L422"
+     ]
+    },
+    {
+     "name": "formation_desig",
+     "summary": {
+      "en": "Names of wings such as Alpha or Beta. The game adds a number.",
+      "de": "Namen von Staffeln wie Alpha oder Beta. Das Spiel hängt eine Nummer an."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "First text",
+        "de": "Erster Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Last text",
+        "de": "Letzter Text"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The whole range is used, so every number in between needs a text in the resource DLLs. Without a last text only the first one is used.",
+      "de": "Der ganze Bereich wird benutzt, jede Nummer dazwischen braucht also einen Text in den Ressourcen-DLLs. Ohne letzten Text gilt nur der erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L406"
+     ]
+    },
+    {
+     "name": "large_ship_desig",
+     "summary": {
+      "en": "Text in front of the name of large ships of this faction.",
+      "de": "Text vor dem Namen großer Schiffe dieser Fraktion."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/FactionProps.cpp#L417"
+     ]
+    },
+    {
+     "name": "large_ship_names",
+     "summary": {
+      "en": "Names of large ships (everything except fighters and freighters).",
+      "de": "Namen großer Schiffe (alles außer Jägern und Frachtern)."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "First text",
+        "de": "Erster Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Last text",
+        "de": "Letzter Text"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The whole range is used, so every number in between needs a text in the resource DLLs. Without a last text only the first one is used.",
+      "de": "Der ganze Bereich wird benutzt, jede Nummer dazwischen braucht also einen Text in den Ressourcen-DLLs. Ohne letzten Text gilt nur der erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L411"
+     ]
+    },
+    {
+     "name": "assassinate_target",
+     "summary": {
+      "en": "Collected, but no use was found in the game.",
+      "de": "Wird gesammelt, eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "npc ship"
+      }
+     ],
+     "repeat": "append",
+     "status": "unclear",
+     "source": [
+      "src/Content/FactionProps.cpp#L849"
+     ]
+    },
+    {
+     "name": "firstname",
+     "summary": {
+      "en": "Never read. Use firstname_male and firstname_female.",
+      "de": "Wird nie gelesen. Stattdessen firstname_male und firstname_female benutzen."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[FactionProps]\naffiliation = fc_my_grp\nlegality = unlawful\nnickname_plurality = plural\nmsg_id_prefix = gcs_refer_faction_fc_my\njump_preference = jumphole\nnpc_ship = my_raider_d5\nnpc_ship = my_raider_d6\nvoice = pilot_f_ill_m01\nmc_costume = mc_fc\nspace_costume = pl_male1_head, pl_male1_journeyman_body\nfirstname_male = 226608, 226741\nlastname = 227008, 227307\nrank_desig = 197140, 197140, 197140, 4, 8\nformation_desig = 197808, 197820\nscan_for_cargo = commodity_oxygen, 1\nscan_announce = true\nscan_chance = 0.3\nformation = fighters, fighter_pirate"
+  }
+ ]
+}

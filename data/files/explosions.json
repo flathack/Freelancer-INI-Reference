@@ -1,0 +1,709 @@
+{
+ "id": "explosions",
+ "title": {
+  "en": "Explosions and debris",
+  "de": "Explosionen und Trümmer"
+ },
+ "summary": {
+  "en": "Explosions of ships, stations and weapons, and the wreckage they throw out.",
+  "de": "Explosionen von Schiffen, Stationen und Waffen und die Trümmer, die dabei wegfliegen."
+ },
+ "found": {
+  "en": "Named twice in the [Data] section of freelancer.ini: \"explosions = ...\" loads [Explosion] and [Simple], \"debris = ...\" loads [Debris]. Both lines point to the same file; if one is missing, those sections are not read.",
+  "de": "Steht zweimal in der Sektion [Data] der freelancer.ini: „explosions = ...“ lädt [Explosion] und [Simple], „debris = ...“ lädt [Debris]. Beide Zeilen zeigen auf dieselbe Datei; fehlt eine, werden diese Sektionen nicht gelesen."
+ },
+ "sections": [
+  {
+   "name": "Debris",
+   "summary": {
+    "en": "How a piece of wreckage behaves: how long it flies, what it leaves behind and how it ends.",
+    "de": "Wie sich ein Trümmerteil verhält: wie lange es fliegt, was es hinter sich herzieht und wie es endet."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the debris type. Used by debris_type.",
+      "de": "Name der Trümmerart. Wird über debris_type benutzt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "debris"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, the first one counts.",
+      "de": "Gibt es einen Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L85"
+     ]
+    },
+    {
+     "name": "death_method",
+     "summary": {
+      "en": "How the piece ends.",
+      "de": "Wie das Teil endet."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "vanishing",
+       "options": [
+        {
+         "value": "exploding",
+         "en": "It blows up; only then the key explosion is used.",
+         "de": "Es explodiert; nur dann wird der Key explosion benutzt."
+        },
+        {
+         "value": "vanishing",
+         "en": "It simply disappears.",
+         "de": "Es verschwindet einfach."
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L110"
+     ]
+    },
+    {
+     "name": "lifetime",
+     "summary": {
+      "en": "How long the piece exists. With two values a random time in between.",
+      "de": "Wie lange das Teil bestehen bleibt. Bei zwei Werten eine zufällige Zeit dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Shortest",
+        "de": "Mindestens"
+       },
+       "default": "0",
+       "unit": "s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Longest",
+        "de": "Höchstens"
+       },
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "With \"vanishing\" the piece can go as soon as the shorter time is over and nobody can see it up close.",
+      "de": "Bei „vanishing“ kann das Teil schon nach der kürzeren Zeit verschwinden, sobald es niemand mehr aus der Nähe sieht."
+     },
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L93"
+     ]
+    },
+    {
+     "name": "linear_drag",
+     "summary": {
+      "en": "How strongly the flight is slowed down.",
+      "de": "Wie stark der Flug gebremst wird."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "The heavier the piece, the weaker the effect.",
+      "de": "Je schwerer das Teil, desto schwächer die Wirkung."
+     },
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L125"
+     ]
+    },
+    {
+     "name": "angular_drag",
+     "summary": {
+      "en": "How strongly the tumbling is slowed down, per axis.",
+      "de": "Wie stark das Taumeln gebremst wird, je Achse."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       }
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L129"
+     ]
+    },
+    {
+     "name": "trail",
+     "summary": {
+      "en": "Effect that the piece pulls behind it.",
+      "de": "Effekt, den das Teil hinter sich herzieht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L89"
+     ]
+    },
+    {
+     "name": "explosion",
+     "summary": {
+      "en": "Explosion at the end of the piece.",
+      "de": "Explosion am Ende des Teils."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "explosion"
+      }
+     ],
+     "notes": {
+      "en": "Only with death_method = exploding.",
+      "de": "Nur bei death_method = exploding."
+     },
+     "source": [
+      "src/freelancer/Client/client_debris.cpp#L106"
+     ]
+    },
+    {
+     "name": "rotation_inertia",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Debris]\nnickname = my_debris_burning\ndeath_method = exploding\nlifetime = 3, 8\nlinear_drag = 0.5\nangular_drag = 1, 1, 1\ntrail = my_smoke_trail\nexplosion = my_small_blast"
+  },
+  {
+   "name": "Explosion",
+   "summary": {
+    "en": "One explosion: effects, damage, and what becomes of the destroyed object.",
+    "de": "Eine Explosion: Effekte, Schaden und was aus dem zerstörten Objekt wird."
+   },
+   "order": {
+    "en": "nickname has to be the first key; keys before it are lost.",
+    "de": "nickname muss der erste Key sein, Keys davor gehen verloren."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the explosion. Used by explosion_arch, by debris and by weapons.",
+      "de": "Name der Explosion. Wird über explosion_arch, von Trümmern und Waffen benutzt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "explosion"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A second section with the same name does not replace the first one: its values overwrite, and lines such as effect are added.",
+      "de": "Eine zweite Sektion mit demselben Namen ersetzt die erste nicht: Ihre Werte überschreiben, Zeilen wie effect kommen hinzu."
+     },
+     "source": [
+      "src/Common/common_archetypeloader.cpp#L739"
+     ]
+    },
+    {
+     "name": "lifetime",
+     "summary": {
+      "en": "Time until the destroyed object is gone. With two values a random time in between.",
+      "de": "Zeit, bis das zerstörte Objekt weg ist. Bei zwei Werten eine zufällige Zeit dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Shortest",
+        "de": "Mindestens"
+       },
+       "default": "0",
+       "unit": "s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Longest",
+        "de": "Höchstens"
+       },
+       "default": "10000",
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "With only one value it is always exactly that time. The 10000 only applies if the key is missing.",
+      "de": "Bei nur einem Wert gilt immer genau diese Zeit. Die 10000 gelten nur, wenn der Key ganz fehlt."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L201",
+      "src/freelancer/Client/client_explosion.cpp#L84"
+     ]
+    },
+    {
+     "name": "process",
+     "summary": {
+      "en": "What happens to the object.",
+      "de": "Was mit dem Objekt passiert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "disappear",
+       "options": [
+        {
+         "value": "disappear",
+         "en": "It disappears.",
+         "de": "Es verschwindet."
+        },
+        {
+         "value": "shatter",
+         "en": "It breaks into its parts.",
+         "de": "Es zerbricht in seine Teile."
+        },
+        {
+         "value": "none",
+         "en": "It stays. Needed for explosions that a fuse starts with [start_explosion].",
+         "de": "Es bleibt. Nötig für Explosionen, die eine Fuse mit [start_explosion] startet."
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L221"
+     ]
+    },
+    {
+     "name": "num_child_pieces",
+     "summary": {
+      "en": "Largest number of parts that fly off with \"shatter\".",
+      "de": "Höchstzahl der Teile, die bei „shatter“ davonfliegen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without this key nothing flies off.",
+      "de": "Ohne diesen Key fliegt nichts davon."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L244"
+     ]
+    },
+    {
+     "name": "debris_type",
+     "summary": {
+      "en": "How the pieces behave. With several lines one is drawn at random for each piece.",
+      "de": "Wie sich die Trümmer verhalten. Bei mehreren Zeilen wird für jedes Teil eine ausgelost."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "debris",
+       "label": {
+        "en": "Debris type",
+        "de": "Trümmerart"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Chance",
+        "de": "Chance"
+       },
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Trap: the chance is read as a whole number. 0.33 or 0.5, as in the original files, become 0, so the type is never drawn and a built-in default is used. The first type with 1 or more is always taken.",
+      "de": "Falle: Die Chance wird als ganze Zahl gelesen. 0.33 oder 0.5 wie in den Originaldateien werden zu 0; die Art wird nie gezogen und ein eingebauter Standard benutzt. Die erste Art mit 1 oder mehr wird immer genommen."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L234",
+      "src/freelancer/Client/client_explosion.cpp#L600"
+     ]
+    },
+    {
+     "name": "debris_impulse",
+     "summary": {
+      "en": "How hard the pieces are thrown away.",
+      "de": "Wie kräftig die Trümmer weggeschleudert werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L250"
+     ]
+    },
+    {
+     "name": "innards_debris_start_time",
+     "summary": {
+      "en": "When extra pieces fly out of the inside, counted from the start of the explosion.",
+      "de": "Wann zusätzliche Teile aus dem Inneren fliegen, ab Beginn der Explosion."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "A negative value means at the end of lifetime.",
+      "de": "Ein negativer Wert bedeutet: am Ende von lifetime."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L265",
+      "src/freelancer/Client/client_explosion.cpp#L240"
+     ]
+    },
+    {
+     "name": "innards_debris_num",
+     "summary": {
+      "en": "Number of extra pieces.",
+      "de": "Anzahl der zusätzlichen Teile."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L270"
+     ]
+    },
+    {
+     "name": "innards_debris_radius",
+     "summary": {
+      "en": "How far around the centre the extra pieces appear.",
+      "de": "In welchem Umkreis um die Mitte die zusätzlichen Teile erscheinen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "0 uses the size of the object.",
+      "de": "Bei 0 zählt die Größe des Objekts."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L260"
+     ]
+    },
+    {
+     "name": "innards_debris_object",
+     "summary": {
+      "en": "Model of an extra piece, a [Simple]. With several lines one is picked at random for each piece.",
+      "de": "Modell eines zusätzlichen Teils, ein [Simple]. Bei mehreren Zeilen wird für jedes Teil eines ausgelost."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "simple"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L255"
+     ]
+    },
+    {
+     "name": "effect",
+     "summary": {
+      "en": "Effect that is played. All lines count.",
+      "de": "Effekt, der abgespielt wird. Alle Zeilen zählen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Effect",
+        "de": "Effekt"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Start after",
+        "de": "Beginn nach"
+       },
+       "default": "-1",
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Without the second value the effect starts only at the end of lifetime. Use 0 to start at once.",
+      "de": "Ohne den zweiten Wert beginnt der Effekt erst am Ende von lifetime. Mit 0 startet er sofort."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L210",
+      "src/freelancer/Client/client_explosion.cpp#L220"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Range of damage and shock wave.",
+      "de": "Reichweite von Schaden und Druckwelle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L181"
+     ]
+    },
+    {
+     "name": "impulse",
+     "summary": {
+      "en": "Strength of the shock wave that pushes ships and debris away.",
+      "de": "Stärke der Druckwelle, die Schiffe und Trümmer wegstößt."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "Needs radius.",
+      "de": "Braucht radius."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L186",
+      "src/freelancer/Client/client_explosion.cpp#L295"
+     ]
+    },
+    {
+     "name": "hull_damage",
+     "summary": {
+      "en": "Hull damage to everything within radius.",
+      "de": "Hüllenschaden für alles innerhalb von radius."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "Needs radius.",
+      "de": "Braucht radius."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L191",
+      "src/Server/server_classes.cpp#L5483"
+     ]
+    },
+    {
+     "name": "energy_damage",
+     "summary": {
+      "en": "Energy damage to everything within radius.",
+      "de": "Energieschaden für alles innerhalb von radius."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "Needs radius.",
+      "de": "Braucht radius."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L196",
+      "src/Server/server_classes.cpp#L5483"
+     ]
+    }
+   ],
+   "example": "[Explosion]\nnickname = my_station_blast\nlifetime = 0.2, 0.5\nprocess = shatter\nnum_child_pieces = 12\ndebris_type = my_debris_burning, 1\ndebris_impulse = 80\neffect = my_big_fireball, 0\neffect = my_afterglow, 0.4\nradius = 300\nhull_damage = 2500"
+  },
+  {
+   "name": "Simple",
+   "summary": {
+    "en": "A plain model without any function, mostly for wreckage. Used by innards_debris_object.",
+    "de": "Ein einfaches Modell ohne Funktion, meist für Trümmer. Wird über innards_debris_object benutzt."
+   },
+   "include": [
+    "archetype"
+   ],
+   "keys": [
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Material file (.mat) with the textures of the model.",
+      "de": "Materialdatei (.mat) mit den Texturen des Modells."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1984"
+     ]
+    },
+    {
+     "name": "LODranges",
+     "summary": {
+      "en": "Distances at which the model switches to the next simpler version. Behind the last value it is not drawn.",
+      "de": "Entfernungen, ab denen das Modell auf die nächsteinfachere Stufe wechselt. Hinter dem letzten Wert wird es nicht gezeichnet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "At most 8 values.",
+      "de": "Höchstens 8 Werte."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L122"
+     ]
+    },
+    {
+     "name": "MinSpecLOD",
+     "summary": {
+      "en": "Read together with LODranges; the effect in the game is not clear.",
+      "de": "Wird zusammen mit LODranges gelesen, die Wirkung im Spiel ist nicht geklärt."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Only counts after LODranges.",
+      "de": "Zählt nur nach LODranges."
+     },
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L142"
+     ]
+    },
+    {
+     "name": "distance_render",
+     "summary": {
+      "en": "Read, but used nowhere.",
+      "de": "Wird gelesen, aber nirgends benutzt."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1997"
+     ]
+    },
+    {
+     "name": "envmap_material",
+     "summary": {
+      "en": "Material for reflections on the model.",
+      "de": "Material für Spiegelungen auf dem Modell."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2003",
+      "src/freelancer/Client/gf_object_ship.cpp#L439"
+     ]
+    },
+    {
+     "name": "surface_hit_effects",
+     "summary": {
+      "en": "Effects when something hits the surface, one line per level of damage.",
+      "de": "Effekte, wenn etwas auf die Oberfläche trifft, eine Zeile je Schadensstufe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From this damage on",
+        "de": "Ab diesem Schaden"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Effect",
+        "de": "Effekt"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Sort the lines by rising damage.",
+      "de": "Die Zeilen nach steigendem Schaden ordnen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2009",
+      "src/freelancer/Client/client_cliobj.cpp#L2339"
+     ]
+    }
+   ],
+   "example": "[Simple]\nnickname = my_wreck_plate\nDA_archetype = solar\\misc\\my_wreck_plate.3db\nmaterial_library = solar\\my_wreck.mat\nmass = 500"
+  }
+ ]
+}

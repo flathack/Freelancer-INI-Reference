@@ -1,0 +1,107 @@
+{
+ "id": "light-anim",
+ "title": {
+  "en": "Light animations",
+  "de": "Lichtanimationen"
+ },
+ "summary": {
+  "en": "Short colour and brightness sequences for the light of effects and muzzle flashes.",
+  "de": "Kurze Farb- und Helligkeitsverläufe für das Licht von Effekten und Mündungsfeuer."
+ },
+ "found": {
+  "en": "Fixed name FX\\lightanim.ini, read every time space is entered.",
+  "de": "Fester Name FX\\lightanim.ini, wird bei jedem Eintritt in den Weltraum gelesen."
+ },
+ "sections": [
+  {
+   "name": "LightAnim",
+   "summary": {
+    "en": "One light sequence. Effects use it with lgt_effect, weapons with light_anim.",
+    "de": "Ein Lichtverlauf. Effekte benutzen ihn mit lgt_effect, Waffen mit light_anim."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the sequence.",
+      "de": "Name des Verlaufs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "light animation"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "At most 31 characters. If a name exists twice, the first one counts.",
+      "de": "Höchstens 31 Zeichen. Gibt es einen Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L1409"
+     ]
+    },
+    {
+     "name": "frame",
+     "summary": {
+      "en": "One point of the sequence. The game blends evenly from one point to the next; at the last one the light goes out.",
+      "de": "Ein Punkt des Verlaufs. Das Spiel blendet gleichmäßig von Punkt zu Punkt; beim letzten geht das Licht aus."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Time from the start",
+        "de": "Zeit ab dem Start"
+       },
+       "unit": "s"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Intensity",
+        "de": "Intensität"
+       }
+      }
+     ],
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "The intensity multiplies the range of the light. 0 or less becomes 0.01. The lines have to be in order of time; the game does not sort them.",
+      "de": "Die Intensität ist ein Faktor für die Reichweite des Lichts. 0 oder weniger wird zu 0.01. Die Zeilen müssen nach der Zeit geordnet sein, das Spiel sortiert nicht."
+     },
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L1422",
+      "src/freelancer/Client/engine_light.cpp#L1565",
+      "src/freelancer/Client/engine_light.cpp#L1584"
+     ]
+    }
+   ],
+   "example": "[LightAnim]\nname = my_blue_flash\nframe = 0.0, 255, 255, 255, 1.0\nframe = 0.1, 80, 140, 255, 0.8\nframe = 0.4, 0, 0, 60, 0.1"
+  }
+ ]
+}

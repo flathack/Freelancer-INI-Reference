@@ -1,0 +1,609 @@
+{
+ "id": "solararch",
+ "title": {
+  "en": "Solar objects",
+  "de": "Solars"
+ },
+ "summary": {
+  "en": "Describes every kind of fixed object in space: planets, suns, stations, gates, trade lane rings, satellites, wrecks. The system files place them.",
+  "de": "Beschreibt jede Art von festem Objekt im All: Planeten, Sonnen, Stationen, Tore, Ringe der Handelsrouten, Satelliten, Wracks. Die Systemdateien stellen sie auf."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], \"solar = ...\". The game also accepts [Explosion] sections in this file; they are the same as in explosions.ini.",
+  "de": "freelancer.ini, [Data], „solar = ...“. Das Spiel nimmt darin auch [Explosion]-Sektionen an, sie entsprechen denen in explosions.ini."
+ },
+ "sections": [
+  {
+   "name": "Solar",
+   "summary": {
+    "en": "One kind of object. If a nickname exists twice, the second section overwrites a few values of the first (among them name, infocard, hit points and mass) and the rest of it is lost, so avoid that.",
+    "de": "Eine Art von Objekt. Gibt es einen Nickname doppelt, überschreibt die zweite Sektion einige Werte der ersten (darunter Name, Infocard, Trefferpunkte und Masse), der Rest geht verloren. Also vermeiden."
+   },
+   "order": {
+    "en": "nickname first, then inherit if used. The [CollisionGroup] and [LOD] sections of an object follow directly below it.",
+    "de": "Zuerst nickname, danach gegebenenfalls inherit. Die Sektionen [CollisionGroup] und [LOD] eines Objekts folgen direkt darunter."
+   },
+   "include": [
+    "archetype",
+    "lod"
+   ],
+   "keys": [
+    {
+     "name": "inherit",
+     "summary": {
+      "en": "Copies almost everything from another solar. Lines after it change the copy.",
+      "de": "Übernimmt fast alles von einem anderen Solar. Die folgenden Zeilen ändern die Kopie."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "solar"
+      }
+     ],
+     "notes": {
+      "en": "Put it directly after nickname: it overwrites what was read before. The template has to be loaded already. Not copied: fuse, shield_link, nomad and docking_camera. Traps: a LODranges line in the copy also changes the original. Lines that can repeat (docking_sphere, material_library, surface_hit_effects) are added to the inherited ones instead of replacing them. Own [CollisionGroup] sections clash with the inherited ones. Not used in the original game files.",
+      "de": "Direkt nach nickname schreiben: Alles vorher Gelesene wird überschrieben. Die Vorlage muss schon geladen sein. Nicht übernommen werden fuse, shield_link, nomad und docking_camera. Fallen: Eine LODranges-Zeile in der Kopie ändert auch das Original. Zeilen, die mehrfach stehen dürfen (docking_sphere, material_library, surface_hit_effects), kommen zu den geerbten hinzu, statt sie zu ersetzen. Eigene [CollisionGroup]-Sektionen kollidieren mit den geerbten. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_archetypeloader.cpp#L371",
+      "src/freelancer/Client/client_cliobj.cpp#L2664"
+     ]
+    },
+    {
+     "name": "destructible",
+     "summary": {
+      "en": "The object itself can be damaged and destroyed.",
+      "de": "Das Objekt selbst kann beschädigt und zerstört werden."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Without it the hull is invulnerable no matter what hit_pts says, but [CollisionGroup] parts and mounted equipment can still be destroyed. The object in the system file can override the value.",
+      "de": "Ohne den Key ist die Hülle unverwundbar, egal was in hit_pts steht. Teile aus [CollisionGroup] und montierte Ausrüstung lassen sich trotzdem zerstören. Das Objekt in der Systemdatei kann den Wert überschreiben."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L912",
+      "src/Server/server_gameobject.cpp#L6112",
+      "src/Common/common_csolar.cpp#L979"
+     ]
+    },
+    {
+     "name": "solar_radius",
+     "summary": {
+      "en": "Size of the object. For planets and suns (.sph models) this is the solid surface ships collide with. For all objects it is the size on the navigation map.",
+      "de": "Größe des Objekts. Bei Planeten und Sonnen (.sph-Modelle) ist das die feste Oberfläche, gegen die Schiffe stoßen. Bei allen Objekten ist es die Größe auf der Navigationskarte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Models in .3db and .cmp take their collision shape from the .sur file, not from here. Must not be larger than atmosphere_range of the object in the system file.",
+      "de": "Modelle in .3db und .cmp nehmen ihre Kollisionsform aus der .sur-Datei, nicht von hier. Darf nicht größer sein als atmosphere_range des Objekts in der Systemdatei."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L936",
+      "src/Common/common_csolar.cpp#L438",
+      "src/freelancer/Client/nn_navmap_build.cpp#L146"
+     ]
+    },
+    {
+     "name": "shape_name",
+     "summary": {
+      "en": "Symbol on the navigation map.",
+      "de": "Symbol auf der Navigationskarte."
+     },
+     "values": [
+      {
+       "type": "text",
+       "default": "DEFAULT_TEXTURE"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters.",
+      "de": "Höchstens 31 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2616",
+      "src/freelancer/Client/nn_navmap_build.cpp#L147"
+     ]
+    },
+    {
+     "name": "loadout",
+     "summary": {
+      "en": "Loadout with lights, weapons and effects that the object gets if the system file names none.",
+      "de": "Loadout mit Lichtern, Waffen und Effekten, das das Objekt bekommt, wenn die Systemdatei keines nennt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "loadout"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L924",
+      "src/Common/common_csolar.cpp#L957"
+     ]
+    },
+    {
+     "name": "toughness",
+     "summary": {
+      "en": "Rank (level) of the object.",
+      "de": "Rang (Level) des Objekts."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original game files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L906",
+      "src/Common/common_cobjdb.cpp#L54"
+     ]
+    },
+    {
+     "name": "fuse",
+     "summary": {
+      "en": "Fuse (chain of effects, for example smoke, fire, explosions) that is lit when the object has only this many hit points left.",
+      "de": "Fuse (Kette von Effekten, z. B. Rauch, Feuer, Explosionen), die gezündet wird, sobald das Objekt nur noch so viele Trefferpunkte hat."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Fuse",
+        "de": "Fuse"
+       },
+       "of": "fuse"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Start position on the fuse, 0 to 1",
+        "de": "Startposition auf der Fuse, 0 bis 1"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Hit points",
+        "de": "Trefferpunkte"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The order is easy to mix up: the start position comes first, the hit points second. The hit points are an absolute number, not a percentage. Repair above the value puts the fuse out. -1 never fires through damage; such fuses are lit by missions or scripts. From its start position a fuse burns in both directions, so 0.5 halves its time.",
+      "de": "Die Reihenfolge wird leicht verwechselt: erst die Startposition, dann die Trefferpunkte. Die Trefferpunkte sind ein fester Wert, keine Prozentangabe. Wird über den Wert hinaus repariert, erlischt die Fuse. -1 zündet nie durch Schaden, solche Fuses starten Missionen oder Skripte. Eine Fuse brennt von ihrer Startposition aus in beide Richtungen, 0.5 halbiert also ihre Dauer."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L763"
+     ]
+    },
+    {
+     "name": "docking_sphere",
+     "summary": {
+      "en": "Place where other ships can dock: a berth, a mooring point, a docking ring or a jump point.",
+      "de": "Stelle, an der andere Schiffe andocken können: Liegeplatz, Ankerpunkt, Andockring oder Sprungpunkt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Kind",
+        "de": "Art"
+       },
+       "options": [
+        {
+         "value": "berth",
+         "en": "hangar; ships with can_use_berths",
+         "de": "Hangar; Schiffe mit can_use_berths"
+        },
+        {
+         "value": "moor_small",
+         "en": "no ship can ever use it",
+         "de": "kann kein Schiff benutzen"
+        },
+        {
+         "value": "moor_medium",
+         "en": "mooring point; ships with can_use_med_moors",
+         "de": "Ankerpunkt; Schiffe mit can_use_med_moors"
+        },
+        {
+         "value": "moor_large",
+         "en": "mooring point; ships with can_use_large_moors",
+         "de": "Ankerpunkt; Schiffe mit can_use_large_moors"
+        },
+        {
+         "value": "ring",
+         "en": "docking ring; ships with can_use_berths",
+         "de": "Andockring; Schiffe mit can_use_berths"
+        },
+        {
+         "value": "pad",
+         "en": "same as ring",
+         "de": "dasselbe wie ring"
+        },
+        {
+         "value": "jump",
+         "en": "jump gate or jump hole; any ship",
+         "de": "Sprungtor oder Sprungloch; jedes Schiff"
+        },
+        {
+         "value": "airlock",
+         "en": "any ship",
+         "de": "jedes Schiff"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint",
+        "de": "Hardpoint"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Radius",
+        "de": "Radius"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Animation of the door",
+        "de": "Animation des Tors"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The hardpoint has to be called HpDockMountX. The last letter leads to the approach points HpDockPointX01 and HpDockPointX02 with the same letter. Docking is complete when the HpMount of the ship is closer than the radius. An unknown kind gives a place nobody can use, without a message. mission_property in shiparch.ini decides which ship may use which kind.",
+      "de": "Der Hardpoint muss HpDockMountX heißen. Der letzte Buchstabe führt zu den Anflugpunkten HpDockPointX01 und HpDockPointX02 mit demselben Buchstaben. Angedockt ist, wessen HpMount näher als der Radius ist. Eine unbekannte Art ergibt ohne Meldung einen Platz, den niemand nutzen kann. Welches Schiff welche Art nutzen darf, legt mission_property in shiparch.ini fest."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L737",
+      "src/Content/DockQueues.cpp#L63",
+      "src/Common/common_iobjinspectimpl.cpp#L1285",
+      "src/Server/server_gameobject.cpp#L2539"
+     ]
+    },
+    {
+     "name": "docking_camera",
+     "summary": {
+      "en": "0 or false: no separate camera view while docking here.",
+      "de": "0 oder false: keine eigene Kameraansicht beim Andocken an diesem Objekt."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "With false, open_sound and close_sound of the dock doors are silent as well.",
+      "de": "Mit false bleiben auch open_sound und close_sound der Docktore stumm."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L731",
+      "src/freelancer/Client/client_land_action.cpp#L98",
+      "src/freelancer/Client/client_gameobj.cpp#L2734"
+     ]
+    },
+    {
+     "name": "shield_link",
+     "summary": {
+      "en": "Connects a shield with the places where its generators are mounted. As soon as a generator sits on one of these hardpoints, the shield exists.",
+      "de": "Verbindet einen Schild mit den Stellen, an denen seine Generatoren montiert sind. Sobald auf einem dieser Hardpoints ein Generator sitzt, gibt es den Schild."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Shield",
+        "de": "Schild"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint of the shield",
+        "de": "Hardpoint des Schilds"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoints of the generators",
+        "de": "Hardpoints der Generatoren"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Without a third value there is no shield. If the shield does not exist, the following shield_link lines are skipped too.",
+      "de": "Ohne dritten Wert gibt es keinen Schild. Fehlt der genannte Schild, werden auch die folgenden shield_link-Zeilen übergangen."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L778",
+      "src/Common/common_ceqobj.cpp#L296"
+     ]
+    },
+    {
+     "name": "nomad",
+     "summary": {
+      "en": "Drawn as a Nomad object, partly transparent and glowing.",
+      "de": "Wird als Nomaden-Objekt gezeichnet, teils durchsichtig und leuchtend."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L803",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L1264"
+     ]
+    },
+    {
+     "name": "open_anim",
+     "summary": {
+      "en": "Animation when a jump gate or jump hole opens.",
+      "de": "Animation beim Öffnen eines Sprungtors oder Sprunglochs."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Only played for objects that lead to another system (goto in the system file). The doors of docks use the animation in docking_sphere.",
+      "de": "Wird nur bei Objekten gespielt, die in ein anderes System führen (goto in der Systemdatei). Die Tore von Docks nehmen die Animation aus docking_sphere."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L918",
+      "src/Common/common_csolar.cpp#L127"
+     ]
+    },
+    {
+     "name": "open_sound",
+     "summary": {
+      "en": "Sound when the gate or the dock door opens.",
+      "de": "Geräusch, wenn sich das Tor oder die Docktür öffnet."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "notes": {
+      "en": "Dock doors stay silent if docking_camera is 0.",
+      "de": "Docktüren bleiben stumm, wenn docking_camera auf 0 steht."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2641",
+      "src/freelancer/Client/client_gameobj.cpp#L2709"
+     ]
+    },
+    {
+     "name": "close_sound",
+     "summary": {
+      "en": "Sound when the gate or the dock door closes.",
+      "de": "Geräusch, wenn sich das Tor oder die Docktür schließt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2647",
+      "src/freelancer/Client/client_gameobj.cpp#L2709"
+     ]
+    },
+    {
+     "name": "jump_out_hp",
+     "summary": {
+      "en": "Hardpoint where ships appear when they come out of the jump gate or jump hole.",
+      "de": "Hardpoint, an dem Schiffe erscheinen, wenn sie aus dem Sprungtor oder Sprungloch kommen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "If it is missing, the centre of the object is used and an error is logged.",
+      "de": "Fehlt er, wird die Mitte des Objekts genommen und ein Fehler protokolliert."
+     },
+     "source": [
+      "src/Common/common_archetype_ships.cpp#L930",
+      "src/freelancer/Client/jump_effect.cpp#L133"
+     ]
+    },
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Materials or textures (.mat, .txm) the model needs. One file per line.",
+      "de": "Materialien oder Texturen (.mat, .txm), die das Modell braucht. Eine Datei je Zeile."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1984"
+     ]
+    },
+    {
+     "name": "envmap_material",
+     "summary": {
+      "en": "Switches on the reflection of the surroundings on the surface. The original files always use envmapbasic.",
+      "de": "Schaltet die Spiegelung der Umgebung auf der Oberfläche ein. Die Originaldateien verwenden immer envmapbasic."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Needs fx\\envmapbasic.mat as material_library. Only drawn nearby and if the graphics settings allow it.",
+      "de": "Braucht fx\\envmapbasic.mat als material_library. Wird nur in der Nähe gezeichnet und wenn die Grafikeinstellungen es zulassen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2003",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L2364"
+     ]
+    },
+    {
+     "name": "surface_hit_effects",
+     "summary": {
+      "en": "Effects on the hull when it is hit, graded by the damage of the hit. One of the effects on the line is picked at random.",
+      "de": "Effekte auf der Hülle bei einem Treffer, abgestuft nach dem Schaden des Treffers. Aus den Effekten der Zeile wird zufällig einer gewählt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From this damage on",
+        "de": "Ab diesem Schaden"
+       }
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Effects",
+        "de": "Effekte"
+       },
+       "of": "effect"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Write the lines in ascending order: the last line whose damage is reached counts. Below the first value nothing is shown, so start with 0.",
+      "de": "Zeilen aufsteigend schreiben: Es zählt die letzte Zeile, deren Schaden erreicht ist. Unter dem ersten Wert erscheint nichts, deshalb mit 0 beginnen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2009",
+      "src/freelancer/Client/client_gameobj.cpp#L540"
+     ]
+    },
+    {
+     "name": "distance_render",
+     "summary": {
+      "en": "Read, but not used. How far away the object is drawn is decided by LODranges.",
+      "de": "Wird gelesen, aber nicht benutzt. Wie weit das Objekt sichtbar ist, bestimmt LODranges."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L1997"
+     ]
+    },
+    {
+     "name": "infocard_ids",
+     "summary": {
+      "en": "Read, but not used. The infocard comes from ids_info.",
+      "de": "Wird gelesen, aber nicht benutzt. Die Infocard kommt aus ids_info."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2635"
+     ]
+    },
+    {
+     "name": "animated_textures",
+     "summary": {
+      "en": "Read, but not used.",
+      "de": "Wird gelesen, aber nicht benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2653"
+     ]
+    }
+   ],
+   "example": "[Solar]\nnickname = my_outpost\ntype = STATION\nids_name = 458760\nids_info = 458761\nDA_archetype = solar\\mymod\\my_outpost.cmp\nmaterial_library = solar\\mymod\\my_outpost.mat\nLODranges = 0, 1500, 4000, 20000\nmass = 10000\nsolar_radius = 400\nshape_name = NNM_SM_MINING\nloadout = my_outpost_lights\ndocking_sphere = berth, HpDockMountA, 5, Sc_open dock1\ndocking_sphere = moor_large, HpDockMountB, 10\nopen_sound = depot_open_sound\nclose_sound = depot_close_sound"
+  },
+  {
+   "name": "CollisionGroup",
+   "summary": {
+    "en": "A part of the object above with its own hit points, for example an antenna that can be shot off. The damage models (dmg_obj) are in the ship files.",
+    "de": "Ein Teil des Objekts darüber mit eigenen Trefferpunkten, z. B. eine Antenne, die abgeschossen werden kann. Die Schadensmodelle (dmg_obj) stehen in den Schiffsdateien."
+   },
+   "order": {
+    "en": "Directly below its [Solar]. At most 29 groups per object work. Further ones are read without a message but do not behave as parts.",
+    "de": "Direkt unter dem zugehörigen [Solar]. Höchstens 29 Gruppen je Objekt funktionieren. Weitere werden ohne Meldung gelesen, verhalten sich aber nicht wie Teile."
+   },
+   "include": [
+    "collision-group"
+   ],
+   "example": "[CollisionGroup]\nobj = antenna_lod1\nhit_pts = 1800\nseparable\nparent_impulse = 0\nchild_impulse = 30\nmass = 10\ndebris_type = debris_vanish"
+  },
+  {
+   "name": "LOD",
+   "summary": {
+    "en": "Own levels of detail for a single part of the object above. LODranges in the main section covers all other parts. Not used in the original game files.",
+    "de": "Eigene Detailstufen für ein einzelnes Teil des Objekts darüber. LODranges in der Hauptsektion gilt für alle übrigen Teile. In den Originaldateien nicht benutzt."
+   },
+   "order": {
+    "en": "Directly below its main section. Inside, obj comes before LODranges.",
+    "de": "Direkt unter der zugehörigen Hauptsektion. Darin steht obj vor LODranges."
+   },
+   "include": [
+    "lod"
+   ],
+   "keys": [
+    {
+     "name": "obj",
+     "summary": {
+      "en": "Name of the part in the .cmp file.",
+      "de": "Name des Teils in der .cmp-Datei."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "repeat": "last",
+     "notes": {
+      "en": "One section per part: if obj stands there several times, only the last one counts.",
+      "de": "Je Teil eine Sektion: Steht obj mehrfach da, zählt nur das letzte."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L161"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2417 @@
+{
+  "id": "navbar",
+  "title": {
+    "en": "Navigation bar on bases",
+    "de": "Navigationsleiste auf Basen"
+  },
+  "summary": {
+    "en": "The bar with the buttons for rooms, launch and services on bases, and the symbols on them.",
+    "de": "Die Leiste mit den Knöpfen für Räume, Start und Dienste auf Basen und die Symbole darauf."
+  },
+  "found": {
+    "en": "Fixed path interface\\baseside\\navbar.ini.",
+    "de": "Fester Pfad interface\\baseside\\navbar.ini."
+  },
+  "sections": [
+    {
+      "name": "BaseFrame",
+      "summary": {
+        "en": "The bar itself at the top of the screen on bases. Without this section nothing in the file is read.",
+        "de": "Die Leiste selbst, auf Basen am oberen Bildschirmrand. Ohne diese Sektion wird nichts aus der Datei gelesen."
+      },
+      "order": {
+        "en": "Has to be the first section. The controls follow after it.",
+        "de": "Muss die erste Sektion sein. Die Elemente folgen danach."
+      },
+      "keys": [
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model.",
+            "de": "Modell."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L353"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position.",
+            "de": "Position."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L358"
+          ]
+        },
+        {
+          "name": "mouse_size",
+          "summary": {
+            "en": "Half the size of the area that reacts to the mouse.",
+            "de": "Halbe Größe der Fläche, die auf die Maus reagiert."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L378"
+          ]
+        },
+        {
+          "name": "no_z_enable",
+          "summary": {
+            "en": "Draws the control without depth test, so that nothing covers it.",
+            "de": "Zeichnet das Element ohne Tiefenprüfung, damit nichts es verdeckt."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L388"
+          ]
+        },
+        {
+          "name": "z_order",
+          "summary": {
+            "en": "Drawing layer.",
+            "de": "Zeichenebene."
+          },
+          "values": [
+            {
+              "type": "int"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L393"
+          ]
+        },
+        {
+          "name": "tooltip",
+          "summary": {
+            "en": "Tooltip.",
+            "de": "Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L398"
+          ]
+        },
+        {
+          "name": "behavior",
+          "summary": {
+            "en": "Recognised, but skipped.",
+            "de": "Wird erkannt, aber übergangen."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L351"
+          ]
+        },
+        {
+          "name": "subcontrol",
+          "summary": {
+            "en": "Recognised, but skipped. The controls come from the sections below, not from this list.",
+            "de": "Wird erkannt, aber übergangen. Die Elemente kommen aus den Sektionen darunter, nicht aus dieser Liste."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L376"
+          ]
+        },
+        {
+          "name": "mouse_offset",
+          "summary": {
+            "en": "The game does not read it.",
+            "de": "Das Spiel liest ihn nicht."
+          },
+          "status": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "NavBar",
+      "summary": {
+        "en": "Symbols of the buttons.",
+        "de": "Symbole der Knöpfe."
+      },
+      "keys": [
+        {
+          "name": "*",
+          "label": {
+            "en": "Name of the button from the room files: a room such as Bar or Deck, or a hotspot such as IDS_HOTSPOT_LAUNCH",
+            "de": "Name des Knopfs aus den Raumdateien: ein Raum wie Bar oder Deck oder ein Hotspot wie IDS_HOTSPOT_LAUNCH"
+          },
+          "summary": {
+            "en": "Symbol for the button of this room or service.",
+            "de": "Symbol für den Knopf dieses Raums oder Dienstes."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "last",
+          "notes": {
+            "en": "Upper and lower case of the name matter here, unlike almost everywhere else. The last line of a name counts. A missing name gives interface\\baseside\\unknown.3db. Paths of more than 127 characters damage memory. The tooltips belong to a fixed list in the program: other IDS_ names get a warning and no tooltip.",
+            "de": "Hier zählt die Groß- und Kleinschreibung des Namens, anders als fast überall sonst. Von einem Namen zählt die letzte Zeile. Fehlt einer, erscheint interface\\baseside\\unknown.3db. Pfade über 127 Zeichen beschädigen den Speicher. Die Tooltips stehen als feste Liste im Programm: Andere IDS_-Namen ergeben eine Warnung und keinen Tooltip."
+          },
+          "source": [
+            "src/freelancer/Client/nav_bar.cpp#L345",
+            "src/freelancer/Client/nav_bar.cpp#L921",
+            "src/freelancer/Client/nav_bar.cpp#L1108",
+            "src/freelancer/Client/nav_bar.cpp#L1115"
+          ]
+        }
+      ],
+      "example": "[NavBar]\nBar = interface\\baseside\\my_bar.3db\nIDS_HOTSPOT_LAUNCH = interface\\baseside\\take_off.3db"
+    },
+    {
+      "name": "ButtonControl1",
+      "aliases": [
+        "ButtonControl2",
+        "ButtonControl3",
+        "ButtonControl4",
+        "ButtonControl5",
+        "RoomControl1",
+        "RoomControl2",
+        "RoomControl3",
+        "RoomControl4",
+        "RoomControl5",
+        "RoomControl6",
+        "RoomControl7"
+      ],
+      "summary": {
+        "en": "One place for a button. ButtonControl1 to 5 are the buttons for changing rooms, RoomControl1 to 7 the buttons for launch and services, the opposite of what the names suggest.",
+        "de": "Ein Platz für einen Knopf. ButtonControl1 bis 5 sind die Knöpfe zum Wechseln der Räume, RoomControl1 bis 7 die Knöpfe für Start und Dienste, also umgekehrt, als die Namen vermuten lassen."
+      },
+      "order": {
+        "en": "The game looks for up to nine of each kind. If a room or base needs more buttons than there are sections, the rest is missing; more than nine crash the game.",
+        "de": "Das Spiel sucht bis zu neun von jeder Art. Braucht ein Raum oder eine Basis mehr Knöpfe, als es Sektionen gibt, fehlt der Rest; bei mehr als neun stürzt das Spiel ab."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "ButtonControl"
+                },
+                {
+                  "value": "ToggleButtonControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model until the game sets the symbol from [NavBar].",
+            "de": "Modell, bis das Spiel das Symbol aus [NavBar] einsetzt."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "notes": {
+            "en": "Change symbols in [NavBar], not here.",
+            "de": "Symbole in [NavBar] ändern, nicht hier."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L353",
+            "src/freelancer/Client/nav_bar.cpp#L1111"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position relative to the bar.",
+            "de": "Position relativ zur Leiste."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "The game arranges up to five room buttons and up to three service buttons itself; this position then has no effect.",
+            "de": "Bis zu fünf Raumknöpfe und bis zu drei Dienstknöpfe ordnet das Spiel selbst an; diese Position wirkt dann nicht."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L384",
+            "src/freelancer/Client/nav_bar.cpp#L499",
+            "src/freelancer/Client/nav_bar.cpp#L567"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint of the bar to which the control is attached.",
+            "de": "Hardpoint der Leiste, an dem das Element sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L404"
+          ]
+        },
+        {
+          "name": "mouse_size",
+          "summary": {
+            "en": "Half the size of the area that reacts to the mouse.",
+            "de": "Halbe Größe der Fläche, die auf die Maus reagiert."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L428"
+          ]
+        },
+        {
+          "name": "action_button",
+          "summary": {
+            "en": "Read, but makes no visible difference.",
+            "de": "Wird gelesen, macht aber keinen sichtbaren Unterschied."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L444"
+          ]
+        },
+        {
+          "name": "no_color_change",
+          "summary": {
+            "en": "The button keeps its own colours instead of the colours of the interface.",
+            "de": "Der Knopf behält seine eigenen Farben statt der Farben der Oberfläche."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L450"
+          ]
+        },
+        {
+          "name": "no_z_enable",
+          "summary": {
+            "en": "Draws the control without depth test, so that nothing covers it.",
+            "de": "Zeichnet das Element ohne Tiefenprüfung, damit nichts es verdeckt."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L456"
+          ]
+        },
+        {
+          "name": "tooltip",
+          "summary": {
+            "en": "Tooltip.",
+            "de": "Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Replaced by the fixed tooltip of the room or service.",
+            "de": "Wird durch den festen Tooltip des Raums oder Dienstes ersetzt."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L461",
+            "src/freelancer/Client/nav_bar.cpp#L1099"
+          ]
+        },
+        {
+          "name": "event",
+          "summary": {
+            "en": "Key command that the button triggers, together with its tooltip.",
+            "de": "Tastenbefehl, den der Knopf auslöst, samt Tooltip."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "tractor",
+                  "en": "collect loot",
+                  "de": "Beute einsammeln"
+                },
+                {
+                  "value": "next",
+                  "en": "next target",
+                  "de": "nächstes Ziel"
+                },
+                {
+                  "value": "prev",
+                  "en": "previous target",
+                  "de": "voriges Ziel"
+                },
+                {
+                  "value": "next_subtarget",
+                  "en": "next part of the target",
+                  "de": "nächstes Teil des Ziels"
+                },
+                {
+                  "value": "prev_subtarget",
+                  "en": "previous part of the target",
+                  "de": "voriges Teil des Ziels"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "Empty in the original file.",
+            "de": "In der Originaldatei leer."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L372",
+            "src/freelancer/Client/nn_button_control.cpp#L209"
+          ]
+        },
+        {
+          "name": "button_sound",
+          "summary": {
+            "en": "Sound when clicked.",
+            "de": "Geräusch beim Klicken."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "sound"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L363"
+          ]
+        },
+        {
+          "name": "no_mesh_render",
+          "summary": {
+            "en": "The model is not drawn.",
+            "de": "Das Modell wird nicht gezeichnet."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L438"
+          ]
+        },
+        {
+          "name": "mesh2",
+          "summary": {
+            "en": "Second model of a ToggleButtonControl.",
+            "de": "Zweites Modell eines ToggleButtonControl."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L358"
+          ]
+        },
+        {
+          "name": "tooltip2",
+          "summary": {
+            "en": "Second tooltip.",
+            "de": "Zweiter Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_button_control.cpp#L466"
+          ]
+        }
+      ],
+      "example": "[ButtonControl6]\nclass_name = ButtonControl\nmesh = interface\\baseside\\unknown.3db\noffset = 0.17, 0, 0\nmouse_size = 0.02, 0.02, 0\nbutton_sound = ui_select_item"
+    },
+    {
+      "name": "StaticControl",
+      "summary": {
+        "en": "Additional control. It shows a model. The section name is free, only class_name = StaticControl counts. The original file has none.",
+        "de": "Zusätzliches Element. Es zeigt ein Modell. Der Name der Sektion ist frei, es zählt nur class_name = StaticControl. Die Originaldatei hat keins."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "StaticControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model.",
+            "de": "Modell."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L293"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position relative to the bar.",
+            "de": "Position relativ zur Leiste."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L308"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint of the bar to which the control is attached.",
+            "de": "Hardpoint der Leiste, an dem das Element sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L320"
+          ]
+        },
+        {
+          "name": "mouse_size",
+          "summary": {
+            "en": "Half the size of the area that reacts to the mouse.",
+            "de": "Halbe Größe der Fläche, die auf die Maus reagiert."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L298"
+          ]
+        },
+        {
+          "name": "no_z_enable",
+          "summary": {
+            "en": "Draws the control without depth test, so that nothing covers it.",
+            "de": "Zeichnet das Element ohne Tiefenprüfung, damit nichts es verdeckt."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L349"
+          ]
+        },
+        {
+          "name": "zclear",
+          "summary": {
+            "en": "Clears the depth of the picture before drawing, so that the model covers everything.",
+            "de": "Löscht vor dem Zeichnen die Tiefenwerte, damit das Modell alles verdeckt."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L354"
+          ]
+        },
+        {
+          "name": "no_mesh_render",
+          "summary": {
+            "en": "The model is not drawn.",
+            "de": "Das Modell wird nicht gezeichnet."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L359"
+          ]
+        },
+        {
+          "name": "no_wire_render",
+          "summary": {
+            "en": "No wire frame, judging by the name.",
+            "de": "Dem Namen nach ohne Drahtgitter."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L364"
+          ]
+        },
+        {
+          "name": "no_coloring",
+          "summary": {
+            "en": "Keeps the model's own colours, judging by the name.",
+            "de": "Dem Namen nach behält das Modell seine eigenen Farben."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L369"
+          ]
+        },
+        {
+          "name": "render_to_window",
+          "summary": {
+            "en": "Draws the model into its own window, judging by the name.",
+            "de": "Dem Namen nach wird das Modell in ein eigenes Fenster gezeichnet."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L374"
+          ]
+        },
+        {
+          "name": "no_clear_render",
+          "summary": {
+            "en": "Does not clear that window first, judging by the name.",
+            "de": "Dem Namen nach wird dieses Fenster vorher nicht gelöscht."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "1"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L379"
+          ]
+        },
+        {
+          "name": "force_radius",
+          "summary": {
+            "en": "Fixed radius instead of the model's own, judging by the name.",
+            "de": "Dem Namen nach ein fester Radius statt des Modellradius."
+          },
+          "values": [
+            {
+              "type": "float"
+            }
+          ],
+          "status": "unclear",
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L384"
+          ]
+        },
+        {
+          "name": "enable_rotation",
+          "summary": {
+            "en": "The model turns.",
+            "de": "Das Modell dreht sich."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L394"
+          ]
+        },
+        {
+          "name": "rotation_speed",
+          "summary": {
+            "en": "Speed of the rotation.",
+            "de": "Geschwindigkeit der Drehung."
+          },
+          "values": [
+            {
+              "type": "float"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L389"
+          ]
+        },
+        {
+          "name": "starting_yaw_pitch_roll",
+          "summary": {
+            "en": "Rotation at the beginning.",
+            "de": "Drehung am Anfang."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Yaw",
+                "de": "Yaw"
+              },
+              "unit": "rad"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Pitch",
+                "de": "Pitch"
+              },
+              "unit": "rad"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Roll",
+                "de": "Roll"
+              },
+              "unit": "rad"
+            }
+          ],
+          "notes": {
+            "en": "In radians, not degrees.",
+            "de": "Im Bogenmaß, nicht in Grad."
+          },
+          "source": [
+            "src/freelancer/Client/nn_static_control.cpp#L399"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TextControl",
+      "summary": {
+        "en": "Additional control. It shows a text; EditControl is a text field. The section name is free, only class_name = TextControl counts. The original file has none.",
+        "de": "Zusätzliches Element. Es zeigt einen Text; EditControl ist ein Eingabefeld. Der Name der Sektion ist frei, es zählt nur class_name = TextControl. Die Originaldatei hat keins."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "TextControl"
+                },
+                {
+                  "value": "EditControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "font",
+          "summary": {
+            "en": "Font from fonts.ini.",
+            "de": "Schrift aus der fonts.ini."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "font"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L225"
+          ]
+        },
+        {
+          "name": "stringID",
+          "summary": {
+            "en": "Text.",
+            "de": "Text."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L281"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position relative to the bar.",
+            "de": "Position relativ zur Leiste."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L233"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint of the bar to which the control is attached.",
+            "de": "Hardpoint der Leiste, an dem das Element sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L243"
+          ]
+        },
+        {
+          "name": "width",
+          "summary": {
+            "en": "Width.",
+            "de": "Breite."
+          },
+          "values": [
+            {
+              "type": "float"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L269"
+          ]
+        },
+        {
+          "name": "height",
+          "summary": {
+            "en": "Height.",
+            "de": "Höhe."
+          },
+          "values": [
+            {
+              "type": "float"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L273"
+          ]
+        },
+        {
+          "name": "justification",
+          "summary": {
+            "en": "Alignment.",
+            "de": "Ausrichtung."
+          },
+          "values": [
+            {
+              "type": "int",
+              "default": "0",
+              "options": [
+                {
+                  "value": "0",
+                  "en": "left",
+                  "de": "links"
+                },
+                {
+                  "value": "1",
+                  "en": "centred",
+                  "de": "zentriert"
+                },
+                {
+                  "value": "2",
+                  "en": "right",
+                  "de": "rechts"
+                }
+              ]
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L286"
+          ]
+        },
+        {
+          "name": "tooltip",
+          "summary": {
+            "en": "Tooltip.",
+            "de": "Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L290"
+          ]
+        },
+        {
+          "name": "font_scale",
+          "summary": {
+            "en": "Recognised, but skipped.",
+            "de": "Wird erkannt, aber übergangen."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/nn_text_control.cpp#L277"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CargoBarControl",
+      "summary": {
+        "en": "Additional control. It shows a fill level. The section name is free, only class_name = CargoBarControl counts. The original file has none.",
+        "de": "Zusätzliches Element. Es zeigt einen Füllstand. Der Name der Sektion ist frei, es zählt nur class_name = CargoBarControl. Die Originaldatei hat keins."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "CargoBarControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model.",
+            "de": "Modell."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L202"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position relative to the bar.",
+            "de": "Position relativ zur Leiste."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L208"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint of the bar to which the control is attached.",
+            "de": "Hardpoint der Leiste, an dem das Element sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L218"
+          ]
+        },
+        {
+          "name": "mouse_size",
+          "summary": {
+            "en": "Half the size of the area that reacts to the mouse.",
+            "de": "Halbe Größe der Fläche, die auf die Maus reagiert."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L235"
+          ]
+        },
+        {
+          "name": "horizontal",
+          "summary": {
+            "en": "The bar grows sideways.",
+            "de": "Der Balken wächst zur Seite."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L245"
+          ]
+        },
+        {
+          "name": "color",
+          "summary": {
+            "en": "Colour of the bar.",
+            "de": "Farbe des Balkens."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "unit": "0-255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "unit": "0-255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Blue",
+                "de": "Blau"
+              },
+              "unit": "0-255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Opacity",
+                "de": "Deckkraft"
+              },
+              "unit": "0-255"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L262"
+          ]
+        },
+        {
+          "name": "color_highlight",
+          "summary": {
+            "en": "Colour of the highlighted part.",
+            "de": "Farbe des hervorgehobenen Teils."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "unit": "0-255",
+              "default": "255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "unit": "0-255",
+              "default": "255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Blue",
+                "de": "Blau"
+              },
+              "unit": "0-255",
+              "default": "0"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Opacity",
+                "de": "Deckkraft"
+              },
+              "unit": "0-255",
+              "default": "255"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L277"
+          ]
+        },
+        {
+          "name": "tooltip",
+          "summary": {
+            "en": "Switches the tooltip on. Not a text number here.",
+            "de": "Schaltet den Tooltip ein. Hier keine Textnummer."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L251"
+          ]
+        },
+        {
+          "name": "tooltip2",
+          "summary": {
+            "en": "Second tooltip.",
+            "de": "Zweiter Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/cargo_bar_control.cpp#L256"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ShipViewControl",
+      "summary": {
+        "en": "Additional control. It shows a ship that can be turned. The section name is free, only class_name = ShipViewControl counts. The original file has none.",
+        "de": "Zusätzliches Element. Es zeigt ein drehbares Schiff. Der Name der Sektion ist frei, es zählt nur class_name = ShipViewControl. Die Originaldatei hat keins."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "ShipViewControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "offset",
+          "summary": {
+            "en": "Position relative to the bar.",
+            "de": "Position relativ zur Leiste."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L390"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint of the bar to which the control is attached.",
+            "de": "Hardpoint der Leiste, an dem das Element sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L418"
+          ]
+        },
+        {
+          "name": "viewSize",
+          "summary": {
+            "en": "Size of the view.",
+            "de": "Größe der Ansicht."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L409"
+          ]
+        },
+        {
+          "name": "object_ypr",
+          "summary": {
+            "en": "Rotation of the ship at the beginning.",
+            "de": "Drehung des Schiffs am Anfang."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Yaw",
+                "de": "Yaw"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Pitch",
+                "de": "Pitch"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Roll",
+                "de": "Roll"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L399"
+          ]
+        },
+        {
+          "name": "rot_speed",
+          "summary": {
+            "en": "Speed of rotation around each axis.",
+            "de": "Drehgeschwindigkeit um jede Achse."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L381"
+          ]
+        },
+        {
+          "name": "show_rect",
+          "summary": {
+            "en": "Shows the frame.",
+            "de": "Zeigt den Rahmen."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L439"
+          ]
+        },
+        {
+          "name": "rect_color",
+          "summary": {
+            "en": "Colour of the frame.",
+            "de": "Farbe des Rahmens."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Blue",
+                "de": "Blau"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Opacity",
+                "de": "Deckkraft"
+              },
+              "unit": "0-1"
+            }
+          ],
+          "notes": {
+            "en": "From 0 to 1, unlike the colours of CargoBarControl.",
+            "de": "Von 0 bis 1, anders als die Farben bei CargoBarControl."
+          },
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L450"
+          ]
+        },
+        {
+          "name": "show_wireframe",
+          "summary": {
+            "en": "Shows the wire frame.",
+            "de": "Zeigt das Drahtgitter."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L445"
+          ]
+        },
+        {
+          "name": "wire_color",
+          "summary": {
+            "en": "Colour of the wire frame.",
+            "de": "Farbe des Drahtgitters."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Blue",
+                "de": "Blau"
+              },
+              "unit": "0-1"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Opacity",
+                "de": "Deckkraft"
+              },
+              "unit": "0-1"
+            }
+          ],
+          "notes": {
+            "en": "From 0 to 1.",
+            "de": "Von 0 bis 1."
+          },
+          "source": [
+            "src/freelancer/Client/ship_view_control.cpp#L462"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ScrollControl",
+      "summary": {
+        "en": "Additional control. It is a scroll bar or slider. The section name is free, only class_name = ScrollControl counts. The original file has none.",
+        "de": "Zusätzliches Element. Es ist ein Rollbalken oder Schieberegler. Der Name der Sektion ist frei, es zählt nur class_name = ScrollControl. Die Originaldatei hat keins."
+      },
+      "keys": [
+        {
+          "name": "class_name",
+          "summary": {
+            "en": "Kind of control.",
+            "de": "Art des Elements."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "ScrollControl"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the first line; everything before it is skipped. Upper and lower case matter here, and an unknown word gives no control and no message.",
+            "de": "Muss die erste Zeile sein, alles davor wird übergangen. Hier zählt Groß- und Kleinschreibung; ein unbekanntes Wort ergibt ohne Meldung kein Element."
+          },
+          "source": [
+            "src/freelancer/Client/wincontrol_base.cpp#L410"
+          ]
+        },
+        {
+          "name": "back_mesh",
+          "summary": {
+            "en": "Model of the background.",
+            "de": "Modell des Hintergrunds."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L632"
+          ]
+        },
+        {
+          "name": "back_offset",
+          "summary": {
+            "en": "Position of the background.",
+            "de": "Position des Hintergrunds."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L636"
+          ]
+        },
+        {
+          "name": "back_hp",
+          "summary": {
+            "en": "Hardpoint of the background.",
+            "de": "Hardpoint des Hintergrunds."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L642"
+          ]
+        },
+        {
+          "name": "back_mouse",
+          "summary": {
+            "en": "Mouse area of the background.",
+            "de": "Mausfläche des Hintergrunds."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L649"
+          ]
+        },
+        {
+          "name": "back_no_mesh_render",
+          "summary": {
+            "en": "Hides the model of the background.",
+            "de": "Blendet das Modell des Hintergrunds aus."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L653"
+          ]
+        },
+        {
+          "name": "nextb_mesh",
+          "summary": {
+            "en": "Model of the forward button.",
+            "de": "Modell des Vorwärtsknopfs."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L657"
+          ]
+        },
+        {
+          "name": "nextb_offset",
+          "summary": {
+            "en": "Position of the forward button.",
+            "de": "Position des Vorwärtsknopfs."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L661"
+          ]
+        },
+        {
+          "name": "nextb_hp",
+          "summary": {
+            "en": "Hardpoint of the forward button.",
+            "de": "Hardpoint des Vorwärtsknopfs."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L667"
+          ]
+        },
+        {
+          "name": "nextb_mouse",
+          "summary": {
+            "en": "Mouse area of the forward button.",
+            "de": "Mausfläche des Vorwärtsknopfs."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L673"
+          ]
+        },
+        {
+          "name": "nextb_no_mesh_render",
+          "summary": {
+            "en": "Hides the model of the forward button.",
+            "de": "Blendet das Modell des Vorwärtsknopfs aus."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L677"
+          ]
+        },
+        {
+          "name": "prevb_mesh",
+          "summary": {
+            "en": "Model of the back button.",
+            "de": "Modell des Zurückknopfs."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L681"
+          ]
+        },
+        {
+          "name": "prevb_offset",
+          "summary": {
+            "en": "Position of the back button.",
+            "de": "Position des Zurückknopfs."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L685"
+          ]
+        },
+        {
+          "name": "prevb_hp",
+          "summary": {
+            "en": "Hardpoint of the back button.",
+            "de": "Hardpoint des Zurückknopfs."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L691"
+          ]
+        },
+        {
+          "name": "prevb_mouse",
+          "summary": {
+            "en": "Mouse area of the back button.",
+            "de": "Mausfläche des Zurückknopfs."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L697"
+          ]
+        },
+        {
+          "name": "prevb_no_mesh_render",
+          "summary": {
+            "en": "Hides the model of the back button.",
+            "de": "Blendet das Modell des Zurückknopfs aus."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L701"
+          ]
+        },
+        {
+          "name": "thumb_mesh",
+          "summary": {
+            "en": "Model of the handle.",
+            "de": "Modell des Griffs."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L705"
+          ]
+        },
+        {
+          "name": "thumb_offset0",
+          "summary": {
+            "en": "Position of the handle at one end.",
+            "de": "Position des Griffs an einem Ende."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L709"
+          ]
+        },
+        {
+          "name": "thumb_offset1",
+          "summary": {
+            "en": "Position of the handle at the other end.",
+            "de": "Position des Griffs am anderen Ende."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L715"
+          ]
+        },
+        {
+          "name": "thumb_hp0",
+          "summary": {
+            "en": "Hardpoint for one end.",
+            "de": "Hardpoint für ein Ende."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L721"
+          ]
+        },
+        {
+          "name": "thumb_hp1",
+          "summary": {
+            "en": "Hardpoint for the other end.",
+            "de": "Hardpoint für das andere Ende."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L727"
+          ]
+        },
+        {
+          "name": "thumb_mouse",
+          "summary": {
+            "en": "Mouse area of the handle.",
+            "de": "Mausfläche des Griffs."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L733"
+          ]
+        },
+        {
+          "name": "thumb_no_mesh_render",
+          "summary": {
+            "en": "Hides the model of the handle.",
+            "de": "Blendet das Modell des Griffs aus."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L737"
+          ]
+        },
+        {
+          "name": "min_range",
+          "summary": {
+            "en": "Smallest value.",
+            "de": "Kleinster Wert."
+          },
+          "values": [
+            {
+              "type": "int"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L741"
+          ]
+        },
+        {
+          "name": "max_range",
+          "summary": {
+            "en": "Largest value.",
+            "de": "Größter Wert."
+          },
+          "values": [
+            {
+              "type": "int"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L745"
+          ]
+        },
+        {
+          "name": "page_size",
+          "summary": {
+            "en": "Step when clicking next to the handle.",
+            "de": "Schrittweite beim Klick neben den Griff."
+          },
+          "values": [
+            {
+              "type": "int",
+              "default": "1"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L749"
+          ]
+        },
+        {
+          "name": "slider_behavior",
+          "summary": {
+            "en": "A click next to the handle moves it there at once instead of page by page.",
+            "de": "Ein Klick neben den Griff versetzt ihn sofort dorthin statt seitenweise."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L753",
+            "src/freelancer/Client/scroll_control.cpp#L1177"
+          ]
+        },
+        {
+          "name": "no_z_enable",
+          "summary": {
+            "en": "Draws the control without depth test, so that nothing covers it.",
+            "de": "Zeichnet das Element ohne Tiefenprüfung, damit nichts es verdeckt."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/scroll_control.cpp#L757"
+          ]
+        }
+      ]
+    }
+  ]
+}

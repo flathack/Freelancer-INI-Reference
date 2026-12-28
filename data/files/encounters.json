@@ -1,0 +1,608 @@
+{
+ "id": "encounters",
+ "title": {
+  "en": "Encounters",
+  "de": "Encounter"
+ },
+ "summary": {
+  "en": "Which groups of NPC ships can appear together, in which formation and what they do. The file says nothing about the faction: a zone in the system file combines encounter, level, number and faction. The ships are then taken from the npc_ship list of the faction in [FactionProps].",
+  "de": "Welche Gruppen von NPC-Schiffen zusammen auftauchen können, in welcher Formation und was sie tun. Die Fraktion steht hier nicht: Eine Zone in der Systemdatei verbindet Encounter, Stufe, Anzahl und Fraktion. Die Schiffe kommen dann aus der npc_ship-Liste der Fraktion in [FactionProps]."
+ },
+ "found": {
+  "en": "missions\\encounters\\*.ini, named by filename in [EncounterParameters] of a system file. Read by the server.",
+  "de": "missions\\encounters\\*.ini, genannt mit filename in [EncounterParameters] einer Systemdatei. Vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "EncounterFormation",
+   "summary": {
+    "en": "One group of ships. A file may contain several; they are numbered from 0 in the order of the file. Without any the game crashes.",
+    "de": "Eine Gruppe von Schiffen. Eine Datei darf mehrere enthalten; sie werden in der Reihenfolge der Datei ab 0 nummeriert. Ohne eine einzige stürzt das Spiel ab."
+   },
+   "order": {
+    "en": "pilot_job and make_class belong to the ship line above them. The first ship line provides the leader. The order of the sections gives the numbers for permutation.",
+    "de": "pilot_job und make_class gehören zur Schiffszeile darüber. Die erste Schiffszeile stellt den Anführer. Die Reihenfolge der Sektionen ergibt die Nummern für permutation."
+   },
+   "keys": [
+    {
+     "name": "ship_by_class",
+     "summary": {
+      "en": "One kind of ship: how many and of which class. The number is drawn between minimum and maximum. All ships of one line get the same ship.",
+      "de": "Eine Art Schiff: wie viele und von welcher Klasse. Die Anzahl wird zwischen Minimum und Maximum ausgelost. Alle Schiffe einer Zeile sind das gleiche Schiff."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Minimum",
+        "de": "Minimum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Maximum",
+        "de": "Maximum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "nickname",
+       "of": "ship class",
+       "label": {
+        "en": "Class",
+        "de": "Klasse"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Added to the level of the zone",
+        "de": "Zuschlag zur Stufe der Zone"
+       },
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The class is a [ShipClass] from shipclasses.ini or directly a word from npc_class. The level of the zone plus the fourth value (at least 1) has to appear as d1 to d19 in npc_class. The first ship of the first line is the leader, so give that line a minimum of 1: if it draws 0 and another line does not, the game can crash.",
+      "de": "Die Klasse ist eine [ShipClass] aus shipclasses.ini oder direkt ein Wort aus npc_class. Die Stufe der Zone plus der vierte Wert (mindestens 1) muss als d1 bis d19 in npc_class stehen. Das erste Schiff der ersten Zeile ist der Anführer, diese Zeile braucht also ein Minimum von 1: Lost sie 0 aus und eine andere nicht, kann das Spiel abstürzen."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L125",
+      "src/Content/EncounterParams.cpp#L491"
+     ]
+    },
+    {
+     "name": "ship_by_npc_arch",
+     "summary": {
+      "en": "Like ship_by_class, but with one fixed NPC ship. The level of the zone then has no influence.",
+      "de": "Wie ship_by_class, aber mit einem festen NPC-Schiff. Die Stufe der Zone hat dann keinen Einfluss."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Minimum",
+        "de": "Minimum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Maximum",
+        "de": "Maximum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "nickname",
+       "of": "npc ship",
+       "label": {
+        "en": "[NPCShipArch]",
+        "de": "[NPCShipArch]"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The faction of the zone must list this ship in npc_ship, otherwise it is not possible for this group.",
+      "de": "Die Fraktion der Zone muss dieses Schiff in npc_ship nennen, sonst kommt sie für diese Gruppe nicht infrage."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L136"
+     ]
+    },
+    {
+     "name": "pilot_job",
+     "summary": {
+      "en": "[JobBlock] for the ships of the line above. It replaces the job of their pilot.",
+      "de": "[JobBlock] für die Schiffe der Zeile darüber. Er ersetzt den Job ihres Piloten."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Belongs to the ship line directly above it and is ignored before the first one.",
+      "de": "Gehört zur Schiffszeile direkt darüber und wird vor der ersten ignoriert."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L164"
+     ]
+    },
+    {
+     "name": "make_class",
+     "summary": {
+      "en": "Additional class words for the ships of the line above. density_restriction of a zone counts them.",
+      "de": "Zusätzliche Klassenwörter für die Schiffe der Zeile darüber. density_restriction einer Zone zählt sie mit."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship class"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Does not change which ship is chosen. Ignored before the first ship line.",
+      "de": "Ändert nicht, welches Schiff gewählt wird. Vor der ersten Schiffszeile wird es ignoriert."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L145"
+     ]
+    },
+    {
+     "name": "formation_by_class",
+     "summary": {
+      "en": "Formation by a word that every faction translates itself with the key formation in [FactionProps].",
+      "de": "Formation über ein Wort, das jede Fraktion mit dem Key formation in [FactionProps] selbst übersetzt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "formation class"
+      }
+     ],
+     "notes": {
+      "en": "If a faction does not have the word, its ships appear without a formation. If formation is given too, the first of the two counts.",
+      "de": "Kennt eine Fraktion das Wort nicht, erscheinen ihre Schiffe ohne Formation. Steht auch formation da, zählt der erste der beiden Keys."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L177"
+     ]
+    },
+    {
+     "name": "formation",
+     "summary": {
+      "en": "Fixed [Formation] from formations.ini, the same for all factions.",
+      "de": "Feste [Formation] aus formations.ini, für alle Fraktionen gleich."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "formation"
+      }
+     ],
+     "notes": {
+      "en": "The formation has to exist, otherwise the game crashes when a group of several ships appears. If formation_by_class is given too, the first of the two counts.",
+      "de": "Die Formation muss es geben, sonst stürzt das Spiel ab, sobald eine Gruppe aus mehreren Schiffen erscheint. Steht auch formation_by_class da, zählt der erste der beiden Keys."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L171",
+      "src/Content/EncounterParams.cpp#L1033"
+     ]
+    },
+    {
+     "name": "behavior",
+     "summary": {
+      "en": "What the group does.",
+      "de": "Was die Gruppe tut."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "nothing",
+       "options": [
+        {
+         "value": "wander",
+         "en": "flies from point to point inside the zone",
+         "de": "fliegt in der Zone von Punkt zu Punkt"
+        },
+        {
+         "value": "patrol_path",
+         "en": "follows a chain of path zones and scans cargo",
+         "de": "folgt einer Kette von Pfad-Zonen und scannt Fracht"
+        },
+        {
+         "value": "trade",
+         "en": "flies between bases and docks",
+         "de": "fliegt zwischen Basen und dockt an"
+        },
+        {
+         "value": "nothing",
+         "en": "gets no route",
+         "de": "bekommt keine Route"
+        },
+        {
+         "value": "goto_guide"
+        },
+        {
+         "value": "dock_guide"
+        },
+        {
+         "value": "patrol_guide"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Lower case only. Any other text means nothing. patrol_path needs zones with usage = patrol and a path_label.",
+      "de": "Nur kleingeschrieben. Jeder andere Text bedeutet nothing. patrol_path braucht Zonen mit usage = patrol und path_label."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L183",
+      "src/Content/Guides.cpp#L91"
+     ]
+    },
+    {
+     "name": "arrival",
+     "summary": {
+      "en": "How the group may appear. The words are worked through from left to right, a minus in front takes a way out again.",
+      "de": "Wie die Gruppe auftauchen darf. Die Wörter gelten von links nach rechts, ein Minus davor nimmt eine Art wieder heraus."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "all",
+       "options": [
+        {
+         "value": "all",
+         "en": "every way",
+         "de": "jede Art"
+        },
+        {
+         "value": "cruise",
+         "en": "arrives in cruise",
+         "de": "kommt im Cruise an"
+        },
+        {
+         "value": "buzz",
+         "en": "flies past closely",
+         "de": "fliegt dicht vorbei"
+        },
+        {
+         "value": "tradelane",
+         "en": "leaves a trade lane",
+         "de": "kommt aus einer Tradelane"
+        },
+        {
+         "value": "object_all",
+         "en": "launches from any object",
+         "de": "startet von beliebigem Objekt"
+        },
+        {
+         "value": "object_docking_ring",
+         "en": "docking ring",
+         "de": "Andockring"
+        },
+        {
+         "value": "object_station",
+         "en": "station",
+         "de": "Station"
+        },
+        {
+         "value": "object_capital",
+         "en": "capital ship",
+         "de": "Großkampfschiff"
+        },
+        {
+         "value": "object_jump_gate",
+         "en": "jump gate or jump hole",
+         "de": "Sprungtor oder Sprungloch"
+        },
+        {
+         "value": "-tradelane"
+        },
+        {
+         "value": "-object_all"
+        },
+        {
+         "value": "-object_jump_gate"
+        },
+        {
+         "value": "-object_station"
+        },
+        {
+         "value": "-object_capital"
+        },
+        {
+         "value": "-object_docking_ring"
+        },
+        {
+         "value": "-cruise"
+        },
+        {
+         "value": "-buzz"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "notes": {
+      "en": "The order matters: all, -tradelane allows everything except trade lanes, -tradelane, all allows everything. Without the key every way is allowed. When ships are to meet a moving player ahead, cruise is always allowed.",
+      "de": "Die Reihenfolge zählt: all, -tradelane erlaubt alles außer Tradelanes, -tradelane, all erlaubt alles. Ohne den Key ist jede Art erlaubt. Sollen Schiffe einem fliegenden Spieler voraus erscheinen, ist cruise immer erlaubt."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L187",
+      "src/Content/EncounterParams.cpp#L269",
+      "src/Content/SpawnPlacement.cpp#L1316"
+     ]
+    },
+    {
+     "name": "allow_simultaneous_creation",
+     "summary": {
+      "en": "no: a new group is only created when all ships of the earlier one are gone.",
+      "de": "no: Eine neue Gruppe entsteht erst, wenn alle Schiffe der früheren weg sind."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "yes",
+       "options": [
+        {
+         "value": "yes"
+        },
+        {
+         "value": "no"
+        },
+        {
+         "value": "true"
+        },
+        {
+         "value": "false"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Lower case only, other values such as 0 do nothing.",
+      "de": "Nur kleingeschrieben, andere Werte wie 0 bewirken nichts."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L195"
+     ]
+    },
+    {
+     "name": "zone_creation_distance",
+     "summary": {
+      "en": "Distance used for groups that arrive in cruise or fly past closely.",
+      "de": "Entfernung für Gruppen, die im Cruise ankommen oder dicht vorbeifliegen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Not used for launches from objects and trade lanes. All original files write 0.",
+      "de": "Bei Starts von Objekten und Tradelanes unbenutzt. Alle Originaldateien schreiben 0."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L205",
+      "src/Content/SpawnPlacement.cpp#L1048",
+      "src/Content/SpawnPlacement.cpp#L1256"
+     ]
+    },
+    {
+     "name": "times_to_create",
+     "summary": {
+      "en": "How often the group may be created until the zone draws its groups anew.",
+      "de": "Wie oft die Gruppe entstehen darf, bis die Zone ihre Gruppen neu auslost."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "infinite"
+      }
+     ],
+     "notes": {
+      "en": "A number or the word infinite in lower case. Any other text counts as 0.",
+      "de": "Eine Zahl oder das Wort infinite in Kleinbuchstaben. Jeder andere Text zählt als 0."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L210"
+     ]
+    },
+    {
+     "name": "longevity",
+     "summary": {
+      "en": "Time a group stays in the world after no player is near any more.",
+      "de": "Zeit, die eine Gruppe noch bleibt, wenn kein Spieler mehr in der Nähe ist."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "24",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Runs only while no player is within about 2.5 km, and up to 15 times faster the further away the players are. -1 means the ships never disappear by themselves.",
+      "de": "Läuft nur, solange kein Spieler näher als etwa 2,5 km ist, und bis zu 15-mal schneller, je weiter die Spieler weg sind. -1 heißt, dass die Schiffe nie von selbst verschwinden."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L191",
+      "src/Content/SystemInfo.cpp#L834",
+      "src/Content/EncounterParams.cpp#L1068"
+     ]
+    },
+    {
+     "name": "feeling_to_formation",
+     "summary": {
+      "en": "Chooses the faction by its attitude to another group of this file, for example for two groups that fight each other.",
+      "de": "Wählt die Fraktion nach ihrer Haltung zu einer anderen Gruppe dieser Datei, zum Beispiel für zwei Gruppen, die sich bekämpfen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Attitude",
+        "de": "Haltung"
+       },
+       "options": [
+        {
+         "value": "hostile",
+         "en": "enemy of the other",
+         "de": "Feind der anderen"
+        },
+        {
+         "value": "friendly",
+         "en": "friend of the other",
+         "de": "Freund der anderen"
+        },
+        {
+         "value": "same",
+         "en": "same faction",
+         "de": "dieselbe Fraktion"
+        },
+        {
+         "value": "any",
+         "en": "no matter",
+         "de": "egal"
+        }
+       ]
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Number of the other group, from 0",
+        "de": "Nummer der anderen Gruppe, ab 0"
+       }
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "Lower case only. The number is not checked, a wrong one can crash the game.",
+      "de": "Nur kleingeschrieben. Die Nummer wird nicht geprüft, eine falsche kann das Spiel abstürzen lassen."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L218",
+      "src/Content/EncounterParams.cpp#L256",
+      "src/Content/EncounterParams.cpp#L581"
+     ]
+    },
+    {
+     "name": "explicit_group",
+     "summary": {
+      "en": "Recognized, but without effect. The faction comes from the zone alone.",
+      "de": "Wird erkannt, bleibt aber wirkungslos. Die Fraktion kommt nur aus der Zone."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/EncounterParams.cpp#L218"
+     ]
+    },
+    {
+     "name": "feeling_to_local",
+     "aliases": [
+      "feeling_to_group"
+     ],
+     "summary": {
+      "en": "Recognized, but without effect.",
+      "de": "Wird erkannt, bleibt aber wirkungslos."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/EncounterParams.cpp#L217"
+     ]
+    },
+    {
+     "name": "group_reroll_frequency",
+     "summary": {
+      "en": "Never reached by the reader and without effect.",
+      "de": "Wird beim Einlesen nie erreicht und bleibt wirkungslos."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/EncounterParams.cpp#L236"
+     ]
+    },
+    {
+     "name": "pilot",
+     "summary": {
+      "en": "Recognized, but ignored. The pilot comes from the NPC ship; use pilot_job for its task.",
+      "de": "Wird erkannt, aber ignoriert. Der Pilot kommt vom NPC-Schiff; für die Aufgabe dient pilot_job."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/EncounterParams.cpp#L160"
+     ]
+    }
+   ],
+   "example": "[EncounterFormation]\nship_by_class = 1, 1, sc_transports\npilot_job = transport_job\nship_by_class = 1, 3, sc_fighters, -1\npilot_job = escort_job\nformation_by_class = transports\nbehavior = trade\narrival = all, -object_jump_gate\nallow_simultaneous_creation = yes\ntimes_to_create = infinite"
+  },
+  {
+   "name": "Creation",
+   "summary": {
+    "en": "Which of the groups above are created together. Without this section every group is used with equal weight.",
+    "de": "Welche der Gruppen oben zusammen entstehen. Ohne diese Sektion werden alle Gruppen gleichberechtigt benutzt."
+   },
+   "keys": [
+    {
+     "name": "permutation",
+     "summary": {
+      "en": "One possible choice: the numbers of the groups joined with +, then its weight. The zone draws one line by weight.",
+      "de": "Eine mögliche Auswahl: die Nummern der Gruppen mit + verbunden, dann ihr Gewicht. Die Zone lost eine Zeile nach Gewicht aus."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Groups, for example 0* + 1",
+        "de": "Gruppen, zum Beispiel 0* + 1"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Time until a new draw",
+        "de": "Zeit bis zur neuen Auslosung"
+       },
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Numbers start at 0 for the first [EncounterFormation]. A group with * is created every time in addition; of the others only the first that finds a place. Weights are whole numbers. The time of the last line applies to the whole file.",
+      "de": "Die Zählung beginnt bei 0 für die erste [EncounterFormation]. Eine Gruppe mit * entsteht jedes Mal zusätzlich; von den übrigen nur die erste, die einen Platz findet. Gewichte sind ganze Zahlen. Die Zeit der letzten Zeile gilt für die ganze Datei."
+     },
+     "source": [
+      "src/Content/EncounterParams.cpp#L424",
+      "src/Content/EncounterParams.cpp#L628"
+     ]
+    }
+   ],
+   "example": "[Creation]\npermutation = 0* + 1, 3\npermutation = 0, 1"
+  }
+ ]
+}

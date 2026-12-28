@@ -1,0 +1,107 @@
+{
+  "id": "keylist",
+  "title": {
+    "en": "Key options page",
+    "de": "Seite der Tastenoptionen"
+  },
+  "summary": {
+    "en": "Order and tabs of the commands on the options page for keys. It does not assign any keys, see KeyMap.ini.",
+    "de": "Reihenfolge und Reiter der Befehle auf der Optionsseite für Tasten. Belegt selbst keine Tasten, siehe KeyMap.ini."
+  },
+  "found": {
+    "en": "Fixed path ..\\Data\\interface\\keylist.ini, counted from the EXE folder. A different data path in freelancer.ini does not apply here.",
+    "de": "Fester Pfad ..\\Data\\interface\\keylist.ini, vom EXE-Ordner aus. Ein anderer Datenpfad in der freelancer.ini gilt hier nicht."
+  },
+  "sections": [
+    {
+      "name": "Group",
+      "summary": {
+        "en": "One tab. The following [key] sections belong to it.",
+        "de": "Ein Reiter. Die folgenden [key]-Sektionen gehören dazu."
+      },
+      "order": {
+        "en": "group_num has to stand before name.",
+        "de": "group_num muss vor name stehen."
+      },
+      "keys": [
+        {
+          "name": "group_num",
+          "summary": {
+            "en": "Number of the tab.",
+            "de": "Nummer des Reiters."
+          },
+          "values": [
+            {
+              "type": "int"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Only 0, 1 and 2 exist. Not checked: any other number damages memory.",
+            "de": "Es gibt nur 0, 1 und 2. Ungeprüft: Jede andere Zahl beschädigt den Speicher."
+          },
+          "source": [
+            "src/freelancer/Client/nn_preferences.cpp#L1604"
+          ]
+        },
+        {
+          "name": "name",
+          "summary": {
+            "en": "Caption of the tab.",
+            "de": "Beschriftung des Reiters."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/nn_preferences.cpp#L1606"
+          ]
+        }
+      ],
+      "example": "[Group]\ngroup_num = 0\nname = 1504\n\n[key]\nid = USER_NAV_MAP\n\n[key]\nid = -1"
+    },
+    {
+      "name": "key",
+      "summary": {
+        "en": "One row of the tab.",
+        "de": "Eine Zeile des Reiters."
+      },
+      "keys": [
+        {
+          "name": "id",
+          "summary": {
+            "en": "Command from KeyMap.ini, or -1 for an empty row.",
+            "de": "Befehl aus der KeyMap.ini oder -1 für eine leere Zeile."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "key command"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "An unknown command also gives an empty row. A command that is not listed here keeps its key, but the player cannot change it.",
+            "de": "Auch ein unbekannter Befehl ergibt eine leere Zeile. Ein Befehl, der hier fehlt, behält seine Taste, der Spieler kann sie aber nicht ändern."
+          },
+          "source": [
+            "src/freelancer/Client/nn_preferences.cpp#L1629"
+          ]
+        },
+        {
+          "name": "name",
+          "summary": {
+            "en": "Read and thrown away; the name comes from ids_name in KeyMap.ini.",
+            "de": "Wird gelesen und verworfen; der Name kommt aus ids_name in der KeyMap.ini."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/nn_preferences.cpp#L1643"
+          ]
+        }
+      ]
+    }
+  ]
+}

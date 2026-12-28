@@ -1,0 +1,1330 @@
+{
+ "id": "room",
+ "title": {
+  "en": "Room of a base",
+  "de": "Raum einer Basis"
+ },
+ "summary": {
+  "en": "One room of a base: set, scenes, music, camera, places for people and ships, and the buttons of the navigation bar.",
+  "de": "Ein Raum einer Basis: Kulisse, Szenen, Musik, Kamera, Plätze für Personen und Schiffe und die Knöpfe der Navigationsleiste."
+ },
+ "found": {
+  "en": "Named by the file key of [Room] in the base file.",
+  "de": "Wird vom Key file unter [Room] in der Basisdatei genannt."
+ },
+ "sections": [
+  {
+   "name": "Room_Info",
+   "aliases": [
+    "Room"
+   ],
+   "summary": {
+    "en": "Set and scenes of the room.",
+    "de": "Kulisse und Szenen des Raums."
+   },
+   "order": {
+    "en": "Must come before the sections that place people and ships, because their places come from set_script.",
+    "de": "Muss vor den Sektionen stehen, die Personen und Schiffe platzieren, denn deren Plätze kommen aus set_script."
+   },
+   "keys": [
+    {
+     "name": "set_script",
+     "summary": {
+      "en": "THN script that builds the room. The places (setpoints) for people and ships come from it as well.",
+      "de": "THN-Skript, das den Raum aufbaut. Auch die Plätze (Setpoints) für Personen und Schiffe kommen daher."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1034"
+     ]
+    },
+    {
+     "name": "scene",
+     "summary": {
+      "en": "Scene that plays in the room, such as people walking by.",
+      "de": "Szene, die im Raum läuft, zum Beispiel vorbeigehende Leute."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "for all",
+        "de": "für alle"
+       },
+       "options": [
+        {
+         "value": "all",
+         "en": "may be left out, no effect",
+         "de": "darf fehlen, ohne Wirkung"
+        }
+       ],
+       "optional": true
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "kind",
+        "de": "Art"
+       },
+       "options": [
+        {
+         "value": "ambient",
+         "en": "runs all the time",
+         "de": "läuft ständig"
+        },
+        {
+         "value": "traffic",
+         "en": "obsolete, logs a warning but still plays",
+         "de": "veraltet, meldet eine Warnung, läuft aber noch"
+        },
+        {
+         "value": "once",
+         "en": "plays once",
+         "de": "läuft einmal"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "label": {
+        "en": "THN script",
+        "de": "THN-Skript"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "performance setting",
+       "label": {
+        "en": "detail setting",
+        "de": "Detailstufe"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "With a detail setting the scene only plays if the graphics detail allows it, for example TRAFFIC_PRIORITY. A line with the wrong number of values is dropped with an error.",
+      "de": "Mit einer Detailstufe läuft die Szene nur, wenn die Grafikdetails es zulassen, zum Beispiel TRAFFIC_PRIORITY. Eine Zeile mit falscher Zahl von Werten wird mit einer Fehlermeldung verworfen."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1131",
+      "src/Common/common_roomdata.cpp#L1146",
+      "src/freelancer/Client/room_control.cpp#L1502"
+     ]
+    },
+    {
+     "name": "animation",
+     "summary": {
+      "en": "Animation of the room model that runs in a loop.",
+      "de": "Animation des Raummodells, die in einer Schleife läuft."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "animation"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most 32 per room together with animation_oneshot. The game does not check the limit.",
+      "de": "Höchstens 32 je Raum, zusammen mit animation_oneshot. Das Spiel prüft die Grenze nicht."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1046"
+     ]
+    },
+    {
+     "name": "animation_oneshot",
+     "summary": {
+      "en": "Animation of the room model that plays once.",
+      "de": "Animation des Raummodells, die einmal läuft."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "animation"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1054"
+     ]
+    },
+    {
+     "name": "goodscart_script",
+     "summary": {
+      "en": "Scene with cargo carts, only played if the player has a ship.",
+      "de": "Szene mit Frachtwagen, läuft nur, wenn der Spieler ein Schiff hat."
+     },
+     "values": [
+      {
+       "type": "path",
+       "label": {
+        "en": "THN script",
+        "de": "THN-Skript"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "performance setting",
+       "label": {
+        "en": "detail setting",
+        "de": "Detailstufe"
+       },
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1077",
+      "src/freelancer/Client/room_control.cpp#L1590"
+     ]
+    },
+    {
+     "name": "cutoff_shadow_z",
+     "summary": {
+      "en": "Read as a limit for shadows; no use in the game was found.",
+      "de": "Wird als Grenze für Schatten gelesen; eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1112"
+     ]
+    },
+    {
+     "name": "extra_shadow_height_offset",
+     "summary": {
+      "en": "Read as an extra height for shadows; no use in the game was found.",
+      "de": "Wird als zusätzliche Höhe für Schatten gelesen; eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1117"
+     ]
+    },
+    {
+     "name": "mesh",
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. The room model comes from set_script.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Das Raummodell kommt aus set_script."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1039"
+     ]
+    },
+    {
+     "name": "background_script",
+     "aliases": [
+      "background_script_oneshot"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. Use scene.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Stattdessen scene verwenden."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1061",
+      "src/Common/common_roomdata.cpp#L1066"
+     ]
+    },
+    {
+     "name": "goodscart_script_fighter",
+     "aliases": [
+      "goodscart_script_elite",
+      "goodscart_script_freighter"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. Use goodscart_script.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Stattdessen goodscart_script verwenden."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1091",
+      "src/Common/common_roomdata.cpp#L1098",
+      "src/Common/common_roomdata.cpp#L1105"
+     ]
+    },
+    {
+     "name": "mission_vendor_type",
+     "aliases": [
+      "news_material",
+      "is_outside"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. Nothing replaces it.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Einen Ersatz gibt es nicht."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1072",
+      "src/Common/common_roomdata.cpp#L1121",
+      "src/Common/common_roomdata.cpp#L1126"
+     ]
+    }
+   ],
+   "example": "[Room_Info]\nset_script = Scripts\\Bases\\my_01_Deck_hardpoint_01.thn\nscene = all, ambient, Scripts\\Bases\\my_01_Deck_ambi_int_01.thn\nscene = all, ambient, Scripts\\Bases\\my_01_Deck_traffic_01.thn, TRAFFIC_PRIORITY"
+  },
+  {
+   "name": "Room_Sound",
+   "aliases": [
+    "Sound"
+   ],
+   "summary": {
+    "en": "Sound of the room.",
+    "de": "Ton des Raums."
+   },
+   "keys": [
+    {
+     "name": "music",
+     "summary": {
+      "en": "Music in the room.",
+      "de": "Musik im Raum."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "label": {
+        "en": "sound",
+        "de": "Sound"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "oneshot",
+        "de": "oneshot"
+       },
+       "options": [
+        {
+         "value": "oneshot",
+         "en": "play once instead of in a loop",
+         "de": "einmal statt in Schleife"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1250",
+      "src/freelancer/Client/menu_universe_base.cpp#L201"
+     ]
+    },
+    {
+     "name": "ambient",
+     "summary": {
+      "en": "Background noise.",
+      "de": "Hintergrundgeräusch."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "label": {
+        "en": "sound",
+        "de": "Sound"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "oneshot",
+        "de": "oneshot"
+       },
+       "options": [
+        {
+         "value": "oneshot",
+         "en": "play once instead of in a loop",
+         "de": "einmal statt in Schleife"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1258",
+      "src/freelancer/Client/menu_universe_base.cpp#L202"
+     ]
+    }
+   ],
+   "example": "[Room_Sound]\nmusic = music_bar_generic04\nambient = ambience_deck_space_larger"
+  },
+  {
+   "name": "Camera",
+   "summary": {
+    "en": "Camera the room starts with.",
+    "de": "Kamera, mit der der Raum beginnt."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the camera in the set script.",
+      "de": "Name der Kamera im Set-Skript."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Other camera names are fixed and have to exist in the set script: Camera_0, Camera_Trader_Desk, Camera_Equip_Desk and Camera_Ship_Desk for the desks, Camera_Wide and Camera_Trader_Wide for the dealer windows.",
+      "de": "Weitere Kameranamen sind fest und müssen im Set-Skript vorkommen: Camera_0, Camera_Trader_Desk, Camera_Equip_Desk und Camera_Ship_Desk für die Tresen, Camera_Wide und Camera_Trader_Wide für die Händlerfenster."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1225",
+      "src/freelancer/Client/nav_bar.cpp#L1738"
+     ]
+    },
+    {
+     "name": "index",
+     "aliases": [
+      "near_plane",
+      "far_plane"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. Use name.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Stattdessen name verwenden."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1227",
+      "src/Common/common_roomdata.cpp#L1230",
+      "src/Common/common_roomdata.cpp#L1234"
+     ]
+    }
+   ],
+   "example": "[Camera]\nname = Camera_0"
+  },
+  {
+   "name": "CharacterPlacement",
+   "summary": {
+    "en": "Gives a place for a person a start script. The place itself comes from the set script.",
+    "de": "Gibt einem Platz für eine Person ein Startskript. Der Platz selbst kommt aus dem Set-Skript."
+   },
+   "order": {
+    "en": "After [Room_Info] with its set_script.",
+    "de": "Nach [Room_Info] mit seinem set_script."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the setpoint in the set script.",
+      "de": "Name des Setpoints im Set-Skript."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "setpoint"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the setpoint does not exist, an error is logged and the section has no effect.",
+      "de": "Gibt es den Setpoint nicht, wird ein Fehler protokolliert, und die Sektion bleibt ohne Wirkung."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1283",
+      "src/Common/common_roomdata.cpp#L1318"
+     ]
+    },
+    {
+     "name": "start_script",
+     "summary": {
+      "en": "Scene with which the player enters the room here.",
+      "de": "Szene, mit der der Spieler den Raum hier betritt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1285",
+      "src/freelancer/Client/room_control.cpp#L1631"
+     ]
+    },
+    {
+     "name": "zoom_in",
+     "aliases": [
+      "zoom_out"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. It is logged as an error.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Er wird als Fehler gemeldet."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1287",
+      "src/Common/common_roomdata.cpp#L1290"
+     ]
+    }
+   ],
+   "example": "[CharacterPlacement]\nname = Zg/PC/Player/01/A/Stand\nstart_script = Scripts\\Bases\\my_01_bar_enter_01.thn"
+  },
+  {
+   "name": "Hotspot",
+   "summary": {
+    "en": "One button of the navigation bar. It leads to another room or does something in this room.",
+    "de": "Ein Knopf der Navigationsleiste. Er führt in einen anderen Raum oder tut etwas in diesem Raum."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the button. It chooses the icon and the tooltip.",
+      "de": "Name des Knopfs. Er bestimmt Symbol und Tooltip."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Common/common_roomdata.cpp#L1417",
+      "src/freelancer/Client/nav_bar.cpp#L990"
+     ]
+    },
+    {
+     "name": "behavior",
+     "summary": {
+      "en": "What the button does if it does not lead to a room.",
+      "de": "Was der Knopf tut, wenn er nicht in einen Raum führt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "ExitDoor",
+         "en": "way to another room, with room_switch",
+         "de": "Weg in einen anderen Raum, mit room_switch"
+        },
+        {
+         "value": "NewsVendor",
+         "en": "news; only shown if the base has news",
+         "de": "Nachrichten; nur sichtbar, wenn es an der Basis welche gibt"
+        },
+        {
+         "value": "MissionVendor",
+         "en": "job board",
+         "de": "Auftragstafel"
+        },
+        {
+         "value": "Launch",
+         "en": "take off",
+         "de": "Abflug"
+        },
+        {
+         "value": "StartDealer",
+         "en": "commodity dealer",
+         "de": "Warenhändler"
+        },
+        {
+         "value": "StartShipDealer",
+         "en": "ship dealer",
+         "de": "Schiffshändler"
+        },
+        {
+         "value": "StartEquipDealer",
+         "en": "equipment dealer",
+         "de": "Ausrüstungshändler"
+        },
+        {
+         "value": "Repair",
+         "en": "repair; greyed out if nothing is damaged",
+         "de": "Reparatur; ausgegraut, wenn nichts beschädigt ist"
+        },
+        {
+         "value": "FrontDesk",
+         "en": "back to the start position",
+         "de": "zurück zur Ausgangsposition"
+        },
+        {
+         "value": "MoveLeft",
+         "en": "moves the camera of the room",
+         "de": "bewegt die Kamera des Raums"
+        },
+        {
+         "value": "MoveRight",
+         "en": "moves the camera of the room",
+         "de": "bewegt die Kamera des Raums"
+        },
+        {
+         "value": "VirtualRoom",
+         "en": "part of the room, with virtual_room",
+         "de": "Teil des Raums, mit virtual_room"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "An unknown word leaves the button without a function.",
+      "de": "Ein unbekanntes Wort lässt den Knopf ohne Funktion."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1419",
+      "src/freelancer/Client/nav_bar.cpp#L995"
+     ]
+    },
+    {
+     "name": "room_switch",
+     "summary": {
+      "en": "Room of the same base the button leads to.",
+      "de": "Raum derselben Basis, in den der Knopf führt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "room"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1436",
+      "src/freelancer/Client/nav_bar.cpp#L986"
+     ]
+    },
+    {
+     "name": "set_virtual_room",
+     "summary": {
+      "en": "Virtual room that is active after changing with room_switch. This way one room serves as several, for example as Trader and Equipment.",
+      "de": "Virtueller Raum, der nach dem Wechsel mit room_switch aktiv ist. So dient ein Raum als mehrere, zum Beispiel als Trader und Equipment."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "virtual room"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1440",
+      "src/freelancer/Client/nav_bar.cpp#L981"
+     ]
+    },
+    {
+     "name": "virtual_room",
+     "summary": {
+      "en": "The button only appears while this virtual room is active.",
+      "de": "Der Knopf erscheint nur, solange dieser virtuelle Raum aktiv ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "virtual room"
+      }
+     ],
+     "notes": {
+      "en": "Buttons with Deck or Planetscape also appear when no virtual room is active.",
+      "de": "Knöpfe mit Deck oder Planetscape erscheinen auch, wenn kein virtueller Raum aktiv ist."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1438",
+      "src/freelancer/Client/nav_bar.cpp#L956"
+     ]
+    },
+    {
+     "name": "state_read",
+     "summary": {
+      "en": "State number of the button at a dealer desk. 1 is the button that is active on entering.",
+      "de": "Zustandsnummer des Knopfs an einem Händlertresen. 1 ist der Knopf, der beim Betreten aktiv ist."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1448",
+      "src/freelancer/Client/nav_bar.cpp#L376",
+      "src/freelancer/Client/nav_bar.cpp#L900"
+     ]
+    },
+    {
+     "name": "state_send",
+     "summary": {
+      "en": "Counterpart of state_read; the game reads it, but no use was found.",
+      "de": "Gegenstück zu state_read; das Spiel liest ihn, eine Verwendung wurde aber nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1444"
+     ]
+    },
+    {
+     "name": "state_transition",
+     "summary": {
+      "en": "Script that plays when changing from this button to the one with the given state_read.",
+      "de": "Skript für den Wechsel von diesem Knopf zu dem mit der genannten state_read-Nummer."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "state number, comma and script in one text",
+        "de": "Zustandsnummer, Komma und Skript in einem Text"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Not used in the original files. Only the first four lines count.",
+      "de": "In den Originaldateien nicht benutzt. Nur die ersten vier Zeilen zählen."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L1450",
+      "src/freelancer/Client/nav_bar.cpp#L1681"
+     ]
+    },
+    {
+     "name": "zoom_in",
+     "aliases": [
+      "zoom_out"
+     ],
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. It is logged as an error.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Er wird als Fehler gemeldet."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_roomdata.cpp#L1430",
+      "src/Common/common_roomdata.cpp#L1433"
+     ]
+    }
+   ],
+   "example": "[Hotspot]\nname = IDS_HOTSPOT_BAR\nbehavior = ExitDoor\nroom_switch = Bar"
+  },
+  {
+   "name": "PlayerShipPlacement",
+   "summary": {
+    "en": "Place where the ship of the player stands.",
+    "de": "Platz, an dem das Schiff des Spielers steht."
+   },
+   "order": {
+    "en": "After [Room_Info] with its set_script.",
+    "de": "Nach [Room_Info] mit seinem set_script."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the setpoint in the set script.",
+      "de": "Name des Setpoints im Set-Skript."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "setpoint"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Common/common_roomdata.cpp#L1338"
+     ]
+    },
+    {
+     "name": "landing_script",
+     "summary": {
+      "en": "Scene for landing.",
+      "de": "Szene für die Landung."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1350",
+      "src/freelancer/Client/room_control.cpp#L1901"
+     ]
+    },
+    {
+     "name": "launching_script",
+     "summary": {
+      "en": "Scene for taking off.",
+      "de": "Szene für den Abflug."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L1354",
+      "src/freelancer/Client/room_control.cpp#L1762"
+     ]
+    }
+   ],
+   "example": "[PlayerShipPlacement]\nname = X/Shipcentre/01\nlanding_script = Scripts\\Bases\\my_01_pad_land_01.thn\nlaunching_script = Scripts\\Bases\\my_01_pad_launch_01.thn"
+  },
+  {
+   "name": "ForSaleShipPlacement",
+   "summary": {
+    "en": "Place for a ship on sale. Write one section per place.",
+    "de": "Platz für ein Schiff, das zum Verkauf steht. Je Platz eine Sektion schreiben."
+   },
+   "order": {
+    "en": "After [Room_Info] with its set_script.",
+    "de": "Nach [Room_Info] mit seinem set_script."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the setpoint in the set script.",
+      "de": "Name des Setpoints im Set-Skript."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "setpoint"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Common/common_roomdata.cpp#L1377",
+      "src/freelancer/Client/room_control.cpp#L1891"
+     ]
+    }
+   ],
+   "example": "[ForSaleShipPlacement]\nname = X/Shipcentre/02"
+  },
+  {
+   "name": "FlashlightSet",
+   "summary": {
+    "en": "Group of blinking lights on hardpoints of the room.",
+    "de": "Gruppe blinkender Lichter an Hardpoints des Raums."
+   },
+   "keys": [
+    {
+     "name": "icolor",
+     "summary": {
+      "en": "Colour of the lights.",
+      "de": "Farbe der Lichter."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L77"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the lights as fractions. Writes to the same place as icolor.",
+      "de": "Farbe der Lichter als Anteile. Schreibt an dieselbe Stelle wie icolor."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red, 0 to 1",
+        "de": "Rot, 0 bis 1"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green, 0 to 1",
+        "de": "Grün, 0 bis 1"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue, 0 to 1",
+        "de": "Blau, 0 bis 1"
+       },
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L70"
+     ]
+    },
+    {
+     "name": "scale",
+     "summary": {
+      "en": "Size of the glow. The bulb itself is a quarter of it.",
+      "de": "Größe des Lichtscheins. Die Lampe selbst ist ein Viertel so groß."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L87",
+      "src/freelancer/Client/room_control.cpp#L2086"
+     ]
+    },
+    {
+     "name": "gap",
+     "summary": {
+      "en": "Time from one light of the group to the next. This makes running lights; with 0 all flash together.",
+      "de": "Zeit von einem Licht der Gruppe zum nächsten. So entsteht ein Lauflicht; bei 0 blinken alle gleichzeitig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "0.1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L91",
+      "src/freelancer/Client/room_control.cpp#L2064"
+     ]
+    },
+    {
+     "name": "blink",
+     "summary": {
+      "en": "How long one light is lit per round. It fades in and out during this time.",
+      "de": "Wie lange ein Licht je Durchlauf leuchtet. In dieser Zeit blendet es auf und wieder ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "0.2"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Never longer than one round. If gap and endpause are both 0, the lights are on all the time.",
+      "de": "Nie länger als ein Durchlauf. Sind gap und endpause beide 0, leuchten die Lichter dauernd."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L95",
+      "src/freelancer/Client/flash_light.cpp#L204"
+     ]
+    },
+    {
+     "name": "endpause",
+     "summary": {
+      "en": "Pause after the last light before the group starts again.",
+      "de": "Pause nach dem letzten Licht, bevor die Gruppe von vorn beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L99",
+      "src/freelancer/Client/room_control.cpp#L2064"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "Hardpoint of the room model that gets a light. One line per light; the order is the order of flashing.",
+      "de": "Hardpoint des Raummodells, der ein Licht bekommt. Je Licht eine Zeile; die Reihenfolge ist die Blinkfolge."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "hardpoint"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most 64 per section, hardpoint and setpoint together. The game does not check the limit.",
+      "de": "Höchstens 64 je Sektion, hardpoint und setpoint zusammen. Das Spiel prüft die Grenze nicht."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L103",
+      "src/Common/common_flashlightsetinfo.cpp#L115"
+     ]
+    },
+    {
+     "name": "setpoint",
+     "summary": {
+      "en": "Like hardpoint, but names a setpoint of the set script.",
+      "de": "Wie hardpoint, nennt aber einen Setpoint des Set-Skripts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "setpoint"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L114"
+     ]
+    },
+    {
+     "name": "numlights",
+     "summary": {
+      "en": "Only counts in [FlashlightLine]. Here every hardpoint line is one light.",
+      "de": "Zählt nur in [FlashlightLine]. Hier ist jede hardpoint-Zeile ein Licht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": ":gap",
+     "summary": {
+      "en": "Broken line in one original file; it is not read as gap.",
+      "de": "Kaputte Zeile in einer Originaldatei; sie wird nicht als gap gelesen."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[FlashlightSet]\nicolor = 255, 60, 60\nscale = 2\ngap = 0.2\nblink = 0.6\nendpause = 1\nhardpoint = HpLightA01\nhardpoint = HpLightA02\nhardpoint = HpLightA03"
+  },
+  {
+   "name": "FlashlightLine",
+   "summary": {
+    "en": "Row of blinking lights between two points.",
+    "de": "Reihe blinkender Lichter zwischen zwei Punkten."
+   },
+   "keys": [
+    {
+     "name": "icolor",
+     "summary": {
+      "en": "Colour of the lights.",
+      "de": "Farbe der Lichter."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L77"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the lights as fractions. Writes to the same place as icolor.",
+      "de": "Farbe der Lichter als Anteile. Schreibt an dieselbe Stelle wie icolor."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red, 0 to 1",
+        "de": "Rot, 0 bis 1"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green, 0 to 1",
+        "de": "Grün, 0 bis 1"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue, 0 to 1",
+        "de": "Blau, 0 bis 1"
+       },
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L70"
+     ]
+    },
+    {
+     "name": "scale",
+     "summary": {
+      "en": "Size of the glow. The bulb itself is a quarter of it.",
+      "de": "Größe des Lichtscheins. Die Lampe selbst ist ein Viertel so groß."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L87",
+      "src/freelancer/Client/room_control.cpp#L2086"
+     ]
+    },
+    {
+     "name": "gap",
+     "summary": {
+      "en": "Time from one light of the group to the next. This makes running lights; with 0 all flash together.",
+      "de": "Zeit von einem Licht der Gruppe zum nächsten. So entsteht ein Lauflicht; bei 0 blinken alle gleichzeitig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "0.1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L91",
+      "src/freelancer/Client/room_control.cpp#L2064"
+     ]
+    },
+    {
+     "name": "blink",
+     "summary": {
+      "en": "How long one light is lit per round. It fades in and out during this time.",
+      "de": "Wie lange ein Licht je Durchlauf leuchtet. In dieser Zeit blendet es auf und wieder ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "0.2"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Never longer than one round. If gap and endpause are both 0, the lights are on all the time.",
+      "de": "Nie länger als ein Durchlauf. Sind gap und endpause beide 0, leuchten die Lichter dauernd."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L95",
+      "src/freelancer/Client/flash_light.cpp#L204"
+     ]
+    },
+    {
+     "name": "endpause",
+     "summary": {
+      "en": "Pause after the last light before the group starts again.",
+      "de": "Pause nach dem letzten Licht, bevor die Gruppe von vorn beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_roomdata.cpp#L99",
+      "src/freelancer/Client/room_control.cpp#L2064"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "Start and end point of the row: write two lines.",
+      "de": "Anfangs- und Endpunkt der Reihe: zwei Zeilen schreiben."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "hardpoint"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_roomdata.cpp#L103",
+      "src/Common/common_flashlightsetinfo.cpp#L175"
+     ]
+    },
+    {
+     "name": "setpoint",
+     "summary": {
+      "en": "Like hardpoint, but names a setpoint of the set script.",
+      "de": "Wie hardpoint, nennt aber einen Setpoint des Set-Skripts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "setpoint"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L114"
+     ]
+    },
+    {
+     "name": "numlights",
+     "summary": {
+      "en": "Number of lights, spread evenly between the two points.",
+      "de": "Anzahl der Lichter, gleichmäßig zwischen den beiden Punkten verteilt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Use at least 2.",
+      "de": "Mindestens 2 verwenden."
+     },
+     "source": [
+      "src/Common/common_roomdata.cpp#L121",
+      "src/Common/common_flashlightsetinfo.cpp#L178"
+     ]
+    }
+   ],
+   "example": "[FlashlightLine]\nicolor = 171, 141, 46\nscale = 2\ngap = 0.1\nblink = 0.4\nendpause = 2\nnumlights = 12\nhardpoint = RunLightA01\nhardpoint = RunLightA02"
+  },
+  {
+   "name": "Spiels",
+   "summary": {
+    "en": "Meant as sales talk of the dealers. The game never reads this section here.",
+    "de": "Als Verkaufsgespräche der Händler gedacht. Das Spiel liest diese Sektion hier nie."
+   },
+   "keys": [
+    {
+     "name": "CommodityDealer",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "EquipmentDealer",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "ShipDealer",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  },
+  {
+   "name": "Cloud",
+   "aliases": [
+    "Fog",
+    "GoodsCartPlacement",
+    "RepairRobotPlacement",
+    "GoodsPilePlacement",
+    "ShipPlacement",
+    "MonitorPlacement",
+    "Effect",
+    "AvailableShip",
+    "Billboard",
+    "Light",
+    "Lighting"
+   ],
+   "summary": {
+    "en": "Obsolete sections. The game only logs a warning.",
+    "de": "Veraltete Sektionen. Das Spiel protokolliert nur eine Warnung."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "any key",
+      "de": "beliebiger Key"
+     },
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

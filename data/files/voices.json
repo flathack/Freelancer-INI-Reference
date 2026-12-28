@@ -1,0 +1,376 @@
+{
+ "id": "voices",
+ "title": {
+  "en": "Voices",
+  "de": "Stimmen"
+ },
+ "summary": {
+  "en": "The voices of the game with all lines they can speak.",
+  "de": "Die Stimmen des Spiels mit allen Zeilen, die sie sprechen können."
+ },
+ "found": {
+  "en": "Listed with \"voices = ...\" in the [Data] section of freelancer.ini, one line per file. [mVoiceProp] is only read from voices_space_male.ini, voices_space_female.ini and voices_recognizable.ini (fixed names in AUDIO).",
+  "de": "Steht mit „voices = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. [mVoiceProp] wird nur aus voices_space_male.ini, voices_space_female.ini und voices_recognizable.ini gelesen (feste Namen in AUDIO)."
+ },
+ "sections": [
+  {
+   "name": "Voice",
+   "summary": {
+    "en": "One voice, or more lines for a voice that already exists. The [Sound] sections after it are its lines.",
+    "de": "Eine Stimme oder weitere Zeilen für eine vorhandene. Die [Sound]-Sektionen danach sind ihre Zeilen."
+   },
+   "order": {
+    "en": "Lines always belong to the [Voice] before them.",
+    "de": "Zeilen gehören immer zur [Voice] davor."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of a new voice. The recordings are in AUDIO\\<name>.utf.",
+      "de": "Name einer neuen Stimme. Die Aufnahmen liegen in AUDIO\\<Name>.utf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "notes": {
+      "en": "If a name exists twice, the first one counts and all lines of the second are lost. Use extend to add lines.",
+      "de": "Gibt es einen Namen doppelt, zählt der erste und alle Zeilen des zweiten gehen verloren. Zum Ergänzen extend benutzen."
+     },
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L204",
+      "src/freelancer/Client/voice_profiles.cpp#L174"
+     ]
+    },
+    {
+     "name": "extend",
+     "summary": {
+      "en": "Name of an existing voice that gets the following lines as well.",
+      "de": "Name einer vorhandenen Stimme, die die folgenden Zeilen zusätzlich bekommt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "notes": {
+      "en": "The voice has to be read earlier. nickname and script then have no effect in this section.",
+      "de": "Die Stimme muss vorher gelesen sein. nickname und script wirken in dieser Sektion dann nicht."
+     },
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L210"
+     ]
+    },
+    {
+     "name": "script",
+     "summary": {
+      "en": "Animation that the character plays in the radio window while speaking.",
+      "de": "Animation, die die Figur beim Sprechen im Funkfenster abspielt."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L223",
+      "src/freelancer/Client/hud_comm.cpp#L1060"
+     ]
+    }
+   ],
+   "example": "[Voice]\nnickname = my_pilot_voice\nscript = MY_HEAD_TALK_01\n\n[Sound]\nmsg = my_combat_taunt_01-\nattenuation = -5\npriority = -2"
+  },
+  {
+   "name": "Sound",
+   "aliases": [
+    "VoiceSound"
+   ],
+   "summary": {
+    "en": "One line of the voice before it.",
+    "de": "Eine Zeile der Stimme davor."
+   },
+   "keys": [
+    {
+     "name": "msg",
+     "summary": {
+      "en": "Name of the line. The recording in the .utf file is found through it.",
+      "de": "Name der Zeile. Darüber wird die Aufnahme in der .utf-Datei gefunden."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice line"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "In the .utf file the recording is stored under the checksum of this name (0x...). If a line exists twice, the first one counts.",
+      "de": "In der .utf-Datei liegt die Aufnahme unter der Prüfsumme dieses Namens (0x...). Gibt es eine Zeile doppelt, zählt die erste."
+     },
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L300",
+      "src/freelancer/Client/voice_profiles.cpp#L116"
+     ]
+    },
+    {
+     "name": "attenuation",
+     "summary": {
+      "en": "Reduces the loudness.",
+      "de": "Senkt die Lautstärke."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L291"
+     ]
+    },
+    {
+     "name": "priority",
+     "summary": {
+      "en": "Importance compared with other radio messages. The higher number goes first.",
+      "de": "Wichtigkeit gegenüber anderen Funksprüchen. Die höhere Zahl geht vor."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Whole numbers from -128 to 127.",
+      "de": "Ganze Zahlen von -128 bis 127."
+     },
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L286",
+      "src/freelancer/Client/hud_comm.cpp#L1854"
+     ]
+    },
+    {
+     "name": "file",
+     "summary": {
+      "en": "A single sound file for this line.",
+      "de": "Eine einzelne Tondatei für diese Zeile."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Only used if the voice has no .utf file. Has to come after msg.",
+      "de": "Zählt nur, wenn die Stimme keine .utf-Datei hat. Muss nach msg stehen."
+     },
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L282"
+     ]
+    },
+    {
+     "name": "duration",
+     "summary": {
+      "en": "The game accepts the key but does not use it. The length comes from the recording.",
+      "de": "Das Spiel nimmt den Key an, benutzt ihn aber nicht. Die Länge ergibt sich aus der Aufnahme."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/voice_profiles.cpp#L296"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mVoiceProp",
+   "summary": {
+    "en": "What the game has to know about a voice to choose it: gender, roles and the number of recorded variants. Several sections for the same voice add up.",
+    "de": "Was das Spiel über eine Stimme wissen muss, um sie auszuwählen: Geschlecht, Rollen und Anzahl der aufgenommenen Varianten. Mehrere Sektionen zur selben Stimme ergänzen sich."
+   },
+   "order": {
+    "en": "voice has to be the first key, otherwise the game crashes.",
+    "de": "voice muss der erste Key sein, sonst stürzt das Spiel ab."
+   },
+   "keys": [
+    {
+     "name": "voice",
+     "summary": {
+      "en": "The voice.",
+      "de": "Die Stimme."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1717"
+     ]
+    },
+    {
+     "name": "gender",
+     "summary": {
+      "en": "Gender of the speaker.",
+      "de": "Geschlecht des Sprechers."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "male",
+         "en": "Male.",
+         "de": "Männlich."
+        },
+        {
+         "value": "female",
+         "en": "Female. Only works in lower case.",
+         "de": "Weiblich. Wirkt nur kleingeschrieben."
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1746"
+     ]
+    },
+    {
+     "name": "supports_roles",
+     "summary": {
+      "en": "What the voice has recordings for. The game only picks a voice for a task if the role is listed here.",
+      "de": "Wofür es Aufnahmen dieser Stimme gibt. Das Spiel wählt eine Stimme für eine Aufgabe nur, wenn die Rolle hier steht."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "combat_lev_1",
+         "en": "Combat radio, lowest pilot level.",
+         "de": "Kampffunk, unterste Pilotenstufe."
+        },
+        {
+         "value": "combat_lev_2",
+         "en": "Combat radio, middle pilot level.",
+         "de": "Kampffunk, mittlere Pilotenstufe."
+        },
+        {
+         "value": "combat_lev_3",
+         "en": "Combat radio, highest pilot level; includes the other two.",
+         "de": "Kampffunk, höchste Pilotenstufe; schließt die anderen beiden ein."
+        },
+        {
+         "value": "scan",
+         "en": "Cargo scans.",
+         "de": "Frachtkontrollen."
+        },
+        {
+         "value": "hail_hailee",
+         "en": "Being hailed.",
+         "de": "Wird angefunkt."
+        },
+        {
+         "value": "hail_dock",
+         "en": "Hails by a station.",
+         "de": "Anruf durch eine Station."
+        },
+        {
+         "value": "dockrequest_dock",
+         "en": "Docking request, station side.",
+         "de": "Andockanfrage, Seite der Station."
+        },
+        {
+         "value": "dockrequest_docker",
+         "en": "Docking request, ship side.",
+         "de": "Andockanfrage, Seite des Schiffs."
+        },
+        {
+         "value": "behavior",
+         "en": "Remarks on own actions.",
+         "de": "Bemerkungen zum eigenen Handeln."
+        },
+        {
+         "value": "misc_chatter",
+         "en": "Idle radio talk.",
+         "de": "Beiläufiger Funkverkehr."
+        },
+        {
+         "value": "fidget",
+         "en": "Idle remarks.",
+         "de": "Bemerkungen beim Warten."
+        },
+        {
+         "value": "combat_dock",
+         "en": "Station in combat.",
+         "de": "Station im Kampf."
+        },
+        {
+         "value": "random_mission_ship",
+         "en": "Ships in random missions.",
+         "de": "Schiffe in Zufallsmissionen."
+        },
+        {
+         "value": "mission_commission",
+         "en": "Giving out missions.",
+         "de": "Auftragsvergabe."
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Upper and lower case matter here; an unknown word is ignored. The meaning of the roles is taken from their names.",
+      "de": "Groß- und Kleinschreibung zählt hier, ein unbekanntes Wort wird ignoriert. Die Bedeutung der Rollen ist aus ihren Namen abgeleitet."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1755",
+      "src/Content/Gcs.cpp#L525"
+     ]
+    },
+    {
+     "name": "permutation_count",
+     "summary": {
+      "en": "How many recorded variants of a line there are. The game picks one of them.",
+      "de": "Wie viele aufgenommene Varianten einer Zeile es gibt. Das Spiel wählt eine davon aus."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice line",
+       "label": {
+        "en": "Line without number",
+        "de": "Zeile ohne Nummer"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Number of variants",
+        "de": "Anzahl der Varianten"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "For \"my_line, 3\" the voice needs the lines my_line_01, _02 and _03, each with - or + at the end. Low numbers are picked more often. Without an entry the line is never spoken. If a line is listed twice, the first count applies.",
+      "de": "Zu „my_line, 3“ braucht die Stimme die Zeilen my_line_01, _02 und _03, jeweils mit - oder + am Ende. Niedrige Nummern kommen öfter dran. Ohne Eintrag wird die Zeile nie gesprochen. Steht eine Zeile doppelt da, gilt die erste Anzahl."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1792",
+      "src/Content/Gcs.cpp#L116"
+     ]
+    }
+   ],
+   "example": "[mVoiceProp]\nvoice = my_pilot_voice\ngender = female\nsupports_roles = combat_lev_2, scan, misc_chatter"
+  }
+ ]
+}

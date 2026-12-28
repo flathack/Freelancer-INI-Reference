@@ -1,0 +1,782 @@
+{
+ "id": "ring",
+ "title": {
+  "en": "Planet ring",
+  "de": "Planetenring"
+ },
+ "summary": {
+  "en": "Look of a planet ring and the dust inside it.",
+  "de": "Aussehen eines Planetenrings und des Staubs darin."
+ },
+ "found": {
+  "en": "System file, [Object] of the planet: ring = zone, file. The zone has the shape RING; its first two sizes are the outer and inner radius. An unknown zone crashes the game.",
+  "de": "Systemdatei, [Object] des Planeten: ring = Zone, Datei. Die Zone hat die Form RING; ihre ersten beiden Größen sind Außen- und Innenradius. Eine unbekannte Zone lässt das Spiel abstürzen."
+ },
+ "sections": [
+  {
+   "name": "TexturePanels",
+   "summary": {
+    "en": "Shape files with the pictures this file uses.",
+    "de": "Shape-Dateien mit den Bildern, die diese Datei benutzt."
+   },
+   "order": {
+    "en": "Has to be the first section: shape names are looked up while the file is read.",
+    "de": "Muss die erste Sektion sein: Shape-Namen werden schon beim Einlesen gesucht."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "A shape file.",
+      "de": "Eine Shape-Datei."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to DATA.",
+      "de": "Relativ zu DATA."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1004"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Exterior",
+   "summary": {
+    "en": "The ring itself.",
+    "de": "Der Ring selbst."
+   },
+   "order": {
+    "en": "After [TexturePanels].",
+    "de": "Nach [TexturePanels]."
+   },
+   "keys": [
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture across the width of the ring, a shape from [TexturePanels].",
+      "de": "Bild über die Breite des Rings, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "Its top edge is the first size of the zone, its bottom edge the second. It is mirrored from segment to segment.",
+      "de": "Seine obere Kante liegt bei der ersten Größe der Zone, die untere bei der zweiten. Es wird von Segment zu Segment gespiegelt."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1022"
+     ]
+    },
+    {
+     "name": "detail_shape",
+     "summary": {
+      "en": "Finer picture laid over the first one.",
+      "de": "Feineres Bild, das über das erste gelegt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1031"
+     ]
+    },
+    {
+     "name": "detail_tile",
+     "summary": {
+      "en": "How often detail_shape repeats.",
+      "de": "Wie oft sich detail_shape wiederholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "across the ring",
+        "de": "quer über den Ring"
+       },
+       "default": "10"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "along each segment",
+        "de": "längs pro Segment"
+       },
+       "default": "2"
+      }
+     ],
+     "notes": {
+      "en": "The second value is a whole number.",
+      "de": "Der zweite Wert ist eine ganze Zahl."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1041",
+      "src/freelancer/Client/texture_panels.cpp#L888"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Color of the ring.",
+      "de": "Farbe des Rings."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1016"
+     ]
+    },
+    {
+     "name": "opacity",
+     "summary": {
+      "en": "Opacity.",
+      "de": "Deckkraft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "0 to 1.",
+      "de": "0 bis 1."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1046"
+     ]
+    },
+    {
+     "name": "num_segments",
+     "summary": {
+      "en": "Number of segments. More make the ring rounder.",
+      "de": "Anzahl der Segmente. Mehr machen den Ring runder."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "32"
+      }
+     ],
+     "notes": {
+      "en": "The ring is drawn in 8 parts, so use multiples of 8. 0 is not allowed.",
+      "de": "Der Ring wird in 8 Teilen gezeichnet, also Vielfache von 8 benutzen. 0 ist nicht erlaubt."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1054",
+      "src/freelancer/Client/texture_panels.cpp#L1101"
+     ]
+    },
+    {
+     "name": "transition_dist",
+     "summary": {
+      "en": "Distance over which the clouds appear when one flies into the ring.",
+      "de": "Strecke, auf der die Wolken beim Einflug in den Ring erscheinen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Measured outwards from the borders of the zone.",
+      "de": "Wird von den Grenzen der Zone nach außen gemessen."
+     },
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1056",
+      "src/freelancer/Client/texture_panels.cpp#L689"
+     ]
+    },
+    {
+     "name": "thickness_edge",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1048"
+     ]
+    },
+    {
+     "name": "inner_edge",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1050"
+     ]
+    },
+    {
+     "name": "outer_edge",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/texture_panels.cpp#L1052"
+     ]
+    },
+    {
+     "name": "fade_range",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Exterior]\nshape = my_ring_strip\ndetail_shape = my_ring_grain\ndetail_tile = 12, 4\ncolor = 200, 180, 150\nopacity = 0.7\nnum_segments = 64\ntransition_dist = 120"
+  },
+  {
+   "name": "Clouds",
+   "summary": {
+    "en": "A layer of cloud puffs around the player inside the ring. Several sections make several layers.",
+    "de": "Eine Schicht aus Wölkchen um den Spieler im Innern des Rings. Mehrere Sektionen ergeben mehrere Schichten."
+   },
+   "order": {
+    "en": "After [TexturePanels].",
+    "de": "Nach [TexturePanels]."
+   },
+   "keys": [
+    {
+     "name": "max_distance",
+     "summary": {
+      "en": "Diameter of the cloud ball around the player.",
+      "de": "Durchmesser der Wolkenkugel um den Spieler."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The puffs lie within half this value plus puff_radius. Smaller values make them denser.",
+      "de": "Die Wölkchen liegen innerhalb des halben Werts plus puff_radius. Kleinere Werte machen sie dichter."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1108",
+      "src/freelancer/Client/cli_nebula.cpp#L1179"
+     ]
+    },
+    {
+     "name": "puff_count",
+     "summary": {
+      "en": "Number of puffs.",
+      "de": "Anzahl der Wölkchen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key there are none.",
+      "de": "Ohne den Key gibt es keine."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L988"
+     ]
+    },
+    {
+     "name": "puff_radius",
+     "summary": {
+      "en": "Size of a puff.",
+      "de": "Größe eines Wölkchens."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Each one differs at random by up to 20 percent.",
+      "de": "Jedes weicht zufällig um bis zu 20 Prozent ab."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L992",
+      "src/freelancer/Client/cli_nebula.cpp#L422"
+     ]
+    },
+    {
+     "name": "puff_colora",
+     "summary": {
+      "en": "First color. Each puff gets a random mix of both colors.",
+      "de": "Erste Farbe. Jedes Wölkchen bekommt eine zufällige Mischung beider Farben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "puff_colora and puff_colorb are treated alike: the first two lines count, whatever their names. With only one line there is only one color.",
+      "de": "puff_colora und puff_colorb werden gleich behandelt: Die ersten beiden Zeilen zählen, egal wie sie heißen. Bei nur einer Zeile gibt es nur eine Farbe."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L996"
+     ]
+    },
+    {
+     "name": "puff_colorb",
+     "summary": {
+      "en": "Second color.",
+      "de": "Zweite Farbe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L996"
+     ]
+    },
+    {
+     "name": "puff_max_alpha",
+     "summary": {
+      "en": "Highest opacity.",
+      "de": "Höchste Deckkraft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1051"
+     ]
+    },
+    {
+     "name": "puff_shape",
+     "summary": {
+      "en": "A picture for the puffs, a shape from [TexturePanels].",
+      "de": "Ein Bild für die Wölkchen, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "At most 8; further ones are ignored. All of them have to be on the same texture as the first one, because only that texture is loaded for drawing. If the first one is missing, no clouds are drawn.",
+      "de": "Höchstens 8; weitere werden ignoriert. Alle müssen auf derselben Textur liegen wie der erste, denn beim Zeichnen wird nur dessen Textur benutzt. Fehlt der erste, werden keine Wolken gezeichnet."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1019",
+      "src/freelancer/Client/texture_panels.cpp#L1373"
+     ]
+    },
+    {
+     "name": "puff_weights",
+     "summary": {
+      "en": "How often each puff_shape is used, in the same order.",
+      "de": "Wie oft jeder puff_shape vorkommt, in derselben Reihenfolge."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Has to come after the puff_shape lines. Only the ratio matters.",
+      "de": "Muss nach den Zeilen puff_shape stehen. Nur das Verhältnis zählt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1042"
+     ]
+    },
+    {
+     "name": "puff_drift",
+     "summary": {
+      "en": "Highest speed at which the puffs drift.",
+      "de": "Höchste Geschwindigkeit, mit der die Wölkchen treiben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1055",
+      "src/freelancer/Client/cli_nebula.cpp#L706"
+     ]
+    },
+    {
+     "name": "near_fade_distance",
+     "summary": {
+      "en": "Puffs closer than the first distance are invisible, from the second on fully visible.",
+      "de": "Näher als die erste Entfernung sind die Wölkchen unsichtbar, ab der zweiten voll sichtbar."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "invisible up to",
+        "de": "unsichtbar bis"
+       },
+       "default": "50",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fully visible from",
+        "de": "voll sichtbar ab"
+       },
+       "default": "100",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Swapped values are corrected and logged.",
+      "de": "Vertauschte Werte werden berichtigt und protokolliert."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1112",
+      "src/freelancer/Client/texture_panels.cpp#L1549"
+     ]
+    },
+    {
+     "name": "lightning_duration",
+     "summary": {
+      "en": "How long a puff flickers in lightning color.",
+      "de": "Wie lange ein Wölkchen in der Blitzfarbe flackert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "0 switches the lightning off.",
+      "de": "0 schaltet die Blitze aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1088",
+      "src/freelancer/Client/cli_nebula.cpp#L515"
+     ]
+    },
+    {
+     "name": "lightning_gap",
+     "summary": {
+      "en": "Average pause between two flashes of the same puff.",
+      "de": "Durchschnittliche Pause zwischen zwei Blitzen desselben Wölkchens."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The game picks 0.8 to 1.5 times the value at random.",
+      "de": "Das Spiel nimmt zufällig das 0,8- bis 1,5-Fache des Werts."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1084",
+      "src/freelancer/Client/cli_nebula.cpp#L786"
+     ]
+    },
+    {
+     "name": "lightning_color",
+     "summary": {
+      "en": "Color added to the puff during the flash.",
+      "de": "Farbe, die beim Blitz zum Wölkchen dazukommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1080",
+      "src/freelancer/Client/texture_panels.cpp#L1536"
+     ]
+    },
+    {
+     "name": "lightning_intensity",
+     "summary": {
+      "en": "Multiplies lightning_color.",
+      "de": "Multipliziert lightning_color."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "0 switches the lightning off.",
+      "de": "0 schaltet die Blitze aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1104",
+      "src/freelancer/Client/texture_panels.cpp#L1538"
+     ]
+    },
+    {
+     "name": "disable_lightning_flash",
+     "summary": {
+      "en": "A value other than 0 switches the lightning off.",
+      "de": "Ein anderer Wert als 0 schaltet die Blitze aus."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1144",
+      "src/freelancer/Client/texture_panels.cpp#L1564"
+     ]
+    },
+    {
+     "name": "puff_opacity",
+     "summary": {
+      "en": "Recognized, but the value is not read. The game uses puff_max_alpha.",
+      "de": "Wird erkannt, der Wert aber nicht gelesen. Das Spiel benutzt puff_max_alpha."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1047"
+     ]
+    },
+    {
+     "name": "lightning_shape",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1059"
+     ]
+    },
+    {
+     "name": "lightning_size",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1092"
+     ]
+    },
+    {
+     "name": "llight_range",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1096"
+     ]
+    },
+    {
+     "name": "llight_color",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1100"
+     ]
+    },
+    {
+     "name": "no_cloud_blend",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1128"
+     ]
+    },
+    {
+     "name": "zwrite_clouds",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1132"
+     ]
+    },
+    {
+     "name": "disable_clouds",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1136"
+     ]
+    },
+    {
+     "name": "disable_wisps",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1140"
+     ]
+    },
+    {
+     "name": "disable_lightning_bolts",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1148"
+     ]
+    },
+    {
+     "name": "disable_batcher",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1152"
+     ]
+    }
+   ],
+   "example": "[Clouds]\nmax_distance = 600\npuff_count = 25\npuff_radius = 120\npuff_colora = 150, 120, 200\npuff_colorb = 90, 70, 140\npuff_max_alpha = 0.5\npuff_shape = my_cloud_a\npuff_shape = my_cloud_b\npuff_weights = 3, 1\npuff_drift = 1\nnear_fade_distance = 100, 200"
+  }
+ ]
+}

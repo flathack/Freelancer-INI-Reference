@@ -1,0 +1,52 @@
+{
+ "id": "lod",
+ "title": {
+  "en": "Levels of detail",
+  "de": "Detailstufen"
+ },
+ "keys": [
+  {
+   "name": "LODranges",
+   "summary": {
+    "en": "Distances at which the model changes to the next, simpler level of detail.",
+    "de": "Entfernungen, bei denen das Modell zur nächsten, einfacheren Detailstufe wechselt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "unit": "m"
+    }
+   ],
+   "list": true,
+   "notes": {
+    "en": "The values are the borders between the levels, not one value per level: level 1 is shown from value 1 to value 2, level 2 from value 2 to value 3. A model with 3 levels needs 4 values. The first is normally 0, and beyond the last the object is no longer drawn. At most 8 values are read. The detail setting and a fixed factor of about 0.7 scale the distances, so they are not exact metres.",
+    "de": "Die Werte sind die Grenzen zwischen den Stufen, nicht ein Wert je Stufe: Stufe 1 gilt von Wert 1 bis Wert 2, Stufe 2 von Wert 2 bis Wert 3. Ein Modell mit 3 Stufen braucht also 4 Werte. Der erste ist normalerweise 0, jenseits des letzten wird das Objekt nicht mehr gezeichnet. Höchstens 8 Werte werden gelesen. Die Detaileinstellung und ein fester Faktor von etwa 0,7 skalieren die Entfernungen, sie sind also keine exakten Meter."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L122",
+    "src/freelancer/Client/client_cliobj.cpp#L1241"
+   ]
+  },
+  {
+   "name": "MinSpecLOD",
+   "summary": {
+    "en": "Number of the most detailed levels that are skipped when the player has set a low level of detail.",
+    "de": "Anzahl der feinsten Detailstufen, die übersprungen werden, wenn der Spieler wenig Details eingestellt hat."
+   },
+   "values": [
+    {
+     "type": "int",
+     "default": "1"
+    }
+   ],
+   "notes": {
+    "en": "Has to come after LODranges, otherwise it has no effect. With fewer than 3 values in LODranges the default is 0.",
+    "de": "Muss nach LODranges stehen, sonst wirkt es nicht. Bei weniger als 3 Werten in LODranges ist der Standard 0."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L142",
+    "src/freelancer/Client/client_cliobj.cpp#L1420"
+   ]
+  }
+ ]
+}

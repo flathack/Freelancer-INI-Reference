@@ -1,0 +1,323 @@
+{
+ "id": "archetype",
+ "title": {
+  "en": "Keys of every object template",
+  "de": "Keys jeder Objektvorlage"
+ },
+ "keys": [
+  {
+   "name": "nickname",
+   "summary": {
+    "en": "Unique name of the template. Everything else refers to it by this name.",
+    "de": "Eindeutiger Name der Vorlage. Alles andere verweist über diesen Namen darauf."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "archetype"
+    }
+   ],
+   "required": true,
+   "notes": {
+    "en": "Upper and lower case do not matter. If a nickname exists twice, usually the first section counts and the second is dropped, mostly without a message.",
+    "de": "Groß- und Kleinschreibung ist egal. Gibt es einen Nickname doppelt, zählt meist die erste Sektion, die zweite wird verworfen, oft ohne Meldung."
+   },
+   "source": [
+    "src/Common/common_archetype.cpp#L476"
+   ]
+  },
+  {
+   "name": "DA_archetype",
+   "aliases": [
+    "attachment_archetype"
+   ],
+   "summary": {
+    "en": "The 3D model.",
+    "de": "Das 3D-Modell."
+   },
+   "values": [
+    {
+     "type": "path"
+    }
+   ],
+   "notes": {
+    "en": "Relative to the DATA folder, .3db or .cmp. The path is not checked when the file is read.",
+    "de": "Relativ zum DATA-Ordner, .3db oder .cmp. Der Pfad wird beim Einlesen nicht geprüft."
+   },
+   "source": [
+    "src/Common/common_archetype.cpp#L482"
+   ]
+  },
+  {
+   "name": "type",
+   "summary": {
+    "en": "Kind of object. It decides how the game treats it: docking, targeting, map symbol, AI.",
+    "de": "Art des Objekts. Sie bestimmt, wie das Spiel es behandelt: Andocken, Anvisieren, Kartensymbol, KI."
+   },
+   "values": [
+    {
+     "type": "enum",
+     "options": [
+      {
+       "value": "NONE"
+      },
+      {
+       "value": "MOON"
+      },
+      {
+       "value": "PLANET"
+      },
+      {
+       "value": "SUN"
+      },
+      {
+       "value": "BLACKHOLE"
+      },
+      {
+       "value": "SATELLITE"
+      },
+      {
+       "value": "DOCKING_RING"
+      },
+      {
+       "value": "JUMP_GATE"
+      },
+      {
+       "value": "TRADELANE_RING"
+      },
+      {
+       "value": "STATION"
+      },
+      {
+       "value": "WAYPOINT"
+      },
+      {
+       "value": "AIRLOCK_GATE"
+      },
+      {
+       "value": "JUMP_HOLE"
+      },
+      {
+       "value": "WEAPONS_PLATFORM"
+      },
+      {
+       "value": "DESTROYABLE_DEPOT"
+      },
+      {
+       "value": "NON_TARGETABLE"
+      },
+      {
+       "value": "MISSION_SATELLITE"
+      },
+      {
+       "value": "FIGHTER"
+      },
+      {
+       "value": "FREIGHTER"
+      },
+      {
+       "value": "GUNBOAT"
+      },
+      {
+       "value": "CRUISER"
+      },
+      {
+       "value": "TRANSPORT"
+      },
+      {
+       "value": "CAPITAL"
+      },
+      {
+       "value": "MINING"
+      },
+      {
+       "value": "GUIDED"
+      },
+      {
+       "value": "BULLET"
+      },
+      {
+       "value": "MINE"
+      },
+      {
+       "value": "LOOT"
+      },
+      {
+       "value": "ASTEROID"
+      }
+     ]
+    }
+   ],
+   "notes": {
+    "en": "An unknown word is logged as an error and counts as NONE.",
+    "de": "Ein unbekanntes Wort wird als Fehler protokolliert und zählt als NONE."
+   },
+   "source": [
+    "src/Common/common_archetype.cpp#L488",
+    "src/Common/common_archetype.cpp#L306"
+   ]
+  },
+  {
+   "name": "ids_name",
+   "summary": {
+    "en": "Displayed name.",
+    "de": "Angezeigter Name."
+   },
+   "values": [
+    {
+     "type": "ids",
+     "default": "0"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L494"
+   ]
+  },
+  {
+   "name": "ids_info",
+   "summary": {
+    "en": "Infocard.",
+    "de": "Infocard."
+   },
+   "values": [
+    {
+     "type": "ids",
+     "default": "0"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L500"
+   ],
+   "repeat": "last"
+  },
+  {
+   "name": "mass",
+   "summary": {
+    "en": "Mass. The same force moves a heavier object more slowly.",
+    "de": "Masse. Dieselbe Kraft bewegt ein schwereres Objekt langsamer."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "1"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L524"
+   ]
+  },
+  {
+   "name": "hit_pts",
+   "summary": {
+    "en": "Hit points until the object is destroyed.",
+    "de": "Trefferpunkte, bis das Objekt zerstört ist."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "100"
+    }
+   ],
+   "notes": {
+    "en": "Without the key, equipment has 1 hit point and a shield has 0.",
+    "de": "Ohne den Key hat Ausrüstung 1 Trefferpunkt, ein Schild 0."
+   },
+   "source": [
+    "src/Common/common_archetype.cpp#L518"
+   ]
+  },
+  {
+   "name": "explosion_arch",
+   "summary": {
+    "en": "Explosion shown when the object is destroyed.",
+    "de": "Explosion, wenn das Objekt zerstört wird."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "explosion"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L506"
+   ]
+  },
+  {
+   "name": "explosion_resistance",
+   "summary": {
+    "en": "Factor for damage from explosions: 0 is immune, 1 takes all of it.",
+    "de": "Faktor für Schaden durch Explosionen: 0 ist immun, 1 nimmt den vollen Schaden."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "1"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L512"
+   ]
+  },
+  {
+   "name": "rotation_inertia",
+   "summary": {
+    "en": "Resistance to turning around the three axes. Higher values make the object start and stop turning more slowly.",
+    "de": "Widerstand gegen Drehung um die drei Achsen. Höhere Werte lassen das Objekt träger andrehen und abbremsen."
+   },
+   "values": [
+    {
+     "type": "float",
+     "label": {
+      "en": "X",
+      "de": "X"
+     }
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Y",
+      "de": "Y"
+     }
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Z",
+      "de": "Z"
+     }
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype.cpp#L530"
+   ]
+  },
+  {
+   "name": "phantom_physics",
+   "summary": {
+    "en": "The object takes no part in normal collisions.",
+    "de": "Das Objekt nimmt nicht an normalen Kollisionen teil."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "status": "unclear",
+   "source": [
+    "src/Common/common_archetype.cpp#L539"
+   ]
+  },
+  {
+   "name": "mission_property",
+   "summary": {
+    "en": "Only used for ships; without effect here.",
+    "de": "Wird nur bei Schiffen benutzt, hier ohne Wirkung."
+   },
+   "status": "ignored",
+   "source": [
+    "src/Common/common_archetype.cpp#L545"
+   ]
+  }
+ ]
+}

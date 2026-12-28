@@ -1,0 +1,4468 @@
+{
+ "id": "pilots",
+ "title": {
+  "en": "AI pilots",
+  "de": "KI-Piloten"
+ },
+ "summary": {
+  "en": "How NPCs fly and fight. A [Pilot] picks one block of each kind, every block describes one part of the behaviour. To make NPCs harder or easier, start with [GunBlock] (aim, bursts, pauses), then [RepairBlock], [MissileBlock], [EvadeDodgeBlock] and [CountermeasureBlock]. Hull, shield and weapons come from the ship and its loadout, not from here. A block that is not named keeps the built-in defaults, which are often more dangerous than the original pilots.",
+  "de": "Wie NPCs fliegen und kämpfen. Ein [Pilot] wählt je Art einen Block, jeder Block beschreibt einen Teil des Verhaltens. Um NPCs schwerer oder leichter zu machen, beginnt man bei [GunBlock] (Zielen, Feuerstöße, Pausen), dann [RepairBlock], [MissileBlock], [EvadeDodgeBlock] und [CountermeasureBlock]. Hülle, Schild und Waffen kommen vom Schiff und seinem Loadout, nicht von hier. Ein nicht genannter Block behält die eingebauten Standardwerte, die oft gefährlicher sind als die Originalpiloten."
+ },
+ "found": {
+  "en": "Fixed names, read by the server: first missions\\pilots_population.ini, then missions\\pilots_story.ini.",
+  "de": "Feste Namen, vom Server gelesen: zuerst missions\\pilots_population.ini, dann missions\\pilots_story.ini."
+ },
+ "sections": [
+  {
+   "name": "Pilot",
+   "summary": {
+    "en": "A complete pilot, put together from the blocks above. NPC ships ([NPCShipArch]), stations and mission files use its nickname.",
+    "de": "Ein kompletter Pilot, zusammengesetzt aus den Blöcken oben. NPC-Schiffe ([NPCShipArch]), Stationen und Missionsdateien benutzen seinen Nickname."
+   },
+   "order": {
+    "en": "inherit has to come before the *_id lines, and the inherited pilot before this one.",
+    "de": "inherit muss vor den *_id-Zeilen stehen, der geerbte Pilot vor diesem."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the pilot.",
+      "de": "Name des Piloten."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If it exists twice, the first one counts. A pilot in pilots_population.ini can therefore not be replaced in pilots_story.ini.",
+      "de": "Gibt es ihn doppelt, zählt der erste. Ein Pilot aus pilots_population.ini lässt sich in pilots_story.ini also nicht ersetzen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L910"
+     ]
+    },
+    {
+     "name": "inherit",
+     "summary": {
+      "en": "Takes over all blocks of another pilot.",
+      "de": "Übernimmt alle Blöcke eines anderen Piloten."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot"
+      }
+     ],
+     "notes": {
+      "en": "The other pilot has to stand further up, or in pilots_population.ini. Write inherit before your own *_id lines, otherwise it overwrites them. An unknown name does nothing.",
+      "de": "Der andere Pilot muss weiter oben stehen oder in pilots_population.ini. inherit gehört vor die eigenen *_id-Zeilen, sonst überschreibt es sie. Ein unbekannter Name bewirkt nichts."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L912"
+     ]
+    },
+    {
+     "name": "gun_id",
+     "summary": {
+      "en": "[GunBlock] of the pilot: aim and rate of fire. The most important handle for the difficulty.",
+      "de": "[GunBlock] des Piloten: Zielgenauigkeit und Feuerrhythmus. Die wichtigste Stellschraube für die Schwierigkeit."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "notes": {
+      "en": "If the block does not exist, the default stays without a message. This applies to all *_id keys.",
+      "de": "Gibt es den Block nicht, bleibt ohne Meldung der Standard. Das gilt für alle *_id-Keys."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L974"
+     ]
+    },
+    {
+     "name": "missile_id",
+     "summary": {
+      "en": "[MissileBlock] of the pilot: missiles and cruise disruptors.",
+      "de": "[MissileBlock] des Piloten: Raketen und Cruise Disruptors."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L978"
+     ]
+    },
+    {
+     "name": "mine_id",
+     "summary": {
+      "en": "[MineBlock] of the pilot: mines.",
+      "de": "[MineBlock] des Piloten: Minen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L976"
+     ]
+    },
+    {
+     "name": "countermeasure_id",
+     "summary": {
+      "en": "[CountermeasureBlock] of the pilot: countermeasures.",
+      "de": "[CountermeasureBlock] des Piloten: Täuschkörper."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L984"
+     ]
+    },
+    {
+     "name": "repair_id",
+     "summary": {
+      "en": "[RepairBlock] of the pilot: nanobots and shield batteries.",
+      "de": "[RepairBlock] des Piloten: Nanobots und Schildbatterien."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L972"
+     ]
+    },
+    {
+     "name": "evade_dodge_id",
+     "summary": {
+      "en": "[EvadeDodgeBlock] of the pilot: dodging.",
+      "de": "[EvadeDodgeBlock] des Piloten: Ausweichen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L958"
+     ]
+    },
+    {
+     "name": "evade_break_id",
+     "summary": {
+      "en": "[EvadeBreakBlock] of the pilot: breaking away.",
+      "de": "[EvadeBreakBlock] des Piloten: Ausbrechen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L960"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_id",
+     "summary": {
+      "en": "[BuzzHeadTowardBlock] of the pilot: approach to the target.",
+      "de": "[BuzzHeadTowardBlock] des Piloten: Anflug auf das Ziel."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L962"
+     ]
+    },
+    {
+     "name": "buzz_pass_by_id",
+     "summary": {
+      "en": "[BuzzPassByBlock] of the pilot: pass and turning off.",
+      "de": "[BuzzPassByBlock] des Piloten: Vorbeiflug und Abdrehen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L964"
+     ]
+    },
+    {
+     "name": "trail_id",
+     "summary": {
+      "en": "[TrailBlock] of the pilot: pursuit.",
+      "de": "[TrailBlock] des Piloten: Verfolgung."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L966"
+     ]
+    },
+    {
+     "name": "strafe_id",
+     "summary": {
+      "en": "[StrafeBlock] of the pilot: attacks on large targets.",
+      "de": "[StrafeBlock] des Piloten: Angriffe auf große Ziele."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L968"
+     ]
+    },
+    {
+     "name": "engine_kill_id",
+     "summary": {
+      "en": "[EngineKillBlock] of the pilot: engine kill and turning round.",
+      "de": "[EngineKillBlock] des Piloten: Triebwerk aus und Umdrehen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L970"
+     ]
+    },
+    {
+     "name": "damage_reaction_id",
+     "summary": {
+      "en": "[DamageReactionBlock] of the pilot: reactions to damage.",
+      "de": "[DamageReactionBlock] des Piloten: Reaktionen auf Schaden."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L980"
+     ]
+    },
+    {
+     "name": "missile_reaction_id",
+     "summary": {
+      "en": "[MissileReactionBlock] of the pilot: reactions to missiles.",
+      "de": "[MissileReactionBlock] des Piloten: Reaktionen auf Raketen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L982"
+     ]
+    },
+    {
+     "name": "formation_id",
+     "summary": {
+      "en": "[FormationBlock] of the pilot: behaviour in formation.",
+      "de": "[FormationBlock] des Piloten: Verhalten in Formation."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L986"
+     ]
+    },
+    {
+     "name": "job_id",
+     "summary": {
+      "en": "[JobBlock] of the pilot: targets, courage, looting.",
+      "de": "[JobBlock] des Piloten: Ziele, Mut, Plündern."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "notes": {
+      "en": "pilot_job in an encounter file replaces this job.",
+      "de": "pilot_job in einer Encounter-Datei ersetzt diesen Job."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L988",
+      "src/Content/PilotPersonalities.cpp#L1196"
+     ]
+    }
+   ],
+   "example": "[Pilot]\nnickname = pilot_my_ace\ninherit = pilot_pirate_hard\ngun_id = gun_my_ace\nevade_dodge_id = dodge_my_ace\nrepair_id = repair_my_ace\njob_id = job_my_raider"
+  },
+  {
+   "name": "EvadeDodgeBlock",
+   "summary": {
+    "en": "Dodging: how the ship weaves while an enemy is close. Harder to hit: short interval, wide cone, high throttle values and a mix of styles. Easier: long interval, small cone, low throttle.",
+    "de": "Ausweichen: wie das Schiff kurvt, solange ein Gegner nahe ist. Schwerer zu treffen: kurzes Intervall, großer Kegel, hohe Throttle-Werte und gemischte Stile. Leichter: langes Intervall, kleiner Kegel, wenig Throttle."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with evade_dodge_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit evade_dodge_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L139",
+      "src/Common/common_evadebehavior.cpp#L301"
+     ]
+    },
+    {
+     "name": "evade_activate_range",
+     "summary": {
+      "en": "Evading becomes possible when an enemy is closer than this.",
+      "de": "Ausweichen kommt in Frage, sobald ein Gegner näher ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The original files mostly write 250 to 300, less than the default.",
+      "de": "Die Originaldateien schreiben meist 250 bis 300, also weniger als der Standardwert."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L141",
+      "src/Common/common_evadebehavior.cpp#L301"
+     ]
+    },
+    {
+     "name": "evade_dodge_style_weight",
+     "summary": {
+      "en": "Which dodge pattern is flown. One is drawn at random each time.",
+      "de": "Welches Ausweichmuster geflogen wird. Bei jedem Mal wird eines ausgelost."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "WAGGLE",
+         "en": "weaves around its course",
+         "de": "pendelt um den Kurs"
+        },
+        {
+         "value": "WAGGLE_RANDOM",
+         "en": "weaves into random directions",
+         "de": "pendelt in zufällige Richtungen"
+        },
+        {
+         "value": "SLIDE",
+         "en": "strafes sideways",
+         "de": "gleitet seitwärts"
+        },
+        {
+         "value": "CORKSCREW",
+         "en": "flies a corkscrew",
+         "de": "fliegt einen Korkenzieher"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1. Without any line the pilot always flies the corkscrew.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben. Ohne eine solche Zeile fliegt der Pilot immer den Korkenzieher."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L182",
+      "src/Common/common_evadebehavior.cpp#L135"
+     ]
+    },
+    {
+     "name": "evade_dodge_direction_weight",
+     "summary": {
+      "en": "Preferred dodge direction.",
+      "de": "Bevorzugte Ausweichrichtung."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "LEFT"
+        },
+        {
+         "value": "RIGHT"
+        },
+        {
+         "value": "UP"
+        },
+        {
+         "value": "DOWN"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L169",
+      "src/Common/common_evadebehavior.cpp#L198"
+     ]
+    },
+    {
+     "name": "evade_dodge_cone_angle",
+     "summary": {
+      "en": "How far the ship turns away from its course while dodging. Larger is harder to hit.",
+      "de": "Wie weit das Schiff beim Ausweichen vom Kurs abweicht. Größer ist schwerer zu treffen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "45",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L143",
+      "src/Common/common_evadebehavior.cpp#L182"
+     ]
+    },
+    {
+     "name": "evade_dodge_cone_angle_variance_percent",
+     "summary": {
+      "en": "Random variation of the cone angle.",
+      "de": "Zufällige Schwankung des Kegelwinkels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A fraction in spite of the name: 0.2 means ±20 %.",
+      "de": "Trotz des Namens ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L145",
+      "src/Common/common_evadebehavior.cpp#L183"
+     ]
+    },
+    {
+     "name": "evade_dodge_interval_time",
+     "summary": {
+      "en": "Time until a new dodge direction is chosen. Shorter makes the ship more nervous and harder to hit.",
+      "de": "Zeit, bis eine neue Ausweichrichtung gewählt wird. Kürzer macht das Schiff unruhiger und schwerer zu treffen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L151",
+      "src/Common/common_evadebehavior.cpp#L186"
+     ]
+    },
+    {
+     "name": "evade_dodge_interval_time_variance_percent",
+     "summary": {
+      "en": "Random variation of the interval.",
+      "de": "Zufällige Schwankung des Intervalls."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L153",
+      "src/Common/common_evadebehavior.cpp#L187"
+     ]
+    },
+    {
+     "name": "evade_dodge_time",
+     "summary": {
+      "en": "How long the ship dodges before it goes over to the break manoeuvre.",
+      "de": "Wie lange das Schiff ausweicht, bevor es zum Ausbrechen übergeht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L157",
+      "src/Common/common_evadebehavior.cpp#L190"
+     ]
+    },
+    {
+     "name": "evade_dodge_distance",
+     "summary": {
+      "en": "How far one dodge leads away from the course.",
+      "de": "Wie weit ein Ausweichmanöver vom Kurs wegführt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L155",
+      "src/Common/common_evadebehavior.cpp#L188"
+     ]
+    },
+    {
+     "name": "evade_dodge_turn_throttle",
+     "summary": {
+      "en": "Share of the full turn rate used for dodging, 0 to 1.",
+      "de": "Anteil der vollen Drehrate beim Ausweichen, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.6"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L161",
+      "src/Common/common_evadebehavior.cpp#L193"
+     ]
+    },
+    {
+     "name": "evade_dodge_slide_throttle",
+     "summary": {
+      "en": "Strafing strength for the SLIDE style, 0 to 1.",
+      "de": "Stärke der Seitwärtsbewegung beim Stil SLIDE, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.6"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L159",
+      "src/Common/common_evadebehavior.cpp#L194"
+     ]
+    },
+    {
+     "name": "evade_dodge_corkscrew_turn_throttle",
+     "summary": {
+      "en": "Turn rate in the corkscrew: larger gives a wider spiral.",
+      "de": "Drehrate im Korkenzieher: Größer ergibt eine weitere Spirale."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.15"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L167",
+      "src/Common/common_evadebehavior.cpp#L195"
+     ]
+    },
+    {
+     "name": "evade_dodge_corkscrew_roll_throttle",
+     "summary": {
+      "en": "Roll rate in the corkscrew, 0 to 1.",
+      "de": "Rollrate im Korkenzieher, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L163",
+      "src/Common/common_evadebehavior.cpp#L196"
+     ]
+    },
+    {
+     "name": "evade_dodge_corkscrew_roll_flip_direction",
+     "summary": {
+      "en": "Lets the corkscrew change its direction of rotation.",
+      "de": "Lässt den Korkenzieher die Drehrichtung wechseln."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L165",
+      "src/Common/common_evadebehavior.cpp#L197"
+     ]
+    },
+    {
+     "name": "evade_dodge_waggle_axis_cone_angle",
+     "summary": {
+      "en": "Spread of the axis the ship weaves around.",
+      "de": "Streuung der Achse, um die das Schiff pendelt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L147",
+      "src/Common/common_evadebehavior.cpp#L184"
+     ]
+    },
+    {
+     "name": "evade_dodge_roll_angle",
+     "summary": {
+      "en": "Bank angle while dodging.",
+      "de": "Schräglage beim Ausweichen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L149",
+      "src/Common/common_evadebehavior.cpp#L185"
+     ]
+    }
+   ],
+   "example": "[EvadeDodgeBlock]\nnickname = dodge_my_ace\nevade_activate_range = 400\nevade_dodge_style_weight = waggle, 0.6\nevade_dodge_style_weight = corkscrew, 0.4\nevade_dodge_cone_angle = 60\nevade_dodge_interval_time = 1.5\nevade_dodge_time = 6\nevade_dodge_turn_throttle = 1\nevade_dodge_direction_weight = left, 1\nevade_dodge_direction_weight = right, 1"
+  },
+  {
+   "name": "EvadeBreakBlock",
+   "summary": {
+    "en": "Breaking away: the hard turn or sprint after the dodging, or as a reaction to heavy damage or a missile.",
+    "de": "Ausbrechen: die harte Kurve oder der Sprint nach dem Ausweichen oder als Reaktion auf starken Schaden oder eine Rakete."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with evade_break_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit evade_break_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L206",
+      "src/Common/common_evadebehavior.cpp#L191"
+     ]
+    },
+    {
+     "name": "evade_break_style_weight",
+     "summary": {
+      "en": "How the ship breaks away. One is drawn at random.",
+      "de": "Wie das Schiff ausbricht. Eine Art wird ausgelost."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "SIDEWAYS",
+         "en": "hard turn to the side",
+         "de": "harte Kurve zur Seite"
+        },
+        {
+         "value": "OUTRUN",
+         "en": "sprints away",
+         "de": "sprintet davon"
+        },
+        {
+         "value": "REVERSE",
+         "en": "brakes and lets the pursuer overshoot",
+         "de": "bremst und lässt den Verfolger vorbeischießen"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1. Without any line it is always SIDEWAYS.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben. Ohne eine solche Zeile ist es immer SIDEWAYS."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L233",
+      "src/Common/common_evadebehavior.cpp#L216"
+     ]
+    },
+    {
+     "name": "evade_break_direction_weight",
+     "summary": {
+      "en": "Preferred direction for breaking away.",
+      "de": "Bevorzugte Richtung beim Ausbrechen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "LEFT"
+        },
+        {
+         "value": "RIGHT"
+        },
+        {
+         "value": "UP"
+        },
+        {
+         "value": "DOWN"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L216",
+      "src/Common/common_evadebehavior.cpp#L233"
+     ]
+    },
+    {
+     "name": "evade_break_time",
+     "summary": {
+      "en": "Duration of the manoeuvre.",
+      "de": "Dauer des Manövers."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L208",
+      "src/Common/common_evadebehavior.cpp#L191"
+     ]
+    },
+    {
+     "name": "evade_break_interval_time",
+     "summary": {
+      "en": "Time until a new direction is drawn during the manoeuvre.",
+      "de": "Zeit, bis während des Manövers eine neue Richtung ausgelost wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100000",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The default means: keep the first direction.",
+      "de": "Der Standardwert bedeutet: Die erste Richtung bleibt."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L210",
+      "src/Common/common_evadebehavior.cpp#L232"
+     ]
+    },
+    {
+     "name": "evade_break_turn_throttle",
+     "summary": {
+      "en": "Share of the full turn rate, 0 to 1.",
+      "de": "Anteil der vollen Drehrate, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L231",
+      "src/Common/common_evadebehavior.cpp#L230"
+     ]
+    },
+    {
+     "name": "evade_break_roll_throttle",
+     "summary": {
+      "en": "Share of the full roll rate, 0 to 1.",
+      "de": "Anteil der vollen Rollrate, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L229",
+      "src/Common/common_evadebehavior.cpp#L231"
+     ]
+    },
+    {
+     "name": "evade_break_afterburner_delay",
+     "summary": {
+      "en": "Delay before the thruster is used.",
+      "de": "Verzögerung, bis der Nachbrenner gezündet wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L212",
+      "src/Common/common_evadebehavior.cpp#L239"
+     ]
+    },
+    {
+     "name": "evade_break_afterburner_delay_variance_percent",
+     "summary": {
+      "en": "Shortens the delay by a random part.",
+      "de": "Verkürzt die Verzögerung um einen zufälligen Anteil."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.5 takes off up to half.",
+      "de": "Ein Bruchteil: 0.5 zieht bis zur Hälfte ab."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L214",
+      "src/Common/common_evadebehavior.cpp#L240"
+     ]
+    },
+    {
+     "name": "evade_break_attempt_reverse_time",
+     "summary": {
+      "en": "For REVERSE: how long the ship tries to brake at most.",
+      "de": "Für REVERSE: wie lange das Schiff höchstens zu bremsen versucht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L244",
+      "src/Common/common_evadebehavior.cpp#L228"
+     ]
+    },
+    {
+     "name": "evade_break_reverse_distance",
+     "summary": {
+      "en": "For REVERSE: braking only happens while the enemy is closer than this.",
+      "de": "Für REVERSE: Gebremst wird nur, solange der Gegner näher ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L246",
+      "src/Common/common_breakawayidea.cpp#L547",
+      "src/Common/common_evadebehavior.cpp#L229"
+     ]
+    }
+   ],
+   "example": "[EvadeBreakBlock]\nnickname = break_my_ace\nevade_break_style_weight = sideways, 2\nevade_break_style_weight = reverse, 1\nevade_break_time = 4\nevade_break_turn_throttle = 1"
+  },
+  {
+   "name": "BuzzHeadTowardBlock",
+   "summary": {
+    "en": "Attack run, first part: how the ship flies towards its target. Full engine throttle, dodging and slides on the way in make the approach harder to stop.",
+    "de": "Angriffsflug, erster Teil: wie das Schiff auf sein Ziel zufliegt. Volle Triebwerksleistung, Ausweichen und Seitwärtsgleiten beim Anflug machen es schwerer aufzuhalten."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with buzz_head_toward_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit buzz_head_toward_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L260"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_style_weight",
+     "summary": {
+      "en": "How the ship approaches. One style is drawn at random.",
+      "de": "Wie das Schiff anfliegt. Ein Stil wird ausgelost."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "STRAIGHT_TO",
+         "en": "straight at the target",
+         "de": "gerade auf das Ziel"
+        },
+        {
+         "value": "SLIDE",
+         "en": "with sideways slides",
+         "de": "mit seitlichem Gleiten"
+        },
+        {
+         "value": "WAGGLE",
+         "en": "weaving",
+         "de": "pendelnd"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1. Without any line it is always STRAIGHT_TO.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben. Ohne eine solche Zeile ist es immer STRAIGHT_TO."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L262",
+      "src/Common/common_buzzbehavior.cpp#L272"
+     ]
+    },
+    {
+     "name": "buzz_min_distance_to_head_toward",
+     "summary": {
+      "en": "The ship first gains this much distance before it turns in for the attack run.",
+      "de": "So viel Abstand gewinnt das Schiff, bevor es zum Angriffsflug eindreht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "200",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L273",
+      "src/Common/common_buzzbehavior.cpp#L303"
+     ]
+    },
+    {
+     "name": "buzz_min_distance_to_head_toward_variance_percent",
+     "summary": {
+      "en": "Random variation of that distance.",
+      "de": "Zufällige Schwankung dieses Abstands."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "A fraction. The default 1 allows anything from 0 to double the distance.",
+      "de": "Ein Bruchteil. Der Standardwert 1 erlaubt alles von 0 bis zum doppelten Abstand."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L275",
+      "src/Common/common_buzzbehavior.cpp#L306"
+     ]
+    },
+    {
+     "name": "buzz_max_time_to_head_away",
+     "summary": {
+      "en": "Longest time the ship flies away to gain distance. If that is not enough, it gives this attack run up.",
+      "de": "Längste Zeit, die das Schiff zum Abstandgewinnen wegfliegt. Reicht das nicht, bricht es diesen Angriffsflug ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L277",
+      "src/Common/common_buzzbehavior.cpp#L312"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_engine_throttle",
+     "summary": {
+      "en": "Engine throttle during the approach, 0 to 1.",
+      "de": "Triebwerksleistung beim Anflug, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L279",
+      "src/Common/common_buzzbehavior.cpp#L315"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_turn_throttle",
+     "summary": {
+      "en": "Share of the full turn rate during the approach. Lower values let the ship aim more sluggishly.",
+      "de": "Anteil der vollen Drehrate beim Anflug. Kleinere Werte lassen das Schiff träger zielen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L281",
+      "src/Common/common_buzzbehavior.cpp#L316"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_roll_throttle",
+     "summary": {
+      "en": "Rolling during the approach. Anything but 0 turns STRAIGHT_TO into a corkscrew approach.",
+      "de": "Rollen beim Anflug. Alles außer 0 macht aus STRAIGHT_TO einen Korkenzieher-Anflug."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L283",
+      "src/Common/common_buzzbehavior.cpp#L366"
+     ]
+    },
+    {
+     "name": "buzz_head_toward_roll_flip_direction",
+     "summary": {
+      "en": "Lets the rolling change direction.",
+      "de": "Lässt das Rollen die Richtung wechseln."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L285",
+      "src/Common/common_buzzbehavior.cpp#L370"
+     ]
+    },
+    {
+     "name": "buzz_slide_throttle",
+     "summary": {
+      "en": "Strafing strength for the SLIDE style, 0 to 1.",
+      "de": "Stärke der Seitwärtsbewegung beim Stil SLIDE, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L287",
+      "src/Common/common_buzzbehavior.cpp#L371"
+     ]
+    },
+    {
+     "name": "buzz_slide_interval_time",
+     "summary": {
+      "en": "Time between two slides.",
+      "de": "Zeit zwischen zwei Gleitbewegungen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L289",
+      "src/Common/common_buzzbehavior.cpp#L891"
+     ]
+    },
+    {
+     "name": "buzz_slide_interval_time_variance_percent",
+     "summary": {
+      "en": "Random variation of that time.",
+      "de": "Zufällige Schwankung dieser Zeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.4"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L291",
+      "src/Common/common_buzzbehavior.cpp#L892"
+     ]
+    },
+    {
+     "name": "buzz_dodge_direction_weight",
+     "summary": {
+      "en": "Preferred direction for dodging during the approach.",
+      "de": "Bevorzugte Richtung beim Ausweichen im Anflug."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "LEFT"
+        },
+        {
+         "value": "RIGHT"
+        },
+        {
+         "value": "UP"
+        },
+        {
+         "value": "DOWN"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L293",
+      "src/Common/common_buzzbehavior.cpp#L360"
+     ]
+    },
+    {
+     "name": "buzz_dodge_turn_throttle",
+     "summary": {
+      "en": "Turn rate used for dodging during the approach, 0 to 1.",
+      "de": "Drehrate beim Ausweichen im Anflug, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L306",
+      "src/Common/common_buzzbehavior.cpp#L355"
+     ]
+    },
+    {
+     "name": "buzz_dodge_cone_angle",
+     "summary": {
+      "en": "How far the ship swings away from the straight line. Larger is harder to hit, but the ship also aims worse.",
+      "de": "Wie weit das Schiff von der geraden Linie abweicht. Größer ist schwerer zu treffen, das Schiff zielt dann aber auch schlechter."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "45",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L308",
+      "src/Common/common_buzzbehavior.cpp#L351"
+     ]
+    },
+    {
+     "name": "buzz_dodge_cone_angle_variance_percent",
+     "summary": {
+      "en": "Random variation of that angle.",
+      "de": "Zufällige Schwankung dieses Winkels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L310",
+      "src/Common/common_buzzbehavior.cpp#L352"
+     ]
+    },
+    {
+     "name": "buzz_dodge_waggle_axis_cone_angle",
+     "summary": {
+      "en": "Spread of the axis the ship weaves around.",
+      "de": "Streuung der Achse, um die das Schiff pendelt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L312",
+      "src/Common/common_buzzbehavior.cpp#L353"
+     ]
+    },
+    {
+     "name": "buzz_dodge_roll_angle",
+     "summary": {
+      "en": "Bank angle while dodging.",
+      "de": "Schräglage beim Ausweichen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L314",
+      "src/Common/common_buzzbehavior.cpp#L354"
+     ]
+    },
+    {
+     "name": "buzz_dodge_interval_time",
+     "summary": {
+      "en": "Time between two dodges during the approach.",
+      "de": "Zeit zwischen zwei Ausweichbewegungen im Anflug."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L316",
+      "src/Common/common_buzzbehavior.cpp#L811"
+     ]
+    },
+    {
+     "name": "buzz_dodge_interval_time_variance_percent",
+     "summary": {
+      "en": "Random variation of that time.",
+      "de": "Zufällige Schwankung dieser Zeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L318",
+      "src/Common/common_buzzbehavior.cpp#L812"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BuzzPassByBlock",
+   "summary": {
+    "en": "Attack run, second part: what the ship does when it has reached the target.",
+    "de": "Angriffsflug, zweiter Teil: was das Schiff tut, wenn es das Ziel erreicht hat."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with buzz_pass_by_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit buzz_pass_by_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L331"
+     ]
+    },
+    {
+     "name": "buzz_pass_by_style_weight",
+     "summary": {
+      "en": "How the ship passes. One style is drawn at random.",
+      "de": "Wie das Schiff vorbeifliegt. Ein Stil wird ausgelost."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "STRAIGHT_BY",
+         "en": "straight past the target",
+         "de": "gerade am Ziel vorbei"
+        },
+        {
+         "value": "BREAK_AWAY",
+         "en": "turns off sharply",
+         "de": "dreht scharf ab"
+        },
+        {
+         "value": "ENGINE_KILL",
+         "en": "kills the engine and drifts past",
+         "de": "schaltet das Triebwerk ab und driftet vorbei"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1. Without any line it is always BREAK_AWAY.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben. Ohne eine solche Zeile ist es immer BREAK_AWAY."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L333",
+      "src/Common/common_buzzbehavior.cpp#L288"
+     ]
+    },
+    {
+     "name": "buzz_distance_to_pass_by",
+     "summary": {
+      "en": "Distance to the target at which the attack run turns into the pass.",
+      "de": "Abstand zum Ziel, bei dem der Angriffsflug in den Vorbeiflug übergeht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Larger values make the ship turn off earlier, so it shoots for a shorter time.",
+      "de": "Größere Werte lassen das Schiff früher abdrehen, es schießt also kürzer."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L344",
+      "src/Common/common_buzzbehavior.cpp#L313"
+     ]
+    },
+    {
+     "name": "buzz_pass_by_time",
+     "summary": {
+      "en": "Duration of the pass.",
+      "de": "Dauer des Vorbeiflugs."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Shorter: the ship turns back to the attack sooner.",
+      "de": "Kürzer: Das Schiff greift schneller wieder an."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L346",
+      "src/Common/common_buzzbehavior.cpp#L314"
+     ]
+    },
+    {
+     "name": "buzz_break_direction_weight",
+     "summary": {
+      "en": "Preferred direction for turning off.",
+      "de": "Bevorzugte Richtung beim Abdrehen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Variant",
+        "de": "Variante"
+       },
+       "options": [
+        {
+         "value": "LEFT"
+        },
+        {
+         "value": "RIGHT"
+        },
+        {
+         "value": "UP"
+        },
+        {
+         "value": "DOWN"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Weight",
+        "de": "Gewicht"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Weights are relative to each other, they need not add up to 1.",
+      "de": "Die Gewichte gelten relativ zueinander und müssen nicht 1 ergeben."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L348",
+      "src/Common/common_buzzbehavior.cpp#L373"
+     ]
+    },
+    {
+     "name": "buzz_break_turn_throttle",
+     "summary": {
+      "en": "Share of the full turn rate while turning off, 0 to 1.",
+      "de": "Anteil der vollen Drehrate beim Abdrehen, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L363",
+      "src/Common/common_buzzbehavior.cpp#L1178"
+     ]
+    },
+    {
+     "name": "buzz_pass_by_roll_throttle",
+     "summary": {
+      "en": "Rolling during the pass, 0 to 1.",
+      "de": "Rollen beim Vorbeiflug, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L365",
+      "src/Common/common_buzzbehavior.cpp#L378"
+     ]
+    },
+    {
+     "name": "buzz_drop_bomb_on_pass_by",
+     "summary": {
+      "en": "Drops all mines when passing the target.",
+      "de": "Wirft beim Vorbeiflug alle Minen ab."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only works if the loadout has mine droppers with ammunition. Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Wirkt nur, wenn das Loadout Minenwerfer mit Munition enthält. Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L367",
+      "src/Common/common_buzzbehavior.cpp#L1002"
+     ]
+    },
+    {
+     "name": "buzz_break_direction_cone_angle",
+     "summary": {
+      "en": "Read but never used.",
+      "de": "Wird gelesen, aber nie benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L361"
+     ]
+    }
+   ],
+   "example": "[BuzzPassByBlock]\nnickname = pass_my_ace\nbuzz_pass_by_style_weight = break_away, 1\nbuzz_distance_to_pass_by = 150\nbuzz_pass_by_time = 1.5\nbuzz_break_direction_weight = left, 1\nbuzz_break_direction_weight = right, 1"
+  },
+  {
+   "name": "TrailBlock",
+   "summary": {
+    "en": "Pursuit: how the ship stays behind its target. A short distance and full turn rate make a sticky pursuer. Only ships flying at 20 m/s or more are pursued.",
+    "de": "Verfolgung: wie das Schiff hinter seinem Ziel bleibt. Kleiner Abstand und volle Drehrate ergeben einen hartnäckigen Verfolger. Verfolgt werden nur Schiffe, die mindestens 20 m/s schnell sind."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with trail_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit trail_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L379",
+      "src/Common/common_trailbehavior.cpp#L216"
+     ]
+    },
+    {
+     "name": "trail_distance",
+     "summary": {
+      "en": "Distance kept behind the target.",
+      "de": "Abstand, der hinter dem Ziel gehalten wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L393",
+      "src/Common/common_trailbehavior.cpp#L500"
+     ]
+    },
+    {
+     "name": "trail_max_turn_throttle",
+     "summary": {
+      "en": "Share of the full turn rate the pursuer may use, 0 to 1. Lower values make it easy to shake off.",
+      "de": "Anteil der vollen Drehrate, den der Verfolger nutzen darf, 0 bis 1. Mit kleinen Werten ist er leicht abzuschütteln."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L391",
+      "src/Common/common_trailbehavior.cpp#L221"
+     ]
+    },
+    {
+     "name": "trail_lock_cone_angle",
+     "summary": {
+      "en": "The target counts as locked while it is within this angle in front of the ship.",
+      "de": "Das Ziel gilt als erfasst, solange es innerhalb dieses Winkels vor dem Schiff liegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "30",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L381",
+      "src/Common/common_trailbehavior.cpp#L216"
+     ]
+    },
+    {
+     "name": "trail_break_time",
+     "summary": {
+      "en": "If the target slips out of the cone, the ship flies a hard turn after it for up to this time.",
+      "de": "Rutscht das Ziel aus dem Kegel, fliegt das Schiff bis zu dieser Zeit eine harte Kurve hinterher."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L383",
+      "src/Common/common_trailbehavior.cpp#L217"
+     ]
+    },
+    {
+     "name": "trail_break_afterburner",
+     "summary": {
+      "en": "Use the thruster in that turn.",
+      "de": "In dieser Kurve den Nachbrenner benutzen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L389",
+      "src/Common/common_trailbehavior.cpp#L220"
+     ]
+    },
+    {
+     "name": "trail_break_roll_throttle",
+     "summary": {
+      "en": "Rolling in that turn, 0 to 1.",
+      "de": "Rollen in dieser Kurve, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L387",
+      "src/Common/common_trailbehavior.cpp#L219"
+     ]
+    },
+    {
+     "name": "trail_min_no_lock_time",
+     "summary": {
+      "en": "Waiting time after losing the lock before the pilot rolls once.",
+      "de": "Wartezeit nach dem Verlust der Erfassung, bevor der Pilot einmal rollt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L385",
+      "src/Common/common_trailbehavior.cpp#L218"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StrafeBlock",
+   "summary": {
+    "en": "Strafing runs against large or nearly immobile targets such as capital ships and stations.",
+    "de": "Angriffe im Tiefflug gegen große oder fast unbewegte Ziele wie Großkampfschiffe und Stationen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with strafe_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit strafe_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L405",
+      "src/Common/common_strafebehavior.cpp#L246"
+     ]
+    },
+    {
+     "name": "strafe_run_away_distance",
+     "summary": {
+      "en": "How far the ship flies away before it turns around for the next run.",
+      "de": "Wie weit das Schiff wegfliegt, bevor es für den nächsten Anflug wendet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Counted from the surface of the target, its radius is added.",
+      "de": "Gemessen ab der Hülle des Ziels, dessen Radius kommt dazu."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L407",
+      "src/Common/common_strafebehavior.cpp#L246"
+     ]
+    },
+    {
+     "name": "strafe_attack_throttle",
+     "summary": {
+      "en": "Engine throttle while the target is in front of the ship (within about 22°).",
+      "de": "Triebwerksleistung, solange das Ziel vor dem Schiff liegt (innerhalb von etwa 22°)."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Lower values keep the ship shooting at the target for longer.",
+      "de": "Kleinere Werte lassen das Schiff länger auf das Ziel schießen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L409",
+      "src/Common/common_strafebehavior.cpp#L247"
+     ]
+    },
+    {
+     "name": "strafe_turn_throttle",
+     "summary": {
+      "en": "Engine throttle while turning around.",
+      "de": "Triebwerksleistung beim Wenden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L411",
+      "src/Common/common_strafebehavior.cpp#L248"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "EngineKillBlock",
+   "summary": {
+    "en": "Engine kill: the ship drifts on and turns to face its pursuer.",
+    "de": "Triebwerk aus: Das Schiff driftet weiter und dreht sich zu seinem Verfolger um."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with engine_kill_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit engine_kill_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L423",
+      "src/Common/common_facebehavior.cpp#L514"
+     ]
+    },
+    {
+     "name": "engine_kill_max_target_distance",
+     "summary": {
+      "en": "Only done if an enemy is closer than this.",
+      "de": "Geschieht nur, wenn ein Gegner näher ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "700",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L436",
+      "src/Common/common_facebehavior.cpp#L225"
+     ]
+    },
+    {
+     "name": "engine_kill_search_time",
+     "summary": {
+      "en": "Longest time for turning around. If the target is not in front by then, the manoeuvre is given up.",
+      "de": "Längste Zeit für das Umdrehen. Liegt das Ziel bis dahin nicht vor dem Schiff, wird das Manöver abgebrochen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "6",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L425",
+      "src/Common/common_facebehavior.cpp#L514"
+     ]
+    },
+    {
+     "name": "engine_kill_face_time",
+     "summary": {
+      "en": "How long the ship then keeps its nose on the target.",
+      "de": "Wie lange das Schiff danach die Nase auf das Ziel gerichtet hält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L427",
+      "src/Common/common_facebehavior.cpp#L469"
+     ]
+    },
+    {
+     "name": "engine_kill_use_afterburner",
+     "summary": {
+      "en": "Fire the thruster at the start of the manoeuvre.",
+      "de": "Zu Beginn des Manövers den Nachbrenner zünden."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L429",
+      "src/Common/common_facebehavior.cpp#L407"
+     ]
+    },
+    {
+     "name": "engine_kill_afterburner_time",
+     "summary": {
+      "en": "How long the thruster burns.",
+      "de": "Wie lange der Nachbrenner brennt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L434",
+      "src/Common/common_facebehavior.cpp#L414"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RepairBlock",
+   "summary": {
+    "en": "When the pilot uses nanobots and shield batteries. Easier NPC: both *_at_damage_percent to 0. Harder: larger values and short delays.",
+    "de": "Wann der Pilot Nanobots und Schildbatterien einsetzt. Leichterer NPC: beide *_at_damage_percent auf 0. Schwerer: größere Werte und kurze Verzögerungen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with repair_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit repair_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L448",
+      "src/Common/common_repairmanager.cpp#L272"
+     ]
+    },
+    {
+     "name": "use_hull_repair_at_damage_percent",
+     "summary": {
+      "en": "A nanobot is used when the remaining hull is at or below this fraction.",
+      "de": "Ein Nanobot wird benutzt, wenn die verbleibende Hülle bei diesem Bruchteil oder darunter liegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "notes": {
+      "en": "Not a percentage and not the damage taken: 0.2 means 20 % hull left, 1 means constantly, 0 means never. The NPC only has what its loadout contains.",
+      "de": "Weder Prozentzahl noch erlittener Schaden: 0.2 heißt noch 20 % Hülle, 1 heißt ständig, 0 heißt nie. Der NPC hat nur das, was in seinem Loadout steht."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L460",
+      "src/Common/common_repairmanager.cpp#L271"
+     ]
+    },
+    {
+     "name": "use_hull_repair_pre_delay",
+     "summary": {
+      "en": "Reaction time before the nanobot is used.",
+      "de": "Reaktionszeit, bevor der Nanobot benutzt wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L456",
+      "src/Common/common_repairmanager.cpp#L269"
+     ]
+    },
+    {
+     "name": "use_hull_repair_post_delay",
+     "summary": {
+      "en": "Pause after a nanobot before the next one is considered.",
+      "de": "Pause nach einem Nanobot, bevor an den nächsten gedacht wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L458",
+      "src/Common/common_repairmanager.cpp#L270"
+     ]
+    },
+    {
+     "name": "use_shield_repair_at_damage_percent",
+     "summary": {
+      "en": "A shield battery is used when the remaining shield is at or below this fraction.",
+      "de": "Eine Schildbatterie wird benutzt, wenn der verbleibende Schild bei diesem Bruchteil oder darunter liegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "notes": {
+      "en": "0.2 means 20 % shield left, 0 only when the shield is empty.",
+      "de": "0.2 heißt noch 20 % Schild, 0 erst bei leerem Schild."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L454",
+      "src/Common/common_repairmanager.cpp#L274"
+     ]
+    },
+    {
+     "name": "use_shield_repair_pre_delay",
+     "summary": {
+      "en": "Reaction time before the battery is used.",
+      "de": "Reaktionszeit, bevor die Batterie benutzt wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L450",
+      "src/Common/common_repairmanager.cpp#L272"
+     ]
+    },
+    {
+     "name": "use_shield_repair_post_delay",
+     "summary": {
+      "en": "Pause after a battery before the next one is considered.",
+      "de": "Pause nach einer Batterie, bevor an die nächste gedacht wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L452",
+      "src/Common/common_repairmanager.cpp#L273"
+     ]
+    }
+   ],
+   "example": "[RepairBlock]\nnickname = repair_my_ace\nuse_hull_repair_at_damage_percent = 0.4\nuse_hull_repair_pre_delay = 0.5\nuse_hull_repair_post_delay = 2\nuse_shield_repair_at_damage_percent = 0.3"
+  },
+  {
+   "name": "GunBlock",
+   "summary": {
+    "en": "Shooting. This block decides most about how dangerous an NPC is. Harder: smaller gun_fire_accuracy_cone_angle, larger gun_fire_accuracy_power, longer bursts and shorter pauses. Easier: the opposite.",
+    "de": "Schießen. Dieser Block entscheidet am meisten darüber, wie gefährlich ein NPC ist. Schwerer: kleinerer gun_fire_accuracy_cone_angle, größeres gun_fire_accuracy_power, längere Feuerstöße und kürzere Pausen. Leichter: umgekehrt."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with gun_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit gun_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L472",
+      "src/Common/common_sysmgr_gungroups.cpp#L83"
+     ]
+    },
+    {
+     "name": "gun_fire_accuracy_cone_angle",
+     "summary": {
+      "en": "Largest aiming error. 0 is a perfect shot, 8 misses a lot.",
+      "de": "Größter Zielfehler. 0 trifft perfekt, 8 schießt viel daneben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Leaving the key out therefore creates a perfect marksman. A player ship that is almost standing still is always aimed at exactly.",
+      "de": "Fehlt der Key, entsteht also ein perfekter Schütze. Auf ein fast stillstehendes Spielerschiff wird immer genau gezielt."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L486",
+      "src/Common/common_sysmgr_gungroups.cpp#L111"
+     ]
+    },
+    {
+     "name": "gun_fire_accuracy_power",
+     "summary": {
+      "en": "How often the error gets close to the maximum when the target is a player. Larger is more accurate.",
+      "de": "Wie oft der Fehler nahe am Maximum liegt, wenn das Ziel ein Spieler ist. Größer ist genauer."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Error = random number from 0 to 1, to the power of this value, times the cone angle. 1 spreads evenly, 3 hits close to the centre most of the time, 0.5 is mostly far off.",
+      "de": "Fehler = Zufallszahl von 0 bis 1, hoch diesem Wert, mal Kegelwinkel. 1 streut gleichmäßig, 3 trifft meist nahe der Mitte, 0.5 liegt meist weit daneben."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L488",
+      "src/Common/common_aifirecontrol.cpp#L435"
+     ]
+    },
+    {
+     "name": "gun_fire_accuracy_power_npc",
+     "summary": {
+      "en": "The same for targets that are not players. This lets you decide fights between NPCs without changing the difficulty for the player.",
+      "de": "Dasselbe für Ziele, die keine Spieler sind. Damit lassen sich Kämpfe zwischen NPCs steuern, ohne die Schwierigkeit für den Spieler zu ändern."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "6"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L490",
+      "src/Common/common_aifirecontrol.cpp#L439"
+     ]
+    },
+    {
+     "name": "gun_target_point_switch_time",
+     "summary": {
+      "en": "A new aiming error is drawn after this time. Until then the pilot keeps shooting with the same error.",
+      "de": "Nach dieser Zeit wird ein neuer Zielfehler ausgelost. Bis dahin schießt der Pilot mit demselben Fehler."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L492",
+      "src/Common/common_aifirecontrol.cpp#L548"
+     ]
+    },
+    {
+     "name": "gun_fire_burst_interval_time",
+     "summary": {
+      "en": "Length of a burst of fire.",
+      "de": "Dauer eines Feuerstoßes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L478",
+      "src/Common/common_sysmgr_gungroups.cpp#L105"
+     ]
+    },
+    {
+     "name": "gun_fire_no_burst_interval_time",
+     "summary": {
+      "en": "Pause between two bursts.",
+      "de": "Pause zwischen zwei Feuerstößen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The best way to lower the firepower without making the NPC look clumsy. A huge value stops it from shooting.",
+      "de": "Der beste Weg, die Feuerkraft zu senken, ohne dass der NPC ungeschickt wirkt. Ein riesiger Wert hindert ihn am Schießen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L484",
+      "src/Common/common_sysmgr_gungroups.cpp#L86"
+     ]
+    },
+    {
+     "name": "gun_fire_burst_interval_variance_percent",
+     "summary": {
+      "en": "Random variation of the burst and of the pause.",
+      "de": "Zufällige Schwankung von Feuerstoß und Pause."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L480",
+      "src/Common/common_aifirecontrol.cpp#L1026"
+     ]
+    },
+    {
+     "name": "gun_fire_interval_time",
+     "summary": {
+      "en": "Time between single shots within a burst. 0 fires as fast as the weapon can.",
+      "de": "Zeit zwischen einzelnen Schüssen im Feuerstoß. 0 schießt so schnell, wie die Waffe kann."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L474",
+      "src/Common/common_sysmgr_gungroups.cpp#L83"
+     ]
+    },
+    {
+     "name": "gun_fire_interval_variance_percent",
+     "summary": {
+      "en": "Random variation of that time.",
+      "de": "Zufällige Schwankung dieser Zeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L476",
+      "src/Common/common_aifirecontrol.cpp#L1023"
+     ]
+    },
+    {
+     "name": "gun_range_threshold",
+     "summary": {
+      "en": "The pilot starts to shoot at this multiple of the range of its longest-ranged gun.",
+      "de": "Ab diesem Vielfachen der Reichweite seiner weitesten Waffe beginnt der Pilot zu schießen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Above 1 it wastes shots at targets that are too far away.",
+      "de": "Über 1 verschwendet er Schüsse auf zu weit entfernte Ziele."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L494",
+      "src/Common/common_aifirecontrol.cpp#L1041"
+     ]
+    },
+    {
+     "name": "gun_range_threshold_variance_percent",
+     "summary": {
+      "en": "Random variation of that factor.",
+      "de": "Zufällige Schwankung dieses Faktors."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.2"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L496",
+      "src/Common/common_aifirecontrol.cpp#L1037"
+     ]
+    },
+    {
+     "name": "fire_style",
+     "summary": {
+      "en": "Whether all guns fire together or one after the other.",
+      "de": "Ob alle Waffen gemeinsam oder nacheinander feuern."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "MULTIPLE",
+       "options": [
+        {
+         "value": "MULTIPLE",
+         "en": "all guns that are ready",
+         "de": "alle bereiten Waffen"
+        },
+        {
+         "value": "SINGLE",
+         "en": "one gun at a time",
+         "de": "eine Waffe nach der anderen"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Any word other than MULTIPLE counts as SINGLE, typing errors too.",
+      "de": "Jedes andere Wort als MULTIPLE zählt als SINGLE, auch Tippfehler."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L504"
+     ]
+    },
+    {
+     "name": "auto_turret_burst_interval_time",
+     "summary": {
+      "en": "Length of a burst of the turrets that aim by themselves.",
+      "de": "Dauer eines Feuerstoßes der selbst zielenden Türme."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L500",
+      "src/Common/common_sysmgr_gungroups.cpp#L106"
+     ]
+    },
+    {
+     "name": "auto_turret_no_burst_interval_time",
+     "summary": {
+      "en": "Pause between two bursts of the turrets.",
+      "de": "Pause zwischen zwei Feuerstößen der Türme."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "For capital ships and stations this and the burst time set the strength of the defence fire.",
+      "de": "Bei Großkampfschiffen und Stationen legen diese Pause und die Feuerdauer die Stärke des Abwehrfeuers fest."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L502",
+      "src/Common/common_sysmgr_gungroups.cpp#L87"
+     ]
+    },
+    {
+     "name": "auto_turret_burst_interval_variance_percent",
+     "summary": {
+      "en": "Random variation of burst and pause of the turrets.",
+      "de": "Zufällige Schwankung von Feuerstoß und Pause der Türme."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L482",
+      "src/Common/common_aifirecontrol.cpp#L1028"
+     ]
+    },
+    {
+     "name": "auto_turret_interval_time",
+     "summary": {
+      "en": "Time between single shots of the turrets.",
+      "de": "Zeit zwischen einzelnen Schüssen der Türme."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Always varies by ±25 %.",
+      "de": "Schwankt immer um ±25 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L498",
+      "src/Common/common_sysmgr_gungroups.cpp#L162",
+      "src/Common/common_sysmgr_gungroups.cpp#L84"
+     ]
+    }
+   ],
+   "example": "[GunBlock]\nnickname = gun_my_rookie\ngun_fire_accuracy_cone_angle = 5\ngun_fire_accuracy_power = 0.8\ngun_fire_accuracy_power_npc = 3\ngun_fire_burst_interval_time = 1.5\ngun_fire_no_burst_interval_time = 3\ngun_target_point_switch_time = 1\ngun_range_threshold = 0.9\nfire_style = multiple"
+  },
+  {
+   "name": "MineBlock",
+   "summary": {
+    "en": "Dropping mines on pursuers.",
+    "de": "Minen gegen Verfolger."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with mine_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit mine_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L527",
+      "src/Common/common_sysmgr_gungroups.cpp#L109"
+     ]
+    },
+    {
+     "name": "mine_launch_range",
+     "summary": {
+      "en": "Mines are only dropped if an enemy is closer than this.",
+      "de": "Minen werden nur abgeworfen, wenn ein Gegner näher ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "400",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The ship itself has to fly faster than 20 m/s.",
+      "de": "Das Schiff selbst muss schneller als 20 m/s fliegen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L533",
+      "src/Common/common_aifirecontrol.cpp#L865"
+     ]
+    },
+    {
+     "name": "mine_launch_cone_angle",
+     "summary": {
+      "en": "Cone in which the enemy has to be.",
+      "de": "Kegel, in dem sich der Gegner befinden muss."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "22.5",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L531",
+      "src/Common/common_sysmgr_gungroups.cpp#L110"
+     ]
+    },
+    {
+     "name": "mine_launch_interval",
+     "summary": {
+      "en": "Read but never used.",
+      "de": "Wird gelesen, aber nie benutzt."
+     },
+     "notes": {
+      "en": "The time between two mines is missile_launch_interval_time in the [MissileBlock] of the pilot, varied by ±20 %.",
+      "de": "Die Zeit zwischen zwei Minen ist missile_launch_interval_time im [MissileBlock] des Piloten, um ±20 % schwankend."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L529",
+      "src/Common/common_aifirecontrol.cpp#L1062",
+      "src/Common/common_sysmgr_gungroups.cpp#L175",
+      "src/Common/common_sysmgr_gungroups.cpp#L109"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MissileBlock",
+   "summary": {
+    "en": "Missiles, torpedoes and cruise disruptors. The interval is the main handle: 45 to 60 s for harmless pilots, 10 s or less for dangerous ones.",
+    "de": "Raketen, Torpedos und Cruise Disruptors. Die wichtigste Stellschraube ist das Intervall: 45 bis 60 s für harmlose Piloten, 10 s oder weniger für gefährliche."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with missile_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit missile_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L545",
+      "src/Common/common_sysmgr_gungroups.cpp#L113"
+     ]
+    },
+    {
+     "name": "missile_launch_interval_time",
+     "summary": {
+      "en": "Time between two launches.",
+      "de": "Zeit zwischen zwei Abschüssen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Also sets the pace for mines and torpedoes, there with a fixed variation of ±20 %.",
+      "de": "Bestimmt auch den Takt für Minen und Torpedos, dort mit festen ±20 % Schwankung."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L551",
+      "src/Common/common_sysmgr_gungroups.cpp#L175",
+      "src/Common/common_sysmgr_gungroups.cpp#L107"
+     ]
+    },
+    {
+     "name": "missile_launch_interval_variance_percent",
+     "summary": {
+      "en": "Random variation of that time for missiles.",
+      "de": "Zufällige Schwankung dieser Zeit bei Raketen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.4"
+      }
+     ],
+     "notes": {
+      "en": "A fraction: 0.2 means ±20 %.",
+      "de": "Ein Bruchteil: 0.2 bedeutet ±20 %."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L553",
+      "src/Common/common_aifirecontrol.cpp#L1060"
+     ]
+    },
+    {
+     "name": "missile_launch_range",
+     "summary": {
+      "en": "Missiles are launched when the target is closer than this.",
+      "de": "Raketen werden abgefeuert, wenn das Ziel näher ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Without the key no missile is ever launched. The seeker range of the missile is not taken into account.",
+      "de": "Ohne den Key wird nie eine Rakete abgefeuert. Die Reichweite der Rakete selbst wird nicht berücksichtigt."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L547",
+      "src/Common/common_aifirecontrol.cpp#L720",
+      "src/Common/common_sysmgr_gungroups.cpp#L113"
+     ]
+    },
+    {
+     "name": "missile_launch_cone_angle",
+     "summary": {
+      "en": "The target has to be within this angle in front of the ship.",
+      "de": "Das Ziel muss innerhalb dieses Winkels vor dem Schiff liegen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "22.5",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Only for homing missiles. Unguided missiles and torpedoes always need about 5.6°.",
+      "de": "Gilt nur für zielsuchende Raketen. Ungelenkte Raketen und Torpedos brauchen immer etwa 5,6°."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L555",
+      "src/Common/common_aifirecontrol.cpp#L730",
+      "src/Common/common_sysmgr_gungroups.cpp#L108"
+     ]
+    },
+    {
+     "name": "missile_launch_allow_out_of_range",
+     "summary": {
+      "en": "Read but never used.",
+      "de": "Wird gelesen, aber nie benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L549",
+      "src/Common/common_aifirecontrol.cpp#L1050"
+     ]
+    },
+    {
+     "name": "anti_cruise_missile_min_distance",
+     "summary": {
+      "en": "A cruise disruptor is only fired if the target is further away than this.",
+      "de": "Ein Cruise Disruptor wird nur abgefeuert, wenn das Ziel weiter entfernt ist als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L557",
+      "src/Common/common_aifirecontrol.cpp#L708"
+     ]
+    },
+    {
+     "name": "anti_cruise_missile_max_distance",
+     "summary": {
+      "en": "... and closer than this.",
+      "de": "... und näher als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2500",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L559",
+      "src/Common/common_aifirecontrol.cpp#L710"
+     ]
+    },
+    {
+     "name": "anti_cruise_missile_pre_fire_delay",
+     "summary": {
+      "en": "The target has to be in cruise for this long before the first shot.",
+      "de": "So lange muss das Ziel im Reiseflug sein, bevor geschossen wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Larger values give the player a chance to escape.",
+      "de": "Größere Werte geben dem Spieler eine Chance zu entkommen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L561",
+      "src/Common/common_aifirecontrol.cpp#L691"
+     ]
+    },
+    {
+     "name": "anti_cruise_missile_interval_time",
+     "summary": {
+      "en": "Time between two disruptors.",
+      "de": "Zeit zwischen zwei Disruptors."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L563",
+      "src/Common/common_sysmgr_gungroups.cpp#L179"
+     ]
+    }
+   ],
+   "example": "[MissileBlock]\nnickname = missile_my_ace\nmissile_launch_interval_time = 12\nmissile_launch_interval_variance_percent = 0.3\nmissile_launch_range = 1200\nmissile_launch_cone_angle = 20\nanti_cruise_missile_pre_fire_delay = 1"
+  },
+  {
+   "name": "DamageReactionBlock",
+   "summary": {
+    "en": "Reactions to damage. Smaller *_percent values trigger sooner and make the NPC livelier under fire.",
+    "de": "Reaktionen auf Schaden. Kleinere *_percent-Werte lösen früher aus und machen den NPC unter Beschuss lebhafter."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with damage_reaction_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit damage_reaction_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L576",
+      "src/Common/common_sysmgr_timertable.cpp#L415"
+     ]
+    },
+    {
+     "name": "evade_break_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship breaks away at once.",
+      "de": "Schaden, ab dem das Schiff sofort ausbricht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Fraction of maximum hull plus maximum shield, taken within a short time: the counter drains by half of that total per second. 1 practically never happens.",
+      "de": "Bruchteil von maximaler Hülle plus maximalem Schild, in kurzer Zeit erlitten: Der Zähler sinkt pro Sekunde um die Hälfte dieser Summe. 1 kommt praktisch nie vor."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L578",
+      "src/Common/common_sysmgr_timertable.cpp#L415"
+     ]
+    },
+    {
+     "name": "evade_dodge_more_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship dodges much more strongly for one second (three times the cone, shorter interval, full throttle).",
+      "de": "Schaden, ab dem das Schiff eine Sekunde lang deutlich stärker ausweicht (dreifacher Kegel, kürzeres Intervall, voller Throttle)."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.2"
+      }
+     ],
+     "notes": {
+      "en": "Counted as for evade_break_damage_trigger_percent.",
+      "de": "Gezählt wie bei evade_break_damage_trigger_percent."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L580",
+      "src/Common/common_sysmgr_timertable.cpp#L419"
+     ]
+    },
+    {
+     "name": "roll_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship starts to roll.",
+      "de": "Schaden, ab dem das Schiff zu rollen beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L590",
+      "src/Common/common_sysmgr_timertable.cpp#L435"
+     ]
+    },
+    {
+     "name": "roll_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L592",
+      "src/Common/common_sysmgr_timertable.cpp#L436"
+     ]
+    },
+    {
+     "name": "afterburner_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship fires its thruster.",
+      "de": "Schaden, ab dem das Schiff den Nachbrenner zündet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L594",
+      "src/Common/common_sysmgr_timertable.cpp#L431"
+     ]
+    },
+    {
+     "name": "afterburner_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L596",
+      "src/Common/common_sysmgr_timertable.cpp#L432"
+     ]
+    },
+    {
+     "name": "engine_kill_face_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship kills its engine and turns to its attacker.",
+      "de": "Schaden, ab dem das Schiff das Triebwerk abschaltet und sich zum Angreifer dreht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L586",
+      "src/Common/common_sysmgr_timertable.cpp#L427"
+     ]
+    },
+    {
+     "name": "engine_kill_face_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L588",
+      "src/Common/common_sysmgr_timertable.cpp#L428"
+     ]
+    },
+    {
+     "name": "brake_reverse_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship brakes hard for one second.",
+      "de": "Schaden, ab dem das Schiff eine Sekunde lang hart bremst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L598",
+      "src/Common/common_sysmgr_timertable.cpp#L423"
+     ]
+    },
+    {
+     "name": "drop_mines_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship drops mines.",
+      "de": "Schaden, ab dem das Schiff Minen abwirft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L582",
+      "src/Common/common_sysmgr_timertable.cpp#L443"
+     ]
+    },
+    {
+     "name": "drop_mines_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L584",
+      "src/Common/common_sysmgr_timertable.cpp#L444"
+     ]
+    },
+    {
+     "name": "fire_guns_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship fires its guns without aiming or waiting for the pause to end.",
+      "de": "Schaden, ab dem das Schiff schießt, ohne zu zielen oder das Ende der Pause abzuwarten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L600",
+      "src/Common/common_sysmgr_timertable.cpp#L439"
+     ]
+    },
+    {
+     "name": "fire_guns_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L602",
+      "src/Common/common_sysmgr_timertable.cpp#L440"
+     ]
+    },
+    {
+     "name": "fire_missiles_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the ship fires its missiles without waiting.",
+      "de": "Schaden, ab dem das Schiff seine Raketen ohne Wartezeit abfeuert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L604",
+      "src/Common/common_sysmgr_timertable.cpp#L447"
+     ]
+    },
+    {
+     "name": "fire_missiles_damage_trigger_time",
+     "summary": {
+      "en": "How long that reaction lasts.",
+      "de": "Wie lange diese Reaktion anhält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L606",
+      "src/Common/common_sysmgr_timertable.cpp#L448"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MissileReactionBlock",
+   "summary": {
+    "en": "Reactions to an approaching missile. All three times at 0 mean: no reaction.",
+    "de": "Reaktionen auf eine anfliegende Rakete. Alle drei Zeiten auf 0 heißt: keine Reaktion."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with missile_reaction_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit missile_reaction_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L619",
+      "src/Common/common_sysmgr_timertable.cpp#L626"
+     ]
+    },
+    {
+     "name": "evade_missile_distance",
+     "summary": {
+      "en": "Only missiles closer than this are noticed.",
+      "de": "Nur Raketen, die näher sind als dieser Wert, werden bemerkt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L621",
+      "src/Common/common_sysmgr_timertable.cpp#L626"
+     ]
+    },
+    {
+     "name": "evade_break_missile_reaction_time",
+     "summary": {
+      "en": "The ship breaks away when the missile would hit within this time.",
+      "de": "Das Schiff bricht aus, wenn die Rakete innerhalb dieser Zeit einschlagen würde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L623",
+      "src/Common/common_sysmgr_timertable.cpp#L112"
+     ]
+    },
+    {
+     "name": "evade_slide_missile_reaction_time",
+     "summary": {
+      "en": "The same for sliding sideways.",
+      "de": "Dasselbe für seitliches Gleiten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L625",
+      "src/Common/common_sysmgr_timertable.cpp#L120"
+     ]
+    },
+    {
+     "name": "evade_afterburn_missile_reaction_time",
+     "summary": {
+      "en": "The same for the thruster.",
+      "de": "Dasselbe für den Nachbrenner."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L627",
+      "src/Common/common_sysmgr_timertable.cpp#L128"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CountermeasureBlock",
+   "summary": {
+    "en": "Rhythm of the countermeasure dropper.",
+    "de": "Rhythmus des Täuschkörperwerfers."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with countermeasure_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit countermeasure_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L1137"
+     ]
+    },
+    {
+     "name": "countermeasure_active_time",
+     "summary": {
+      "en": "How long the dropper works in every cycle.",
+      "de": "Wie lange der Werfer in jedem Zyklus arbeitet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L1139",
+      "src/Common/common_aifirecontrol.cpp#L1270"
+     ]
+    },
+    {
+     "name": "countermeasure_unactive_time",
+     "summary": {
+      "en": "Length of the whole cycle, not of the pause.",
+      "de": "Länge des gesamten Zyklus, nicht der Pause."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The pause is this value minus countermeasure_active_time. If it is not larger than the active time, the dropper never stops. For 3 s on and 5 s off write 3 and 8.",
+      "de": "Die Pause ist dieser Wert minus countermeasure_active_time. Ist er nicht größer als die aktive Zeit, hört der Werfer nie auf. Für 3 s an und 5 s aus schreibt man 3 und 8."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L1141",
+      "src/Common/common_aifirecontrol.cpp#L1265"
+     ]
+    }
+   ],
+   "example": "[CountermeasureBlock]\nnickname = cm_my_rookie\ncountermeasure_active_time = 2\ncountermeasure_unactive_time = 10"
+  },
+  {
+   "name": "FormationBlock",
+   "summary": {
+    "en": "Behaviour of wingmen: when they stay in formation and when they leave it.",
+    "de": "Verhalten von Flügelmännern: wann sie in Formation bleiben und wann sie sie verlassen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. A [Pilot] refers to it with formation_id.",
+      "de": "Name des Blocks. Ein [Pilot] verweist mit formation_id darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the same name exists twice for this kind of block, the first one counts. pilots_population.ini is read before pilots_story.ini.",
+      "de": "Gibt es den Namen für diese Blockart doppelt, zählt der erste. pilots_population.ini wird vor pilots_story.ini gelesen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L639",
+      "src/Common/common_gunconvergence.cpp#L133"
+     ]
+    },
+    {
+     "name": "force_attack_formation_active_time",
+     "summary": {
+      "en": "When attacking in formation: how long the wingman stays in place.",
+      "de": "Beim Angriff in Formation: wie lange der Flügelmann seinen Platz hält."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Only matters if the job has force_attack_formation = true.",
+      "de": "Nur von Bedeutung, wenn der Job force_attack_formation = true hat."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L641",
+      "src/Common/common_gunconvergence.cpp#L133"
+     ]
+    },
+    {
+     "name": "force_attack_formation_unactive_time",
+     "summary": {
+      "en": "... and how long it then fights freely. Both times repeat in turn.",
+      "de": "... und wie lange er danach frei kämpft. Beide Zeiten wechseln sich ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "0 keeps it in formation all the time.",
+      "de": "0 hält ihn ständig in Formation."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L643",
+      "src/Common/common_gunconvergence.cpp#L132"
+     ]
+    },
+    {
+     "name": "break_formation_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which this ship leaves the formation.",
+      "de": "Schaden, ab dem dieses Schiff die Formation verlässt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Fraction of hull plus shield taken within a short time.",
+      "de": "Bruchteil von Hülle plus Schild, in kurzer Zeit erlitten."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L645",
+      "src/Common/common_sysmgr_timertable.cpp#L452"
+     ]
+    },
+    {
+     "name": "break_formation_damage_trigger_time",
+     "summary": {
+      "en": "How long it stays away. Also used as the time the whole formation stays broken up by damage.",
+      "de": "Wie lange es fernbleibt. Gilt auch als Zeit, die die ganze Formation nach Schaden aufgelöst bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L647",
+      "src/Common/common_gunconvergence.cpp#L212",
+      "src/Common/common_sysmgr_timertable.cpp#L453"
+     ]
+    },
+    {
+     "name": "break_apart_formation_damage_trigger_percent",
+     "summary": {
+      "en": "Damage from which the whole formation breaks up.",
+      "de": "Schaden, ab dem sich die ganze Formation auflöst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L649",
+      "src/Common/common_sysmgr_timertable.cpp#L456"
+     ]
+    },
+    {
+     "name": "break_apart_formation_damage_trigger_time",
+     "summary": {
+      "en": "How long this trigger stays active.",
+      "de": "Wie lange dieser Auslöser aktiv bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "How long the formation really stays apart is set by break_formation_damage_trigger_time.",
+      "de": "Wie lange die Formation tatsächlich aufgelöst bleibt, bestimmt break_formation_damage_trigger_time."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L651",
+      "src/Common/common_sysmgr_timertable.cpp#L457"
+     ]
+    },
+    {
+     "name": "break_formation_missile_reaction_time",
+     "summary": {
+      "en": "This ship leaves the formation when a missile would hit within this time.",
+      "de": "Dieses Schiff verlässt die Formation, wenn eine Rakete innerhalb dieser Zeit einschlagen würde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L653",
+      "src/Common/common_gunconvergence.cpp#L156"
+     ]
+    },
+    {
+     "name": "break_apart_formation_missile_reaction_time",
+     "summary": {
+      "en": "The whole formation breaks up when a missile would hit within this time, and stays apart for the same time.",
+      "de": "Die ganze Formation löst sich auf, wenn eine Rakete innerhalb dieser Zeit einschlagen würde, und bleibt genauso lange aufgelöst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L655",
+      "src/Common/common_gunconvergence.cpp#L175"
+     ]
+    },
+    {
+     "name": "break_apart_formation_on_buzz_head_toward",
+     "summary": {
+      "en": "The formation breaks up when the leader starts this manoeuvre (attack run).",
+      "de": "Die Formation löst sich auf, wenn der Anführer dieses Manöver beginnt (Angriffsflug)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L657",
+      "src/Common/common_buzzbehavior.cpp#L947"
+     ]
+    },
+    {
+     "name": "break_formation_on_buzz_head_toward_time",
+     "summary": {
+      "en": "How long it then stays apart.",
+      "de": "Wie lange sie dann aufgelöst bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L659",
+      "src/Common/common_buzzbehavior.cpp#L949"
+     ]
+    },
+    {
+     "name": "regroup_formation_on_buzz_head_toward",
+     "summary": {
+      "en": "The formation gathers again when the leader starts this manoeuvre (attack run).",
+      "de": "Die Formation sammelt sich wieder, wenn der Anführer dieses Manöver beginnt (Angriffsflug)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L661",
+      "src/Common/common_buzzbehavior.cpp#L951"
+     ]
+    },
+    {
+     "name": "break_apart_formation_on_buzz_pass_by",
+     "summary": {
+      "en": "The formation breaks up when the leader starts this manoeuvre (pass).",
+      "de": "Die Formation löst sich auf, wenn der Anführer dieses Manöver beginnt (Vorbeiflug)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L663",
+      "src/Common/common_buzzbehavior.cpp#L991"
+     ]
+    },
+    {
+     "name": "break_formation_on_buzz_pass_by_time",
+     "summary": {
+      "en": "How long it then stays apart.",
+      "de": "Wie lange sie dann aufgelöst bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L665",
+      "src/Common/common_buzzbehavior.cpp#L994"
+     ]
+    },
+    {
+     "name": "regroup_formation_on_buzz_pass_by",
+     "summary": {
+      "en": "The formation gathers again when the leader starts this manoeuvre (pass).",
+      "de": "Die Formation sammelt sich wieder, wenn der Anführer dieses Manöver beginnt (Vorbeiflug)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L667",
+      "src/Common/common_buzzbehavior.cpp#L997"
+     ]
+    },
+    {
+     "name": "break_apart_formation_on_evade_dodge",
+     "summary": {
+      "en": "The formation breaks up when the leader starts this manoeuvre (dodging).",
+      "de": "Die Formation löst sich auf, wenn der Anführer dieses Manöver beginnt (Ausweichen)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L669",
+      "src/Common/common_evadebehavior.cpp#L421"
+     ]
+    },
+    {
+     "name": "break_formation_on_evade_dodge_time",
+     "summary": {
+      "en": "How long it then stays apart.",
+      "de": "Wie lange sie dann aufgelöst bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L671",
+      "src/Common/common_evadebehavior.cpp#L422"
+     ]
+    },
+    {
+     "name": "regroup_formation_on_evade_dodge",
+     "summary": {
+      "en": "The formation gathers again when the leader starts this manoeuvre (dodging).",
+      "de": "Die Formation sammelt sich wieder, wenn der Anführer dieses Manöver beginnt (Ausweichen)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L673",
+      "src/Common/common_evadebehavior.cpp#L423"
+     ]
+    },
+    {
+     "name": "break_apart_formation_on_evade_break",
+     "summary": {
+      "en": "The formation breaks up when the leader starts this manoeuvre (breaking away).",
+      "de": "Die Formation löst sich auf, wenn der Anführer dieses Manöver beginnt (Ausbrechen)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L675",
+      "src/Common/common_evadebehavior.cpp#L428"
+     ]
+    },
+    {
+     "name": "break_formation_on_evade_break_time",
+     "summary": {
+      "en": "How long it then stays apart.",
+      "de": "Wie lange sie dann aufgelöst bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "4",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L677",
+      "src/Common/common_evadebehavior.cpp#L429"
+     ]
+    },
+    {
+     "name": "regroup_formation_on_evade_break",
+     "summary": {
+      "en": "The formation gathers again when the leader starts this manoeuvre (breaking away).",
+      "de": "Die Formation sammelt sich wieder, wenn der Anführer dieses Manöver beginnt (Ausbrechen)."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L679",
+      "src/Common/common_evadebehavior.cpp#L430"
+     ]
+    },
+    {
+     "name": "formation_exit_mode",
+     "summary": {
+      "en": "How a ship leaves the formation.",
+      "de": "Wie ein Schiff die Formation verlässt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "NOTHING",
+       "options": [
+        {
+         "value": "BREAK_AWAY_FROM_CENTER",
+         "en": "turns away from the leader",
+         "de": "dreht vom Anführer weg"
+        },
+        {
+         "value": "BREAK_AWAY_FROM_CENTER_AFTERBURNER",
+         "en": "the same with thruster",
+         "de": "ebenso mit Nachbrenner"
+        },
+        {
+         "value": "BRAKE_REVERSE",
+         "en": "brakes and falls back",
+         "de": "bremst und lässt sich zurückfallen"
+        },
+        {
+         "value": "OUTRUN",
+         "en": "sprints ahead",
+         "de": "sprintet voraus"
+        },
+        {
+         "value": "NOTHING",
+         "en": "no special manoeuvre",
+         "de": "kein besonderes Manöver"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L681",
+      "src/Common/common_basefollowerbehavior.cpp#L526"
+     ]
+    },
+    {
+     "name": "formation_exit_top_turn_break_away_throttle",
+     "summary": {
+      "en": "Turn rate for the two BREAK_AWAY variants, 0 to 1.",
+      "de": "Drehrate für die beiden BREAK_AWAY-Varianten, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L696",
+      "src/Common/common_basefollowerbehavior.cpp#L548"
+     ]
+    },
+    {
+     "name": "formation_exit_roll_outrun_throttle",
+     "summary": {
+      "en": "Rolling for OUTRUN, 0 to 1.",
+      "de": "Rollen bei OUTRUN, 0 bis 1."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L698",
+      "src/Common/common_basefollowerbehavior.cpp#L565"
+     ]
+    },
+    {
+     "name": "formation_exit_max_time",
+     "summary": {
+      "en": "Longest duration of the exit manoeuvre.",
+      "de": "Längste Dauer des Manövers beim Verlassen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The default 0 switches the exit manoeuvre off.",
+      "de": "Der Standardwert 0 schaltet das Manöver aus."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L700",
+      "src/Common/common_gunconvergence.cpp#L513"
+     ]
+    },
+    {
+     "name": "leader_makes_me_tougher",
+     "summary": {
+      "en": "While in formation the wingman uses the gun, mine, missile and repair values of its leader.",
+      "de": "In der Formation benutzt der Flügelmann die Waffen-, Minen-, Raketen- und Reparaturwerte seines Anführers."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L702",
+      "src/Common/common_aifirecontrol.cpp#L995",
+      "src/Common/common_systemmanager.cpp#L338"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "JobBlock",
+   "summary": {
+    "en": "Task and character: whom the pilot attacks, when it flees, what it collects. A job always replaces the previous job as a whole. Only force_attack_formation is kept if the new job does not contain it.",
+    "de": "Aufgabe und Charakter: wen der Pilot angreift, wann er flieht, was er einsammelt. Ein Job ersetzt den vorherigen immer komplett. Nur force_attack_formation bleibt erhalten, wenn der neue Job den Key nicht enthält."
+   },
+   "order": {
+    "en": "The order of the attack_preference lines is their priority.",
+    "de": "Die Reihenfolge der Zeilen mit attack_preference ist ihre Priorität."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the block. Used by job_id in a [Pilot] and by pilot_job in encounter files.",
+      "de": "Name des Blocks. Verwendet von job_id in einem [Pilot] und von pilot_job in Encounter-Dateien."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot block"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the name exists twice, the first one counts.",
+      "de": "Gibt es den Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L785"
+     ]
+    },
+    {
+     "name": "attack_preference",
+     "summary": {
+      "en": "One rule per line: which kind of target up to which distance with which weapons.",
+      "de": "Eine Regel pro Zeile: welche Art von Ziel bis zu welcher Entfernung mit welchen Waffen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Target",
+        "de": "Ziel"
+       },
+       "default": "ANYTHING",
+       "options": [
+        {
+         "value": "FIGHTER"
+        },
+        {
+         "value": "FREIGHTER"
+        },
+        {
+         "value": "TRANSPORT"
+        },
+        {
+         "value": "GUNBOAT"
+        },
+        {
+         "value": "CRUISER"
+        },
+        {
+         "value": "CAPITAL"
+        },
+        {
+         "value": "TRADELANE"
+        },
+        {
+         "value": "JUMPGATE"
+        },
+        {
+         "value": "WEAPONS_PLATFORM"
+        },
+        {
+         "value": "DESTROYABLE_DEPOT"
+        },
+        {
+         "value": "SOLAR"
+        },
+        {
+         "value": "ANYTHING"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Range",
+        "de": "Reichweite"
+       },
+       "default": "5000",
+       "unit": "m"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Weapons: GUNS, GUIDED, UNGUIDED, TORPEDO, joined with |",
+        "de": "Waffen: GUNS, GUIDED, UNGUIDED, TORPEDO, mit | verbunden"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The order is the priority: the first line that has a matching target in range wins. At most 12 lines, further ones are dropped. A line with range 0 never matches. UNGUIDED also allows homing missiles. Players count as FIGHTER or FREIGHTER. Without a line: ANYTHING, 5000, all weapons.",
+      "de": "Die Reihenfolge ist die Priorität: Die erste Zeile mit einem passenden Ziel in Reichweite gewinnt. Höchstens 12 Zeilen, weitere entfallen. Eine Zeile mit Reichweite 0 trifft nie zu. UNGUIDED erlaubt auch zielsuchende Raketen. Spieler zählen als FIGHTER oder FREIGHTER. Ohne Zeile: ANYTHING, 5000, alle Waffen."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L853",
+      "src/Content/PilotPersonalities.cpp#L712",
+      "src/Common/common_targetmanager.cpp#L703"
+     ]
+    },
+    {
+     "name": "attack_order",
+     "summary": {
+      "en": "Short form of attack_preference: a list of target classes in order of priority, each with 5000 m and all weapons.",
+      "de": "Kurzform von attack_preference: eine Liste von Zielklassen nach Priorität, jeweils mit 5000 m und allen Waffen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "FIGHTER"
+        },
+        {
+         "value": "FREIGHTER"
+        },
+        {
+         "value": "TRANSPORT"
+        },
+        {
+         "value": "GUNBOAT"
+        },
+        {
+         "value": "CRUISER"
+        },
+        {
+         "value": "CAPITAL"
+        },
+        {
+         "value": "TRADELANE"
+        },
+        {
+         "value": "JUMPGATE"
+        },
+        {
+         "value": "WEAPONS_PLATFORM"
+        },
+        {
+         "value": "DESTROYABLE_DEPOT"
+        },
+        {
+         "value": "SOLAR"
+        },
+        {
+         "value": "ANYTHING"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Do not combine it with attack_preference, both write the same list.",
+      "de": "Nicht mit attack_preference mischen, beide füllen dieselbe Liste."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L827"
+     ]
+    },
+    {
+     "name": "allow_player_targeting",
+     "summary": {
+      "en": "FALSE: the pilot never picks a player as its target.",
+      "de": "FALSE: Der Pilot sucht sich nie einen Spieler als Ziel."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L877",
+      "src/Content/PilotPersonalities.cpp#L878",
+      "src/Common/common_targetmanager.cpp#L1440"
+     ]
+    },
+    {
+     "name": "scene_toughness_threshold",
+     "summary": {
+      "en": "The pilot no longer looks for new targets if the enemies nearby are stronger than this.",
+      "de": "Der Pilot sucht keine neuen Ziele mehr, wenn die Gegner in der Nähe stärker sind als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "EQUAL",
+       "options": [
+        {
+         "value": "EASIEST"
+        },
+        {
+         "value": "EASY"
+        },
+        {
+         "value": "EQUAL"
+        },
+        {
+         "value": "HARD"
+        },
+        {
+         "value": "HARDEST"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "The words stand for a power ratio enemies to friends: EASIEST 0.15, EASY 0.35, EQUAL 0.65, HARD 0.85, HARDEST 1. An unknown word counts as EQUAL.",
+      "de": "Die Wörter stehen für ein Kräfteverhältnis Gegner zu Freunden: EASIEST 0,15, EASY 0,35, EQUAL 0,65, HARD 0,85, HARDEST 1. Ein unbekanntes Wort zählt als EQUAL."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L815",
+      "src/Common/common_targetmanager.cpp#L1322"
+     ]
+    },
+    {
+     "name": "flee_scene_threat_style",
+     "summary": {
+      "en": "The pilot flees when the enemies nearby are stronger than this.",
+      "de": "Der Pilot flieht, wenn die Gegner in der Nähe stärker sind als dieser Wert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "HARD",
+       "options": [
+        {
+         "value": "EASIEST"
+        },
+        {
+         "value": "EASY"
+        },
+        {
+         "value": "EQUAL"
+        },
+        {
+         "value": "HARD"
+        },
+        {
+         "value": "HARDEST"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "EASIEST flees almost at once, HARDEST never for this reason. The words mean the same as in scene_toughness_threshold.",
+      "de": "EASIEST flieht fast sofort, HARDEST nie aus diesem Grund. Die Wörter bedeuten dasselbe wie bei scene_toughness_threshold."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L807",
+      "src/Common/common_fleebehavior.cpp#L193"
+     ]
+    },
+    {
+     "name": "flee_when_hull_damaged_percent",
+     "summary": {
+      "en": "The pilot flees when less than this fraction is left.",
+      "de": "Der Pilot flieht, wenn weniger als dieser Bruchteil übrig ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Measured is hull plus shield against both maximums, not the hull alone. 0.25 means 25 % left. 0 never flees.",
+      "de": "Gemessen wird Hülle plus Schild gegen beide Höchstwerte, nicht die Hülle allein. 0.25 heißt noch 25 % übrig. 0 flieht nie."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L809",
+      "src/Common/common_fleebehavior.cpp#L181",
+      "src/Common/common_fleebehavior.cpp#L182"
+     ]
+    },
+    {
+     "name": "flee_no_weapons_style",
+     "summary": {
+      "en": "Flee when no weapon is ready any more.",
+      "de": "Fliehen, wenn keine Waffe mehr einsatzbereit ist."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L813",
+      "src/Common/common_fleebehavior.cpp#L202"
+     ]
+    },
+    {
+     "name": "flee_when_leader_flees_style",
+     "summary": {
+      "en": "Flee together with the leader.",
+      "de": "Zusammen mit dem Anführer fliehen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L811",
+      "src/Common/common_fleebehavior.cpp#L121"
+     ]
+    },
+    {
+     "name": "loot_flee_threshold",
+     "summary": {
+      "en": "When a patrol demands cargo: the pilot gives it up if the enemies are at least this strong, otherwise it refuses and a fight starts.",
+      "de": "Wenn eine Patrouille Fracht verlangt: Der Pilot gibt sie ab, wenn die Gegner mindestens so stark sind, sonst weigert er sich und es kommt zum Kampf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "EQUAL",
+       "options": [
+        {
+         "value": "EASIEST"
+        },
+        {
+         "value": "EASY"
+        },
+        {
+         "value": "EQUAL"
+        },
+        {
+         "value": "HARD"
+        },
+        {
+         "value": "HARDEST"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "The words mean the same as in scene_toughness_threshold.",
+      "de": "Die Wörter bedeuten dasselbe wie bei scene_toughness_threshold."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L805",
+      "src/Common/common_targetmanager.cpp#L649"
+     ]
+    },
+    {
+     "name": "loot_preference",
+     "summary": {
+      "en": "What the pilot collects with its tractor beam. Several words may be joined with |.",
+      "de": "Was der Pilot mit dem Traktorstrahl einsammelt. Mehrere Wörter lassen sich mit | verbinden."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "LT_NONE",
+       "options": [
+        {
+         "value": "LT_NONE",
+         "en": "nothing",
+         "de": "nichts"
+        },
+        {
+         "value": "LT_ALL",
+         "en": "everything",
+         "de": "alles"
+        },
+        {
+         "value": "LT_COMMODITIES",
+         "en": "commodities",
+         "de": "Handelswaren"
+        },
+        {
+         "value": "LT_POTIONS",
+         "en": "nanobots and shield batteries",
+         "de": "Nanobots und Schildbatterien"
+        },
+        {
+         "value": "LT_EQUIPMENT",
+         "en": "no effect of its own",
+         "de": "ohne eigene Wirkung"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Has to be written in capitals. Many original jobs write lt_all or lt_potions in lower case, which counts as LT_NONE.",
+      "de": "Muss in Großbuchstaben stehen. Viele Originaljobs schreiben lt_all oder lt_potions klein, das zählt als LT_NONE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L787",
+      "src/Content/PilotPersonalities.cpp#L789",
+      "src/Common/common_lootbehavior.cpp#L277"
+     ]
+    },
+    {
+     "name": "field_targeting",
+     "summary": {
+      "en": "Up to which kind of asteroid field targets are followed into it.",
+      "de": "Bis zu welcher Art Asteroidenfeld Ziele darin verfolgt werden."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "ALWAYS",
+       "options": [
+        {
+         "value": "NEVER",
+         "en": "not in any field",
+         "de": "in keinem Feld"
+        },
+        {
+         "value": "LOW_DENSITY",
+         "en": "only in thin fields",
+         "de": "nur in dünnen Feldern"
+        },
+        {
+         "value": "HIGH_DENSITY",
+         "en": "also in dense fields",
+         "de": "auch in dichten Feldern"
+        },
+        {
+         "value": "ALWAYS",
+         "en": "everywhere",
+         "de": "überall"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "An unknown word counts as LOW_DENSITY.",
+      "de": "Ein unbekanntes Wort zählt als LOW_DENSITY."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L860",
+      "src/Common/common_targetmanager.cpp#L1213"
+     ]
+    },
+    {
+     "name": "force_attack_formation",
+     "summary": {
+      "en": "Attack in formation instead of splitting up.",
+      "de": "In Formation angreifen statt auszuschwärmen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "The rhythm is set in the [FormationBlock]. Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Den Rhythmus legt der [FormationBlock] fest. Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L872",
+      "src/Common/common_targetmanager.cpp#L1622"
+     ]
+    },
+    {
+     "name": "wait_for_leader_target",
+     "summary": {
+      "en": "Wingmen only attack once their leader has a target.",
+      "de": "Flügelmänner greifen erst an, wenn ihr Anführer ein Ziel hat."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only FALSE switches it off, any other word counts as TRUE.",
+      "de": "Nur FALSE schaltet es aus, jedes andere Wort zählt als TRUE."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L819",
+      "src/Common/common_targetmanager.cpp#L1102"
+     ]
+    },
+    {
+     "name": "maximum_leader_target_distance",
+     "summary": {
+      "en": "Wingmen ignore targets that are further away from the leader than this.",
+      "de": "Flügelmänner ignorieren Ziele, die weiter als dieser Wert vom Anführer entfernt sind."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5000",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Keeps an escort close to its transport.",
+      "de": "Hält eine Eskorte nahe bei ihrem Transporter."
+     },
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L821",
+      "src/Common/common_targetmanager.cpp#L1507"
+     ]
+    },
+    {
+     "name": "attack_subtarget_order",
+     "summary": {
+      "en": "Read but never used. NPCs do not aim at single parts because of it.",
+      "de": "Wird gelesen, aber nie benutzt. NPCs zielen deswegen nicht auf einzelne Teile."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L858"
+     ]
+    },
+    {
+     "name": "target_toughness_preference",
+     "summary": {
+      "en": "Read but never used.",
+      "de": "Wird gelesen, aber nie benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L817"
+     ]
+    },
+    {
+     "name": "combat_drift_distance",
+     "summary": {
+      "en": "Recognized, but the value is thrown away.",
+      "de": "Wird erkannt, der Wert aber verworfen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/PilotPersonalities.cpp#L823"
+     ]
+    }
+   ],
+   "example": "[JobBlock]\nnickname = job_my_raider\nattack_preference = freighter, 5000, GUNS | GUIDED\nattack_preference = fighter, 3000, GUNS\nattack_preference = anything, 0, GUNS\nflee_when_hull_damaged_percent = 0.2\nflee_scene_threat_style = HARDEST\nscene_toughness_threshold = HARDEST\nloot_preference = LT_COMMODITIES | LT_POTIONS\nfield_targeting = ALWAYS"
+  }
+ ]
+}

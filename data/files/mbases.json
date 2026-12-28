@@ -1,0 +1,1079 @@
+{
+ "id": "mbases",
+ "title": {
+  "en": "People and missions on bases",
+  "de": "Personen und Missionen auf Basen"
+ },
+ "summary": {
+  "en": "Who stands in the rooms of a base, what they tell and sell, and which missions the board offers.",
+  "de": "Wer in den Räumen einer Basis steht, was die Leute erzählen und verkaufen und welche Missionen die Tafel anbietet."
+ },
+ "found": {
+  "en": "Fixed path DATA\\MISSIONS\\mbases.ini. The factions of all bases are read when the game starts a session, people and rooms when the player lands on the base.",
+  "de": "Fester Pfad DATA\\MISSIONS\\mbases.ini. Die Fraktionen aller Basen werden beim Start der Sitzung gelesen, Personen und Räume beim Landen auf der Basis."
+ },
+ "sections": [
+  {
+   "name": "MBase",
+   "summary": {
+    "en": "Opens the group of one base. Everything up to the next [MBase] belongs to this base: its mission board, factions, people and rooms.",
+    "de": "Eröffnet die Gruppe einer Basis. Alles bis zum nächsten [MBase] gehört zu dieser Basis: Missionstafel, Fraktionen, Personen und Räume."
+   },
+   "order": {
+    "en": "The order of the sections decides who owns what: [MVendor], [BaseFaction], [GF_NPC] and [MRoom] always belong to the last [MBase] above them, there is no key that names the base. The file has to begin with an [MBase]; otherwise nothing is loaded. Within a group [GF_NPC] has to come before the [MRoom] whose fixture lines use the person. A group for a base that does not exist in the universe is dangerous: if anything other than the next [MBase] follows its header, the game stops there and all bases further down get no factions and no missions.",
+    "de": "Die Reihenfolge der Sektionen bestimmt, was wozu gehört: [MVendor], [BaseFaction], [GF_NPC] und [MRoom] gehören immer zum letzten [MBase] darüber, einen Key mit dem Namen der Basis gibt es nicht. Die Datei muss mit einem [MBase] beginnen, sonst wird nichts geladen. Innerhalb der Gruppe muss [GF_NPC] vor dem [MRoom] stehen, dessen fixture-Zeilen die Person verwenden. Gefährlich ist eine Gruppe für eine Basis, die es im Universum nicht gibt: Folgt auf ihren Kopf etwas anderes als das nächste [MBase], bricht das Spiel dort ab, und alle Basen weiter unten haben keine Fraktionen und keine Missionen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Base this group is for.",
+      "de": "Basis, für die diese Gruppe gilt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game takes the first line of the section as the nickname, whatever the key is called.",
+      "de": "Muss der erste Key sein: Das Spiel nimmt die erste Zeile der Sektion als Nickname, egal wie der Key heißt."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L284",
+      "src/Content/BaseDB.cpp#L435"
+     ]
+    },
+    {
+     "name": "local_faction",
+     "summary": {
+      "en": "Faction that is at home here. In small talk its people use other scripts than the guests do.",
+      "de": "Fraktion, die hier zu Hause ist. Ihre Leute verwenden beim Plaudern andere Skripte als die Gäste."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "notes": {
+      "en": "It does not decide who owns the base; that is set with the station in the system file.",
+      "de": "Der Key legt nicht fest, wem die Basis gehört; das steht bei der Station in der Systemdatei."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L185",
+      "src/Content/GenericScripts.cpp#L677"
+     ]
+    },
+    {
+     "name": "diff",
+     "summary": {
+      "en": "Read and stored, but nothing uses the number.",
+      "de": "Wird gelesen und gespeichert, die Zahl aber nirgends verwendet."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "status": "ignored",
+     "notes": {
+      "en": "The difficulty of missions is set by mission_type in [BaseFaction].",
+      "de": "Die Schwierigkeit der Missionen steht bei mission_type in [BaseFaction]."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L187"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Beginning of the names of the voice lines with which this base is named over the radio.",
+      "de": "Anfang der Namen der Sprachzeilen, mit denen diese Basis im Funk genannt wird."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Common/common_watchable.cpp#L81"
+     ]
+    }
+   ],
+   "example": "[MBase]\nnickname = Xx01_01_Base\nlocal_faction = li_p_grp\nmsg_id_prefix = gcs_refer_base_Xx01_01_Base\n\n[MVendor]\nnum_offers = 2, 4\n\n[BaseFaction]\nfaction = li_p_grp\nweight = 60\nmission_type = DestroyMission, 0, 3.2, 40\nnpc = xx0101_police_001_m\n\n[GF_NPC]\nnickname = xx0101_police_001_m\n...\n\n[MRoom]\nnickname = bar\n..."
+  },
+  {
+   "name": "MVendor",
+   "summary": {
+    "en": "Mission board of the base.",
+    "de": "Missionstafel der Basis."
+   },
+   "keys": [
+    {
+     "name": "num_offers",
+     "summary": {
+      "en": "How many missions the board shows. The number is drawn anew between the two values.",
+      "de": "Wie viele Missionen die Tafel zeigt. Die Zahl wird jeweils neu zwischen den beiden Werten ausgelost."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "minimum",
+        "de": "Minimum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "maximum",
+        "de": "Maximum"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "There can be fewer: the game only tries a limited number of times to build an offer. Without a [BaseFaction] with mission_type the board stays empty.",
+      "de": "Es können weniger sein: Das Spiel versucht nur begrenzt oft, ein Angebot zu bauen. Ohne eine [BaseFaction] mit mission_type bleibt die Tafel leer."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L301",
+      "src/Content/LootProps.cpp#L457"
+     ]
+    }
+   ],
+   "example": "[MVendor]\nnum_offers = 2, 5"
+  },
+  {
+   "name": "BaseFaction",
+   "summary": {
+    "en": "One faction that is present on the base: who may stand around in the rooms and whose missions are offered.",
+    "de": "Eine Fraktion, die auf der Basis vertreten ist: wer in den Räumen herumstehen darf und wessen Missionen angeboten werden."
+   },
+   "keys": [
+    {
+     "name": "faction",
+     "summary": {
+      "en": "The faction.",
+      "de": "Die Fraktion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/BaseDB.cpp#L203"
+     ]
+    },
+    {
+     "name": "weight",
+     "summary": {
+      "en": "Share of this faction when the game draws who appears in a room and whose mission is offered.",
+      "de": "Anteil dieser Fraktion, wenn das Spiel auslost, wer in einem Raum erscheint und wessen Mission angeboten wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "The weights do not have to add up to 100. Without the key or with 0 nobody of this faction appears.",
+      "de": "Die Summe muss nicht 100 sein. Ohne den Key oder mit 0 erscheint niemand dieser Fraktion."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L207",
+      "src/Content/Populators.cpp#L929"
+     ]
+    },
+    {
+     "name": "mission_type",
+     "summary": {
+      "en": "The faction offers missions on the mission board of the base.",
+      "de": "Die Fraktion bietet an der Missionstafel der Basis Missionen an."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "type",
+        "de": "Typ"
+       },
+       "default": "DestroyMission"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "lowest difficulty",
+        "de": "niedrigste Schwierigkeit"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "highest difficulty",
+        "de": "höchste Schwierigkeit"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "weight",
+        "de": "Gewicht"
+       },
+       "optional": true,
+       "default": "1"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The type is not read, it is always a DestroyMission. Players to whom the faction is hostile get no offers from it.",
+      "de": "Der Typ wird nicht gelesen, es ist immer eine DestroyMission. Wem die Fraktion feindlich gesinnt ist, der bekommt von ihr keine Angebote."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L211"
+     ]
+    },
+    {
+     "name": "npc",
+     "summary": {
+      "en": "Person of this faction who may stand in the rooms by chance. One line per person.",
+      "de": "Person dieser Fraktion, die zufällig in den Räumen stehen darf. Eine Zeile je Person."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base-npc"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only people listed here appear by chance; a [GF_NPC] alone is not enough. The person takes over the faction of this section, its own affiliation no longer counts. Every name needs a [GF_NPC] in the same group; a missing one is not checked and can crash the game.",
+      "de": "Nur hier genannte Personen erscheinen zufällig, ein [GF_NPC] allein genügt nicht. Die Person übernimmt die Fraktion dieser Sektion, ihr eigenes affiliation zählt dann nicht mehr. Zu jedem Namen muss es in derselben Gruppe ein [GF_NPC] geben; das wird nicht geprüft und kann das Spiel abstürzen lassen."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L228",
+      "src/Content/Populators.cpp#L935"
+     ]
+    },
+    {
+     "name": "offers_missions",
+     "summary": {
+      "en": "The game does not read it. Whether missions are offered depends on mission_type alone.",
+      "de": "Das Spiel liest den Key nicht. Ob es Missionen gibt, hängt allein an mission_type."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "status": "ignored"
+    }
+   ],
+   "example": "[BaseFaction]\nfaction = co_be_grp\nweight = 25\nmission_type = DestroyMission, 0.5, 4, 30\nnpc = xx0101_bowex_001_m\nnpc = xx0101_bowex_002_f"
+  },
+  {
+   "name": "GF_NPC",
+   "summary": {
+    "en": "One person on the base: looks, voice, name and what they have to offer in conversation.",
+    "de": "Eine Person auf der Basis: Aussehen, Stimme, Name und was sie im Gespräch anzubieten hat."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the person for npc and fixture.",
+      "de": "Name der Person für npc und fixture."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base-npc"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Only valid within the group of the same [MBase]. If the name exists twice there, the first one counts.",
+      "de": "Gilt nur innerhalb der Gruppe desselben [MBase]. Gibt es den Namen dort doppelt, zählt der erste."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L202"
+     ]
+    },
+    {
+     "name": "base_appr",
+     "summary": {
+      "en": "Complete appearance from the costume file. head, body and the hands can be replaced one by one afterwards.",
+      "de": "Komplettes Aussehen aus der Kostümdatei. Kopf, Körper und Hände lassen sich danach einzeln ersetzen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "Put it first: it overwrites the parts set above it.",
+      "de": "An den Anfang stellen: Der Key überschreibt Teile, die darüber stehen."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L168"
+     ]
+    },
+    {
+     "name": "body",
+     "summary": {
+      "en": "Body.",
+      "de": "Körper."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L181"
+     ]
+    },
+    {
+     "name": "head",
+     "summary": {
+      "en": "Head.",
+      "de": "Kopf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L176"
+     ]
+    },
+    {
+     "name": "lefthand",
+     "summary": {
+      "en": "Left hand.",
+      "de": "Linke Hand."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L186"
+     ]
+    },
+    {
+     "name": "righthand",
+     "summary": {
+      "en": "Right hand.",
+      "de": "Rechte Hand."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L191"
+     ]
+    },
+    {
+     "name": "accessory",
+     "summary": {
+      "en": "Something the person wears, such as glasses or a hat.",
+      "de": "Etwas, das die Person trägt, etwa Brille oder Hut."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "accessory"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The number is not checked; a person has room for only a few.",
+      "de": "Die Anzahl wird nicht geprüft; Platz ist nur für wenige."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L196"
+     ]
+    },
+    {
+     "name": "individual_name",
+     "summary": {
+      "en": "Name of the person.",
+      "de": "Name der Person."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L214"
+     ]
+    },
+    {
+     "name": "affiliation",
+     "summary": {
+      "en": "Faction of the person. It decides about reactions, rumors and prices.",
+      "de": "Fraktion der Person. Danach richten sich Verhalten, Gerüchte und Preise."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "notes": {
+      "en": "If the person is listed under npc in a [BaseFaction], the faction of that section counts instead.",
+      "de": "Steht die Person bei npc in einer [BaseFaction], zählt stattdessen die Fraktion jener Sektion."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L219",
+      "src/Content/BaseDB.cpp#L374"
+     ]
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice.",
+      "de": "Stimme."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L209"
+     ]
+    },
+    {
+     "name": "room",
+     "summary": {
+      "en": "Room in which the person may appear by chance. Without the key: every room of the base.",
+      "de": "Raum, in dem die Person zufällig erscheinen darf. Ohne den Key: jeder Raum der Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "room"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Does not matter for people placed with fixture.",
+      "de": "Für Personen, die über fixture gesetzt sind, ohne Bedeutung."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L97",
+      "src/Content/Populators.cpp#L936"
+     ]
+    },
+    {
+     "name": "misn",
+     "summary": {
+      "en": "The person offers a mission in conversation.",
+      "de": "Die Person bietet im Gespräch eine Mission an."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "type",
+        "de": "Typ"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "lowest difficulty",
+        "de": "niedrigste Schwierigkeit"
+       },
+       "min": "0",
+       "max": "100"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "highest difficulty",
+        "de": "höchste Schwierigkeit"
+       },
+       "min": "0",
+       "max": "100"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The original files know only the type DestroyMission. Per visit a person has at most one offer; the chance is mission 30, bribe 20, information 15 and rumor by its own weight.",
+      "de": "Die Originaldateien kennen nur den Typ DestroyMission. Pro Besuch hat eine Person höchstens ein Angebot; die Gewichte sind Mission 30, Bestechung 20, Information 15 und beim Gerücht dessen eigenes Gewicht."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L69",
+      "src/Content/BaseDB.cpp#L1424"
+     ]
+    },
+    {
+     "name": "bribe",
+     "summary": {
+      "en": "For money the person improves the player's standing with a faction to 0.6.",
+      "de": "Gegen Geld verbessert die Person den Ruf des Spielers bei einer Fraktion auf 0.6."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "faction",
+        "de": "Fraktion"
+       },
+       "of": "faction"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "cost factor",
+        "de": "Kostenfaktor"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "text of the offer",
+        "de": "Text des Angebots"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The number is not the price: the price is cost factor × 10 × (0.6 − reputation). With 10000 and a reputation of −0.6 that makes 120,000 credits. Offered only below a reputation of 0.6. Unknown faction or cost 0: the line is dropped without a message.",
+      "de": "Die Zahl ist nicht der Preis: Er beträgt Kostenfaktor × 10 × (0.6 − Ruf). Bei 10000 und einem Ruf von −0.6 sind das 120.000 Credits. Angeboten wird nur unter einem Ruf von 0.6. Unbekannte Fraktion oder Kosten 0: Die Zeile entfällt ohne Meldung."
+     },
+     "source": [
+      "src/Content/BaseNpcRecords.cpp#L46",
+      "src/Content/BaseDB.cpp#L1530"
+     ]
+    },
+    {
+     "name": "know",
+     "summary": {
+      "en": "The person sells a piece of information.",
+      "de": "Die Person verkauft eine Information."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "text of the offer",
+        "de": "Text des Angebots"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "text of the information",
+        "de": "Text der Information"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "price",
+        "de": "Preis"
+       },
+       "unit": "credits"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "level",
+        "de": "Stufe"
+       },
+       "min": "0",
+       "max": "3"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Level 0, 1, 2, 3 needs a reputation of 0.0, 0.2, 0.4, 0.6 with the person's faction. With 4 or more the line is dropped. Whoever has bought the information once (recognised by the second number) is not offered it again.",
+      "de": "Stufe 0, 1, 2, 3 verlangt einen Ruf von 0.0, 0.2, 0.4, 0.6 bei der Fraktion der Person. Ab 4 entfällt die Zeile. Wer die Information einmal gekauft hat (erkannt an der zweiten Nummer), bekommt sie nicht noch einmal angeboten."
+     },
+     "source": [
+      "src/Content/BaseNpcRecords.cpp#L78",
+      "src/Content/BaseDB.cpp#L1451"
+     ]
+    },
+    {
+     "name": "rumor",
+     "aliases": [
+      "rumor_type2"
+     ],
+     "summary": {
+      "en": "A rumor the person tells during a part of the story.",
+      "de": "Ein Gerücht, das die Person in einem Abschnitt der Handlung erzählt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "from story stage",
+        "de": "ab Handlungsstufe"
+       },
+       "options": [
+        {
+         "value": "base_0_rank"
+        },
+        {
+         "value": "mission_01a_loaded"
+        },
+        {
+         "value": "mission_01a_accepted"
+        },
+        {
+         "value": "mission_01b_loaded"
+        },
+        {
+         "value": "mission_01b_accepted"
+        },
+        {
+         "value": "freetime_01_02"
+        },
+        {
+         "value": "mission_02_loaded"
+        },
+        {
+         "value": "mission_02_accepted"
+        },
+        {
+         "value": "freetime_02_03"
+        },
+        {
+         "value": "mission_03_loaded"
+        },
+        {
+         "value": "mission_03_accepted"
+        },
+        {
+         "value": "freetime_03_04"
+        },
+        {
+         "value": "mission_04_loaded"
+        },
+        {
+         "value": "mission_04_accepted"
+        },
+        {
+         "value": "freetime_04_05"
+        },
+        {
+         "value": "mission_05_loaded"
+        },
+        {
+         "value": "mission_05_accepted"
+        },
+        {
+         "value": "freetime_05_06"
+        },
+        {
+         "value": "mission_06_loaded"
+        },
+        {
+         "value": "mission_06_accepted"
+        },
+        {
+         "value": "freetime_06_07"
+        },
+        {
+         "value": "mission_07_loaded"
+        },
+        {
+         "value": "mission_07_accepted"
+        },
+        {
+         "value": "freetime_07_08"
+        },
+        {
+         "value": "mission_08_loaded"
+        },
+        {
+         "value": "mission_08_accepted"
+        },
+        {
+         "value": "freetime_08_09"
+        },
+        {
+         "value": "mission_09_loaded"
+        },
+        {
+         "value": "mission_09_accepted"
+        },
+        {
+         "value": "freetime_09_10"
+        },
+        {
+         "value": "mission_10_loaded"
+        },
+        {
+         "value": "mission_10_accepted"
+        },
+        {
+         "value": "freetime_10_11"
+        },
+        {
+         "value": "mission_11_loaded"
+        },
+        {
+         "value": "mission_11_accepted"
+        },
+        {
+         "value": "freetime_11_12"
+        },
+        {
+         "value": "mission_12_loaded"
+        },
+        {
+         "value": "mission_12_accepted"
+        },
+        {
+         "value": "freetime_12_13"
+        },
+        {
+         "value": "mission_13_loaded"
+        },
+        {
+         "value": "mission_13_accepted"
+        },
+        {
+         "value": "mission_end"
+        }
+       ]
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "to story stage",
+        "de": "bis Handlungsstufe"
+       },
+       "options": [
+        {
+         "value": "base_0_rank"
+        },
+        {
+         "value": "mission_01a_loaded"
+        },
+        {
+         "value": "mission_01a_accepted"
+        },
+        {
+         "value": "mission_01b_loaded"
+        },
+        {
+         "value": "mission_01b_accepted"
+        },
+        {
+         "value": "freetime_01_02"
+        },
+        {
+         "value": "mission_02_loaded"
+        },
+        {
+         "value": "mission_02_accepted"
+        },
+        {
+         "value": "freetime_02_03"
+        },
+        {
+         "value": "mission_03_loaded"
+        },
+        {
+         "value": "mission_03_accepted"
+        },
+        {
+         "value": "freetime_03_04"
+        },
+        {
+         "value": "mission_04_loaded"
+        },
+        {
+         "value": "mission_04_accepted"
+        },
+        {
+         "value": "freetime_04_05"
+        },
+        {
+         "value": "mission_05_loaded"
+        },
+        {
+         "value": "mission_05_accepted"
+        },
+        {
+         "value": "freetime_05_06"
+        },
+        {
+         "value": "mission_06_loaded"
+        },
+        {
+         "value": "mission_06_accepted"
+        },
+        {
+         "value": "freetime_06_07"
+        },
+        {
+         "value": "mission_07_loaded"
+        },
+        {
+         "value": "mission_07_accepted"
+        },
+        {
+         "value": "freetime_07_08"
+        },
+        {
+         "value": "mission_08_loaded"
+        },
+        {
+         "value": "mission_08_accepted"
+        },
+        {
+         "value": "freetime_08_09"
+        },
+        {
+         "value": "mission_09_loaded"
+        },
+        {
+         "value": "mission_09_accepted"
+        },
+        {
+         "value": "freetime_09_10"
+        },
+        {
+         "value": "mission_10_loaded"
+        },
+        {
+         "value": "mission_10_accepted"
+        },
+        {
+         "value": "freetime_10_11"
+        },
+        {
+         "value": "mission_11_loaded"
+        },
+        {
+         "value": "mission_11_accepted"
+        },
+        {
+         "value": "freetime_11_12"
+        },
+        {
+         "value": "mission_12_loaded"
+        },
+        {
+         "value": "mission_12_accepted"
+        },
+        {
+         "value": "freetime_12_13"
+        },
+        {
+         "value": "mission_13_loaded"
+        },
+        {
+         "value": "mission_13_accepted"
+        },
+        {
+         "value": "mission_end"
+        }
+       ]
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "level",
+        "de": "Stufe"
+       },
+       "min": "0",
+       "max": "3"
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "text, then up to 7 texts to insert",
+        "de": "Text, danach bis zu 7 Texte zum Einsetzen"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Level 0, 1, 2, 3 needs a reputation of 0.0, 0.2, 0.4, 0.6 with the person's faction. 4 and more is not caught and leads to nonsense. Each rumor is told only once. One that begins after base_0_rank and ends before mission_end is preferred over the others. rumor and rumor_type2 do exactly the same. If a stage name is misspelled, a wrong stage is used without a message.",
+      "de": "Stufe 0, 1, 2, 3 verlangt einen Ruf von 0.0, 0.2, 0.4, 0.6 bei der Fraktion der Person. 4 und mehr wird nicht abgefangen und führt zu Unsinn. Jedes Gerücht wird nur einmal erzählt. Eines, das nach base_0_rank beginnt und vor mission_end endet, hat Vorrang. rumor und rumor_type2 bewirken genau dasselbe. Bei einem falsch geschriebenen Stufennamen gilt ohne Meldung eine falsche Stufe."
+     },
+     "source": [
+      "src/Content/BaseNpcRecords.cpp#L88",
+      "src/Content/BaseDB.cpp#L89",
+      "src/Content/BaseNpcRecords.cpp#L113"
+     ]
+    },
+    {
+     "name": "knowdb",
+     "summary": {
+      "en": "Meant to name the objects that the information of the know line above reveals. The game does not read it; which text reveals which object on the map is set in INTERFACE\\KnowledgeMap.ini.",
+      "de": "Sollte die Objekte nennen, die die Information der know-Zeile darüber aufdeckt. Das Spiel liest den Key nicht; welcher Text welches Objekt auf der Karte aufdeckt, steht in INTERFACE\\KnowledgeMap.ini."
+     },
+     "repeat": "append",
+     "status": "ignored"
+    },
+    {
+     "name": "rumorknowdb",
+     "summary": {
+      "en": "As knowdb, for the rumor line above. The game does not read it.",
+      "de": "Wie knowdb, für die rumor-Zeile darüber. Das Spiel liest den Key nicht."
+     },
+     "repeat": "append",
+     "status": "ignored"
+    }
+   ],
+   "example": "[GF_NPC]\nnickname = xx0101_bowex_001_m\nbody = pl_male1_journeyman_body\nhead = pl_male1_head\nlefthand = benchmark_male_hand_left\nrighthand = benchmark_male_hand_right\nindividual_name = 500001\naffiliation = co_be_grp\nvoice = rvp101\nroom = bar\nmisn = DestroyMission, 0.5, 4\nbribe = li_p_grp, 8000, 500002\nknow = 500010, 500011, 2500, 1\nrumor = base_0_rank, mission_end, 0, 500020"
+  },
+  {
+   "name": "MRoom",
+   "summary": {
+    "en": "One room of the base: how full it is and who has a fixed place there.",
+    "de": "Ein Raum der Basis: wie voll er ist und wer dort einen festen Platz hat."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The room.",
+      "de": "Der Raum."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "room"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to stand before fixture, because the places are looked up in this room. A room the base does not have is dropped.",
+      "de": "Muss vor fixture stehen, weil die Plätze in diesem Raum gesucht werden. Einen Raum, den die Basis nicht hat, verwirft das Spiel."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L321",
+      "src/Content/BaseDB.cpp#L352"
+     ]
+    },
+    {
+     "name": "character_density",
+     "summary": {
+      "en": "So many people stand in the room; the game fills it up at random to this number.",
+      "de": "So viele Personen stehen im Raum; bis zu dieser Zahl füllt ihn das Spiel zufällig auf."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "The fixed people count too. At most as many come as the scene has places for guests (their names begin with Zg/NPC/).",
+      "de": "Die fest gesetzten Personen zählen mit. Mehr, als die Szene Gästeplätze hat (Namen mit Zg/NPC/ am Anfang), kommen nicht."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L325",
+      "src/Content/BaseDB.cpp#L1242"
+     ]
+    },
+    {
+     "name": "fixture",
+     "summary": {
+      "en": "Person with a fixed place, such as bartender or dealer.",
+      "de": "Person mit festem Platz, etwa Barkeeper oder Händler."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "person",
+        "de": "Person"
+       },
+       "of": "base-npc"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "place in the scene",
+        "de": "Platz in der Szene"
+       }
+      },
+      {
+       "type": "path",
+       "label": {
+        "en": "idle animation",
+        "de": "Ruheanimation"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "role",
+        "de": "Rolle"
+       },
+       "options": [
+        {
+         "value": "bartender",
+         "en": "behind the bar",
+         "de": "hinter der Theke"
+        },
+        {
+         "value": "trader",
+         "en": "commodity dealer",
+         "de": "Warenhändler"
+        },
+        {
+         "value": "Equipment",
+         "en": "equipment dealer",
+         "de": "Ausrüstungshändler"
+        },
+        {
+         "value": "ShipDealer",
+         "en": "ship dealer",
+         "de": "Schiffshändler"
+        }
+       ]
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The person has to be defined as [GF_NPC] above in the same group and the place has to exist in the room, otherwise the line is dropped without a message. Path up to 63, role up to 31 characters. If a story scene brings a character with the same role or reserves the place, the fixed person stays away.",
+      "de": "Die Person muss weiter oben in derselben Gruppe als [GF_NPC] stehen und den Platz muss es im Raum geben, sonst entfällt die Zeile ohne Meldung. Pfad bis 63, Rolle bis 31 Zeichen. Bringt eine Story-Szene eine Figur mit derselben Rolle mit oder reserviert sie den Platz, bleibt die feste Person weg."
+     },
+     "source": [
+      "src/Content/BaseDB.cpp#L329",
+      "src/Content/GenericScripts.cpp#L290"
+     ]
+    }
+   ],
+   "example": "[MRoom]\nnickname = bar\ncharacter_density = 5\nfixture = xx0101_fix_bartender, Zs/NPC/Bartender/01/A/Stand, scripts\\vendors\\li_bartender_fidget.thn, bartender"
+  }
+ ]
+}

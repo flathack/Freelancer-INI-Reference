@@ -1,0 +1,197 @@
+{
+ "id": "launcher",
+ "title": {
+  "en": "Keys of everything that fires",
+  "de": "Keys von allem, was schießt"
+ },
+ "keys": [
+  {
+   "name": "projectile_archetype",
+   "summary": {
+    "en": "What is fired: the [Munition], [Mine] or [CounterMeasure]. Damage and range are set there.",
+    "de": "Was verschossen wird: die [Munition], [Mine] oder [CounterMeasure]. Schaden und Reichweite stehen dort."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "equipment"
+    }
+   ],
+   "required": true,
+   "notes": {
+    "en": "A [Gun] whose projectile does not exist crashes the game.",
+    "de": "Eine [Gun], deren Geschoss es nicht gibt, bringt das Spiel zum Absturz."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L95"
+   ]
+  },
+  {
+   "name": "muzzle_velocity",
+   "summary": {
+    "en": "Speed the projectile leaves the barrel with, added to that of the ship.",
+    "de": "Geschwindigkeit, mit der das Geschoss den Lauf verlässt; die des Schiffs kommt dazu."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0",
+     "unit": "m/s"
+    }
+   ],
+   "notes": {
+    "en": "Without a motor, range = muzzle_velocity × lifetime of the projectile.",
+    "de": "Ohne Motor gilt: Reichweite = muzzle_velocity × lifetime des Geschosses."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L89"
+   ]
+  },
+  {
+   "name": "refire_delay",
+   "summary": {
+    "en": "Time between two shots.",
+    "de": "Zeit zwischen zwei Schüssen."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0",
+     "unit": "s"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L83"
+   ]
+  },
+  {
+   "name": "power_usage",
+   "summary": {
+    "en": "Energy per shot.",
+    "de": "Energie pro Schuss."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0"
+    }
+   ],
+   "notes": {
+    "en": "Per barrel: a weapon with two barrels uses twice as much, and two rounds of ammunition.",
+    "de": "Pro Lauf: Eine Waffe mit zwei Läufen verbraucht das Doppelte und auch zwei Schuss Munition."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L77",
+    "src/Common/common_celauncher.cpp#L268"
+   ]
+  },
+  {
+   "name": "use_animation",
+   "summary": {
+    "en": "Animation of the model when firing.",
+    "de": "Animation des Modells beim Schuss."
+   },
+   "values": [
+    {
+     "type": "text"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L101",
+    "src/freelancer/Client/cli_projectile_fx.cpp#L2136"
+   ]
+  },
+  {
+   "name": "flash_particle_name",
+   "summary": {
+    "en": "Effect at the muzzle.",
+    "de": "Effekt an der Mündung."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "effect"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L3768"
+   ]
+  },
+  {
+   "name": "flash_radius",
+   "summary": {
+    "en": "Reach of the light the muzzle flash throws.",
+    "de": "Reichweite des Lichts, das das Mündungsfeuer wirft."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "4",
+     "unit": "m"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L3756",
+    "src/freelancer/Client/cli_projectile_fx.cpp#L1131"
+   ]
+  },
+  {
+   "name": "light_anim",
+   "summary": {
+    "en": "Light animation of the muzzle flash.",
+    "de": "Lichtanimation des Mündungsfeuers."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "light animation"
+    }
+   ],
+   "notes": {
+    "en": "At most 31 characters.",
+    "de": "Höchstens 31 Zeichen."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L3762"
+   ]
+  },
+  {
+   "name": "dry_fire_sound",
+   "summary": {
+    "en": "Sound when the player fires without ammunition.",
+    "de": "Sound, wenn der Spieler ohne Munition abdrückt."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "sound"
+    }
+   ],
+   "notes": {
+    "en": "Only heard in the cockpit view.",
+    "de": "Nur in der Cockpitansicht zu hören."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L3774",
+    "src/freelancer/Client/cli_projectile_fx.cpp#L759"
+   ]
+  },
+  {
+   "name": "damage_per_fire",
+   "summary": {
+    "en": "Read, but used nowhere. Damage is set in the projectile.",
+    "de": "Wird gelesen, aber nirgends benutzt. Der Schaden steht im Geschoss."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0"
+    }
+   ],
+   "status": "ignored",
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L71"
+   ]
+  }
+ ]
+}

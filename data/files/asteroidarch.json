@@ -1,0 +1,233 @@
+{
+ "id": "asteroidarch",
+ "title": {
+  "en": "Asteroid templates",
+  "de": "Asteroidenvorlagen"
+ },
+ "summary": {
+  "en": "Models and behavior of the rocks, mines and small drifting pieces that asteroid fields are built from.",
+  "de": "Modelle und Verhalten der Felsen, Minen und kleinen treibenden Brocken, aus denen Asteroidenfelder bestehen."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], key asteroids. The files of the asteroid fields refer to the nicknames.",
+  "de": "freelancer.ini, [Data], Key asteroids. Die Dateien der Asteroidenfelder verweisen auf die Nicknames."
+ },
+ "sections": [
+  {
+   "name": "Asteroid",
+   "aliases": [
+    "AsteroidMine"
+   ],
+   "summary": {
+    "en": "A fixed rock or a mine. [Asteroid] and [AsteroidMine] mean the same to the game: only the word mine in the field file makes a rock dangerous. The explosion in explosion_arch needs process = none, otherwise it is not shown.",
+    "de": "Ein fester Felsen oder eine Mine. [Asteroid] und [AsteroidMine] sind für das Spiel dasselbe: Erst das Wort mine in der Felddatei macht einen Felsen gefährlich. Die Explosion in explosion_arch braucht process = none, sonst ist sie nicht zu sehen."
+   },
+   "order": {
+    "en": "nickname first, then inherit, then the rest.",
+    "de": "Zuerst nickname, dann inherit, dann der Rest."
+   },
+   "include": [
+    "archetype",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "inherit",
+     "summary": {
+      "en": "Copies all values of another asteroid as a starting point.",
+      "de": "Übernimmt alle Werte eines anderen Asteroiden als Ausgangspunkt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "notes": {
+      "en": "Write it directly below nickname: it overwrites the keys above it. The other asteroid has to stand earlier in the file.",
+      "de": "Direkt unter nickname schreiben: Es überschreibt die Keys darüber. Der andere Asteroid muss weiter oben in der Datei stehen."
+     },
+     "source": [
+      "src/Common/common_archetypeloader.cpp#L414",
+      "src/Common/common_archetypeloader.cpp#L437"
+     ]
+    },
+    {
+     "name": "detect_radius",
+     "summary": {
+      "en": "Distance at which a mine reacts to a ship.",
+      "de": "Entfernung, bei der eine Mine auf ein Schiff reagiert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "25",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Only matters if the field file marks the asteroid with mine.",
+      "de": "Zählt nur, wenn die Felddatei den Asteroiden mit mine kennzeichnet."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L51",
+      "src/Server/server_classes.cpp#L5612"
+     ]
+    },
+    {
+     "name": "explosion_offset",
+     "summary": {
+      "en": "How far the explosion of a mine appears from its middle towards the ship.",
+      "de": "Wie weit die Explosion einer Mine von ihrer Mitte aus in Richtung Schiff erscheint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Only moves the visible explosion; the damage still starts at the mine.",
+      "de": "Verschiebt nur die sichtbare Explosion; der Schaden geht weiter von der Mine aus."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L57",
+      "src/Server/server_classes.cpp#L5489"
+     ]
+    },
+    {
+     "name": "recharge_time",
+     "summary": {
+      "en": "Pause until a mine explodes again while a ship stays near it.",
+      "de": "Pause, bis eine Mine wieder explodiert, solange ein Schiff in der Nähe bleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The first explosion comes at once. The mine is not used up. Without the key it is quiet for 1000 seconds.",
+      "de": "Die erste Explosion kommt sofort. Die Mine wird dabei nicht verbraucht. Ohne den Key ist sie 1000 Sekunden lang still."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L63",
+      "src/Server/server_classes.cpp#L5470"
+     ]
+    },
+    {
+     "name": "explosion_impulse",
+     "summary": {
+      "en": "The game never reads it here. Force and damage come from the explosion named in explosion_arch.",
+      "de": "Wird hier nie gelesen. Wucht und Schaden kommen von der Explosion in explosion_arch."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[AsteroidMine]\nnickname = my_gas_mine\nDA_archetype = solar\\asteroids\\models\\my_mine.3db\nmaterial_library = solar\\my_mine.mat\nexplosion_arch = my_mine_explosion\ndetect_radius = 90\nexplosion_offset = 30\nrecharge_time = 2.5"
+  },
+  {
+   "name": "DynamicAsteroid",
+   "summary": {
+    "en": "A small piece that drifts around the player and breaks when shot. The explosion in explosion_arch needs process = none, otherwise it is not shown.",
+    "de": "Ein kleiner Brocken, der um den Spieler treibt und bei einem Treffer zerbricht. Die Explosion in explosion_arch braucht process = none, sonst ist sie nicht zu sehen."
+   },
+   "include": [
+    "archetype",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "particle_effect",
+     "summary": {
+      "en": "Effect attached to the piece, such as a trail.",
+      "de": "Effekt, der am Brocken hängt, zum Beispiel ein Schweif."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2880"
+     ]
+    }
+   ],
+   "example": "[DynamicAsteroid]\nnickname = my_small_rock\nDA_archetype = solar\\asteroids\\models\\my_small_rock.3db\nmaterial_library = solar\\my_rocks.mat\nexplosion_arch = my_rock_breaks"
+  },
+  {
+   "name": "LOD",
+   "summary": {
+    "en": "Detail distances for one part of the model of the template before it.",
+    "de": "Detailentfernungen für ein Teil des Modells der Vorlage davor."
+   },
+   "order": {
+    "en": "Directly after the template it belongs to; obj before LODranges.",
+    "de": "Direkt nach der Vorlage, zu der sie gehört; obj vor LODranges."
+   },
+   "keys": [
+    {
+     "name": "obj",
+     "summary": {
+      "en": "Name of the part.",
+      "de": "Name des Teils."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L161"
+     ]
+    },
+    {
+     "name": "LODranges",
+     "summary": {
+      "en": "Distances at which the part switches to the next detail level. From the last value on it is not drawn.",
+      "de": "Entfernungen, ab denen das Teil auf die nächste Detailstufe wechselt. Ab dem letzten Wert wird es nicht mehr gezeichnet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Starts with 0 and rises. At most 8 values.",
+      "de": "Beginnt mit 0 und steigt an. Höchstens 8 Werte."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L122"
+     ]
+    },
+    {
+     "name": "MinSpecLOD",
+     "summary": {
+      "en": "How many of the finest detail levels are skipped when the game runs with reduced detail.",
+      "de": "Wie viele der feinsten Detailstufen übersprungen werden, wenn das Spiel mit verringerten Details läuft."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Has to come after obj or LODranges.",
+      "de": "Muss nach obj oder LODranges stehen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L142"
+     ]
+    }
+   ]
+  }
+ ]
+}

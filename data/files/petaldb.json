@@ -1,0 +1,153 @@
+{
+  "id": "petaldb",
+  "title": {
+    "en": "Models for rooms and cutscenes",
+    "de": "Modelle für Räume und Zwischensequenzen"
+  },
+  "summary": {
+    "en": "Gives names to the 3D models that room files and .thn scripts use on bases.",
+    "de": "Gibt den 3D-Modellen Namen, die Raumdateien und .thn-Skripte auf Basen benutzen."
+  },
+  "found": {
+    "en": "[Data] PetalDB in freelancer.ini.",
+    "de": "[Data] PetalDB in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "ObjectTable",
+      "summary": {
+        "en": "Table of names and models. Other keys are logged as an error and dropped. A name that a script uses but that is not here gives the error \"No valid PetalDB archetype\", and the object is missing.",
+        "de": "Tabelle aus Namen und Modellen. Andere Keys werden als Fehler protokolliert und verworfen. Steht ein Name, den ein Skript benutzt, nicht hier, folgt der Fehler \"No valid PetalDB archetype\", und das Objekt fehlt."
+      },
+      "keys": [
+        {
+          "name": "room",
+          "summary": {
+            "en": "Model of a room, for example a bar or a cityscape.",
+            "de": "Modell eines Raums, etwa einer Bar oder eines Stadtbilds."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "room object",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Model",
+                "de": "Modell"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Material files (.mat)",
+                "de": "Materialdateien (.mat)"
+              },
+              "optional": true
+            }
+          ],
+          "list": true,
+          "repeat": "append",
+          "notes": {
+            "en": "At most 16 material files. The first line of a name counts.",
+            "de": "Höchstens 16 Materialdateien. Bei doppelten Namen zählt die erste Zeile."
+          },
+          "source": [
+            "src/Common/common_fuses.cpp#L61",
+            "src/Common/common_fuses.cpp#L224"
+          ]
+        },
+        {
+          "name": "prop",
+          "summary": {
+            "en": "Object in a room or cutscene: furniture, glasses, backgrounds.",
+            "de": "Gegenstand in einem Raum oder einer Zwischensequenz: Möbel, Gläser, Hintergründe."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "room object",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Model",
+                "de": "Modell"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Material files (.mat)",
+                "de": "Materialdateien (.mat)"
+              },
+              "optional": true
+            }
+          ],
+          "list": true,
+          "repeat": "append",
+          "notes": {
+            "en": "At most 16 material files. The first line of a name counts.",
+            "de": "Höchstens 16 Materialdateien. Bei doppelten Namen zählt die erste Zeile."
+          },
+          "source": [
+            "src/Common/common_fuses.cpp#L61",
+            "src/Common/common_fuses.cpp#L224"
+          ]
+        },
+        {
+          "name": "cart",
+          "summary": {
+            "en": "Cart or stand on which the equipment dealer shows goods.",
+            "de": "Wagen oder Stand, auf dem der Ausrüstungshändler Waren zeigt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "room object",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Model",
+                "de": "Modell"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Material files (.mat)",
+                "de": "Materialdateien (.mat)"
+              },
+              "optional": true
+            }
+          ],
+          "list": true,
+          "repeat": "append",
+          "notes": {
+            "en": "At most 16 material files. The first line of a name counts.",
+            "de": "Höchstens 16 Materialdateien. Bei doppelten Namen zählt die erste Zeile."
+          },
+          "source": [
+            "src/Common/common_fuses.cpp#L61",
+            "src/Common/common_fuses.cpp#L224"
+          ]
+        }
+      ],
+      "example": "[ObjectTable]\nroom = my_bar, bases\\mymod\\my_bar.cmp\nprop = my_bottle, characters\\props\\my_bottle.3db, characters\\props\\my_glass.mat"
+    }
+  ]
+}

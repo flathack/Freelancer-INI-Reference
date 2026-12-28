@@ -1,0 +1,437 @@
+{
+ "id": "texture-shapes",
+ "title": {
+  "en": "Texture shapes",
+  "de": "Textur-Shapes"
+ },
+ "summary": {
+  "en": "Names pictures inside textures. Effects, asteroid fields, nebulae, rings, suns and the interface refer to these names.",
+  "de": "Gibt Bildern in Texturen Namen. Effekte, Asteroidenfelder, Nebel, Ringe, Sonnen und die Oberfläche verweisen auf diese Namen."
+ },
+ "found": {
+  "en": "Asteroid field, nebula and ring files name their shape files under [TexturePanels]. Effects take them from effect_shapes in freelancer.ini, the interface from hud.ini and some fixed file names. INTERFACE\\HUD\\hudtarget.ini is not loaded by anything.",
+  "de": "Dateien von Asteroidenfeldern, Nebeln und Ringen nennen ihre Shape-Dateien unter [TexturePanels]. Effekte nehmen sie aus effect_shapes in der freelancer.ini, die Oberfläche aus der hud.ini und einigen festen Dateinamen. INTERFACE\\HUD\\hudtarget.ini wird von nichts geladen."
+ },
+ "sections": [
+  {
+   "name": "Texture",
+   "summary": {
+    "en": "A texture file and the named shapes (pictures) cut out of it. All other files use only the shape names.",
+    "de": "Eine Texturdatei und die benannten Shapes (Bildausschnitte) daraus. Alle anderen Dateien benutzen nur die Shape-Namen."
+   },
+   "order": {
+    "en": "file first, then texture_name, shape_name and dim in this order. The lines are worked through one after the other.",
+    "de": "Zuerst file, dann in dieser Reihenfolge texture_name, shape_name und dim. Die Zeilen werden nacheinander abgearbeitet."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "Texture library that contains the texture.",
+      "de": "Texturbibliothek, in der die Textur steckt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to DATA, normally a .txm. A missing file is logged.",
+      "de": "Relativ zu DATA, normalerweise eine .txm. Eine fehlende Datei wird protokolliert."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L355"
+     ]
+    },
+    {
+     "name": "texture_name",
+     "aliases": [
+      "name"
+     ],
+     "summary": {
+      "en": "Picks a texture in the library. The shape_name and dim lines after it belong to this texture.",
+      "de": "Wählt eine Textur der Bibliothek aus. Die folgenden Zeilen shape_name und dim gehören zu dieser Textur."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L405"
+     ]
+    },
+    {
+     "name": "shape_name",
+     "summary": {
+      "en": "Starts a new shape on the current texture. Without a dim line it covers the whole texture.",
+      "de": "Beginnt einen neuen Shape auf der aktuellen Textur. Ohne dim-Zeile umfasst er die ganze Textur."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most 23 characters. Needs a valid texture_name before it. If the name already exists, an error is logged and the first shape stays.",
+      "de": "Höchstens 23 Zeichen. Davor muss ein gültiger texture_name stehen. Gibt es den Namen schon, wird ein Fehler protokolliert und der erste Shape bleibt."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L442"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "Rectangle of the shape in the texture.",
+      "de": "Rechteck des Shapes in der Textur."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner left",
+        "de": "innen links"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner top",
+        "de": "innen oben"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner right",
+        "de": "innen rechts"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner bottom",
+        "de": "innen unten"
+       },
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "X and Y are fractions of the texture if both are 1 or less, otherwise pixels; the same applies to width and height. Width or height 0 means the whole texture. Belongs to the shape_name directly before it; a second dim for the same shape is an error.",
+      "de": "X und Y sind Anteile der Textur, wenn beide höchstens 1 sind, sonst Pixel; für Breite und Höhe gilt dasselbe. Breite oder Höhe 0 bedeutet die ganze Textur. Gehört zum shape_name direkt davor; ein zweites dim für denselben Shape ist ein Fehler."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L525",
+      "src/freelancer/Client/texture_shapes.cpp#L165"
+     ]
+    },
+    {
+     "name": "tex_shape",
+     "summary": {
+      "en": "Short form: a shape that covers the whole texture of the same name.",
+      "de": "Kurzform: ein Shape, der die ganze gleichnamige Textur umfasst."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L479"
+     ]
+    }
+   ],
+   "example": "[Texture]\nfile = fx\\my_clouds.txm\ntexture_name = my_cloud_sheet\nshape_name = my_cloud_left\ndim = 0, 0, 0.5, 1\nshape_name = my_cloud_right\ndim = 0.5, 0, 0.5, 1"
+  },
+  {
+   "name": "Shape",
+   "summary": {
+    "en": "One shape on the texture chosen by the last [Texture] section before it.",
+    "de": "Ein Shape auf der Textur, die die letzte Sektion [Texture] davor ausgewählt hat."
+   },
+   "order": {
+    "en": "A [Texture] section with file and name has to come before.",
+    "de": "Davor muss eine Sektion [Texture] mit file und name stehen."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "aliases": [
+      "shape_name"
+     ],
+     "summary": {
+      "en": "Name of the shape.",
+      "de": "Name des Shapes."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L587",
+      "src/freelancer/Client/texture_shapes.cpp#L647"
+     ]
+    },
+    {
+     "name": "x",
+     "summary": {
+      "en": "Left edge.",
+      "de": "Linke Kante."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Pixels, or a fraction of the texture if x and y are both 1 or less.",
+      "de": "Pixel, oder ein Anteil der Textur, wenn x und y beide höchstens 1 sind."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L600"
+     ]
+    },
+    {
+     "name": "y",
+     "summary": {
+      "en": "Top edge.",
+      "de": "Obere Kante."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Units as for x.",
+      "de": "Einheiten wie bei x."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L604"
+     ]
+    },
+    {
+     "name": "w",
+     "summary": {
+      "en": "Width.",
+      "de": "Breite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Pixels, or a fraction if w and h are both 1 or less. 0 means the whole texture.",
+      "de": "Pixel, oder ein Anteil, wenn w und h beide höchstens 1 sind. 0 bedeutet die ganze Textur."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L608"
+     ]
+    },
+    {
+     "name": "h",
+     "summary": {
+      "en": "Height.",
+      "de": "Höhe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Units as for w.",
+      "de": "Einheiten wie bei w."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L612"
+     ]
+    },
+    {
+     "name": "upper_left",
+     "summary": {
+      "en": "Top left corner of the inner area, for frames whose edge must not be stretched.",
+      "de": "Linke obere Ecke der inneren Fläche, für Rahmen, deren Rand nicht gestreckt werden soll."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "-1 means the edge of the shape.",
+      "de": "-1 bedeutet die Kante des Shapes."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L616"
+     ]
+    },
+    {
+     "name": "lower_right",
+     "summary": {
+      "en": "Bottom right corner of the inner area.",
+      "de": "Rechte untere Ecke der inneren Fläche."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "The game adds 1 to each value. -1 means the edge of the shape.",
+      "de": "Das Spiel zählt zu jedem Wert 1 dazu. -1 bedeutet die Kante des Shapes."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L621"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "All values in one line instead of x, y, w, h, upper_left and lower_right.",
+      "de": "Alle Werte in einer Zeile statt x, y, w, h, upper_left und lower_right."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "left",
+        "de": "links"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "top",
+        "de": "oben"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner left",
+        "de": "innen links"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner top",
+        "de": "innen oben"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner right",
+        "de": "innen rechts"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner bottom",
+        "de": "innen unten"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Here the game does not add 1 to the inner right and bottom values.",
+      "de": "Hier zählt das Spiel zu den inneren Werten rechts und unten nichts dazu."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L628"
+     ]
+    }
+   ],
+   "example": "[Texture]\nfile = interface\\my_icons.txm\nname = my_icon_sheet\n\n[Shape]\nname = my_icon_ore\nx = 0\ny = 64\nw = 32\nh = 32"
+  }
+ ]
+}

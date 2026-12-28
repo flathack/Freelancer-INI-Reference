@@ -1,0 +1,1666 @@
+{
+ "id": "constants",
+ "title": {
+  "en": "Global constants",
+  "de": "Globale Konstanten"
+ },
+ "summary": {
+  "en": "Values that apply to the whole game: cruise, damage scaling, loot, physics, radio.",
+  "de": "Werte, die für das ganze Spiel gelten: Reiseantrieb, Schadensfaktoren, Beute, Physik, Funk."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], key constants. If the file is missing, the built-in defaults count, without a message. The defaults here are these built-in values; the original file changes some of them. Client and server should use the same file.",
+  "de": "freelancer.ini, [Data], Key constants. Fehlt die Datei, gelten ohne Meldung die eingebauten Standardwerte. Die hier genannten Standardwerte sind diese eingebauten; die Originaldatei ändert einige davon. Client und Server sollten dieselbe Datei benutzen."
+ },
+ "sections": [
+  {
+   "name": "Constants",
+   "summary": {
+    "en": "General values.",
+    "de": "Allgemeine Werte."
+   },
+   "keys": [
+    {
+     "name": "COLLISION_DAMAGE_FACTOR",
+     "summary": {
+      "en": "Damage from collisions: relative speed times this value.",
+      "de": "Schaden durch Kollisionen: relative Geschwindigkeit mal dieser Wert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25"
+      }
+     ],
+     "notes": {
+      "en": "If the damaged object is heavier than the other one, the damage shrinks in the ratio of the masses. The original file sets 0.5.",
+      "de": "Ist das getroffene Objekt schwerer als das andere, sinkt der Schaden im Verhältnis der Massen. Die Originaldatei setzt 0.5."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L287",
+      "src/Common/common_physys.cpp#L407",
+      "src/Server/server_gameobject.cpp#L748"
+     ]
+    },
+    {
+     "name": "MUSIC_CROSS_FADE_DELAY",
+     "summary": {
+      "en": "Pause after a battle before the normal music comes back.",
+      "de": "Pause nach einem Kampf, bis die normale Musik zurückkommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "30",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L291",
+      "src/freelancer/Client/star_sys.cpp#L1052"
+     ]
+    },
+    {
+     "name": "MUZZLE_CONE_ANGLE",
+     "summary": {
+      "en": "Largest angle between barrel and target at which a gun still fires.",
+      "de": "Größter Winkel zwischen Lauf und Ziel, bei dem eine Waffe noch feuert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "90",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "A limit on top of the movement range of the turret.",
+      "de": "Gilt zusätzlich zum Bewegungsbereich des Geschützes."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L293",
+      "src/Common/common_cegun.cpp#L355"
+     ]
+    },
+    {
+     "name": "MAX_PLAYER_AMMO",
+     "summary": {
+      "en": "Most rounds of one ammunition type a player can carry.",
+      "de": "Wie viel Munition einer Sorte ein Spieler höchstens tragen kann."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "50"
+      }
+     ],
+     "notes": {
+      "en": "Whole number. Missing in the original file, but the game reads it.",
+      "de": "Ganze Zahl. Fehlt in der Originaldatei, wird aber gelesen."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L303",
+      "src/Common/common_cship.cpp#L584"
+     ]
+    },
+    {
+     "name": "PLAYER_COLLISION_GROUP_HIT_PTS_SCALE",
+     "summary": {
+      "en": "Makes wings and other parts of player ships tougher: damage to them is divided by this value.",
+      "de": "Macht Flügel und andere Teile von Spielerschiffen haltbarer: Schaden an ihnen wird durch diesen Wert geteilt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Do not set it to 0.",
+      "de": "Nicht auf 0 setzen."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L295",
+      "src/Server/server_gameobject.cpp#L3660"
+     ]
+    },
+    {
+     "name": "PLAYER_ATTACHED_EQUIP_HIT_PTS_SCALE",
+     "summary": {
+      "en": "The same for equipment mounted on player ships.",
+      "de": "Dasselbe für montierte Ausrüstung an Spielerschiffen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Do not set it to 0.",
+      "de": "Nicht auf 0 setzen."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L296",
+      "src/Server/server_gameobject.cpp#L3488"
+     ]
+    },
+    {
+     "name": "LOOT_OWNER_SAFE_TIME",
+     "summary": {
+      "en": "Time in which dropped loot does not collide with the ship it came from.",
+      "de": "Zeit, in der abgeworfene Beute nicht mit dem Schiff zusammenstößt, von dem sie stammt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L288",
+      "src/Common/common_cloot.cpp#L67"
+     ]
+    },
+    {
+     "name": "LOOT_UNSEEN_LIFE_TIME",
+     "summary": {
+      "en": "Loot disappears after this time without a player nearby.",
+      "de": "Beute verschwindet nach dieser Zeit ohne Spieler in der Nähe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "60",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L289",
+      "src/Server/server_loot.cpp#L126"
+     ]
+    },
+    {
+     "name": "LOOT_UNSEEN_RADIUS",
+     "summary": {
+      "en": "What counts as nearby for LOOT_UNSEEN_LIFE_TIME.",
+      "de": "Was bei LOOT_UNSEEN_LIFE_TIME als Nähe zählt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2500",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L290",
+      "src/Server/server_loot.cpp#L105"
+     ]
+    },
+    {
+     "name": "JETTISONED_CARGO_VELOCITY",
+     "summary": {
+      "en": "Speed of jettisoned cargo.",
+      "de": "Geschwindigkeit von abgeworfener Fracht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10",
+       "unit": "m/s"
+      }
+     ],
+     "notes": {
+      "en": "Varies at random between 75 and 125 percent.",
+      "de": "Schwankt zufällig zwischen 75 und 125 Prozent."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L292",
+      "src/Server/server_gameobject.cpp#L5249"
+     ]
+    },
+    {
+     "name": "FIRE_FAILED_DELAY",
+     "summary": {
+      "en": "Shortest pause between two sounds for a shot that is not possible.",
+      "de": "Kürzeste Pause zwischen zwei Tönen für einen nicht möglichen Schuss."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L294",
+      "src/freelancer/Client/client_gameobj.cpp#L3647"
+     ]
+    },
+    {
+     "name": "FIRE_FAILED_SOUND",
+     "summary": {
+      "en": "Sound for a shot that is not possible, for example without energy.",
+      "de": "Ton für einen nicht möglichen Schuss, zum Beispiel ohne Energie."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "default": "fire_dry"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L300",
+      "src/freelancer/Client/client_gameobj.cpp#L3618"
+     ]
+    },
+    {
+     "name": "SND_CARGO_JETTISONED",
+     "summary": {
+      "en": "Sound when cargo is jettisoned.",
+      "de": "Ton beim Abwerfen von Fracht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "default": "cargo_jettison"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L299",
+      "src/freelancer/Client/client_gameobj.cpp#L2608"
+     ]
+    },
+    {
+     "name": "TestValue",
+     "summary": {
+      "en": "Leftover test value, never used.",
+      "de": "Übrig gebliebener Testwert, wird nie benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_constants.cpp#L286"
+     ]
+    },
+    {
+     "name": "TestString",
+     "summary": {
+      "en": "Leftover test text, never used.",
+      "de": "Übrig gebliebener Testtext, wird nie benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_constants.cpp#L396"
+     ]
+    }
+   ],
+   "example": "[Constants]\nCOLLISION_DAMAGE_FACTOR = 0.4\nMUSIC_CROSS_FADE_DELAY = 15\nMAX_PLAYER_AMMO = 80\nLOOT_UNSEEN_LIFE_TIME = 300"
+  },
+  {
+   "name": "EngineEquipConsts",
+   "summary": {
+    "en": "Cruise engine, and flame and sound of all engines.",
+    "de": "Reiseantrieb sowie Flamme und Klang aller Triebwerke."
+   },
+   "keys": [
+    {
+     "name": "CRUISING_SPEED",
+     "summary": {
+      "en": "Speed in cruise, the same for every ship.",
+      "de": "Geschwindigkeit im Reiseflug, für alle Schiffe gleich."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "300",
+       "unit": "m/s"
+      }
+     ],
+     "notes": {
+      "en": "Not in the original file, but the game reads it. ANOM_LIMITS_MAX_VELOCITY caps it.",
+      "de": "Steht nicht in der Originaldatei, wird aber gelesen. ANOM_LIMITS_MAX_VELOCITY begrenzt sie."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L307",
+      "src/Common/common_ceengine.cpp#L525"
+     ]
+    },
+    {
+     "name": "CRUISE_ACCEL_TIME",
+     "summary": {
+      "en": "Time after charging until cruise reaches full thrust.",
+      "de": "Zeit nach dem Aufladen, bis der Reiseantrieb vollen Schub erreicht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The charging time itself is cruise_charge_time of the engine.",
+      "de": "Die Ladezeit selbst ist cruise_charge_time des Triebwerks."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L308",
+      "src/Common/common_ceengine.cpp#L521"
+     ]
+    },
+    {
+     "name": "CRUISE_DRAG",
+     "summary": {
+      "en": "Extra drag in cruise. The thrust rises with it, so the speed stays the same but is reached and held more firmly.",
+      "de": "Zusätzlicher Widerstand im Reiseflug. Der Schub steigt mit, die Geschwindigkeit bleibt also gleich, wird aber straffer erreicht und gehalten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L309",
+      "src/Common/common_ceengine.cpp#L398"
+     ]
+    },
+    {
+     "name": "CRUISE_DISRUPT_TIME",
+     "summary": {
+      "en": "How long the cruise engine is blocked after a cruise disruptor hit.",
+      "de": "Wie lange der Reiseantrieb nach einem Treffer eines Cruise Disruptors gesperrt ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L310",
+      "src/Common/common_ceengine.cpp#L345"
+     ]
+    },
+    {
+     "name": "MAX_DELTA_FX_THROTTLE",
+     "summary": {
+      "en": "How fast the engine flame follows the throttle, as change per second.",
+      "de": "Wie schnell die Triebwerksflamme dem Schub folgt, als Änderung pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1"
+      }
+     ],
+     "notes": {
+      "en": "1 would be from off to full in one second.",
+      "de": "1 wäre von aus bis voll in einer Sekunde."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L311",
+      "src/freelancer/Client/client_equip_fx.cpp#L3169"
+     ]
+    },
+    {
+     "name": "MAX_ENGINE_FX_THROTTLE",
+     "summary": {
+      "en": "Strength of the flame at full throttle without cruise. The rest comes while cruise charges.",
+      "de": "Stärke der Flamme bei vollem Schub ohne Reiseantrieb. Der Rest kommt beim Aufladen des Reiseantriebs dazu."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.9"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L312",
+      "src/freelancer/Client/client_equip_fx.cpp#L3191"
+     ]
+    },
+    {
+     "name": "THROTTLE_STEADY_TIME",
+     "summary": {
+      "en": "After this time at constant throttle the engine sound becomes quieter.",
+      "de": "Nach dieser Zeit mit gleichbleibendem Schub wird das Triebwerk leiser."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L313",
+      "src/freelancer/Client/client_equip_fx.cpp#L3333"
+     ]
+    },
+    {
+     "name": "THROTTLE_ATTEN_MOD_RANGE",
+     "summary": {
+      "en": "By how much it becomes quieter at most.",
+      "de": "Um wie viel es höchstens leiser wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB"
+      }
+     ],
+     "notes": {
+      "en": "Positive number.",
+      "de": "Positive Zahl."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L314",
+      "src/freelancer/Client/client_equip_fx.cpp#L3348"
+     ]
+    },
+    {
+     "name": "DELTA_THROTTLE_ATTEN_MOD_CHANGING",
+     "summary": {
+      "en": "How fast it becomes loud again when the throttle changes.",
+      "de": "Wie schnell es wieder laut wird, wenn sich der Schub ändert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB/s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L315",
+      "src/freelancer/Client/client_equip_fx.cpp#L3336"
+     ]
+    },
+    {
+     "name": "DELTA_THROTTLE_ATTEN_MOD_STEADY",
+     "summary": {
+      "en": "How fast it becomes quieter.",
+      "de": "Wie schnell es leiser wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB/s"
+      }
+     ],
+     "notes": {
+      "en": "Has to be negative.",
+      "de": "Muss negativ sein."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L316",
+      "src/freelancer/Client/client_equip_fx.cpp#L3345"
+     ]
+    },
+    {
+     "name": "CRUISE_STEADY_TIME",
+     "summary": {
+      "en": "After this time the cruise sound becomes quieter.",
+      "de": "Nach dieser Zeit wird das Geräusch des Reiseflugs leiser."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L317",
+      "src/freelancer/Client/client_equip_fx.cpp#L3366"
+     ]
+    },
+    {
+     "name": "DELTA_CRUISE_ATTEN_MOD_STEADY",
+     "summary": {
+      "en": "How fast the cruise sound becomes quieter.",
+      "de": "Wie schnell das Geräusch des Reiseflugs leiser wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB/s"
+      }
+     ],
+     "notes": {
+      "en": "Has to be negative.",
+      "de": "Muss negativ sein."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L318",
+      "src/freelancer/Client/client_equip_fx.cpp#L3370"
+     ]
+    },
+    {
+     "name": "CRUISE_ATTEN_MOD_RANGE",
+     "summary": {
+      "en": "By how much the cruise sound becomes quieter at most.",
+      "de": "Um wie viel das Geräusch des Reiseflugs höchstens leiser wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB"
+      }
+     ],
+     "notes": {
+      "en": "Positive number.",
+      "de": "Positive Zahl."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L319",
+      "src/freelancer/Client/client_equip_fx.cpp#L3371"
+     ]
+    }
+   ],
+   "example": "[EngineEquipConsts]\nCRUISING_SPEED = 400\nCRUISE_ACCEL_TIME = 4\nCRUISE_DISRUPT_TIME = 6"
+  },
+  {
+   "name": "ShieldEquipConsts",
+   "summary": {
+    "en": "Shields.",
+    "de": "Schilde."
+   },
+   "keys": [
+    {
+     "name": "HULL_DAMAGE_FACTOR",
+     "summary": {
+      "en": "Share of hull_damage of a shot that counts against the shield. The shield loses hull_damage times this value plus energy_damage.",
+      "de": "Anteil von hull_damage eines Schusses, der gegen den Schild zählt. Der Schild verliert hull_damage mal diesen Wert plus energy_damage."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Does not change the damage to the hull. The result is then multiplied by the shield modifier from weaponmoddb.ini.",
+      "de": "Ändert den Schaden an der Hülle nicht. Das Ergebnis wird noch mit dem Schildfaktor aus der weaponmoddb.ini multipliziert."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L323",
+      "src/Server/server_gameobject.cpp#L2989"
+     ]
+    }
+   ],
+   "example": "[ShieldEquipConsts]\nHULL_DAMAGE_FACTOR = 0.6"
+  },
+  {
+   "name": "ThrusterEquipConsts",
+   "summary": {
+    "en": "Sound of the thrusters. Not in the original file.",
+    "de": "Klang der Schubdüsen. Steht nicht in der Originaldatei."
+   },
+   "keys": [
+    {
+     "name": "INTERIOR_SOUND_NAME",
+     "summary": {
+      "en": "Thruster sound of the own ship.",
+      "de": "Geräusch der Schubdüse des eigenen Schiffs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "default": "interior_thruster_sound"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L335",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2643"
+     ]
+    },
+    {
+     "name": "EXTERIOR_SOUND_NAME",
+     "summary": {
+      "en": "Thruster sound from outside.",
+      "de": "Geräusch der Schubdüse von außen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound",
+       "default": "exterior_thruster_sound"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L336"
+     ]
+    },
+    {
+     "name": "MIN_VOLUME_FORCE",
+     "summary": {
+      "en": "Up to this thrust the sound has its lowest volume.",
+      "de": "Bis zu diesem Schub hat das Geräusch seine kleinste Lautstärke."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5000"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L328",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2746"
+     ]
+    },
+    {
+     "name": "MAX_VOLUME_FORCE",
+     "summary": {
+      "en": "From this thrust on it has full volume.",
+      "de": "Ab diesem Schub hat es volle Lautstärke."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "20000"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L327",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2748"
+     ]
+    },
+    {
+     "name": "INSIDE_CONE_ANGLE",
+     "summary": {
+      "en": "Cone in which the sound is at full volume.",
+      "de": "Kegel, in dem das Geräusch voll zu hören ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "60",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L329",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2550"
+     ]
+    },
+    {
+     "name": "OUTSIDE_CONE_ANGLE",
+     "summary": {
+      "en": "Outside this cone OUTSIDE_CONE_ATTENUATION applies.",
+      "de": "Außerhalb dieses Kegels gilt OUTSIDE_CONE_ATTENUATION."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "220",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L330",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2551"
+     ]
+    },
+    {
+     "name": "OUTSIDE_CONE_ATTENUATION",
+     "summary": {
+      "en": "Volume outside the cone.",
+      "de": "Lautstärke außerhalb des Kegels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-10",
+       "unit": "dB"
+      }
+     ],
+     "notes": {
+      "en": "0 is full volume, negative values are quieter.",
+      "de": "0 ist volle Lautstärke, negative Werte sind leiser."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L331"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PhySysConsts",
+   "summary": {
+    "en": "Physics. Most values are best left alone.",
+    "de": "Physik. Die meisten Werte lässt man besser unverändert."
+   },
+   "keys": [
+    {
+     "name": "MATERIAL_FRICTION",
+     "summary": {
+      "en": "Friction when objects touch.",
+      "de": "Reibung, wenn Objekte sich berühren."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L367"
+     ]
+    },
+    {
+     "name": "MATERIAL_ELASTICITY",
+     "summary": {
+      "en": "How strongly objects bounce off each other.",
+      "de": "Wie stark Objekte voneinander abprallen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.9"
+      }
+     ],
+     "notes": {
+      "en": "0 is no bounce, 1 full bounce.",
+      "de": "0 bedeutet kein Abprallen, 1 volles."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L368"
+     ]
+    },
+    {
+     "name": "DEFAULT_LINEAR_DAMPING",
+     "summary": {
+      "en": "How fast loot, debris and parts that broke off slow down.",
+      "de": "Wie schnell Beute, Trümmer und abgebrochene Teile langsamer werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "The drag of ships comes from their own templates.",
+      "de": "Der Widerstand von Schiffen kommt aus ihren eigenen Vorlagen."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L353",
+      "src/Common/common_cloot.cpp#L85"
+     ]
+    },
+    {
+     "name": "DEFAULT_ANGULAR_DAMPING",
+     "summary": {
+      "en": "How fast their rotation slows down.",
+      "de": "Wie schnell ihre Drehung langsamer wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "2"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "2"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "2"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L454"
+     ]
+    },
+    {
+     "name": "PHYSICAL_SIM_RATE",
+     "summary": {
+      "en": "Calculation steps of the physics per second.",
+      "de": "Rechenschritte der Physik pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "16"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L340",
+      "src/Common/common_physicalsystem.cpp#L311"
+     ]
+    },
+    {
+     "name": "ANOM_LIMITS_MAX_VELOCITY",
+     "summary": {
+      "en": "Speed limit for all objects in the physics.",
+      "de": "Höchstgeschwindigkeit aller Objekte in der Physik."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L341",
+      "src/Common/common_physicalsystem.cpp#L345"
+     ]
+    },
+    {
+     "name": "ANOM_LIMITS_MAX_ANGULAR_VELOCITY_PER_PSI",
+     "summary": {
+      "en": "Rotation limit per calculation step.",
+      "de": "Grenze der Drehung pro Rechenschritt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.94247788",
+       "unit": "rad"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L342",
+      "src/Common/common_physicalsystem.cpp#L346"
+     ]
+    },
+    {
+     "name": "MIN_TIME_BETWEEN_COLLISIONS",
+     "summary": {
+      "en": "Shortest time between two collisions that count. Sooner contacts cause no damage.",
+      "de": "Kürzeste Zeit zwischen zwei Kollisionen, die zählen. Frühere Berührungen machen keinen Schaden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L369",
+      "src/Common/common_physicalsystem.cpp#L174"
+     ]
+    },
+    {
+     "name": "MAX_SPAWNED_MINDIST_COUNT",
+     "summary": {
+      "en": "Limit for pairs of surfaces the collision check watches at once.",
+      "de": "Grenze für die Zahl der Flächenpaare, die die Kollisionsprüfung gleichzeitig beobachtet."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "100"
+      }
+     ],
+     "notes": {
+      "en": "Whole number.",
+      "de": "Ganze Zahl."
+     },
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L372",
+      "src/Common/common_physicalsystem.cpp#L312"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_TIME_WORLD",
+     "summary": {
+      "en": "How far ahead the physics looks for possible collisions between separate objects.",
+      "de": "Wie weit die Physik nach möglichen Kollisionen vorausschaut zwischen getrennten Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L343",
+      "src/Common/common_physicalsystem.cpp#L318"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MAX_RADIUS_WORLD",
+     "summary": {
+      "en": "Upper limit of this look-ahead relative to the size of the object between separate objects.",
+      "de": "Obergrenze dieser Vorausschau im Verhältnis zur Größe des Objekts zwischen getrennten Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L344",
+      "src/Common/common_physicalsystem.cpp#L319"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MIN_DISTANCE_WORLD",
+     "summary": {
+      "en": "Smallest look-ahead distance between separate objects.",
+      "de": "Kleinste Entfernung der Vorausschau zwischen getrennten Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100",
+       "unit": "m"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L345",
+      "src/Common/common_physicalsystem.cpp#L320"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MAX_DISTANCE_WORLD",
+     "summary": {
+      "en": "Largest look-ahead distance between separate objects.",
+      "de": "Größte Entfernung der Vorausschau zwischen getrennten Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L346",
+      "src/Common/common_physicalsystem.cpp#L321"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MIN_SECONDS_WORLD",
+     "summary": {
+      "en": "Shortest look-ahead time between separate objects.",
+      "de": "Kürzeste Zeit der Vorausschau zwischen getrennten Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.13125",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The default is 2.1 / 16 and does not follow a changed PHYSICAL_SIM_RATE.",
+      "de": "Der Standard ist 2.1 / 16 und folgt einem geänderten PHYSICAL_SIM_RATE nicht."
+     },
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L347",
+      "src/Common/common_physicalsystem.cpp#L322"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_TIME_INTRA",
+     "summary": {
+      "en": "How far ahead the physics looks for possible collisions inside one group of objects.",
+      "de": "Wie weit die Physik nach möglichen Kollisionen vorausschaut innerhalb einer Gruppe von Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L348",
+      "src/Common/common_physicalsystem.cpp#L323"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MAX_RADIUS_INTRA",
+     "summary": {
+      "en": "Upper limit of this look-ahead relative to the size of the object inside one group of objects.",
+      "de": "Obergrenze dieser Vorausschau im Verhältnis zur Größe des Objekts innerhalb einer Gruppe von Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.9"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L349",
+      "src/Common/common_physicalsystem.cpp#L324"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MIN_DISTANCE_INTRA",
+     "summary": {
+      "en": "Smallest look-ahead distance inside one group of objects.",
+      "de": "Kleinste Entfernung der Vorausschau innerhalb einer Gruppe von Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "m"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L350",
+      "src/Common/common_physicalsystem.cpp#L325"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MAX_DISTANCE_INTRA",
+     "summary": {
+      "en": "Largest look-ahead distance inside one group of objects.",
+      "de": "Größte Entfernung der Vorausschau innerhalb einer Gruppe von Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L351",
+      "src/Common/common_physicalsystem.cpp#L326"
+     ]
+    },
+    {
+     "name": "RMGR_LOOK_AHEAD_MIN_SECONDS_INTRA",
+     "summary": {
+      "en": "Shortest look-ahead time inside one group of objects.",
+      "de": "Kürzeste Zeit der Vorausschau innerhalb einer Gruppe von Objekten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.13125",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The default is 2.1 / 16 and does not follow a changed PHYSICAL_SIM_RATE.",
+      "de": "Der Standard ist 2.1 / 16 und folgt einem geänderten PHYSICAL_SIM_RATE nicht."
+     },
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L352",
+      "src/Common/common_physicalsystem.cpp#L327"
+     ]
+    },
+    {
+     "name": "GOLEM_CHILD_MASS",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100000"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L354",
+      "src/Common/common_physys_build.cpp#L369"
+     ]
+    },
+    {
+     "name": "GOLEM_CHILD_LINEAR_DAMP",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L355",
+      "src/Common/common_physys_build.cpp#L370"
+     ]
+    },
+    {
+     "name": "GOLEM_CHILD_ANGULAR_DAMP",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "1"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L461",
+      "src/Common/common_physys_build.cpp#L371"
+     ]
+    },
+    {
+     "name": "GOLEM_MAX_DELTA_POSITION",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L356",
+      "src/Common/common_controllergolem.cpp#L1099"
+     ]
+    },
+    {
+     "name": "GOLEM_DELTA_ORIENTATION",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5707964"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L357",
+      "src/Common/common_controllergolem.cpp#L1100"
+     ]
+    },
+    {
+     "name": "GOLEM_MAX_TRANSLATION_FORCE",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "1e12"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "1e12"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "1e12"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L468",
+      "src/Common/common_controllergolem.cpp#L1095"
+     ]
+    },
+    {
+     "name": "GOLEM_MAX_TORQUE",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1e12"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L358",
+      "src/Common/common_controllergolem.cpp#L1098"
+     ]
+    },
+    {
+     "name": "GOLEM_FORCE_FACTOR",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.8"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L359",
+      "src/Common/common_controllergolem.cpp#L1091"
+     ]
+    },
+    {
+     "name": "GOLEM_DAMP_FACTOR",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L360",
+      "src/Common/common_controllergolem.cpp#L1092"
+     ]
+    },
+    {
+     "name": "GOLEM_TORQUE_FACTOR",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.8"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L361",
+      "src/Common/common_controllergolem.cpp#L1093"
+     ]
+    },
+    {
+     "name": "GOLEM_ANGULAR_DAMP_FACTOR",
+     "summary": {
+      "en": "Part of the controller that pulls bodies towards a target position. The effect in the game is not known in detail.",
+      "de": "Teil der Regelung, die Körper zu einer Zielposition zieht. Die genaue Wirkung im Spiel ist nicht bekannt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L362",
+      "src/Common/common_controllergolem.cpp#L1094"
+     ]
+    },
+    {
+     "name": "RC_MAX_DELTA_POSITION",
+     "summary": {
+      "en": "Difference in position up to which remotely controlled objects are pulled into place instead of being moved there at once.",
+      "de": "Positionsabweichung, bis zu der ferngesteuerte Objekte herangezogen statt sofort versetzt werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L363",
+      "src/Common/common_remotephysics.cpp#L245"
+     ]
+    },
+    {
+     "name": "RC_MAX_DELTA_ORIENTATION",
+     "summary": {
+      "en": "The same for the orientation.",
+      "de": "Dasselbe für die Ausrichtung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "rad"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Common/common_constants.cpp#L364",
+      "src/Common/common_remotephysics.cpp#L246"
+     ]
+    }
+   ],
+   "example": "[PhySysConsts]\nMATERIAL_FRICTION = 0.1\nMATERIAL_ELASTICITY = 0.7\nDEFAULT_LINEAR_DAMPING = 0.4\nDEFAULT_ANGULAR_DAMPING = 0.3, 0.3, 0.3"
+  },
+  {
+   "name": "CommConsts",
+   "summary": {
+    "en": "Volume and range of radio messages.",
+    "de": "Lautstärke und Reichweite von Funksprüchen."
+   },
+   "keys": [
+    {
+     "name": "COMM_PLAYER_FAR_DIST",
+     "summary": {
+      "en": "From this distance on, messages to the player get COMM_PLAYER_FAR_DIST_ATTEN.",
+      "de": "Ab dieser Entfernung gilt für Funksprüche an den Spieler COMM_PLAYER_FAR_DIST_ATTEN."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2000",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L376",
+      "src/freelancer/Client/hud_comm.cpp#L1968"
+     ]
+    },
+    {
+     "name": "COMM_PLAYER_FAR_DIST_ATTEN",
+     "summary": {
+      "en": "Volume of such distant messages.",
+      "de": "Lautstärke solcher fernen Funksprüche."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-15",
+       "unit": "dB"
+      }
+     ],
+     "notes": {
+      "en": "0 is full volume, negative values are quieter.",
+      "de": "0 ist volle Lautstärke, negative Werte sind leiser."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L377",
+      "src/freelancer/Client/hud_comm.cpp#L1970"
+     ]
+    },
+    {
+     "name": "CHATTER_MAX_DIST",
+     "summary": {
+      "en": "Greatest distance at which the player hears radio between others.",
+      "de": "Größte Entfernung, in der der Spieler Funk zwischen anderen hört."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2000",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L378",
+      "src/freelancer/Client/hud_comm.cpp#L1984"
+     ]
+    },
+    {
+     "name": "CHATTER_START_ATTEN",
+     "summary": {
+      "en": "Volume of this radio right beside the speaker. It falls evenly up to CHATTER_MAX_DIST.",
+      "de": "Lautstärke dieses Funks direkt neben dem Sprecher. Sie fällt gleichmäßig bis CHATTER_MAX_DIST."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-5",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L380",
+      "src/freelancer/Client/hud_comm.cpp#L1985"
+     ]
+    },
+    {
+     "name": "CHATTER_MAX_DIST_ATTEN",
+     "summary": {
+      "en": "Volume at CHATTER_MAX_DIST.",
+      "de": "Lautstärke bei CHATTER_MAX_DIST."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-20",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L379",
+      "src/freelancer/Client/hud_comm.cpp#L1986"
+     ]
+    },
+    {
+     "name": "WALLA_PRIORITY_CUTOFF",
+     "summary": {
+      "en": "Radio between others with this priority or lower counts as background murmur and uses the WALLA values.",
+      "de": "Funk zwischen anderen mit höchstens dieser Priorität zählt als Hintergrundgemurmel und benutzt die WALLA-Werte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-4"
+      }
+     ],
+     "notes": {
+      "en": "Whole number.",
+      "de": "Ganze Zahl."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L387",
+      "src/freelancer/Client/hud_comm.cpp#L1982"
+     ]
+    },
+    {
+     "name": "WALLA_MAX_DIST",
+     "summary": {
+      "en": "Range of the background murmur.",
+      "de": "Reichweite des Hintergrundgemurmels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2500",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L381",
+      "src/freelancer/Client/hud_comm.cpp#L1990"
+     ]
+    },
+    {
+     "name": "WALLA_START_ATTEN",
+     "summary": {
+      "en": "Volume right beside the speaker.",
+      "de": "Lautstärke direkt neben dem Sprecher."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-8",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L383",
+      "src/freelancer/Client/hud_comm.cpp#L1991"
+     ]
+    },
+    {
+     "name": "WALLA_MAX_DIST_ATTEN",
+     "summary": {
+      "en": "Volume at WALLA_MAX_DIST.",
+      "de": "Lautstärke bei WALLA_MAX_DIST."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-26",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/Common/common_constants.cpp#L382",
+      "src/freelancer/Client/hud_comm.cpp#L1992"
+     ]
+    },
+    {
+     "name": "COMM_CONFLICT_PRIORITY_CUTOFF",
+     "summary": {
+      "en": "If somebody else is speaking, messages with this priority or lower are dropped. More important ones wait.",
+      "de": "Spricht gerade jemand anderes, entfallen Funksprüche mit höchstens dieser Priorität. Wichtigere warten."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-2"
+      }
+     ],
+     "notes": {
+      "en": "Whole number.",
+      "de": "Ganze Zahl."
+     },
+     "source": [
+      "src/Common/common_constants.cpp#L386",
+      "src/freelancer/Client/hud_comm.cpp#L1915"
+     ]
+    }
+   ],
+   "example": "[CommConsts]\nCOMM_PLAYER_FAR_DIST = 5000\nCOMM_PLAYER_FAR_DIST_ATTEN = -6\nCHATTER_MAX_DIST = 3000\nCHATTER_START_ATTEN = -4\nCHATTER_MAX_DIST_ATTEN = -18"
+  },
+  {
+   "name": "CollisionConsts",
+   "summary": {
+    "en": "Damage by object type. It has no effect in the finished game.",
+    "de": "Schaden nach Objektart. Ohne Wirkung im fertigen Spiel."
+   },
+   "keys": [
+    {
+     "name": "damage",
+     "summary": {
+      "en": "Read, but the calculation that would use it is never called. Collision damage only depends on COLLISION_DAMAGE_FACTOR, speed and mass.",
+      "de": "Wird gelesen, aber die Berechnung, die ihn benutzen würde, wird nie aufgerufen. Kollisionsschaden hängt nur von COLLISION_DAMAGE_FACTOR, Geschwindigkeit und Masse ab."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_physys.cpp#L330",
+      "src/Common/common_physys.cpp#L375"
+     ]
+    },
+    {
+     "name": "max_impact_speed",
+     "summary": {
+      "en": "Read, but the calculation that would use it is never called. Collision damage only depends on COLLISION_DAMAGE_FACTOR, speed and mass.",
+      "de": "Wird gelesen, aber die Berechnung, die ihn benutzen würde, wird nie aufgerufen. Kollisionsschaden hängt nur von COLLISION_DAMAGE_FACTOR, Geschwindigkeit und Masse ab."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_physys.cpp#L340",
+      "src/Common/common_physys.cpp#L375"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AsteroidConsts",
+   "summary": {
+    "en": "Never read. Loot from asteroids is set in [LootableZone] of the field file.",
+    "de": "Wird nie gelesen. Beute aus Asteroiden steht in [LootableZone] der Felddatei."
+   },
+   "keys": [
+    {
+     "name": "MAX_ASTEROID_LOOT_DAMAGE",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "MAX_LOOT_PER_ASTEROID",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

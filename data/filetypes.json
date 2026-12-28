@@ -1,0 +1,551 @@
+[
+ {
+  "id": "freelancer-ini",
+  "area": "engine",
+  "paths": [
+   "EXE/freelancer.ini"
+  ]
+ },
+ {
+  "id": "dacom-ini",
+  "area": "engine",
+  "paths": [
+   "EXE/dacom.ini",
+   "EXE/dacomsrv.ini"
+  ]
+ },
+ {
+  "id": "universe",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/universe.ini"
+  ]
+ },
+ {
+  "id": "system",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/SYSTEMS/*/*.ini"
+  ]
+ },
+ {
+  "id": "base",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/SYSTEMS/*/BASES/*.ini",
+   "DATA/UNIVERSE/SYSTEMS/*_base.ini"
+  ]
+ },
+ {
+  "id": "room",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/SYSTEMS/*/BASES/ROOMS/*.ini"
+  ]
+ },
+ {
+  "id": "system-paths",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/systems_shortest_path.ini",
+   "DATA/UNIVERSE/shortest_legal_path.ini",
+   "DATA/UNIVERSE/shortest_illegal_path.ini"
+  ]
+ },
+ {
+  "id": "mission-created-solars",
+  "area": "universe",
+  "paths": [
+   "DATA/UNIVERSE/missioncreatedsolars.ini"
+  ]
+ },
+ {
+  "id": "solararch",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/solararch.ini"
+  ]
+ },
+ {
+  "id": "stararch",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/stararch.ini"
+  ]
+ },
+ {
+  "id": "asteroidarch",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/asteroidarch.ini"
+  ]
+ },
+ {
+  "id": "asteroid-field",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/ASTEROIDS/*.ini"
+  ]
+ },
+ {
+  "id": "nebula",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/NEBULA/*.ini",
+   "DATA/SOLAR/BLACKHOLE/bh.ini",
+   "DATA/SOLAR/BLACKHOLE/omega13.ini"
+  ]
+ },
+ {
+  "id": "ring",
+  "area": "solar",
+  "paths": [
+   "DATA/SOLAR/RINGS/*.ini"
+  ]
+ },
+ {
+  "id": "loadouts",
+  "area": "ships",
+  "paths": [
+   "DATA/SHIPS/loadouts*.ini",
+   "DATA/SOLAR/loadouts.ini"
+  ]
+ },
+ {
+  "id": "shiparch",
+  "area": "ships",
+  "paths": [
+   "DATA/SHIPS/shiparch.ini",
+   "DATA/SHIPS/rtc_shiparch.ini"
+  ]
+ },
+ {
+  "id": "cockpit",
+  "area": "ships",
+  "paths": [
+   "DATA/COCKPITS/*/*.ini",
+   "DATA/COCKPITS/*.ini"
+  ]
+ },
+ {
+  "id": "equipment",
+  "area": "equipment",
+  "paths": [
+   "DATA/EQUIPMENT/*_equip.ini"
+  ]
+ },
+ {
+  "id": "goods",
+  "area": "equipment",
+  "paths": [
+   "DATA/EQUIPMENT/*good*.ini"
+  ]
+ },
+ {
+  "id": "markets",
+  "area": "equipment",
+  "paths": [
+   "DATA/EQUIPMENT/market_*.ini"
+  ]
+ },
+ {
+  "id": "weaponmoddb",
+  "area": "equipment",
+  "paths": [
+   "DATA/EQUIPMENT/weaponmoddb.ini"
+  ]
+ },
+ {
+  "id": "commodities-per-faction",
+  "area": "equipment",
+  "paths": [
+   "DATA/EQUIPMENT/commodities_per_faction.ini"
+  ]
+ },
+ {
+  "id": "sounds",
+  "area": "audio",
+  "paths": [
+   "DATA/AUDIO/*sounds.ini",
+   "DATA/AUDIO/music.ini"
+  ]
+ },
+ {
+  "id": "voices",
+  "area": "audio",
+  "paths": [
+   "DATA/AUDIO/voices_*.ini"
+  ]
+ },
+ {
+  "id": "soundcfg",
+  "area": "audio",
+  "paths": [
+   "DATA/AUDIO/soundcfg.ini"
+  ]
+ },
+ {
+  "id": "bodyparts",
+  "area": "characters",
+  "paths": [
+   "DATA/CHARACTERS/bodyparts.ini"
+  ]
+ },
+ {
+  "id": "costumes",
+  "area": "characters",
+  "paths": [
+   "DATA/CHARACTERS/costumes.ini"
+  ]
+ },
+ {
+  "id": "newcharacter",
+  "area": "characters",
+  "paths": [
+   "DATA/CHARACTERS/newcharacter.ini"
+  ]
+ },
+ {
+  "id": "petaldb",
+  "area": "characters",
+  "paths": [
+   "DATA/petaldb.ini"
+  ]
+ },
+ {
+  "id": "fonts",
+  "area": "interface",
+  "paths": [
+   "DATA/FONTS/fonts.ini"
+  ]
+ },
+ {
+  "id": "rich-fonts",
+  "area": "interface",
+  "paths": [
+   "DATA/FONTS/rich_fonts.ini"
+  ]
+ },
+ {
+  "id": "effect-types",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/effect_types.ini"
+  ]
+ },
+ {
+  "id": "effects",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/effects.ini",
+   "DATA/FX/effects_explosion.ini"
+  ]
+ },
+ {
+  "id": "beam-effects",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/beam_effects.ini"
+  ]
+ },
+ {
+  "id": "vis-effects",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/*/*_ale.ini"
+  ]
+ },
+ {
+  "id": "explosions",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/explosions.ini"
+  ]
+ },
+ {
+  "id": "fuses",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/fuse*.ini"
+  ]
+ },
+ {
+  "id": "gate-tunnel",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/gate_tunnel.ini"
+  ]
+ },
+ {
+  "id": "jump-effect",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/jumpeffect.ini"
+  ]
+ },
+ {
+  "id": "light-anim",
+  "area": "fx",
+  "paths": [
+   "DATA/FX/lightanim.ini"
+  ]
+ },
+ {
+  "id": "texture-shapes",
+  "area": "fx",
+  "paths": [
+   "DATA/UNIVERSE/HEAVENS/shapes.ini",
+   "DATA/FX/effect_shapes.ini",
+   "DATA/SOLAR/BLACKHOLE/bhshapes.ini",
+   "DATA/SOLAR/ASTEROIDS/*shapes.ini",
+   "DATA/SOLAR/NEBULA/*shapes.ini",
+   "DATA/SOLAR/RINGS/*shapes.ini",
+   "DATA/INTERFACE/buttontextures.ini",
+   "DATA/INTERFACE/HUD/hud_txm.ini",
+   "DATA/INTERFACE/HUD/hudtarget.ini",
+   "DATA/INTERFACE/NEURONET/NAVMAP/NEWNAVMAP/navmaptextures.ini",
+   "DATA/INTERFACE/UI/uitextures.ini"
+  ]
+ },
+ {
+  "id": "navbar",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/BASESIDE/navbar.ini"
+  ]
+ },
+ {
+  "id": "button-montage",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/buttonmontage.ini"
+  ]
+ },
+ {
+  "id": "hud",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/hud.ini"
+  ]
+ },
+ {
+  "id": "intro",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/intro.ini"
+  ]
+ },
+ {
+  "id": "keylist",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/keylist.ini"
+  ]
+ },
+ {
+  "id": "keymap",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/keymap.ini"
+  ]
+ },
+ {
+  "id": "optlist",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/optlist.ini"
+  ]
+ },
+ {
+  "id": "info-tables",
+  "area": "interface",
+  "paths": [
+   "DATA/INTERFACE/infocardmap.ini",
+   "DATA/INTERFACE/knowledgemap.ini",
+   "DATA/INTERFACE/rollover.ini"
+  ]
+ },
+ {
+  "id": "mouse",
+  "area": "interface",
+  "paths": [
+   "DATA/mouse.ini"
+  ]
+ },
+ {
+  "id": "cameras",
+  "area": "interface",
+  "paths": [
+   "DATA/cameras.ini"
+  ]
+ },
+ {
+  "id": "igraph",
+  "area": "interface",
+  "paths": [
+   "DATA/igraph.ini"
+  ]
+ },
+ {
+  "id": "constants",
+  "area": "root",
+  "paths": [
+   "DATA/constants.ini"
+  ]
+ },
+ {
+  "id": "initialworld",
+  "area": "root",
+  "paths": [
+   "DATA/initialworld.ini"
+  ]
+ },
+ {
+  "id": "concave",
+  "area": "root",
+  "paths": [
+   "DATA/concave.ini"
+  ]
+ },
+ {
+  "id": "mbases",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/mbases.ini"
+  ]
+ },
+ {
+  "id": "news",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/news.ini"
+  ]
+ },
+ {
+  "id": "faction-prop",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/faction_prop.ini"
+  ]
+ },
+ {
+  "id": "empathy",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/empathy.ini"
+  ]
+ },
+ {
+  "id": "npcships",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/npcships*.ini",
+   "DATA/MISSIONS/M*/npcships.ini"
+  ]
+ },
+ {
+  "id": "specific-npc",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/specific_npc.ini"
+  ]
+ },
+ {
+  "id": "pilots",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/pilots_*.ini"
+  ]
+ },
+ {
+  "id": "formations",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/formations.ini"
+  ]
+ },
+ {
+  "id": "encounters",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/ENCOUNTERS/*.ini"
+  ]
+ },
+ {
+  "id": "lootprops",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/lootprops.ini"
+  ]
+ },
+ {
+  "id": "voice-properties",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/voice_properties.ini"
+  ]
+ },
+ {
+  "id": "mission-tables",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/ptough.ini",
+   "DATA/MISSIONS/rankdiff.ini",
+   "DATA/MISSIONS/shipclasses.ini",
+   "DATA/MISSIONS/mshipprops.ini",
+   "DATA/MISSIONS/factionsets.ini"
+  ]
+ },
+ {
+  "id": "rtc-script",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/M*/*_nrml.ini",
+   "DATA/MISSIONS/M*/*offer*.ini"
+  ]
+ },
+ {
+  "id": "mission",
+  "area": "missions",
+  "paths": [
+   "DATA/MISSIONS/M*/*.ini"
+  ]
+ },
+ {
+  "id": "random-missions",
+  "area": "missions",
+  "paths": [
+   "DATA/RANDOMMISSIONS/*.ini"
+  ]
+ },
+ {
+  "id": "gcs-scripts",
+  "area": "scripts",
+  "paths": [
+   "DATA/SCRIPTS/GCS/*.ini"
+  ]
+ },
+ {
+  "id": "rtcslider",
+  "area": "scripts",
+  "paths": [
+   "DATA/SCRIPTS/rtcslider.ini"
+  ]
+ },
+ {
+  "id": "savegame",
+  "area": "saves",
+  "paths": [
+   "EXE/newplayer.fl",
+   "EXE/mpnewcharacter.fl",
+   "*.fl"
+  ]
+ },
+ {
+  "id": "perf-options",
+  "area": "saves",
+  "paths": [
+   "PerfOptions.ini"
+  ]
+ }
+]

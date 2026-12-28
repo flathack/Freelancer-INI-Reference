@@ -1,0 +1,43 @@
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source commit
+        id: source
+        run: echo "commit=$(python3 -c 'import json; print(json.load(open("generated/engine_keys.json"))["commit"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: FreelancerDecomp/Freelancer-Decomp
+          ref: ${{ steps.source.outputs.commit }}
+          path: decomp
+      - run: python3 tools/check.py --source decomp
+      - run: python3 tools/build.py site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,132 @@
+{
+ "id": "equipment",
+ "title": {
+  "en": "Keys of every equipment record",
+  "de": "Keys jeder Ausrüstung"
+ },
+ "keys": [
+  {
+   "name": "inherit",
+   "summary": {
+    "en": "Copies all values, including model details, effects and sounds, from an equipment record that was loaded earlier.",
+    "de": "Übernimmt alle Werte samt Modelldetails, Effekten und Sounds von einer vorher geladenen Ausrüstung."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "equipment"
+    }
+   ],
+   "notes": {
+    "en": "Write it directly after nickname: it overwrites everything read before it, lines after it change single values. The nickname stays your own. The source has to be of the same section type, otherwise nothing is copied and there is no message; if it does not exist (yet), there is a warning. [Armor] cannot inherit at all.",
+    "de": "Direkt nach dem Nickname schreiben: Es überschreibt alles, was davor gelesen wurde; Zeilen danach ändern einzelne Werte. Der eigene Nickname bleibt. Die Quelle muss dieselbe Art Sektion sein, sonst wird ohne Meldung nichts kopiert; gibt es sie (noch) nicht, kommt eine Warnung. [Armor] kann gar nicht erben."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L72",
+    "src/Common/common_archetypeloader.cpp#L414"
+   ]
+  },
+  {
+   "name": "volume",
+   "summary": {
+    "en": "Space one unit takes in the cargo hold.",
+    "de": "Platz, den ein Stück im Frachtraum belegt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0"
+    }
+   ],
+   "notes": {
+    "en": "Counts only in the hold. Mounted equipment takes no space.",
+    "de": "Zählt nur im Frachtraum. Montierte Ausrüstung belegt keinen Platz."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L337",
+    "src/Common/common_equipdesc.cpp#L171"
+   ]
+  },
+  {
+   "name": "units_per_container",
+   "summary": {
+    "en": "How many units lie in one loot crate.",
+    "de": "Wie viele Stück in einer Beutekiste liegen."
+   },
+   "values": [
+    {
+     "type": "int",
+     "default": "1"
+    }
+   ],
+   "notes": {
+    "en": "From one stack at most 6 crates are dropped; anything beyond that is lost. Mission items are exempt.",
+    "de": "Pro Stapel fallen höchstens 6 Kisten, der Rest geht verloren. Missionsgegenstände sind ausgenommen."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L323",
+    "src/Server/server_gameobject.cpp#L3938"
+   ]
+  },
+  {
+   "name": "lootable",
+   "summary": {
+    "en": "Whether the item can be left behind as loot and thrown overboard.",
+    "de": "Ob der Gegenstand als Beute zurückbleiben und über Bord geworfen werden kann."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "true"
+    }
+   ],
+   "notes": {
+    "en": "Only items with a [Good] of their own in the goods files are dropped as loot.",
+    "de": "Als Beute fallen nur Gegenstände, für die es in den Goods-Dateien ein [Good] gibt."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L350",
+    "src/Common/common_cequip.cpp#L339",
+    "src/freelancer/Client/nn_inventory.cpp#L4509"
+   ]
+  },
+  {
+   "name": "tractored_explosion",
+   "summary": {
+    "en": "Explosion shown when a tractor beam collects this crate.",
+    "de": "Explosion, wenn ein Traktorstrahl diese Kiste einsammelt."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "explosion"
+    }
+   ],
+   "notes": {
+    "en": "Has to be set in the [LootCrate] that floats in space, not in the item inside it.",
+    "de": "Gehört in die [LootCrate], die im All schwebt, nicht in den Gegenstand darin."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L344",
+    "src/freelancer/Client/client_gameobj.cpp#L5178"
+   ]
+  },
+  {
+   "name": "use_count",
+   "summary": {
+    "en": "Read, but used nowhere in the game.",
+    "de": "Wird gelesen, aber im Spiel nirgends benutzt."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "true"
+    }
+   ],
+   "status": "ignored",
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L317"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,990 @@
+{
+ "id": "freelancer-ini",
+ "title": {
+  "en": "Main configuration",
+  "de": "Hauptkonfiguration"
+ },
+ "summary": {
+  "en": "The entry point of the game: where the data folder is, which resource DLLs and server modules are loaded and which INI files belong to the game. A mod that adds its own INI files or resource DLLs enters them here.",
+  "de": "Der Einstieg ins Spiel: wo der Datenordner liegt, welche Ressourcen-DLLs und Servermodule geladen werden und welche INI-Dateien zum Spiel gehören. Ein Mod mit eigenen INI-Dateien oder Ressourcen-DLLs trägt sie hier ein."
+ },
+ "found": {
+  "en": "EXE\\freelancer.ini, read by the client from the working folder and by the dedicated server from its own folder.",
+  "de": "EXE\\freelancer.ini, vom Client aus dem Arbeitsordner und vom eigenständigen Server aus seinem eigenen Ordner gelesen."
+ },
+ "sections": [
+  {
+   "name": "Freelancer",
+   "summary": {
+    "en": "General settings.",
+    "de": "Allgemeine Einstellungen."
+   },
+   "keys": [
+    {
+     "name": "data path",
+     "summary": {
+      "en": "Folder with the game data. All paths under [Data] are relative to it.",
+      "de": "Ordner mit den Spieldaten. Alle Pfade unter [Data] sind relativ dazu."
+     },
+     "values": [
+      {
+       "type": "path",
+       "default": "..\\Data"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "The default only applies to the client. The dedicated server needs the key.",
+      "de": "Der Standard gilt nur für den Client. Der eigenständige Server braucht den Key."
+     },
+     "source": [
+      "src/freelancer/Client/startup_config.cpp#L85",
+      "src/FLServer/FLServer.cpp#L775"
+     ]
+    },
+    {
+     "name": "local_server",
+     "summary": {
+      "en": "DLL of the server that runs inside the game in single player.",
+      "de": "DLL des Servers, der im Einzelspieler im Spiel mitläuft."
+     },
+     "values": [
+      {
+       "type": "path",
+       "default": "Server.dll"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters. Without influence on multiplayer.",
+      "de": "Höchstens 31 Zeichen. Ohne Einfluss auf den Multiplayer."
+     },
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L1536"
+     ]
+    },
+    {
+     "name": "initial_world",
+     "summary": {
+      "en": "File with factions and the state of the world for a new game on the server.",
+      "de": "Datei mit Fraktionen und Weltzustand für ein neues Spiel auf dem Server."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "groups under [Data] has to name the same file.",
+      "de": "groups unter [Data] muss dieselbe Datei nennen."
+     },
+     "source": [
+      "src/Server/IServerImpl.cpp#L2837"
+     ]
+    },
+    {
+     "name": "AppGUID",
+     "summary": {
+      "en": "Identification of the game in the server list. Client and server only find each other with the same value.",
+      "de": "Kennung des Spiels in der Serverliste. Client und Server finden sich nur mit demselben Wert."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L1551",
+      "src/FLServer/FLServer.cpp#L780"
+     ]
+    }
+   ],
+   "example": "[Freelancer]\ndata path = ..\\data\nlocal_server = rpclocal.dll\ninitial_world = InitialWorld.ini"
+  },
+  {
+   "name": "Startup",
+   "summary": {
+    "en": "Videos before the main menu.",
+    "de": "Videos vor dem Hauptmenü."
+   },
+   "keys": [
+    {
+     "name": "movie_file",
+     "summary": {
+      "en": "One video, relative to the data folder. Without lines the game goes straight to the menu.",
+      "de": "Ein Video, relativ zum Datenordner. Ohne Zeilen geht es direkt ins Menü."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only the first three count.",
+      "de": "Nur die ersten drei zählen."
+     },
+     "source": [
+      "src/freelancer/Client/startup_config.cpp#L110"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ListServer",
+   "summary": {
+    "en": "Address of the server list for multiplayer.",
+    "de": "Adresse der Serverliste für den Multiplayer."
+   },
+   "keys": [
+    {
+     "name": "hostname",
+     "summary": {
+      "en": "Name or IP of the list server.",
+      "de": "Name oder IP des Listenservers."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the client uses FLListServer2 and the dedicated server localhost.",
+      "de": "Ohne den Key benutzt der Client FLListServer2 und der eigenständige Server localhost."
+     },
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L570",
+      "src/FLServer/FLServer.cpp#L791"
+     ]
+    },
+    {
+     "name": "port",
+     "summary": {
+      "en": "Port of the list server.",
+      "de": "Port des Listenservers."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the client uses 28810 and the dedicated server 39304.",
+      "de": "Ohne den Key benutzt der Client 28810 und der eigenständige Server 39304."
+     },
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L580",
+      "src/FLServer/FLServer.cpp#L795"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Login",
+   "summary": {
+    "en": "Optional login data of the client. Missing in the original file.",
+    "de": "Optionale Anmeldedaten des Clients. Fehlt in der Originaldatei."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Account name.",
+      "de": "Name des Kontos."
+     },
+     "values": [
+      {
+       "type": "text",
+       "default": "SinglePlayer"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L1578"
+     ]
+    },
+    {
+     "name": "pwd",
+     "summary": {
+      "en": "Password of the account.",
+      "de": "Passwort des Kontos."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Stands readable in the file.",
+      "de": "Steht lesbar in der Datei."
+     },
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L1582"
+     ]
+    },
+    {
+     "name": "char",
+     "summary": {
+      "en": "Character to select.",
+      "de": "Charakter, der ausgewählt wird."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/login_mgr.cpp#L1586"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Server",
+   "summary": {
+    "en": "Settings of the dedicated server. The original game uses none of them.",
+    "de": "Einstellungen des eigenständigen Servers. Das Originalspiel benutzt keine davon."
+   },
+   "keys": [
+    {
+     "name": "death_penalty",
+     "summary": {
+      "en": "Without effect: the server recognizes the key and throws the value away. Server extensions read it themselves.",
+      "de": "Wirkungslos: Der Server erkennt den Key und verwirft den Wert. Servererweiterungen lesen ihn selbst aus."
+     },
+     "status": "ignored",
+     "source": [
+      "src/FLServer/FLServer.cpp#L806"
+     ]
+    },
+    {
+     "name": "name",
+     "aliases": [
+      "description"
+     ],
+     "summary": {
+      "en": "Never read from here. Name and description are set in the server window.",
+      "de": "Wird hier nie gelesen. Name und Beschreibung stellt man im Serverfenster ein."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "Initial SP DLLs",
+   "aliases": [
+    "Initial MP DLLs"
+   ],
+   "summary": {
+    "en": "Server modules, once for single player ([Initial SP DLLs]) and once for multiplayer ([Initial MP DLLs]).",
+    "de": "Servermodule, einmal für den Einzelspieler ([Initial SP DLLs]) und einmal für den Multiplayer ([Initial MP DLLs])."
+   },
+   "order": {
+    "en": "Give every line a priority, a missing one is taken from the line above.",
+    "de": "Jeder Zeile eine Priorität geben, eine fehlende kommt aus der Zeile darüber."
+   },
+   "keys": [
+    {
+     "name": "path",
+     "summary": {
+      "en": "Folder in which the DLLs of this section are searched.",
+      "de": "Ordner, in dem die DLLs dieser Sektion gesucht werden."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Server/IServerImpl.cpp#L2956"
+     ]
+    },
+    {
+     "name": "DLL",
+     "summary": {
+      "en": "One server module: file, name of the module and priority. Modules with a higher priority get every event first.",
+      "de": "Ein Servermodul: Datei, Name des Moduls und Priorität. Module mit höherer Priorität bekommen jedes Ereignis zuerst."
+     },
+     "values": [
+      {
+       "type": "path",
+       "label": {
+        "en": "File",
+        "de": "Datei"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Module",
+        "de": "Modul"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Priority",
+        "de": "Priorität"
+       },
+       "options": [
+        {
+         "value": "HIGHEST"
+        },
+        {
+         "value": "ABOVE_NORMAL"
+        },
+        {
+         "value": "NORMAL"
+        },
+        {
+         "value": "BELOW_NORMAL"
+        },
+        {
+         "value": "LOWEST"
+        }
+       ]
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Content.dll provides GameSupport, SpaceSupport, BaseSupport, SpacePop (traffic in space), BasePop (people on bases) and, for single player, StoryLauncher (the story). AISandbox and TestAutomation from the original file do not exist, those lines do nothing. A missing or misspelled priority silently takes over the one of the previous line. This is also where server plugins are entered.",
+      "de": "Content.dll liefert GameSupport, SpaceSupport, BaseSupport, SpacePop (Verkehr im Weltraum), BasePop (Personen auf Basen) und für den Einzelspieler StoryLauncher (die Story). AISandbox und TestAutomation aus der Originaldatei gibt es nicht, diese Zeilen bewirken nichts. Eine fehlende oder falsch geschriebene Priorität übernimmt ohne Meldung die der vorigen Zeile. Hier werden auch Server-Plugins eingetragen."
+     },
+     "source": [
+      "src/Server/IServerImpl.cpp#L2964"
+     ]
+    }
+   ],
+   "example": "[Initial MP DLLs]\npath = ..\\dlls\\bin\nDLL = Content.dll, GameSupport, NORMAL\nDLL = Content.dll, SpaceSupport, NORMAL\nDLL = my_plugin.dll, MyModule, HIGHEST"
+  },
+  {
+   "name": "Resources",
+   "summary": {
+    "en": "DLLs with texts, names and infocards.",
+    "de": "DLLs mit Texten, Namen und Infocards."
+   },
+   "order": {
+    "en": "The order fixes the text numbers.",
+    "de": "Die Reihenfolge legt die Textnummern fest."
+   },
+   "keys": [
+    {
+     "name": "DLL",
+     "summary": {
+      "en": "One resource DLL.",
+      "de": "Eine Ressourcen-DLL."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The position decides the numbers: resources.dll is 0, the first line here is 1, and each DLL covers 65536 numbers. The second line therefore begins at 131072. Add new DLLs only at the end, otherwise all later texts shift. A DLL that cannot be loaded keeps its place.",
+      "de": "Die Position bestimmt die Nummern: resources.dll ist 0, die erste Zeile hier ist 1, und jede DLL umfasst 65536 Nummern. Die zweite Zeile beginnt also bei 131072. Neue DLLs nur am Ende anfügen, sonst verschieben sich alle späteren Texte. Eine DLL, die sich nicht laden lässt, behält ihren Platz."
+     },
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L214",
+      "src/FLServer/FLServer.cpp#L813"
+     ]
+    }
+   ],
+   "example": "[Resources]\nDLL = InfoCards.dll\nDLL = MiscText.dll\nDLL = NameResources.dll\nDLL = EquipResources.dll\nDLL = OfferBribeResources.dll\nDLL = MiscTextInfo2.dll\nDLL = MyModTexts.dll"
+  },
+  {
+   "name": "Data",
+   "summary": {
+    "en": "The INI files of the game, relative to the data folder. Files not named here or in another INI are not loaded, apart from some with fixed names. Several files of one kind get one line each.",
+    "de": "Die INI-Dateien des Spiels, relativ zum Datenordner. Dateien, die weder hier noch in einer anderen INI genannt sind, werden nicht geladen, abgesehen von einigen mit festem Namen. Mehrere Dateien einer Art bekommen je eine Zeile."
+   },
+   "order": {
+    "en": "The files are loaded in the order of the lines. Keep the original order: solar before universe, goods and bases before markets, effect_types.ini and beam_effects.ini before the other effects. Add your own lines behind the last one of the same kind.",
+    "de": "Die Dateien werden in der Reihenfolge der Zeilen geladen. Die originale Reihenfolge beibehalten: solar vor universe, goods und bases vor markets, effect_types.ini und beam_effects.ini vor den übrigen Effekten. Eigene Zeilen hinter die letzte derselben Art setzen."
+   },
+   "keys": [
+    {
+     "name": "solar",
+     "summary": {
+      "en": "Stations, planets, gates and other objects.",
+      "de": "Stationen, Planeten, Tore und andere Objekte."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L69"
+     ]
+    },
+    {
+     "name": "universe",
+     "summary": {
+      "en": "List of systems and bases.",
+      "de": "Liste der Systeme und Basen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L52"
+     ]
+    },
+    {
+     "name": "constants",
+     "summary": {
+      "en": "Global game values such as cruise speed.",
+      "de": "Globale Spielwerte wie die Cruise-Geschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L57"
+     ]
+    },
+    {
+     "name": "equipment",
+     "summary": {
+      "en": "Equipment and weapons. Every file may contain every kind of equipment.",
+      "de": "Ausrüstung und Waffen. Jede Datei darf jede Art Ausrüstung enthalten."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_dataconfig.cpp#L61"
+     ]
+    },
+    {
+     "name": "ships",
+     "summary": {
+      "en": "Ships.",
+      "de": "Schiffe."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_dataconfig.cpp#L77"
+     ]
+    },
+    {
+     "name": "asteroids",
+     "summary": {
+      "en": "Asteroids and mines in fields.",
+      "de": "Asteroiden und Minen in Feldern."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L85"
+     ]
+    },
+    {
+     "name": "explosions",
+     "summary": {
+      "en": "Explosions and debris, read by server and client.",
+      "de": "Explosionen und Trümmer, von Server und Client gelesen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L133"
+     ]
+    },
+    {
+     "name": "debris",
+     "summary": {
+      "en": "The debris once more for the visible part. Normally the same file as explosions.",
+      "de": "Die Trümmer noch einmal für den sichtbaren Teil. Normalerweise dieselbe Datei wie explosions."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L148"
+     ]
+    },
+    {
+     "name": "loadouts",
+     "summary": {
+      "en": "Equipment of ships and stations.",
+      "de": "Ausrüstung von Schiffen und Stationen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_dataconfig.cpp#L93"
+     ]
+    },
+    {
+     "name": "goods",
+     "summary": {
+      "en": "Goods and prices.",
+      "de": "Waren und Preise."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_dataconfig.cpp#L116"
+     ]
+    },
+    {
+     "name": "markets",
+     "summary": {
+      "en": "What is sold on which base.",
+      "de": "Was auf welcher Basis verkauft wird."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Has to stand after goods and bases.",
+      "de": "Muss nach goods und bases stehen."
+     },
+     "source": [
+      "src/Common/common_dataconfig.cpp#L120"
+     ]
+    },
+    {
+     "name": "bases",
+     "summary": {
+      "en": "Without a value. At this place the base files named in universe.ini are loaded.",
+      "de": "Ohne Wert. An dieser Stelle werden die in universe.ini genannten Basisdateien geladen."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L112"
+     ]
+    },
+    {
+     "name": "fuses",
+     "summary": {
+      "en": "Fuses: sequences of effects and damage when something is destroyed.",
+      "de": "Fuses: Abläufe aus Effekten und Schäden beim Zerstören."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_dataconfig.cpp#L141"
+     ]
+    },
+    {
+     "name": "effects",
+     "summary": {
+      "en": "Visual effects.",
+      "de": "Sichtbare Effekte."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "effect_types.ini and beam_effects.ini have to come before the others.",
+      "de": "effect_types.ini und beam_effects.ini müssen vor den anderen stehen."
+     },
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L135"
+     ]
+    },
+    {
+     "name": "effect_shapes",
+     "summary": {
+      "en": "Textures for effects.",
+      "de": "Texturen für Effekte."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L141"
+     ]
+    },
+    {
+     "name": "sounds",
+     "summary": {
+      "en": "Sounds and music.",
+      "de": "Klänge und Musik."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L123"
+     ]
+    },
+    {
+     "name": "voices",
+     "summary": {
+      "en": "Voices and voice lines.",
+      "de": "Stimmen und Sprachzeilen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L129"
+     ]
+    },
+    {
+     "name": "bodyparts",
+     "summary": {
+      "en": "Heads, bodies and hands of persons.",
+      "de": "Köpfe, Körper und Hände von Personen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L102"
+     ]
+    },
+    {
+     "name": "costumes",
+     "summary": {
+      "en": "Complete costumes.",
+      "de": "Fertige Kostüme."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L107"
+     ]
+    },
+    {
+     "name": "groups",
+     "summary": {
+      "en": "Factions and their relations. Normally InitialWorld.ini.",
+      "de": "Fraktionen und ihre Beziehungen. Normalerweise InitialWorld.ini."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L128"
+     ]
+    },
+    {
+     "name": "PetalDB",
+     "summary": {
+      "en": "Models for rooms on bases.",
+      "de": "Modelle für Räume auf Basen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L124"
+     ]
+    },
+    {
+     "name": "WeaponModDB",
+     "summary": {
+      "en": "Damage of weapon types against shield types.",
+      "de": "Schaden der Waffenarten gegen Schildarten."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L146"
+     ]
+    },
+    {
+     "name": "NewCharDB",
+     "summary": {
+      "en": "Choices for a new character in multiplayer.",
+      "de": "Auswahl für einen neuen Charakter im Multiplayer."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L151"
+     ]
+    },
+    {
+     "name": "rtcslider",
+     "summary": {
+      "en": "Which details cutscenes show at which graphics setting.",
+      "de": "Welche Details Zwischensequenzen bei welcher Grafikeinstellung zeigen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Common/common_dataconfig.cpp#L157"
+     ]
+    },
+    {
+     "name": "fonts",
+     "summary": {
+      "en": "Fonts of the interface.",
+      "de": "Schriften der Oberfläche."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L113"
+     ]
+    },
+    {
+     "name": "rich_fonts",
+     "summary": {
+      "en": "Text styles for infocards.",
+      "de": "Textstile für Infocards."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L118"
+     ]
+    },
+    {
+     "name": "HUD",
+     "summary": {
+      "en": "Elements of the flight display.",
+      "de": "Elemente der Fluganzeige."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L162"
+     ]
+    },
+    {
+     "name": "intro",
+     "summary": {
+      "en": "Background scenes and logo of the main menu.",
+      "de": "Hintergrundszenen und Logo des Hauptmenüs."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L154"
+     ]
+    },
+    {
+     "name": "igraph",
+     "summary": {
+      "en": "Curves for animated light.",
+      "de": "Kurven für animiertes Licht."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/dataconfig_progress.cpp#L169"
+     ]
+    },
+    {
+     "name": "gate_tunnels",
+     "summary": {
+      "en": "Tunnel seen during a jump.",
+      "de": "Tunnel, den man beim Sprung sieht."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/startup_config.cpp#L134"
+     ]
+    },
+    {
+     "name": "jump_effect",
+     "summary": {
+      "en": "Effects when entering and leaving a jump.",
+      "de": "Effekte beim Ein- und Austritt eines Sprungs."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/startup_config.cpp#L148"
+     ]
+    },
+    {
+     "name": "stars",
+     "summary": {
+      "en": "Never read. The game always loads solar\\StarArch.ini.",
+      "de": "Wird nie gelesen. Das Spiel lädt immer solar\\StarArch.ini."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "concave",
+     "summary": {
+      "en": "Never read.",
+      "de": "Wird nie gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "fonts_dir",
+     "summary": {
+      "en": "Never read. The font files are named in fonts.ini.",
+      "de": "Wird nie gelesen. Die Schriftdateien stehen in fonts.ini."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Data]\nequipment = equipment\\weapon_equip.ini\nequipment = equipment\\my_mod_equip.ini\ngoods = equipment\\goods.ini\ngoods = equipment\\my_mod_goods.ini"
+  },
+  {
+   "name": "Error",
+   "summary": {
+    "en": "Log output of the game.",
+    "de": "Protokollausgabe des Spiels."
+   },
+   "keys": [
+    {
+     "name": "log",
+     "summary": {
+      "en": "One output: where to, which kind of message and up to which severity.",
+      "de": "Eine Ausgabe: wohin, welche Art Meldung und bis zu welcher Schwere."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "$Window, $Text or a file name",
+        "de": "$Window, $Text oder ein Dateiname"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Kind, -1 = all",
+        "de": "Art, -1 = alle"
+       },
+       "default": "-1",
+       "optional": true
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Highest severity number",
+        "de": "Höchste Schwerezahl"
+       },
+       "default": "100",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "A smaller number is more serious: 0 fatal, 1 error, 2 warning, 3 notice. $Window opens a message box, $Text writes to a debugger. A file is overwritten at every start. The game always writes FLSpew.txt in addition.",
+      "de": "Eine kleinere Zahl ist ernster: 0 fatal, 1 Fehler, 2 Warnung, 3 Hinweis. $Window öffnet ein Meldungsfenster, $Text schreibt an einen Debugger. Eine Datei wird bei jedem Start überschrieben. FLSpew.txt schreibt das Spiel immer zusätzlich."
+     },
+     "source": [
+      "src/Common/common_errorhandler.cpp#L410"
+     ]
+    }
+   ],
+   "example": "[Error]\nlog = my_errors.txt, -1, 2"
+  },
+  {
+   "name": "",
+   "summary": {
+    "en": "The original file contains a commented-out section [;Display]. Its keys are never read; screen settings are in PerfOptions.ini of the user.",
+    "de": "Die Originaldatei enthält eine auskommentierte Sektion [;Display]. Ihre Keys werden nie gelesen; die Bildschirmeinstellungen stehen in der PerfOptions.ini des Benutzers."
+   },
+   "keys": [
+    {
+     "name": "fullscreen",
+     "aliases": [
+      "size",
+      "color_bpp",
+      "depth_bpp"
+     ],
+     "summary": {
+      "en": "Never read.",
+      "de": "Wird nie gelesen."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "id": "lootprops",
+ "title": {
+  "en": "Loot from destroyed ships",
+  "de": "Beute aus zerstörten Schiffen"
+ },
+ "summary": {
+  "en": "How much of the cargo and equipment of a destroyed NPC ship stays behind, and what appears in addition.",
+  "de": "Wie viel von Fracht und Ausrüstung eines zerstörten NPC-Schiffs übrig bleibt und was zusätzlich erscheint."
+ },
+ "found": {
+  "en": "Fixed name missions\\lootprops.ini, read by the server.",
+  "de": "Fester Name missions\\lootprops.ini, vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "mLootProps",
+   "summary": {
+    "en": "Drop rule for one good the destroyed ship carried.",
+    "de": "Abwurfregel für eine Ware, die das zerstörte Schiff dabeihatte."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The good. default_commodity and default_equipment apply to everything that is not listed.",
+      "de": "Die Ware. default_commodity und default_equipment gelten für alles, was nicht aufgeführt ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Never delete the two default entries, the game crashes without them. If a good is listed twice, the first entry counts.",
+      "de": "Die beiden Standardeinträge nie löschen, ohne sie stürzt das Spiel ab. Ist eine Ware doppelt aufgeführt, zählt der erste Eintrag."
+     },
+     "source": [
+      "src/Content/LootProps.cpp#L73",
+      "src/Content/LootProps.cpp#L140",
+      "src/Content/SpaceSupport.cpp#L423"
+     ]
+    },
+    {
+     "name": "drop_properties",
+     "summary": {
+      "en": "Chance and amount. Worth means the cash and property of all players within 5 km of the wreck, added up.",
+      "de": "Wahrscheinlichkeit und Menge. Vermögen heißt Geld und Besitz aller Spieler im Umkreis von 5 km um das Wrack zusammen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Chance per piece",
+        "de": "Wahrscheinlichkeit pro Stück"
+       },
+       "default": "0",
+       "unit": "%"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Lowest worth",
+        "de": "Mindestvermögen"
+       },
+       "default": "0",
+       "unit": "$"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Worth per additional piece",
+        "de": "Vermögen je weiterem Stück"
+       },
+       "default": "0",
+       "unit": "$"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Lowest amount",
+        "de": "Mindestmenge"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Highest amount before the chance",
+        "de": "Höchstmenge vor der Wahrscheinlichkeit"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Most pieces in one drop",
+        "de": "Höchstens so viele Stück"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Below the lowest worth nothing is dropped. Above it: lowest amount plus one piece per step of worth, at most the fifth value and what the ship carried, times the chance, at most the sixth value. The third value 0 means everything as soon as the lowest worth is exceeded. Give all six values, a missing last one is 0 and nothing drops. Dropped pieces have 50 to 80 % condition.",
+      "de": "Unter dem Mindestvermögen fällt nichts. Darüber: Mindestmenge plus ein Stück je Vermögensstufe, höchstens der fünfte Wert und was das Schiff dabeihatte, mal Wahrscheinlichkeit, höchstens der sechste Wert. 0 als dritter Wert heißt alles, sobald das Mindestvermögen überschritten ist. Alle sechs Werte angeben, ein fehlender letzter ist 0 und nichts fällt. Abgeworfene Stücke haben 50 bis 80 % Zustand."
+     },
+     "source": [
+      "src/Content/LootProps.cpp#L77",
+      "src/Content/SpaceSupport.cpp#L389",
+      "src/Content/SpaceSupport.cpp#L433",
+      "src/Content/SpaceSupport.cpp#L477"
+     ]
+    }
+   ],
+   "example": "[mLootProps]\nnickname = commodity_silver\ndrop_properties = 25, 0, 1, 0, 40, 20"
+  },
+  {
+   "name": "PhantomLoot",
+   "summary": {
+    "en": "Additional loot the ship never carried. Every entry whose range fits is drawn on its own, so several can drop at once.",
+    "de": "Zusätzliche Beute, die das Schiff nie dabeihatte. Jeder Eintrag mit passendem Bereich wird einzeln ausgelost, es können also mehrere zugleich fallen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The equipment or commodity.",
+      "de": "Die Ausrüstung oder Handelsware."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/LootProps.cpp#L73"
+     ]
+    },
+    {
+     "name": "toughness_range",
+     "summary": {
+      "en": "For which level of the destroyed NPC ship the entry applies.",
+      "de": "Für welche Stufe des zerstörten NPC-Schiffs der Eintrag gilt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "To, -1 = no limit",
+        "de": "Bis, -1 = ohne Grenze"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Compared with the key level in [NPCShipArch], not with your own level.",
+      "de": "Verglichen wird mit dem Key level in [NPCShipArch], nicht mit der eigenen Stufe."
+     },
+     "source": [
+      "src/Content/LootProps.cpp#L116",
+      "src/Content/LootProps.cpp#L165",
+      "src/Content/SpaceSupport.cpp#L493"
+     ]
+    },
+    {
+     "name": "percent_chance",
+     "summary": {
+      "en": "Chance of this entry.",
+      "de": "Wahrscheinlichkeit dieses Eintrags."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "%"
+      }
+     ],
+     "source": [
+      "src/Content/LootProps.cpp#L123"
+     ]
+    },
+    {
+     "name": "num_to_drop",
+     "summary": {
+      "en": "Amount, drawn evenly.",
+      "de": "Menge, gleichmäßig ausgelost."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Minimum",
+        "de": "Minimum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Maximum",
+        "de": "Maximum"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/LootProps.cpp#L127"
+     ]
+    }
+   ],
+   "example": "[PhantomLoot]\nnickname = ge_s_repair_01\ntoughness_range = 5, 8\npercent_chance = 12\nnum_to_drop = 2, 6"
+  }
+ ]
+}

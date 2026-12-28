@@ -1,0 +1,246 @@
+{
+  "id": "rich-fonts",
+  "title": {
+    "en": "Fonts and styles for formatted text",
+    "de": "Schriften und Stile für formatierten Text"
+  },
+  "summary": {
+    "en": "Fonts and text styles for infocards, dialogs, news, chat and lists.",
+    "de": "Schriften und Textstile für Infocards, Dialoge, Nachrichten, Chat und Listen."
+  },
+  "found": {
+    "en": "[Data] rich_fonts in freelancer.ini.",
+    "de": "[Data] rich_fonts in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "TrueType",
+      "summary": {
+        "en": "Numbered list of fonts.",
+        "de": "Nummerierte Liste der Schriften."
+      },
+      "keys": [
+        {
+          "name": "font",
+          "summary": {
+            "en": "One font. Styles and infocards refer to the number.",
+            "de": "Eine Schrift. Stile und Infocards verweisen auf die Nummer."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Number",
+                "de": "Nummer"
+              },
+              "min": 0,
+              "max": 31
+            },
+            {
+              "type": "text",
+              "label": {
+                "en": "Windows name",
+                "de": "Windows-Name"
+              }
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Size",
+                "de": "Größe"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Numbers above 31 are ignored without a message. The font has to be installed on the player's computer.",
+            "de": "Nummern über 31 werden ohne Meldung ignoriert. Die Schrift muss auf dem Rechner des Spielers installiert sein."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L85",
+            "src/freelancer/Client/menu_fonts_load.cpp#L108"
+          ]
+        }
+      ],
+      "example": "[TrueType]\nfont = 0, Agency FB, 30\nfont = 8, Arial, 26"
+    },
+    {
+      "name": "Style",
+      "summary": {
+        "en": "One text style. The game asks for fixed names.",
+        "de": "Ein Textstil. Das Spiel fragt nach festen Namen."
+      },
+      "keys": [
+        {
+          "name": "name",
+          "summary": {
+            "en": "Name of the style.",
+            "de": "Name des Stils."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "text style"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "A section without name overwrites the style before it.",
+            "de": "Eine Sektion ohne name überschreibt den Stil davor."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L125",
+            "src/freelancer/Client/menu_fonts_load.cpp#L69"
+          ]
+        },
+        {
+          "name": "font",
+          "summary": {
+            "en": "Number of the font from [TrueType].",
+            "de": "Nummer der Schrift aus [TrueType]."
+          },
+          "values": [
+            {
+              "type": "int",
+              "min": 0,
+              "max": 31
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L129"
+          ]
+        },
+        {
+          "name": "bold",
+          "summary": {
+            "en": "Bold.",
+            "de": "Fett."
+          },
+          "values": [
+            {
+              "type": "bool"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the surrounding text decides.",
+            "de": "Fehlt er, richtet sich das nach dem umgebenden Text."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L140"
+          ]
+        },
+        {
+          "name": "italic",
+          "summary": {
+            "en": "Italic.",
+            "de": "Kursiv."
+          },
+          "values": [
+            {
+              "type": "bool"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the surrounding text decides.",
+            "de": "Fehlt er, richtet sich das nach dem umgebenden Text."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L149"
+          ]
+        },
+        {
+          "name": "underline",
+          "summary": {
+            "en": "Underlined.",
+            "de": "Unterstrichen."
+          },
+          "values": [
+            {
+              "type": "bool"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the surrounding text decides.",
+            "de": "Fehlt er, richtet sich das nach dem umgebenden Text."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L158"
+          ]
+        },
+        {
+          "name": "color",
+          "summary": {
+            "en": "Text colour.",
+            "de": "Textfarbe."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "unit": "0-255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "unit": "0-255"
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Blue",
+                "de": "Blau"
+              },
+              "unit": "0-255"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the surrounding text decides.",
+            "de": "Fehlt er, richtet sich das nach dem umgebenden Text."
+          },
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L167"
+          ]
+        },
+        {
+          "name": "justify",
+          "summary": {
+            "en": "Alignment.",
+            "de": "Ausrichtung."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "left",
+                  "en": "left",
+                  "de": "links"
+                },
+                {
+                  "value": "center",
+                  "en": "centred",
+                  "de": "zentriert"
+                },
+                {
+                  "value": "right",
+                  "en": "right",
+                  "de": "rechts"
+                }
+              ]
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/menu_fonts_load.cpp#L176"
+          ]
+        }
+      ],
+      "example": "[Style]\nname = STYLE_CONSOLE\nfont = 0\nbold = false\ncolor = 160, 220, 255"
+    }
+  ]
+}

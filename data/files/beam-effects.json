@@ -1,0 +1,921 @@
+{
+ "id": "beam-effects",
+ "title": {
+  "en": "Weapon beams",
+  "de": "Waffenstrahlen"
+ },
+ "summary": {
+  "en": "Shape and colours of the drawn shots of energy weapons.",
+  "de": "Form und Farben der gezeichneten Schüsse von Energiewaffen."
+ },
+ "found": {
+  "en": "Listed with \"effects = ...\" in the [Data] section of freelancer.ini, one line per file. The files are read in that order when the game starts; a missing file is skipped without a message.",
+  "de": "Steht mit „effects = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Die Dateien werden beim Spielstart in dieser Reihenfolge gelesen; eine fehlende Datei wird ohne Meldung übergangen."
+ },
+ "sections": [
+  {
+   "name": "BeamSpear",
+   "summary": {
+    "en": "A shot with two parts: a front that comes to a point and a long tail.",
+    "de": "Ein Schuss aus zwei Teilen: vorne eine Spitze, dahinter ein langer Schweif."
+   },
+   "order": {
+    "en": "nickname has to be the first key.",
+    "de": "nickname muss der erste Key sein."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the beam. An [Effect] uses it with vis_beam.",
+      "de": "Name des Strahls. Ein [Effect] benutzt ihn mit vis_beam."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "beam"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A second section with the same name changes the first one.",
+      "de": "Eine zweite Sektion mit demselben Namen ändert die erste."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L371"
+     ]
+    },
+    {
+     "name": "tip_length",
+     "summary": {
+      "en": "Length of the front part, from the widest point to the tip.",
+      "de": "Länge des vorderen Teils, von der breitesten Stelle bis zur Spitze."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never shorter than core_width.",
+      "de": "Nie kürzer als core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L277"
+     ]
+    },
+    {
+     "name": "tail_length",
+     "summary": {
+      "en": "Length of the rear part that runs out to a point.",
+      "de": "Länge des hinteren Teils, der spitz ausläuft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never shorter than core_width.",
+      "de": "Nie kürzer als core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L282"
+     ]
+    },
+    {
+     "name": "head_width",
+     "summary": {
+      "en": "Size of the glow at the head, measured from the centre.",
+      "de": "Größe des Leuchtens am Kopf, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never smaller than core_width.",
+      "de": "Nie kleiner als core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L317"
+     ]
+    },
+    {
+     "name": "core_width",
+     "summary": {
+      "en": "Thickness of the beam at its widest point, measured from the centre.",
+      "de": "Dicke des Strahls an der breitesten Stelle, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L292"
+     ]
+    },
+    {
+     "name": "tip_color",
+     "summary": {
+      "en": "Colour at the front end.",
+      "de": "Farbe am vorderen Ende."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L241"
+     ]
+    },
+    {
+     "name": "core_color",
+     "summary": {
+      "en": "Colour along the centre.",
+      "de": "Farbe entlang der Mitte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L253"
+     ]
+    },
+    {
+     "name": "outter_color",
+     "summary": {
+      "en": "Colour at the edge.",
+      "de": "Farbe am Rand."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "Spelled with two t.",
+      "de": "Mit zwei t geschrieben."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L265"
+     ]
+    },
+    {
+     "name": "tail_color",
+     "summary": {
+      "en": "Colour at the rear end.",
+      "de": "Farbe am hinteren Ende."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L247"
+     ]
+    },
+    {
+     "name": "head_brightness",
+     "summary": {
+      "en": "Brightness of the glow at the head.",
+      "de": "Helligkeit des Leuchtens am Kopf."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 0.01,
+       "max": 1
+      }
+     ],
+     "notes": {
+      "en": "0 becomes 0.01, so the glow cannot be switched off completely.",
+      "de": "0 wird zu 0.01, ganz abschalten lässt sich das Leuchten also nicht."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L302"
+     ]
+    },
+    {
+     "name": "trail_brightness",
+     "summary": {
+      "en": "Brightness of the beam itself.",
+      "de": "Helligkeit des Strahls selbst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 0.01,
+       "max": 1
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L307"
+     ]
+    },
+    {
+     "name": "head_texture",
+     "summary": {
+      "en": "Look of the glow at the head.",
+      "de": "Aussehen des Leuchtens am Kopf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "ball",
+         "en": "Round glow.",
+         "de": "Rundes Leuchten."
+        },
+        {
+         "value": "star",
+         "en": "Star-shaped glow.",
+         "de": "Sternförmiges Leuchten."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Only lower-case \"ball\" is recognised; everything else is star.",
+      "de": "Nur kleingeschriebenes „ball“ wird erkannt, alles andere ist star."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L322"
+     ]
+    },
+    {
+     "name": "trail_texture",
+     "summary": {
+      "en": "Look of the beam.",
+      "de": "Aussehen des Strahls."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "thin",
+         "en": "Narrow line.",
+         "de": "Schmale Linie."
+        },
+        {
+         "value": "wide",
+         "en": "Wide line.",
+         "de": "Breite Linie."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Only lower-case \"thin\" is recognised; everything else is wide.",
+      "de": "Nur kleingeschriebenes „thin“ wird erkannt, alles andere ist wide."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L332"
+     ]
+    },
+    {
+     "name": "flash_size",
+     "summary": {
+      "en": "Size of the flash at the moment of the shot, measured from the centre.",
+      "de": "Größe des Blitzes im Moment des Schusses, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Only seen on shots of your own ship, and not in the cockpit view.",
+      "de": "Nur bei Schüssen des eigenen Schiffs zu sehen und nicht in der Cockpitansicht."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L312"
+     ]
+    }
+   ],
+   "example": "[BeamSpear]\nnickname = my_green_beam\ntip_length = 6\ntail_length = 45\nhead_width = 2.5\ncore_width = 1.2\ntip_color = 0, 255, 90\ncore_color = 220, 255, 220\noutter_color = 0, 120, 40\ntail_color = 0, 60, 20\nhead_brightness = 1\ntrail_brightness = 0.9\nhead_texture = ball\ntrail_texture = thin\nflash_size = 4"
+  },
+  {
+   "name": "BeamBolt",
+   "summary": {
+    "en": "A shot with three parts: front, a middle part of even thickness and tail.",
+    "de": "Ein Schuss aus drei Teilen: Spitze, gleichmäßig dickes Mittelstück und Schweif."
+   },
+   "order": {
+    "en": "nickname has to be the first key.",
+    "de": "nickname muss der erste Key sein."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the beam. An [Effect] uses it with vis_beam.",
+      "de": "Name des Strahls. Ein [Effect] benutzt ihn mit vis_beam."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "beam"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A second section with the same name changes the first one.",
+      "de": "Eine zweite Sektion mit demselben Namen ändert die erste."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L371"
+     ]
+    },
+    {
+     "name": "tip_length",
+     "summary": {
+      "en": "Length of the front part, from the widest point to the tip.",
+      "de": "Länge des vorderen Teils, von der breitesten Stelle bis zur Spitze."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never shorter than core_width.",
+      "de": "Nie kürzer als core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L277"
+     ]
+    },
+    {
+     "name": "tail_length",
+     "summary": {
+      "en": "Length of the rear part that runs out to a point.",
+      "de": "Länge des hinteren Teils, der spitz ausläuft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never shorter than sec_core_width.",
+      "de": "Nie kürzer als sec_core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L282"
+     ]
+    },
+    {
+     "name": "core_length",
+     "summary": {
+      "en": "Length of the middle part between front and rear.",
+      "de": "Länge des Mittelteils zwischen vorne und hinten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L287"
+     ]
+    },
+    {
+     "name": "head_width",
+     "summary": {
+      "en": "Size of the glow at the head, measured from the centre.",
+      "de": "Größe des Leuchtens am Kopf, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Never smaller than core_width.",
+      "de": "Nie kleiner als core_width."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L317"
+     ]
+    },
+    {
+     "name": "core_width",
+     "summary": {
+      "en": "Thickness of the beam at its widest point, measured from the centre.",
+      "de": "Dicke des Strahls an der breitesten Stelle, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L292"
+     ]
+    },
+    {
+     "name": "sec_core_width",
+     "summary": {
+      "en": "Not drawn. It only sets the smallest possible tail_length.",
+      "de": "Wird nicht gezeichnet. Der Wert legt nur die kleinste mögliche tail_length fest."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L297"
+     ]
+    },
+    {
+     "name": "tip_color",
+     "summary": {
+      "en": "Colour at the front end.",
+      "de": "Farbe am vorderen Ende."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L241"
+     ]
+    },
+    {
+     "name": "core_color",
+     "summary": {
+      "en": "Colour along the centre.",
+      "de": "Farbe entlang der Mitte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L253"
+     ]
+    },
+    {
+     "name": "outter_color",
+     "summary": {
+      "en": "Colour at the edge.",
+      "de": "Farbe am Rand."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "Spelled with two t.",
+      "de": "Mit zwei t geschrieben."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L265"
+     ]
+    },
+    {
+     "name": "sec_core_color",
+     "summary": {
+      "en": "Colour of the centre at the rear end of the middle part.",
+      "de": "Farbe der Mitte am hinteren Ende des Mittelteils."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L259"
+     ]
+    },
+    {
+     "name": "sec_outter_color",
+     "summary": {
+      "en": "Colour of the edge at the rear end of the middle part.",
+      "de": "Farbe des Randes am hinteren Ende des Mittelteils."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L271"
+     ]
+    },
+    {
+     "name": "tail_color",
+     "summary": {
+      "en": "Colour at the rear end.",
+      "de": "Farbe am hinteren Ende."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L247"
+     ]
+    },
+    {
+     "name": "head_brightness",
+     "summary": {
+      "en": "Brightness of the glow at the head.",
+      "de": "Helligkeit des Leuchtens am Kopf."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 0.01,
+       "max": 1
+      }
+     ],
+     "notes": {
+      "en": "0 becomes 0.01, so the glow cannot be switched off completely.",
+      "de": "0 wird zu 0.01, ganz abschalten lässt sich das Leuchten also nicht."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L302"
+     ]
+    },
+    {
+     "name": "trail_brightness",
+     "summary": {
+      "en": "Brightness of the beam itself.",
+      "de": "Helligkeit des Strahls selbst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 0.01,
+       "max": 1
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L307"
+     ]
+    },
+    {
+     "name": "head_texture",
+     "summary": {
+      "en": "Look of the glow at the head.",
+      "de": "Aussehen des Leuchtens am Kopf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "ball",
+         "en": "Round glow.",
+         "de": "Rundes Leuchten."
+        },
+        {
+         "value": "star",
+         "en": "Star-shaped glow.",
+         "de": "Sternförmiges Leuchten."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Only lower-case \"ball\" is recognised; everything else is star.",
+      "de": "Nur kleingeschriebenes „ball“ wird erkannt, alles andere ist star."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L322"
+     ]
+    },
+    {
+     "name": "trail_texture",
+     "summary": {
+      "en": "Look of the beam.",
+      "de": "Aussehen des Strahls."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "thin",
+         "en": "Narrow line.",
+         "de": "Schmale Linie."
+        },
+        {
+         "value": "wide",
+         "en": "Wide line.",
+         "de": "Breite Linie."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Only lower-case \"thin\" is recognised; everything else is wide.",
+      "de": "Nur kleingeschriebenes „thin“ wird erkannt, alles andere ist wide."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L332"
+     ]
+    },
+    {
+     "name": "flash_size",
+     "summary": {
+      "en": "Size of the flash at the moment of the shot, measured from the centre.",
+      "de": "Größe des Blitzes im Moment des Schusses, von der Mitte aus gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L312"
+     ]
+    }
+   ],
+   "example": "[BeamBolt]\nnickname = my_red_bolt\ntip_length = 4\ncore_length = 40\ntail_length = 15\nhead_width = 2\ncore_width = 1\ncore_color = 255, 200, 180\noutter_color = 255, 20, 0\nsec_core_color = 255, 90, 60\nsec_outter_color = 160, 0, 0"
+  }
+ ]
+}

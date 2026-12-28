@@ -1,0 +1,113 @@
+{
+  "id": "intro",
+  "title": {
+    "en": "Loading screens and main menu",
+    "de": "Ladebildschirme und Hauptmenü"
+  },
+  "summary": {
+    "en": "Folder of the loading pictures and a switch for the 3D scene behind the main menu.",
+    "de": "Ordner der Ladebilder und ein Schalter für die 3D-Szene hinter dem Hauptmenü."
+  },
+  "found": {
+    "en": "[Data] intro in freelancer.ini.",
+    "de": "[Data] intro in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "Images",
+      "summary": {
+        "en": "The only section. An unknown key is logged as \"unknown ini parameter\".",
+        "de": "Die einzige Sektion. Ein unbekannter Key wird als \"unknown ini parameter\" protokolliert."
+      },
+      "keys": [
+        {
+          "name": "TgaPath",
+          "summary": {
+            "en": "Folder with the start and loading pictures.",
+            "de": "Ordner mit den Start- und Ladebildern."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "notes": {
+            "en": "The file names are fixed, for example FRONT_freelancerlogo.tga.",
+            "de": "Die Dateinamen sind fest, zum Beispiel FRONT_freelancerlogo.tga."
+          },
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L75",
+            "src/freelancer/Client/dataconfig_progress.cpp#L101"
+          ]
+        },
+        {
+          "name": "bDrawScripts",
+          "summary": {
+            "en": "false: no 3D scene behind the main menu and the login.",
+            "de": "false: keine 3D-Szene hinter Hauptmenü und Anmeldung."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "true"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L91",
+            "src/freelancer/Client/menu_enter_state.cpp#L548"
+          ]
+        },
+        {
+          "name": "ScreenType",
+          "summary": {
+            "en": "Read, but never used.",
+            "de": "Wird gelesen, aber nie benutzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L77"
+          ]
+        },
+        {
+          "name": "ScreenExit",
+          "summary": {
+            "en": "Read, but never used.",
+            "de": "Wird gelesen, aber nie benutzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L79"
+          ]
+        },
+        {
+          "name": "ScreenReset",
+          "summary": {
+            "en": "Read, but never used.",
+            "de": "Wird gelesen, aber nie benutzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L81"
+          ]
+        },
+        {
+          "name": "Screen1",
+          "aliases": [
+            "Screen2",
+            "Screen3",
+            "Screen4"
+          ],
+          "summary": {
+            "en": "Read, but never used.",
+            "de": "Wird gelesen, aber nie benutzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/dataconfig_progress.cpp#L83"
+          ]
+        }
+      ],
+      "example": "[Images]\nTgaPath = interface\\intro\\images\nbDrawScripts = false"
+    }
+  ]
+}

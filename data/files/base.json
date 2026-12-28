@@ -1,0 +1,157 @@
+{
+ "id": "base",
+ "title": {
+  "en": "Base",
+  "de": "Basis"
+ },
+ "summary": {
+  "en": "Lists the rooms of a base and names the first one. What a room looks like is in the room file.",
+  "de": "Zählt die Räume einer Basis auf und nennt den ersten. Wie ein Raum aussieht, steht in der Raumdatei."
+ },
+ "found": {
+  "en": "Named by the file key of [Base] in universe.ini.",
+  "de": "Wird vom Key file unter [Base] in universe.ini genannt."
+ },
+ "sections": [
+  {
+   "name": "BaseInfo",
+   "aliases": [
+    "Base"
+   ],
+   "summary": {
+    "en": "Settings of the whole base.",
+    "de": "Angaben zur ganzen Basis."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The game skips it: the name comes from universe.ini.",
+      "de": "Das Spiel überliest ihn: Der Name kommt aus universe.ini."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_basedata.cpp#L177"
+     ]
+    },
+    {
+     "name": "start_room",
+     "summary": {
+      "en": "Room the player enters after landing.",
+      "de": "Raum, den der Spieler nach der Landung betritt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "room"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Must be the nickname of a [Room] of this file. Without it an error is logged.",
+      "de": "Muss der Nickname eines [Room] dieser Datei sein. Fehlt er, wird ein Fehler protokolliert."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L179"
+     ]
+    },
+    {
+     "name": "price_variance",
+     "summary": {
+      "en": "Random price fluctuation: 0.1 means every price can be up to 10 % higher or lower.",
+      "de": "Zufällige Preisschwankung: 0.1 heißt, jeder Preis kann bis zu 10 % höher oder niedriger sein."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L186",
+      "src/freelancer/Client/client_base_market.cpp#L26"
+     ]
+    },
+    {
+     "name": "ship_repair_cost",
+     "summary": {
+      "en": "Credits per missing hull point when the ship is repaired.",
+      "de": "Credits je fehlendem Hüllenpunkt bei der Reparatur des Schiffs."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.33"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files, so every base there charges 0.33.",
+      "de": "In den Originaldateien nicht benutzt, dort verlangt also jede Basis 0.33."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L190",
+      "src/freelancer/Client/nn_repair.cpp#L444"
+     ]
+    }
+   ],
+   "example": "[BaseInfo]\nnickname = My01_01_Base\nstart_room = Deck"
+  },
+  {
+   "name": "Room",
+   "summary": {
+    "en": "One room of the base.",
+    "de": "Ein Raum der Basis."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the room inside this base.",
+      "de": "Name des Raums innerhalb dieser Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "room"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Some names have a meaning: the launch button only appears in rooms called exactly Deck, Cityscape or Planetscape, and repairs need a room or virtual room called Equipment.",
+      "de": "Einige Namen haben eine Bedeutung: Der Startknopf erscheint nur in Räumen, die genau Deck, Cityscape oder Planetscape heißen, und die Reparatur braucht einen Raum oder virtuellen Raum namens Equipment."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L223",
+      "src/freelancer/Client/nav_bar.cpp#L1009",
+      "src/freelancer/Client/nav_bar.cpp#L1589"
+     ]
+    },
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file of the room.",
+      "de": "INI-Datei des Raums."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L225"
+     ]
+    }
+   ],
+   "example": "[Room]\nnickname = Deck\nfile = Universe\\Systems\\My01\\Bases\\Rooms\\My01_01_Deck.ini"
+  }
+ ]
+}

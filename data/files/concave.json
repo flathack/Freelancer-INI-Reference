@@ -1,0 +1,43 @@
+{
+ "id": "concave",
+ "title": {
+  "en": "Concave objects",
+  "de": "Konkave Objekte"
+ },
+ "summary": {
+  "en": "List of models with hollow collision shapes. A leftover from development without any effect.",
+  "de": "Liste von Modellen mit hohlen Kollisionsformen. Ein Überbleibsel aus der Entwicklung ohne jede Wirkung."
+ },
+ "found": {
+  "en": "freelancer.ini names it under [Data] with the key concave, but the game skips this line. No code that reads the file is known.",
+  "de": "freelancer.ini nennt sie unter [Data] mit dem Key concave, aber das Spiel überspringt diese Zeile. Code, der die Datei liest, ist nicht bekannt."
+ },
+ "sections": [
+  {
+   "name": "ConcaveObject",
+   "summary": {
+    "en": "Never read. The collision shape comes only from the .sur file of a model.",
+    "de": "Wird nie gelesen. Die Kollisionsform kommt allein aus der .sur-Datei eines Modells."
+   },
+   "keys": [
+    {
+     "name": "filename",
+     "summary": {
+      "en": "A model. The game never reads the line.",
+      "de": "Ein Modell. Das Spiel liest die Zeile nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "part",
+     "summary": {
+      "en": "A part of the model. The game never reads the line.",
+      "de": "Ein Teil des Modells. Das Spiel liest die Zeile nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

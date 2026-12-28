@@ -1,0 +1,555 @@
+{
+ "id": "cameras",
+ "title": {
+  "en": "Cameras",
+  "de": "Kameras"
+ },
+ "summary": {
+  "en": "Field of view and clipping distances of the cameras. The position of the chase camera is set per ship in shiparch.ini.",
+  "de": "Sichtfeld und Schnittebenen der Kameras. Die Position der Verfolgerkamera wird je Schiff in shiparch.ini eingestellt."
+ },
+ "found": {
+  "en": "Fixed path: DATA\\cameras.ini.",
+  "de": "Fester Pfad: DATA\\cameras.ini."
+ },
+ "sections": [
+  {
+   "name": "WinCamera",
+   "summary": {
+    "en": "Camera for 3D parts of the interface, for example the previews of ships and equipment.",
+    "de": "Kamera für 3D-Teile der Oberfläche, z. B. die Vorschau von Schiffen und Ausrüstung."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "54.43",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original game files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CockpitCamera",
+   "summary": {
+    "en": "View from the cockpit.",
+    "de": "Ansicht aus dem Cockpit."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "70",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250000"
+      }
+     ],
+     "notes": {
+      "en": "Has practically no effect in space, because the game sets the far limit itself while drawing. Not used in the original game files.",
+      "de": "Wirkt im All praktisch nicht, weil das Spiel die hintere Grenze beim Zeichnen selbst setzt. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ThirdPersonCamera",
+   "summary": {
+    "en": "View from behind the ship (chase camera). Missing in the original file, which uses the wrong name [ChaseCamera].",
+    "de": "Ansicht von hinter dem Schiff (Verfolgerkamera). Fehlt in der Originaldatei, sie benutzt den falschen Namen [ChaseCamera]."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "70",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250000"
+      }
+     ],
+     "notes": {
+      "en": "Has practically no effect in space, because the game sets the far limit itself while drawing. Not used in the original game files.",
+      "de": "Wirkt im All praktisch nicht, weil das Spiel die hintere Grenze beim Zeichnen selbst setzt. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ],
+   "example": "[ThirdPersonCamera]\nfovx = 80"
+  },
+  {
+   "name": "TurretCamera",
+   "summary": {
+    "en": "Turret view.",
+    "de": "Geschützansicht."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "70",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250000"
+      }
+     ],
+     "notes": {
+      "en": "Has practically no effect in space, because the game sets the far limit itself while drawing. Not used in the original game files.",
+      "de": "Wirkt im All praktisch nicht, weil das Spiel die hintere Grenze beim Zeichnen selbst setzt. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RearViewCamera",
+   "summary": {
+    "en": "Rear view.",
+    "de": "Rückblick."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "70",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250000"
+      }
+     ],
+     "notes": {
+      "en": "Has practically no effect in space, because the game sets the far limit itself while drawing. Not used in the original game files.",
+      "de": "Wirkt im All praktisch nicht, weil das Spiel die hintere Grenze beim Zeichnen selbst setzt. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DeathCamera",
+   "summary": {
+    "en": "View after the own ship was destroyed.",
+    "de": "Ansicht nach der Zerstörung des eigenen Schiffs."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Horizontal field of view. Larger values show more and make everything look smaller.",
+      "de": "Horizontales Sichtfeld. Größere Werte zeigen mehr und lassen alles kleiner wirken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "70",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "The vertical angle follows from the aspect ratio of the picture.",
+      "de": "Der senkrechte Winkel ergibt sich aus dem Seitenverhältnis des Bilds."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L170"
+     ]
+    },
+    {
+     "name": "fovy",
+     "summary": {
+      "en": "Vertical field of view, instead of fovx.",
+      "de": "Senkrechtes Sichtfeld, anstelle von fovx."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "If both are given, the later line counts. Not used in the original game files.",
+      "de": "Stehen beide da, zählt die spätere Zeile. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L195"
+     ]
+    },
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Everything closer to the camera than this is cut off.",
+      "de": "Alles, was näher an der Kamera ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L222"
+     ]
+    },
+    {
+     "name": "zfar",
+     "summary": {
+      "en": "Everything farther away than this is cut off.",
+      "de": "Alles, was weiter entfernt ist, wird abgeschnitten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "250000"
+      }
+     ],
+     "notes": {
+      "en": "Has practically no effect in space, because the game sets the far limit itself while drawing. Not used in the original game files.",
+      "de": "Wirkt im All praktisch nicht, weil das Spiel die hintere Grenze beim Zeichnen selbst setzt. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera.cpp#L227"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChaseCamera",
+   "status": "ignored",
+   "summary": {
+    "en": "The game does not know this section and only logs a warning. To change the chase camera, write [ThirdPersonCamera]. Nobody notices in the original game, because its 70 degrees are also the default.",
+    "de": "Das Spiel kennt diese Sektion nicht und protokolliert nur eine Warnung. Wer die Verfolgerkamera ändern will, schreibt [ThirdPersonCamera]. Im Originalspiel fällt das nicht auf, weil die 70 Grad auch der Standard sind."
+   },
+   "keys": [
+    {
+     "name": "fovx",
+     "summary": {
+      "en": "Not read here, see [ThirdPersonCamera].",
+      "de": "Wird hier nicht gelesen, siehe [ThirdPersonCamera]."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/space_state.cpp#L586"
+     ]
+    }
+   ]
+  }
+ ]
+}

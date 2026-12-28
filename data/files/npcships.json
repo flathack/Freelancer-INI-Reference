@@ -1,0 +1,197 @@
+{
+ "id": "npcships",
+ "title": {
+  "en": "NPC ships",
+  "de": "NPC-Schiffe"
+ },
+ "summary": {
+  "en": "Ready-made NPC ships: ship, equipment and pilot in one entry. A faction only uses the ones listed with npc_ship in faction_prop.ini.",
+  "de": "Fertige NPC-Schiffe: Schiff, Ausrüstung und Pilot in einem Eintrag. Eine Fraktion benutzt nur die, die in faction_prop.ini mit npc_ship genannt sind."
+ },
+ "found": {
+  "en": "missions\\npcships.ini (fixed name) and one npcships.ini per story mission, named by npc_ship_file in the mission file. Read by the server.",
+  "de": "missions\\npcships.ini (fester Name) und eine npcships.ini je Storymission, genannt mit npc_ship_file in der Missionsdatei. Vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "NPCShipArch",
+   "summary": {
+    "en": "One NPC ship.",
+    "de": "Ein NPC-Schiff."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the entry.",
+      "de": "Name des Eintrags."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "npc ship"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If it exists twice, the first one counts.",
+      "de": "Gibt es ihn doppelt, zählt der erste."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L62"
+     ]
+    },
+    {
+     "name": "ship_archetype",
+     "summary": {
+      "en": "The ship from shiparch.ini.",
+      "de": "Das Schiff aus shiparch.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Its mission_property counts as an additional npc_class.",
+      "de": "Sein mission_property zählt als zusätzliche npc_class."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L67"
+     ]
+    },
+    {
+     "name": "loadout",
+     "summary": {
+      "en": "Weapons, shield, engine and cargo.",
+      "de": "Waffen, Schild, Triebwerk und Fracht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "loadout"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "The loadout has to fit the ship. A patrol only looks for contraband if a scanner is in it.",
+      "de": "Das Loadout muss zum Schiff passen. Eine Patrouille sucht nur nach Schmuggelware, wenn ein Scanner darin ist."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L75"
+     ]
+    },
+    {
+     "name": "pilot",
+     "summary": {
+      "en": "Flight and combat behaviour, a [Pilot] from pilots_population.ini or pilots_story.ini.",
+      "de": "Flug- und Kampfverhalten, ein [Pilot] aus pilots_population.ini oder pilots_story.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L71"
+     ]
+    },
+    {
+     "name": "state_graph",
+     "summary": {
+      "en": "Which manoeuvres the AI chooses in combat.",
+      "de": "Welche Manöver die KI im Kampf wählt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "NOTHING",
+       "options": [
+        {
+         "value": "FIGHTER",
+         "en": "dogfight",
+         "de": "Kurvenkampf"
+        },
+        {
+         "value": "TRANSPORT",
+         "en": "transports and trains",
+         "de": "Transporter und Züge"
+        },
+        {
+         "value": "GUNBOAT",
+         "en": "gunboats",
+         "de": "Kanonenboote"
+        },
+        {
+         "value": "CRUISER",
+         "en": "large warships",
+         "de": "große Kriegsschiffe"
+        },
+        {
+         "value": "NOTHING",
+         "en": "no reaction",
+         "de": "keine Reaktion"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "The names come from AI\\state_graph.db. Without the key or with an unknown name the ship does not fight.",
+      "de": "Die Namen stammen aus AI\\state_graph.db. Ohne den Key oder mit unbekanntem Namen kämpft das Schiff nicht."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L79"
+     ]
+    },
+    {
+     "name": "npc_class",
+     "summary": {
+      "en": "Words by which encounters, missions and density_restriction find the ship: usually the origin, the kind of ship and one or more levels d1 to d19.",
+      "de": "Wörter, über die Encounter, Missionen und density_restriction das Schiff finden: meist Herkunft, Schiffsart und eine oder mehrere Stufen d1 bis d19."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship class"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "The level that a zone asks for is compared with these d words only, never with the key level. A ship may have several levels, for example d5, d6. A word only works in ship_by_class if a [ShipClass] contains it or it is used there directly.",
+      "de": "Die Stufe, die eine Zone verlangt, wird nur mit diesen d-Wörtern verglichen, nie mit dem Key level. Ein Schiff darf mehrere Stufen haben, zum Beispiel d5, d6. Ein Wort wirkt in ship_by_class nur, wenn eine [ShipClass] es enthält oder es dort direkt steht."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L84"
+     ]
+    },
+    {
+     "name": "level",
+     "summary": {
+      "en": "Rank of the ship, for example d5. Used for the rank in the name, for [PhantomLoot] and by random missions.",
+      "de": "Rang des Schiffs, zum Beispiel d5. Benutzt für den Rang im Namen, für [PhantomLoot] und von Zufallsmissionen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Only the first number in the text counts, d5 and 5 mean the same. It says nothing about the strength, that comes from ship, loadout and pilot. Encounters ignore it. Fighters must stay at or below 25, random missions do not check higher levels and may crash.",
+      "de": "Es zählt nur die erste Zahl im Text, d5 und 5 bedeuten dasselbe. Über die Stärke sagt sie nichts, die kommt von Schiff, Loadout und Pilot. Encounter ignorieren sie. Bei Jägern höchstens 25, Zufallsmissionen prüfen höhere Stufen nicht und können abstürzen."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L96",
+      "src/Content/SpaceSupport.cpp#L493",
+      "src/Content/RandomMissionGen.cpp#L1929"
+     ]
+    }
+   ],
+   "example": "[NPCShipArch]\nnickname = my_raider_d5\nloadout = my_raider_loadout05\nlevel = d5\nship_archetype = pi_fighter2\npilot = pilot_pirate_med\nstate_graph = FIGHTER\nnpc_class = unlawful, class_fighter, d5"
+  }
+ ]
+}

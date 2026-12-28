@@ -1,0 +1,3412 @@
+{
+ "id": "savegame",
+ "title": {
+  "en": "Savegames and start files",
+  "de": "Spielstände und Startdateien"
+ },
+ "summary": {
+  "en": "What a player has and where: templates for new characters and all savegames share this format. Modders edit the two templates to change start money, ship, place and standing.",
+  "de": "Was ein Spieler besitzt und wo er ist: Vorlagen für neue Charaktere und alle Spielstände haben dieses Format. Modder ändern in den beiden Vorlagen Startgeld, Schiff, Ort und Ansehen."
+ },
+ "found": {
+  "en": "Fixed names next to Freelancer.exe. NewPlayer.fl starts single player: the game joins it with initialworld.ini to a Restart.fl in the savegame folder, but only when none exists there. After a change, delete Restart.fl, otherwise the old start remains. Avoid the percent sign in NewPlayer.fl, or write it twice. MPNewCharacter.fl is copied for every new multiplayer character; words like %%NAME%% are replaced and comments dropped. A key without a value repeats the value of the line before. Savegames are in My Games/Freelancer/Accts below the documents folder. Saves are written encoded (the file begins with FLS1), but plain text is read just as well; BINI is not.",
+  "de": "Feste Namen neben der Freelancer.exe. NewPlayer.fl startet den Einzelspieler: Das Spiel fügt sie mit der initialworld.ini zu einer Restart.fl im Spielstandordner zusammen, aber nur, wenn dort noch keine liegt. Nach einer Änderung also Restart.fl löschen, sonst bleibt der alte Start. Das Prozentzeichen in der NewPlayer.fl vermeiden oder doppelt schreiben. MPNewCharacter.fl wird für jeden neuen Mehrspieler-Charakter kopiert; Wörter wie %%NAME%% werden ersetzt, Kommentare entfallen. Ein Key ohne Wert wiederholt den Wert der Zeile davor. Spielstände liegen unter My Games/Freelancer/Accts im Dokumente-Ordner. Das Spiel schreibt sie verschlüsselt (die Datei beginnt mit FLS1), liest aber ebenso reinen Text; BINI nicht."
+ },
+ "sections": [
+  {
+   "name": "Player",
+   "summary": {
+    "en": "The player: name, money, position, look, ship and standing with the factions. The only section a savegame cannot do without.",
+    "de": "Der Spieler: Name, Geld, Position, Aussehen, Schiff und Ansehen bei den Fraktionen. Die einzige Sektion, ohne die ein Spielstand nicht geladen wird."
+   },
+   "order": {
+    "en": "ship_archetype before collision_group, initial_rep before house. Lines between a line /* and a line */ are skipped.",
+    "de": "ship_archetype vor collision_group, initial_rep vor house. Zeilen zwischen einer Zeile /* und einer Zeile */ werden übersprungen."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the player. The game writes it as hex digits, four per character; plain text is accepted too.",
+      "de": "Name des Spielers. Das Spiel schreibt ihn als Hexziffern, vier pro Zeichen; normaler Text geht auch."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "A plain name that consists only of the letters a to f and digits, such as Abe, is taken for hex digits and becomes nonsense. In MPNewCharacter.fl: %%NAME%%.",
+      "de": "Ein normal geschriebener Name nur aus den Buchstaben a bis f und Ziffern, etwa Abe, gilt als Hexzahl und wird zu Unsinn. In der MPNewCharacter.fl: %%NAME%%."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L425"
+     ]
+    },
+    {
+     "name": "description",
+     "summary": {
+      "en": "Description of the savegame in the load list. Same spelling as name.",
+      "de": "Beschreibung des Spielstands in der Ladeliste. Schreibweise wie bei name."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L431"
+     ]
+    },
+    {
+     "name": "descrip_strid",
+     "summary": {
+      "en": "Text number to use as description instead of a written one.",
+      "de": "Textnummer, die statt einer geschriebenen Beschreibung verwendet wird."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L437"
+     ]
+    },
+    {
+     "name": "tstamp",
+     "summary": {
+      "en": "Time of saving, as a Windows file time in two halves.",
+      "de": "Zeitpunkt des Speicherns, als Windows-Dateizeit in zwei Hälften."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "upper half",
+        "de": "obere Hälfte"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "lower half",
+        "de": "untere Hälfte"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Sorts the load list. If one half is missing, both count as 0.",
+      "de": "Danach ist die Ladeliste sortiert. Fehlt eine Hälfte, gelten beide als 0."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L441"
+     ]
+    },
+    {
+     "name": "ship_archetype",
+     "summary": {
+      "en": "Ship the player flies.",
+      "de": "Schiff, das der Spieler fliegt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "notes": {
+      "en": "Nickname or number. A ship that does not exist crashes the game when the file is read. Has to come before collision_group.",
+      "de": "Nickname oder Nummer. Ein Schiff, das es nicht gibt, lässt das Spiel beim Lesen der Datei abstürzen. Muss vor collision_group stehen."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L451"
+     ]
+    },
+    {
+     "name": "system",
+     "summary": {
+      "en": "System the player is in.",
+      "de": "System, in dem sich der Spieler befindet."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system"
+      }
+     ],
+     "notes": {
+      "en": "With base, the system of the base counts. In MPNewCharacter.fl: %%HOME_SYSTEM%%.",
+      "de": "Steht base dabei, zählt das System der Basis. In der MPNewCharacter.fl: %%HOME_SYSTEM%%."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L467"
+     ]
+    },
+    {
+     "name": "base",
+     "summary": {
+      "en": "Base the player is on. Without it the player starts in space, at pos or starting_ring.",
+      "de": "Basis, auf der sich der Spieler befindet. Ohne diesen Key startet der Spieler im All, bei pos oder starting_ring."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "notes": {
+      "en": "In MPNewCharacter.fl: %%HOME_BASE%%, taken from newcharacter.ini.",
+      "de": "In der MPNewCharacter.fl: %%HOME_BASE%%, der Wert stammt aus der newcharacter.ini."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L477"
+     ]
+    },
+    {
+     "name": "last_base",
+     "summary": {
+      "en": "Base visited last. A multiplayer player who dies comes back here.",
+      "de": "Zuletzt besuchte Basis. Im Mehrspieler kommt ein Spieler nach dem Tod hierher zurück."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L487",
+      "src/Server/server_classes.cpp#L1721"
+     ]
+    },
+    {
+     "name": "location",
+     "summary": {
+      "en": "Room on the base, as a number.",
+      "de": "Raum auf der Basis, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Not needed in templates: without it the player is in the start room of the base.",
+      "de": "In Vorlagen nicht nötig: Ohne den Key steht der Spieler im Startraum der Basis."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L497"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Position in space. Only counts without base.",
+      "de": "Position im All. Zählt nur ohne base."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L571"
+     ]
+    },
+    {
+     "name": "rotate",
+     "summary": {
+      "en": "Direction the ship faces in space.",
+      "de": "Ausrichtung des Schiffs im All."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L575"
+     ]
+    },
+    {
+     "name": "starting_ring",
+     "summary": {
+      "en": "Object in the system from whose launch position the player starts, instead of pos.",
+      "de": "Objekt im System, an dessen Startposition der Spieler beginnt, statt bei pos."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system-object"
+      }
+     ],
+     "notes": {
+      "en": "The object has to exist in the system, otherwise the game crashes. Saves never contain the key.",
+      "de": "Das Objekt muss es im System geben, sonst stürzt das Spiel ab. In Spielständen steht der Key nie."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L582",
+      "src/Server/server_classes.cpp#L12181"
+     ]
+    },
+    {
+     "name": "money",
+     "summary": {
+      "en": "Credits of the player.",
+      "de": "Credits des Spielers."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1968"
+      }
+     ],
+     "notes": {
+      "en": "In MPNewCharacter.fl %%MONEY%% inserts the amount from the [Package] in newcharacter.ini.",
+      "de": "In der MPNewCharacter.fl setzt %%MONEY%% den Betrag aus dem [Package] der newcharacter.ini ein."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L563",
+      "src/Server/server_savegame.cpp#L409"
+     ]
+    },
+    {
+     "name": "rank",
+     "summary": {
+      "en": "Level of the player. It decides which ships and equipment can be bought.",
+      "de": "Level des Spielers. Danach richtet sich, welche Schiffe und Ausrüstung zu kaufen sind."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Once the story is over (MissionNum 42) the game raises the level by itself when the player's worth is high enough.",
+      "de": "Nach dem Ende der Story (MissionNum 42) hebt das Spiel das Level von selbst an, sobald der Spieler genug besitzt."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L501",
+      "src/Content/Support.cpp#L286"
+     ]
+    },
+    {
+     "name": "num_kills",
+     "summary": {
+      "en": "Number of ships shot down.",
+      "de": "Zahl der abgeschossenen Schiffe."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L565"
+     ]
+    },
+    {
+     "name": "num_misn_successes",
+     "summary": {
+      "en": "Number of missions completed.",
+      "de": "Zahl der erfüllten Missionen."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L567"
+     ]
+    },
+    {
+     "name": "num_misn_failures",
+     "summary": {
+      "en": "Number of missions failed.",
+      "de": "Zahl der gescheiterten Missionen."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L569"
+     ]
+    },
+    {
+     "name": "house",
+     "summary": {
+      "en": "Standing with one faction: first the number, then the faction.",
+      "de": "Ansehen bei einer Fraktion: erst die Zahl, dann die Fraktion."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "standing",
+        "de": "Ansehen"
+       },
+       "min": "-1",
+       "max": "1"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "faction",
+        "de": "Fraktion"
+       },
+       "of": "faction"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "One line per faction. A new faction of a mod needs a line here in both template files. Faction names count up to 15 characters.",
+      "de": "Eine Zeile pro Fraktion. Eine neue Fraktion aus einem Mod braucht hier in beiden Vorlagen eine Zeile. Fraktionsnamen zählen bis 15 Zeichen."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L524"
+     ]
+    },
+    {
+     "name": "initial_rep",
+     "aliases": [
+      "group"
+     ],
+     "summary": {
+      "en": "Shortcut for many house lines: the player gets the standing that this faction has with all others.",
+      "de": "Abkürzung für viele house-Zeilen: Der Spieler bekommt das Ansehen, das diese Fraktion bei allen anderen hat."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "notes": {
+      "en": "Clears all house lines above it, so put it first. Values of 1.0 become 0.95.",
+      "de": "Löscht alle house-Zeilen darüber, gehört also vor sie. Aus 1.0 wird 0.95."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L505",
+      "src/Server/server_savegame.cpp#L213"
+     ]
+    },
+    {
+     "name": "rep_group",
+     "summary": {
+      "en": "Faction the player belongs to.",
+      "de": "Fraktion, der der Spieler angehört."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "notes": {
+      "en": "Usually empty. In MPNewCharacter.fl %%FACTION%% inserts the faction from newcharacter.ini.",
+      "de": "Meist leer. In der MPNewCharacter.fl setzt %%FACTION%% die Fraktion aus der newcharacter.ini ein."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L516"
+     ]
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice of the player.",
+      "de": "Stimme des Spielers."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters. In MPNewCharacter.fl: %%VOICE%%.",
+      "de": "Höchstens 31 Zeichen. In der MPNewCharacter.fl: %%VOICE%%."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L533"
+     ]
+    },
+    {
+     "name": "costume",
+     "summary": {
+      "en": "Look of the player on bases as a finished costume from costumes.ini.",
+      "de": "Aussehen des Spielers auf Basen als fertiges Kostüm aus der costumes.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "Alternative to body, head and hands. Case matters: this key only works in lower case. In MPNewCharacter.fl: %%BASE_COSTUME%%.",
+      "de": "Alternative zu Körper, Kopf und Händen. Groß- und Kleinschreibung zählt: Der Key wirkt nur kleingeschrieben. In der MPNewCharacter.fl: %%BASE_COSTUME%%."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L273"
+     ]
+    },
+    {
+     "name": "body",
+     "summary": {
+      "en": "Body of the player on bases.",
+      "de": "Körper des Spielers auf Basen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L241"
+     ]
+    },
+    {
+     "name": "head",
+     "summary": {
+      "en": "Head of the player on bases.",
+      "de": "Kopf des Spielers auf Basen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L246"
+     ]
+    },
+    {
+     "name": "lefthand",
+     "summary": {
+      "en": "Left hand of the player on bases.",
+      "de": "Linke Hand des Spielers auf Basen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L251"
+     ]
+    },
+    {
+     "name": "righthand",
+     "summary": {
+      "en": "Right hand of the player on bases.",
+      "de": "Rechte Hand des Spielers auf Basen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L256"
+     ]
+    },
+    {
+     "name": "accessory",
+     "summary": {
+      "en": "Accessory worn by the player on bases, such as glasses or a hat.",
+      "de": "Accessoire, das der Spieler auf Basen trägt, etwa Brille oder Hut."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "accessory"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L267"
+     ]
+    },
+    {
+     "name": "com_costume",
+     "summary": {
+      "en": "Look of the player in the comm window as a finished costume from costumes.ini.",
+      "de": "Aussehen des Spielers im Funkfenster als fertiges Kostüm aus der costumes.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "Alternative to body, head and hands. Case matters: this key only works in lower case. In MPNewCharacter.fl: %%COMM_COSTUME%%.",
+      "de": "Alternative zu Körper, Kopf und Händen. Groß- und Kleinschreibung zählt: Der Key wirkt nur kleingeschrieben. In der MPNewCharacter.fl: %%COMM_COSTUME%%."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L273"
+     ]
+    },
+    {
+     "name": "com_body",
+     "summary": {
+      "en": "Body of the player in the comm window.",
+      "de": "Körper des Spielers im Funkfenster."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L241"
+     ]
+    },
+    {
+     "name": "com_head",
+     "summary": {
+      "en": "Head of the player in the comm window.",
+      "de": "Kopf des Spielers im Funkfenster."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L246"
+     ]
+    },
+    {
+     "name": "com_lefthand",
+     "summary": {
+      "en": "Left hand of the player in the comm window.",
+      "de": "Linke Hand des Spielers im Funkfenster."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L251"
+     ]
+    },
+    {
+     "name": "com_righthand",
+     "summary": {
+      "en": "Right hand of the player in the comm window.",
+      "de": "Rechte Hand des Spielers im Funkfenster."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L256"
+     ]
+    },
+    {
+     "name": "com_accessory",
+     "summary": {
+      "en": "Accessory worn by the player in the comm window, such as glasses or a hat.",
+      "de": "Accessoire, das der Spieler im Funkfenster trägt, etwa Brille oder Hut."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "accessory"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Lower case only.",
+      "de": "Nur kleingeschrieben."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L267"
+     ]
+    },
+    {
+     "name": "hair",
+     "aliases": [
+      "com_hair"
+     ],
+     "summary": {
+      "en": "Left over from an earlier version. Only leads to a warning.",
+      "de": "Überbleibsel einer früheren Fassung. Führt nur zu einer Warnung."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Server/server_savegame.cpp#L261"
+     ]
+    },
+    {
+     "name": "equip",
+     "summary": {
+      "en": "Mounted equipment. Without a hardpoint the part sits inside the ship, such as engine, power plant or scanner.",
+      "de": "Eingebaute Ausrüstung. Ohne Hardpoint sitzt das Teil im Inneren des Schiffs, etwa Antrieb, Reaktor oder Scanner."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "item",
+        "de": "Ausrüstung"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true,
+       "of": "hardpoint"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "optional": true,
+       "default": "1",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Nickname or number. A ship needs at least an engine and a power plant to be able to fly and shoot.",
+      "de": "Nickname oder Nummer. Zum Fliegen und Schießen braucht ein Schiff mindestens Antrieb und Reaktor."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L584",
+      "src/Common/common_loadout.cpp#L117"
+     ]
+    },
+    {
+     "name": "cargo",
+     "summary": {
+      "en": "Freight in the hold, also ammunition, repair kits and shield batteries.",
+      "de": "Fracht im Laderaum, auch Munition, Reparatursets und Schildbatterien."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "item",
+        "de": "Gegenstand"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "count",
+        "de": "Menge"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true,
+       "of": "hardpoint"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "optional": true,
+       "default": "1",
+       "min": "0",
+       "max": "1"
+      },
+      {
+       "type": "flag",
+       "label": {
+        "en": "mission cargo",
+        "de": "Missionsfracht"
+       },
+       "optional": true,
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "If the third value is a number other than 0, the rest of the line is not read.",
+      "de": "Ist der dritte Wert eine Zahl ungleich 0, wird der Rest der Zeile nicht gelesen."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L588",
+      "src/Common/common_loadout.cpp#L143"
+     ]
+    },
+    {
+     "name": "%%PACKAGE%%",
+     "summary": {
+      "en": "Only in MPNewCharacter.fl, alone on a line: replaced by the ship_archetype, equip and cargo lines of the chosen [Package].",
+      "de": "Nur in der MPNewCharacter.fl, allein in einer Zeile: wird durch die Zeilen ship_archetype, equip und cargo des gewählten [Package] ersetzt."
+     },
+     "notes": {
+      "en": "Ship and loadout of the package are in newcharacter.ini and loadouts.ini.",
+      "de": "Schiff und Loadout des Pakets stehen in der newcharacter.ini und der loadouts.ini."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L1188"
+     ]
+    },
+    {
+     "name": "hull_status",
+     "summary": {
+      "en": "Condition of the hull.",
+      "de": "Zustand der Hülle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L600"
+     ]
+    },
+    {
+     "name": "collision_group",
+     "summary": {
+      "en": "Condition of one breakable part of the ship, such as a wing.",
+      "de": "Zustand eines abbrechbaren Schiffsteils, etwa eines Flügels."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "part",
+        "de": "Teil"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Names as in the [CollisionGroup] sections of shiparch.ini. Unlisted parts are intact. Lines above ship_archetype are skipped.",
+      "de": "Namen wie in den Sektionen [CollisionGroup] der shiparch.ini. Nicht genannte Teile sind heil. Zeilen über ship_archetype entfallen."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L592",
+      "src/Server/server_savegame.cpp#L297"
+     ]
+    },
+    {
+     "name": "base_equip",
+     "summary": {
+      "en": "Mounted equipment at the last visit to a base. In multiplayer the ship is rebuilt from it after death.",
+      "de": "Eingebaute Ausrüstung beim letzten Besuch einer Basis. Im Mehrspieler wird das Schiff nach dem Tod daraus wiederhergestellt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "item",
+        "de": "Ausrüstung"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true,
+       "of": "hardpoint"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "optional": true,
+       "default": "1",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Same values as equip.",
+      "de": "Werte wie bei equip."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L586",
+      "src/Common/common_loadout.cpp#L117"
+     ]
+    },
+    {
+     "name": "base_cargo",
+     "summary": {
+      "en": "Freight at the last visit to a base.",
+      "de": "Fracht beim letzten Besuch einer Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "item",
+        "de": "Gegenstand"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "count",
+        "de": "Menge"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true,
+       "of": "hardpoint"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "optional": true,
+       "default": "1",
+       "min": "0",
+       "max": "1"
+      },
+      {
+       "type": "flag",
+       "label": {
+        "en": "mission cargo",
+        "de": "Missionsfracht"
+       },
+       "optional": true,
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Same values as cargo.",
+      "de": "Werte wie bei cargo."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L590",
+      "src/Common/common_loadout.cpp#L143"
+     ]
+    },
+    {
+     "name": "base_hull_status",
+     "summary": {
+      "en": "Condition of the hull at the last visit to a base.",
+      "de": "Zustand der Hülle beim letzten Besuch einer Basis."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/Server/server_savegame.cpp#L602"
+     ]
+    },
+    {
+     "name": "base_collision_group",
+     "summary": {
+      "en": "Condition of a ship part at the last visit to a base.",
+      "de": "Zustand eines Schiffsteils beim letzten Besuch einer Basis."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "part",
+        "de": "Teil"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "health",
+        "de": "Zustand"
+       },
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Server/server_savegame.cpp#L594"
+     ]
+    },
+    {
+     "name": "wg",
+     "summary": {
+      "en": "Puts a weapon into a weapon group.",
+      "de": "Ordnet eine Waffe einer Waffengruppe zu."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "group",
+        "de": "Gruppe"
+       }
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "hardpoint of the weapon",
+        "de": "Hardpoint der Waffe"
+       },
+       "of": "hardpoint"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Server/server_savegame.cpp#L596",
+      "src/freelancer/Client/hud_weapon_groups.cpp#L299"
+     ]
+    },
+    {
+     "name": "visit",
+     "summary": {
+      "en": "What the player knows about an object, system or good.",
+      "de": "Was der Spieler über ein Objekt, ein System oder eine Ware weiß."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "number made from the nickname",
+        "de": "Zahl aus dem Nickname"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "sum of flags",
+        "de": "Summe von Flags"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Flags: 1 shown on the map, 2 second infocard text, 4 commodities, 8 equipment, 16 ships, 32 zone, 64 faction, 128 hidden.",
+      "de": "Flags: 1 auf der Karte sichtbar, 2 zweiter Infocard-Text, 4 Handelswaren, 8 Ausrüstung, 16 Schiffe, 32 Zone, 64 Fraktion, 128 verborgen."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L604"
+     ]
+    },
+    {
+     "name": "interface",
+     "summary": {
+      "en": "Which parts of the cockpit display are open, as a sum.",
+      "de": "Welche Teile der Cockpitanzeige offen sind, als Summe."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "3",
+       "min": "0",
+       "max": "15"
+      }
+     ],
+     "notes": {
+      "en": "1 target panel, 2 status panel, 4 weapon list in the status panel, 8 first-person view.",
+      "de": "1 Zielanzeige, 2 Statusanzeige, 4 Waffenliste in der Statusanzeige, 8 Ich-Perspektive."
+     },
+     "source": [
+      "src/Server/server_savegame.cpp#L610",
+      "src/freelancer/Client/hud_target_panel.cpp#L1189",
+      "src/freelancer/Client/hud_status_core.cpp#L2266",
+      "src/freelancer/Client/space_state.cpp#L991"
+     ]
+    },
+    {
+     "name": "log",
+     "summary": {
+      "en": "One entry of the mission log: text number, number of inserted values, then three numbers for each of them.",
+      "de": "Ein Eintrag im Missionslog: Textnummer, Anzahl der eingesetzten Werte, dann je drei Zahlen pro Wert."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "text",
+        "de": "Text"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "number of values",
+        "de": "Anzahl der Werte"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "value, kind, flags",
+        "de": "Wert, Art, Flags"
+       },
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "source": [
+      "src/Server/server_savegame.cpp#L612",
+      "src/Server/server_savegame.cpp#L168"
+     ]
+    },
+    {
+     "name": "logid",
+     "summary": {
+      "en": "Tested by the game, then dropped.",
+      "de": "Wird vom Spiel erkannt und dann verworfen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Server/server_savegame.cpp#L617"
+     ]
+    }
+   ],
+   "example": "[Player]\nname = Newcomer\nmoney = 2500\nrank = 1\nsystem = Xx01\nbase = Xx01_01_Base\nhouse = 0.3, li_p_grp\nhouse = -0.4, xx_pirates_grp\nvoice = trent_voice\ncostume = trent\ncom_costume = trent\nship_archetype = xx_starter\nequip = ge_xx_engine_01\nequip = xx_gun01_mark01, HpWeapon01\ncargo = commodity_food, 5"
+  },
+  {
+   "name": "mPlayer",
+   "summary": {
+    "en": "What the player may do and has seen: locked gates, docking bans, rumors heard and statistics.",
+    "de": "Was der Spieler darf und kennt: gesperrte Tore, Andockverbote, gehörte Gerüchte und Statistik."
+   },
+   "keys": [
+    {
+     "name": "locked_gate",
+     "summary": {
+      "en": "Jump gate or hole that is locked for this player.",
+      "de": "Sprungtor oder Sprungloch, das für diesen Spieler gesperrt ist."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L305"
+     ]
+    },
+    {
+     "name": "can_dock",
+     "summary": {
+      "en": "Whether the player may dock at all.",
+      "de": "Ob der Spieler überhaupt andocken darf."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Content/Support.cpp#L319"
+     ]
+    },
+    {
+     "name": "dock_exception",
+     "summary": {
+      "en": "Object for which the opposite of can_dock applies.",
+      "de": "Objekt, für das das Gegenteil von can_dock gilt."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L323"
+     ]
+    },
+    {
+     "name": "can_tl",
+     "summary": {
+      "en": "Whether the player may use trade lanes.",
+      "de": "Ob der Spieler Handelsrouten benutzen darf."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Content/Support.cpp#L328"
+     ]
+    },
+    {
+     "name": "tlr_exception",
+     "summary": {
+      "en": "Section of a trade lane for which the opposite of can_tl applies.",
+      "de": "Teilstück einer Handelsroute, für das das Gegenteil von can_tl gilt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "first ring",
+        "de": "erster Ring"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "second ring",
+        "de": "zweiter Ring"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L332"
+     ]
+    },
+    {
+     "name": "vnpc",
+     "summary": {
+      "en": "Person the player has met in a bar. The first two numbers are base and person.",
+      "de": "Person, die der Spieler in einer Bar getroffen hat. Die ersten beiden Zahlen sind Basis und Person."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "base",
+        "de": "Basis"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "person",
+        "de": "Person"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "unknown",
+        "de": "unbekannt"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "unknown",
+        "de": "unbekannt"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The meaning of the last two numbers is not known.",
+      "de": "Die Bedeutung der letzten beiden Zahlen ist nicht bekannt."
+     },
+     "source": [
+      "src/Content/Support.cpp#L310"
+     ]
+    },
+    {
+     "name": "rumor",
+     "summary": {
+      "en": "Rumor the player has already heard.",
+      "de": "Gerücht, das der Spieler schon gehört hat."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "text",
+        "de": "Text"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "second number",
+        "de": "zweite Zahl"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/Support.cpp#L339"
+     ]
+    },
+    {
+     "name": "ship_type_killed",
+     "summary": {
+      "en": "Ships shot down, counted by type.",
+      "de": "Abgeschossene Schiffe, nach Typ gezählt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "ship",
+        "de": "Schiff"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "number",
+        "de": "Anzahl"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L81"
+     ]
+    },
+    {
+     "name": "rm_completed",
+     "summary": {
+      "en": "Random missions completed, by kind.",
+      "de": "Erfüllte Zufallsmissionen, nach Art."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "kind of mission",
+        "de": "Art der Mission"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "number",
+        "de": "Anzahl"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/Support.cpp#L88"
+     ]
+    },
+    {
+     "name": "rm_aborted",
+     "summary": {
+      "en": "Random missions given up, by kind.",
+      "de": "Abgebrochene Zufallsmissionen, nach Art."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "kind of mission",
+        "de": "Art der Mission"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "number",
+        "de": "Anzahl"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/Support.cpp#L95"
+     ]
+    },
+    {
+     "name": "rm_failed",
+     "summary": {
+      "en": "Random missions failed, by kind.",
+      "de": "Gescheiterte Zufallsmissionen, nach Art."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "kind of mission",
+        "de": "Art der Mission"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "number",
+        "de": "Anzahl"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/Support.cpp#L102"
+     ]
+    },
+    {
+     "name": "total_cash_earned",
+     "summary": {
+      "en": "Money earned so far.",
+      "de": "Bisher verdientes Geld."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "credits"
+      }
+     ],
+     "source": [
+      "src/Content/Support.cpp#L109"
+     ]
+    },
+    {
+     "name": "total_time_played",
+     "summary": {
+      "en": "Playing time so far.",
+      "de": "Bisherige Spielzeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Content/Support.cpp#L114"
+     ]
+    },
+    {
+     "name": "sys_visited",
+     "summary": {
+      "en": "System the player has been to.",
+      "de": "System, in dem der Spieler schon war."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L119"
+     ]
+    },
+    {
+     "name": "base_visited",
+     "summary": {
+      "en": "Base the player has been to.",
+      "de": "Basis, auf der der Spieler schon war."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L125"
+     ]
+    },
+    {
+     "name": "holes_visited",
+     "summary": {
+      "en": "Jump hole the player has used.",
+      "de": "Sprungloch, das der Spieler benutzt hat."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/Support.cpp#L131"
+     ]
+    }
+   ],
+   "example": "[mPlayer]\nlocked_gate = 2293678337\ncan_dock = 1\ncan_tl = 1\ntotal_time_played = 0"
+  },
+  {
+   "name": "StoryInfo",
+   "summary": {
+    "en": "How far the story has got. Single player only.",
+    "de": "Wie weit die Story ist. Nur im Einzelspieler."
+   },
+   "order": {
+    "en": "Mission before MissionNum.",
+    "de": "Mission vor MissionNum."
+   },
+   "keys": [
+    {
+     "name": "Mission",
+     "summary": {
+      "en": "Story mission that is running.",
+      "de": "Laufende Storymission."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "mission",
+        "de": "Mission"
+       },
+       "options": [
+        {
+         "value": "No_Mission",
+         "en": "none",
+         "de": "keine"
+        },
+        {
+         "value": "Mission_01a"
+        },
+        {
+         "value": "Mission_01b"
+        },
+        {
+         "value": "Mission_02"
+        },
+        {
+         "value": "Mission_03"
+        },
+        {
+         "value": "Mission_04"
+        },
+        {
+         "value": "Mission_05"
+        },
+        {
+         "value": "Mission_06"
+        },
+        {
+         "value": "Mission_07"
+        },
+        {
+         "value": "Mission_08"
+        },
+        {
+         "value": "Mission_09"
+        },
+        {
+         "value": "Mission_10"
+        },
+        {
+         "value": "Mission_11"
+        },
+        {
+         "value": "Mission_12"
+        },
+        {
+         "value": "Mission_13"
+        },
+        {
+         "value": "GenericMission",
+         "en": "mission from a file of your own",
+         "de": "Mission aus einer eigenen Datei"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "label": {
+        "en": "mission file, only for GenericMission",
+        "de": "Missionsdatei, nur bei GenericMission"
+       },
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "Handy for testing a mission of your own. An unknown name starts no mission.",
+      "de": "Praktisch, um eine eigene Mission zu testen. Ein unbekannter Name startet keine Mission."
+     },
+     "source": [
+      "src/Content/Story.cpp#L368",
+      "src/Content/Content.cpp#L97"
+     ]
+    },
+    {
+     "name": "MissionNum",
+     "summary": {
+      "en": "Stage of the story, counted from 0. 42 means finished.",
+      "de": "Abschnitt der Story, gezählt ab 0. 42 heißt abgeschlossen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "min": "0",
+       "max": "42"
+      }
+     ],
+     "notes": {
+      "en": "Starts the mission named above, so it has to come after Mission. With No_Mission and 42 a new game begins without the story.",
+      "de": "Startet die oben genannte Mission, muss also nach Mission stehen. Mit No_Mission und 42 beginnt ein neues Spiel ohne Story."
+     },
+     "source": [
+      "src/Content/Story.cpp#L382",
+      "src/Content/Support.cpp#L242"
+     ]
+    },
+    {
+     "name": "delta_worth",
+     "summary": {
+      "en": "How much the player still has to earn before the next story mission.",
+      "de": "Wie viel der Spieler noch verdienen muss, bis die nächste Storymission kommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "credits"
+      }
+     ],
+     "notes": {
+      "en": "-1 means no such threshold.",
+      "de": "-1 heißt: keine solche Schwelle."
+     },
+     "source": [
+      "src/Content/Story.cpp#L400"
+     ]
+    },
+    {
+     "name": "ship_bought",
+     "summary": {
+      "en": "Whether the player has already bought a ship.",
+      "de": "Ob der Spieler schon ein Schiff gekauft hat."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/Story.cpp#L405"
+     ]
+    },
+    {
+     "name": "debug",
+     "summary": {
+      "en": "Switch for the developers' story tests.",
+      "de": "Schalter für Storytests der Entwickler."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/Story.cpp#L409"
+     ]
+    }
+   ],
+   "example": "[StoryInfo]\nMission = No_Mission\nMissionNum = 42\ndelta_worth = -1\nship_bought = no"
+  },
+  {
+   "name": "Mission01aSave",
+   "aliases": [
+    "Mission01bSave"
+   ],
+   "summary": {
+    "en": "Progress inside the first story mission.",
+    "de": "Fortschritt innerhalb der ersten Storymission."
+   },
+   "keys": [
+    {
+     "name": "MissionStateNum",
+     "summary": {
+      "en": "Step within the mission.",
+      "de": "Schritt innerhalb der Mission."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/StoryMissions.cpp#L163"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RandomMission",
+   "summary": {
+    "en": "The random mission the player has accepted. The game builds it anew from these values when loading.",
+    "de": "Die angenommene Zufallsmission. Das Spiel baut sie beim Laden aus diesen Werten neu auf."
+   },
+   "order": {
+    "en": "type comes first.",
+    "de": "type steht vorn."
+   },
+   "keys": [
+    {
+     "name": "type",
+     "summary": {
+      "en": "Kind of mission.",
+      "de": "Art der Mission."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "DestroyMission"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Starts the loading. The text itself is not checked, there is only this one kind.",
+      "de": "Löst das Laden aus. Der Text selbst wird nicht geprüft, es gibt nur diese eine Art."
+     },
+     "source": [
+      "src/Content/Support.cpp#L358"
+     ]
+    },
+    {
+     "name": "offer_group",
+     "summary": {
+      "en": "Faction that gives the mission, as a number.",
+      "de": "Auftraggebende Fraktion, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L326"
+     ]
+    },
+    {
+     "name": "offer_base",
+     "summary": {
+      "en": "Base the mission was accepted on, as a number.",
+      "de": "Basis, auf der die Mission angenommen wurde, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L331"
+     ]
+    },
+    {
+     "name": "offer_ids",
+     "summary": {
+      "en": "Text of the offer.",
+      "de": "Text des Angebots."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L336"
+     ]
+    },
+    {
+     "name": "reward",
+     "summary": {
+      "en": "Payment.",
+      "de": "Bezahlung."
+     },
+     "values": [
+      {
+       "type": "int",
+       "unit": "credits"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L341"
+     ]
+    },
+    {
+     "name": "rep_reward",
+     "summary": {
+      "en": "Change of standing on success.",
+      "de": "Änderung des Ansehens bei Erfolg."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L346"
+     ]
+    },
+    {
+     "name": "rep_hit",
+     "summary": {
+      "en": "Loss of standing named in the mission text, as a negative number.",
+      "de": "Ansehensverlust, der im Missionstext genannt wird, als negative Zahl."
+     },
+     "values": [
+      {
+       "type": "float",
+       "max": "0"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L351",
+      "src/Content/RandomMissionRuntime.cpp#L241"
+     ]
+    },
+    {
+     "name": "difficulty",
+     "summary": {
+      "en": "Difficulty of the mission.",
+      "de": "Schwierigkeit der Mission."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L356"
+     ]
+    },
+    {
+     "name": "jump_pref",
+     "summary": {
+      "en": "Connections the way to the target may use.",
+      "de": "Verbindungen, die der Weg zum Ziel benutzen darf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "0",
+         "en": "jump gates and holes",
+         "de": "Sprungtore und Sprunglöcher"
+        },
+        {
+         "value": "1",
+         "en": "jump gates only",
+         "de": "nur Sprungtore"
+        },
+        {
+         "value": "2",
+         "en": "jump holes only",
+         "de": "nur Sprunglöcher"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L361",
+      "src/Content/DestroyMission.cpp#L742"
+     ]
+    },
+    {
+     "name": "enemy_group",
+     "summary": {
+      "en": "Faction to be fought, as a number.",
+      "de": "Gegnerische Fraktion, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/DestroyMission.cpp#L589"
+     ]
+    },
+    {
+     "name": "dest_sys",
+     "summary": {
+      "en": "System of the target, as a number.",
+      "de": "System des Ziels, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/DestroyMission.cpp#L594"
+     ]
+    },
+    {
+     "name": "objective_pos",
+     "summary": {
+      "en": "Position of the target. Only whole numbers count.",
+      "de": "Position des Ziels. Nur ganze Zahlen zählen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "x",
+        "de": "x"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "y",
+        "de": "y"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "z",
+        "de": "z"
+       }
+      }
+     ],
+     "source": [
+      "src/Content/DestroyMission.cpp#L599"
+     ]
+    },
+    {
+     "name": "objective_zone",
+     "summary": {
+      "en": "Zone in which the mission takes place, as a number.",
+      "de": "Zone, in der die Mission stattfindet, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/DestroyMission.cpp#L606"
+     ]
+    },
+    {
+     "name": "random_seed",
+     "summary": {
+      "en": "Start number of the random generator, so that text and course of the mission come out the same again.",
+      "de": "Startzahl des Zufallsgenerators, damit Text und Ablauf der Mission wieder gleich ausfallen."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/DestroyMission.cpp#L614",
+      "src/Content/DestroyMission.cpp#L646"
+     ]
+    },
+    {
+     "name": "tree_path",
+     "summary": {
+      "en": "Way through the building blocks of the mission: a chain of T (yes) and F (no).",
+      "de": "Weg durch die Bausteine der Mission: eine Kette aus T (ja) und F (nein)."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "At most 1023 characters.",
+      "de": "Höchstens 1023 Zeichen."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1139"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MissionState",
+   "summary": {
+    "en": "State of the running mission. The game writes this and the following sections; there is nothing to edit here for normal purposes.",
+    "de": "Zustand der laufenden Mission. Das Spiel schreibt diese und die folgenden Sektionen selbst; normalerweise gibt es hier nichts zu ändern."
+   },
+   "keys": [
+    {
+     "name": "rtc",
+     "summary": {
+      "en": "Cutscene that has been prepared.",
+      "de": "Vorbereitete Zwischensequenz."
+     },
+     "values": [
+      {
+       "type": "path",
+       "label": {
+        "en": "script",
+        "de": "Skript"
+       }
+      },
+      {
+       "type": "bool",
+       "label": {
+        "en": "repeatable",
+        "de": "wiederholbar"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionScript.cpp#L1772"
+     ]
+    },
+    {
+     "name": "ambi_scene",
+     "summary": {
+      "en": "Ambient scene in a room.",
+      "de": "Hintergrundszene in einem Raum."
+     },
+     "values": [
+      {
+       "type": "path",
+       "label": {
+        "en": "script",
+        "de": "Skript"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "room",
+        "de": "Raum"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "base",
+        "de": "Basis"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionScript.cpp#L1789"
+     ]
+    },
+    {
+     "name": "friendly_fire_excused",
+     "summary": {
+      "en": "Label of ships the player may hit without consequences.",
+      "de": "Label von Schiffen, die der Spieler folgenlos treffen darf."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionScript.cpp#L1806"
+     ]
+    },
+    {
+     "name": "mission_accepted",
+     "summary": {
+      "en": "Whether the player has accepted the mission.",
+      "de": "Ob der Spieler die Mission angenommen hat."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1814"
+     ]
+    },
+    {
+     "name": "att_clamp",
+     "summary": {
+      "en": "With true random ships and mission ships leave each other and the player alone.",
+      "de": "Mit true lassen sich Zufallsschiffe und Missionsschiffe in Ruhe, auch den Spieler."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1831"
+     ]
+    },
+    {
+     "name": "tradelane_attacks",
+     "summary": {
+      "en": "Whether random attacks on trade lanes are allowed.",
+      "de": "Ob zufällige Überfälle auf Handelsrouten erlaubt sind."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1837"
+     ]
+    },
+    {
+     "name": "scan_clamp",
+     "summary": {
+      "en": "With true patrols do not scan any cargo.",
+      "de": "Mit true scannen Patrouillen keine Fracht."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1842"
+     ]
+    },
+    {
+     "name": "gcs_clamp",
+     "summary": {
+      "en": "With true the random radio chatter is silent.",
+      "de": "Mit true schweigt der zufällige Funkverkehr."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1847"
+     ]
+    },
+    {
+     "name": "random_pop",
+     "summary": {
+      "en": "Whether there is random traffic.",
+      "de": "Ob es Zufallsverkehr gibt."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1852"
+     ]
+    },
+    {
+     "name": "hostile_clamp",
+     "summary": {
+      "en": "With true no random groups appear that are hostile to the player.",
+      "de": "Mit true erscheinen keine Zufallsgruppen, die dem Spieler feindlich sind."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1857"
+     ]
+    },
+    {
+     "name": "msn_offer",
+     "summary": {
+      "en": "Text of the mission offer.",
+      "de": "Text des Missionsangebots."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "notes": {
+      "en": "0 counts as not set.",
+      "de": "0 zählt als nicht gesetzt."
+     },
+     "source": [
+      "src/Content/MissionScript.cpp#L1865"
+     ]
+    },
+    {
+     "name": "msn_title",
+     "summary": {
+      "en": "Title of the mission.",
+      "de": "Titel der Mission."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "notes": {
+      "en": "0 counts as not set.",
+      "de": "0 zählt als nicht gesetzt."
+     },
+     "source": [
+      "src/Content/MissionScript.cpp#L1870"
+     ]
+    },
+    {
+     "name": "nnpath",
+     "summary": {
+      "en": "Waypoint set by the mission.",
+      "de": "Von der Mission gesetzter Wegpunkt."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "text on the way",
+        "de": "Text unterwegs"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "text at the target",
+        "de": "Text am Ziel"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "label of the target",
+        "de": "Label des Ziels"
+       },
+       "optional": true
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "system",
+        "de": "System"
+       }
+      }
+     ],
+     "source": [
+      "src/Content/MissionScript.cpp#L1875",
+      "src/Content/MissionObject.cpp#L4436"
+     ]
+    },
+    {
+     "name": "story_cue",
+     "summary": {
+      "en": "Written by the game but never read.",
+      "de": "Wird vom Spiel geschrieben, aber nie gelesen."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "TriggerSave",
+   "summary": {
+    "en": "A trigger that is active, followed by the progress of its conditions.",
+    "de": "Ein aktiver Trigger, dahinter der Fortschritt seiner Bedingungen."
+   },
+   "keys": [
+    {
+     "name": "trigger",
+     "summary": {
+      "en": "The trigger, as a number.",
+      "de": "Der Trigger, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "The Cnd_ lines below it belong to it and hold the progress of each condition.",
+      "de": "Die Cnd_-Zeilen darunter gehören dazu und enthalten den Stand der einzelnen Bedingungen."
+     },
+     "source": [
+      "src/Content/MissionScript.cpp#L1899"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BStoryMissionDone",
+   "summary": {
+    "en": "Marks the end of the mission state. Has no keys.",
+    "de": "Markiert das Ende des Missionszustands. Hat keine Keys."
+   }
+  },
+  {
+   "name": "NNObjective",
+   "summary": {
+    "en": "Objective in the mission log. Same keys as in mission files, but with numbers instead of names.",
+    "de": "Ziel im Missionslog. Gleiche Keys wie in den Missionsdateien, aber mit Zahlen statt Namen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The objective, as a number.",
+      "de": "Das Ziel, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionObject.cpp#L857"
+     ]
+    },
+    {
+     "name": "type",
+     "summary": {
+      "en": "Kind of objective, followed by its values.",
+      "de": "Art des Ziels, dahinter seine Werte."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "kind",
+        "de": "Art"
+       },
+       "options": [
+        {
+         "value": "1",
+         "en": "base",
+         "de": "Basis"
+        },
+        {
+         "value": "2",
+         "en": "point in space",
+         "de": "Punkt im All"
+        },
+        {
+         "value": "3",
+         "en": "text only",
+         "de": "nur Text"
+        },
+        {
+         "value": "4",
+         "en": "point with an object",
+         "de": "Punkt mit Objekt"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "values as in mission files",
+        "de": "Werte wie in den Missionsdateien"
+       }
+      }
+     ],
+     "list": true,
+     "required": true,
+     "source": [
+      "src/Content/MissionObject.cpp#L865"
+     ]
+    },
+    {
+     "name": "state",
+     "summary": {
+      "en": "State of the objective, as a number.",
+      "de": "Zustand des Ziels, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionObject.cpp#L889"
+     ]
+    },
+    {
+     "name": "hidden",
+     "summary": {
+      "en": "Whether the objective is still invisible.",
+      "de": "Ob das Ziel noch unsichtbar ist."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionObject.cpp#L906"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RandomEncounter",
+   "summary": {
+    "en": "State of a random encounter of the mission.",
+    "de": "Zustand einer zufälligen Begegnung der Mission."
+   },
+   "order": {
+    "en": "nickname comes first.",
+    "de": "nickname steht vorn."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the encounter in the mission file; RandomMission for those of random missions.",
+      "de": "Name der Begegnung in der Missionsdatei; RandomMission bei denen von Zufallsmissionen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/MissionSave.cpp#L1133"
+     ]
+    },
+    {
+     "name": "enabled",
+     "summary": {
+      "en": "Whether the encounter is active; if not, how many ships are still left.",
+      "de": "Ob die Begegnung aktiv ist; wenn nicht, wie viele Schiffe noch übrig sind."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "label": {
+        "en": "active",
+        "de": "aktiv"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "ships",
+        "de": "Schiffe"
+       },
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L1137"
+     ]
+    },
+    {
+     "name": "encounter_type",
+     "summary": {
+      "en": "Kind of attack in a random mission, followed by its values.",
+      "de": "Art des Überfalls in einer Zufallsmission, dahinter seine Werte."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "kind",
+        "de": "Art"
+       },
+       "options": [
+        {
+         "value": "TL_Attack",
+         "en": "attack on a trade lane",
+         "de": "Überfall auf einer Handelsroute"
+        },
+        {
+         "value": "SP_Attack",
+         "en": "attack in open space",
+         "de": "Überfall im freien Raum"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "values",
+        "de": "Werte"
+       },
+       "optional": true
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Only with the nickname RandomMission. Upper and lower case matter.",
+      "de": "Nur mit dem Nickname RandomMission. Groß- und Kleinschreibung zählt."
+     },
+     "source": [
+      "src/Content/MissionSave.cpp#L1154"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MObjective",
+   "summary": {
+    "en": "Orders of the ship that follows. Same lines as in [ObjList] of a mission file.",
+    "de": "Befehle des folgenden Schiffs. Gleiche Zeilen wie in [ObjList] einer Missionsdatei."
+   }
+  },
+  {
+   "name": "MetaBehavior",
+   "summary": {
+    "en": "Behaviour of the ship that follows, as in mission files.",
+    "de": "Verhalten des folgenden Schiffs, wie in Missionsdateien."
+   }
+  },
+  {
+   "name": "MsnShipSave",
+   "summary": {
+    "en": "A mission ship that has to be created again after loading.",
+    "de": "Ein Missionsschiff, das nach dem Laden neu erzeugt wird."
+   },
+   "order": {
+    "en": "Belongs to the [MsnWingSave] that follows; its orders ([MObjective], [MetaBehavior]) come before it.",
+    "de": "Gehört zum folgenden [MsnWingSave]; seine Befehle ([MObjective], [MetaBehavior]) stehen davor."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the ship in the mission.",
+      "de": "Name des Schiffs in der Mission."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L928"
+     ]
+    },
+    {
+     "name": "npc",
+     "summary": {
+      "en": "The [NPC] of the mission, as a number.",
+      "de": "Das [NPC] der Mission, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L930"
+     ]
+    },
+    {
+     "name": "random_name",
+     "summary": {
+      "en": "Whether the pilot gets a random name.",
+      "de": "Ob der Pilot einen zufälligen Namen bekommt."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L932"
+     ]
+    },
+    {
+     "name": "jumper",
+     "summary": {
+      "en": "Whether the ship follows through jump gates.",
+      "de": "Ob das Schiff durch Sprungtore folgt."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L934"
+     ]
+    },
+    {
+     "name": "original_jump_flag",
+     "summary": {
+      "en": "Value of jumper at the start of the mission.",
+      "de": "Wert von jumper zu Beginn der Mission."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L936"
+     ]
+    },
+    {
+     "name": "label",
+     "summary": {
+      "en": "Label of the ship, as a number.",
+      "de": "Label des Schiffs, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L938"
+     ]
+    },
+    {
+     "name": "ol_priority",
+     "summary": {
+      "en": "Priority of the current orders.",
+      "de": "Priorität der laufenden Befehle."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L940"
+     ]
+    },
+    {
+     "name": "hit_pts",
+     "summary": {
+      "en": "Remaining hit points.",
+      "de": "Verbleibende Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L942"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Distance within which a free place is looked for.",
+      "de": "Entfernung, innerhalb der ein freier Platz gesucht wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L944"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MsnWingSave",
+   "summary": {
+    "en": "A group of the ships listed before it.",
+    "de": "Eine Gruppe aus den davor genannten Schiffen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the group.",
+      "de": "Name der Gruppe."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L1035"
+     ]
+    },
+    {
+     "name": "position",
+     "summary": {
+      "en": "Position of the group.",
+      "de": "Position der Gruppe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L1039"
+     ]
+    },
+    {
+     "name": "orientation",
+     "summary": {
+      "en": "Direction the group faces.",
+      "de": "Ausrichtung der Gruppe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "nine numbers of the rotation matrix",
+        "de": "neun Zahlen der Drehmatrix"
+       }
+      }
+     ],
+     "list": true,
+     "source": [
+      "src/Content/MissionSave.cpp#L1045"
+     ]
+    },
+    {
+     "name": "arrival_obj",
+     "summary": {
+      "en": "Object the group comes from, as a number.",
+      "de": "Objekt, aus dem die Gruppe kommt, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L1049"
+     ]
+    },
+    {
+     "name": "formation",
+     "summary": {
+      "en": "Formation, as a number.",
+      "de": "Formation, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L1053"
+     ]
+    },
+    {
+     "name": "ship",
+     "summary": {
+      "en": "Written by the game but never read; the ships come from the [MsnShipSave] sections above.",
+      "de": "Wird geschrieben, aber nie gelesen; die Schiffe stammen aus den [MsnShipSave] darüber."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "MsnRandEncSave",
+   "summary": {
+    "en": "Remaining ships of a random encounter that has to be created again after loading.",
+    "de": "Restliche Schiffe einer zufälligen Begegnung, die nach dem Laden neu erzeugt werden."
+   },
+   "keys": [
+    {
+     "name": "rand_enc_owner",
+     "summary": {
+      "en": "The encounter, as a number.",
+      "de": "Die Begegnung, als Zahl."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L967"
+     ]
+    },
+    {
+     "name": "position",
+     "summary": {
+      "en": "Position.",
+      "de": "Position."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L971"
+     ]
+    },
+    {
+     "name": "orientation",
+     "summary": {
+      "en": "Direction.",
+      "de": "Ausrichtung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "nine numbers of the rotation matrix",
+        "de": "neun Zahlen der Drehmatrix"
+       }
+      }
+     ],
+     "list": true,
+     "source": [
+      "src/Content/MissionSave.cpp#L981"
+     ]
+    },
+    {
+     "name": "ol_priority",
+     "summary": {
+      "en": "Priority of the current orders.",
+      "de": "Priorität der laufenden Befehle."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L977"
+     ]
+    },
+    {
+     "name": "hit_pts",
+     "summary": {
+      "en": "Remaining hit points.",
+      "de": "Verbleibende Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L985"
+     ]
+    },
+    {
+     "name": "num_ships",
+     "summary": {
+      "en": "Number of ships.",
+      "de": "Zahl der Schiffe."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/Content/MissionSave.cpp#L989"
+     ]
+    },
+    {
+     "name": "ship_type",
+     "summary": {
+      "en": "Ship classes to choose from, as numbers. END closes the list.",
+      "de": "Schiffsklassen zur Auswahl, als Zahlen. END schließt die Liste ab."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "At most 32 per line.",
+      "de": "Höchstens 32 pro Zeile."
+     },
+     "source": [
+      "src/Content/MissionSave.cpp#L993"
+     ]
+    },
+    {
+     "name": "names",
+     "summary": {
+      "en": "Names of the ships. END closes the list.",
+      "de": "Namen der Schiffe. END schließt die Liste ab."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "At most 32 per line.",
+      "de": "Höchstens 32 pro Zeile."
+     },
+     "source": [
+      "src/Content/MissionSave.cpp#L1011"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MsnSolarSave",
+   "summary": {
+    "en": "Stations and objects created by the mission that have to be created again.",
+    "de": "Von der Mission erzeugte Stationen und Objekte, die neu erzeugt werden."
+   },
+   "keys": [
+    {
+     "name": "solar_name",
+     "summary": {
+      "en": "Name of the [MsnSolar].",
+      "de": "Name des [MsnSolar]."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L1069"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MarkObj",
+   "summary": {
+    "en": "Objects the mission has marked for the player.",
+    "de": "Objekte, die die Mission für den Spieler markiert hat."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the object.",
+      "de": "Name des Objekts."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L1081"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Invulnerables",
+   "summary": {
+    "en": "Objects that cannot be destroyed.",
+    "de": "Objekte, die nicht zerstört werden können."
+   },
+   "keys": [
+    {
+     "name": "invulnerable",
+     "summary": {
+      "en": "Protected object, set by Act_Invulnerable.",
+      "de": "Geschütztes Objekt, gesetzt durch Act_Invulnerable."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "object",
+        "de": "Objekt"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "share of the hull that may be lost",
+        "de": "Anteil der Hülle, der verloren gehen darf"
+       }
+      },
+      {
+       "type": "bool",
+       "label": {
+        "en": "players can still do damage",
+        "de": "Spieler können trotzdem Schaden machen"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L1093"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Decloaked",
+   "summary": {
+    "en": "Ships whose cloak the mission has switched off.",
+    "de": "Schiffe, deren Tarnung die Mission abgeschaltet hat."
+   },
+   "keys": [
+    {
+     "name": "decloaked",
+     "summary": {
+      "en": "Name of the ship.",
+      "de": "Name des Schiffs."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L1109"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MsnVibeInfo",
+   "summary": {
+    "en": "Attitudes the mission has set between two sides.",
+    "de": "Haltungen, die die Mission zwischen zwei Seiten gesetzt hat."
+   },
+   "keys": [
+    {
+     "name": "vibe",
+     "summary": {
+      "en": "Who thinks what of whom. empty stands for a side without a name.",
+      "de": "Wer was von wem hält. empty steht für eine Seite ohne Namen."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "first side",
+        "de": "erste Seite"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "second side",
+        "de": "zweite Seite"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "reputation number of the first",
+        "de": "Ansehensnummer der ersten"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "reputation number of the second",
+        "de": "Ansehensnummer der zweiten"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "attitude",
+        "de": "Haltung"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/MissionSave.cpp#L1207"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Time",
+   "summary": {
+    "en": "Clock of the game world.",
+    "de": "Uhr der Spielwelt."
+   },
+   "keys": [
+    {
+     "name": "seconds",
+     "summary": {
+      "en": "Time that has passed in the game world.",
+      "de": "Verstrichene Zeit in der Spielwelt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The game takes the first line of the section, whatever the key is called.",
+      "de": "Das Spiel nimmt die erste Zeile der Sektion, egal wie der Key heißt."
+     },
+     "source": [
+      "src/Server/IServerImpl.cpp#L129"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Group",
+   "summary": {
+    "en": "Attitude of one faction towards the others, copied from initialworld.ini when the game was started.",
+    "de": "Haltung einer Fraktion zu den anderen, beim Spielbeginn aus der initialworld.ini übernommen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The faction.",
+      "de": "Die Fraktion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first line. A faction the game does not know can crash it.",
+      "de": "Muss die erste Zeile sein. Eine Fraktion, die das Spiel nicht kennt, kann es abstürzen lassen."
+     },
+     "source": [
+      "src/Common/common_reputation.cpp#L224"
+     ]
+    },
+    {
+     "name": "rep",
+     "summary": {
+      "en": "Attitude towards one faction.",
+      "de": "Haltung zu einer Fraktion."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "attitude",
+        "de": "Haltung"
+       },
+       "min": "-1",
+       "max": "1"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "faction",
+        "de": "Fraktion"
+       },
+       "of": "faction"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_reputation.cpp#L234"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "locked_gates",
+   "summary": {
+    "en": "Locked jump gates and holes, copied from initialworld.ini when the game was started.",
+    "de": "Gesperrte Sprungtore und Sprunglöcher, beim Spielbeginn aus der initialworld.ini übernommen."
+   },
+   "keys": [
+    {
+     "name": "locked_gate",
+     "summary": {
+      "en": "Locked for all players.",
+      "de": "Für alle Spieler gesperrt."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/SpaceSupport.cpp#L1326"
+     ]
+    },
+    {
+     "name": "npc_locked_gate",
+     "summary": {
+      "en": "Locked for other ships only.",
+      "de": "Nur für andere Schiffe gesperrt."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written as a number; the engine makes it from the nickname.",
+      "de": "Steht als Zahl da; die Engine bildet sie aus dem Nickname."
+     },
+     "source": [
+      "src/Content/SpaceSupport.cpp#L1331"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DynBaseInfo",
+   "aliases": [
+    "DynSysInfo"
+   ],
+   "summary": {
+    "en": "Left over from an earlier version: the game reads the name and does nothing with it.",
+    "de": "Überbleibsel einer früheren Fassung: Das Spiel liest den Namen und macht nichts damit."
+   },
+   "status": "ignored",
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Base or system.",
+      "de": "Basis oder System."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Content/BaseDB.cpp#L464",
+      "src/Content/SystemInfo.cpp#L2090"
+     ]
+    }
+   ]
+  }
+ ]
+}

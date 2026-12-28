@@ -1,0 +1,751 @@
+{
+  "id": "hud",
+  "title": {
+    "en": "Flight HUD",
+    "de": "HUD im Flug"
+  },
+  "summary": {
+    "en": "Which elements the HUD has. Each section creates one element. Positions and sizes of nearly all elements are fixed in the program.",
+    "de": "Welche Elemente das HUD hat. Jede Sektion erzeugt ein Element. Positionen und Größen fast aller Elemente stehen fest im Programm."
+  },
+  "found": {
+    "en": "[Data] HUD in freelancer.ini. A missing file only gives a warning in the log.",
+    "de": "[Data] HUD in der freelancer.ini. Eine fehlende Datei gibt nur eine Warnung im Protokoll."
+  },
+  "sections": [
+    {
+      "name": "HUD",
+      "summary": {
+        "en": "Pictures for all elements.",
+        "de": "Bilder für alle Elemente."
+      },
+      "order": {
+        "en": "Every section creates its element once more: a doubled section gives a doubled element. Unknown section names are logged.",
+        "de": "Jede Sektion erzeugt ihr Element neu: Eine doppelte Sektion ergibt ein doppeltes Element. Unbekannte Sektionsnamen werden protokolliert."
+      },
+      "keys": [
+        {
+          "name": "shapes",
+          "summary": {
+            "en": "INI file with the picture parts of the HUD.",
+            "de": "INI-Datei mit den Bildteilen des HUD."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_element_list.cpp#L469"
+          ]
+        },
+        {
+          "name": "static_txm",
+          "summary": {
+            "en": "Picture for the interference in the comm window.",
+            "de": "Bild für die Störungen im Funkfenster."
+          },
+          "values": [
+            {
+              "type": "text",
+              "default": "static"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_element_list.cpp#L474",
+            "src/freelancer/Client/hud_comm.cpp#L1530"
+          ]
+        },
+        {
+          "name": "static_blend",
+          "summary": {
+            "en": "How the interference is laid over the portrait.",
+            "de": "Wie sich die Störungen über das Porträt legen."
+          },
+          "values": [
+            {
+              "type": "int",
+              "default": "2",
+              "options": [
+                {
+                  "value": "1",
+                  "en": "covers the portrait according to the opacity of the picture",
+                  "de": "deckt das Porträt je nach Deckkraft des Bilds ab"
+                },
+                {
+                  "value": "2",
+                  "en": "brightens the portrait according to the opacity",
+                  "de": "hellt das Porträt je nach Deckkraft auf"
+                },
+                {
+                  "value": "3",
+                  "en": "mixed form",
+                  "de": "Mischform"
+                },
+                {
+                  "value": "4",
+                  "en": "mixed form, brightens",
+                  "de": "Mischform, hellt auf"
+                },
+                {
+                  "value": "5",
+                  "en": "mixed form",
+                  "de": "Mischform"
+                },
+                {
+                  "value": "6",
+                  "en": "brightens strongly",
+                  "de": "hellt stark auf"
+                },
+                {
+                  "value": "7",
+                  "en": "covers the portrait completely",
+                  "de": "deckt das Porträt ganz ab"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "With any other number no interference is drawn.",
+            "de": "Bei jeder anderen Zahl werden keine Störungen gezeichnet."
+          },
+          "source": [
+            "src/freelancer/Client/hud_element_list.cpp#L479",
+            "src/freelancer/Client/hud_comm.cpp#L1538"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Receiver",
+      "summary": {
+        "en": "Comm window with the portrait of the speaker.",
+        "de": "Funkfenster mit dem Porträt des Sprechers."
+      },
+      "keys": [
+        {
+          "name": "male_speaker_offset",
+          "summary": {
+            "en": "Position of male speakers in front of the camera.",
+            "de": "Position männlicher Sprecher vor der Kamera."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1625"
+          ]
+        },
+        {
+          "name": "female_speaker_offset",
+          "summary": {
+            "en": "Position of female speakers in front of the camera.",
+            "de": "Position weiblicher Sprecher vor der Kamera."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              }
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1634"
+          ]
+        },
+        {
+          "name": "speaker_rotate",
+          "summary": {
+            "en": "Rotation of the speaker.",
+            "de": "Drehung des Sprechers."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "unit": "deg"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "unit": "deg"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "unit": "deg"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1643"
+          ]
+        },
+        {
+          "name": "video_fovx",
+          "summary": {
+            "en": "Zoom of the portrait: half the horizontal field of view.",
+            "de": "Zoom des Porträts: halbes waagerechtes Sichtfeld."
+          },
+          "values": [
+            {
+              "type": "float",
+              "unit": "deg"
+            }
+          ],
+          "notes": {
+            "en": "Only half of the angle: 5 gives a field of view of 10 degrees. Smaller values show the head larger.",
+            "de": "Nur der halbe Winkel: 5 ergibt ein Sichtfeld von 10 Grad. Kleinere Werte zeigen den Kopf größer."
+          },
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1652"
+          ]
+        },
+        {
+          "name": "backdrop",
+          "summary": {
+            "en": "Picture behind the speaker.",
+            "de": "Bild hinter dem Sprecher."
+          },
+          "values": [
+            {
+              "type": "text"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1656"
+          ]
+        },
+        {
+          "name": "static",
+          "summary": {
+            "en": "Interference in the picture.",
+            "de": "Bildstörungen."
+          },
+          "values": [
+            {
+              "type": "bool",
+              "default": "1"
+            }
+          ],
+          "notes": {
+            "en": "Only numbers count: 0 is off, anything else is on. The word true counts as 0.",
+            "de": "Es zählen nur Zahlen: 0 ist aus, alles andere an. Das Wort true zählt als 0."
+          },
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L794"
+          ]
+        },
+        {
+          "name": "fly_time",
+          "summary": {
+            "en": "Time the window takes to open.",
+            "de": "Zeit, in der das Fenster aufgeht."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "0.5",
+              "unit": "s"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L789"
+          ]
+        },
+        {
+          "name": "btn_pos",
+          "summary": {
+            "en": "Position from which the window flies in.",
+            "de": "Position, von der aus das Fenster hereinfliegt."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "-2"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L762"
+          ]
+        },
+        {
+          "name": "win_size",
+          "summary": {
+            "en": "Size of the window.",
+            "de": "Größe des Fensters."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Width",
+                "de": "Breite"
+              },
+              "default": "0.2"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Height",
+                "de": "Höhe"
+              },
+              "default": "0.2"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L783"
+          ]
+        },
+        {
+          "name": "corner",
+          "summary": {
+            "en": "Model for the corners of the window.",
+            "de": "Modell für die Ecken des Fensters."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L751"
+          ]
+        },
+        {
+          "name": "win_pos",
+          "summary": {
+            "en": "Read, but replaced by a fixed position.",
+            "de": "Wird gelesen, aber durch eine feste Position ersetzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L773",
+            "src/freelancer/Client/hud_comm.cpp#L1685"
+          ]
+        },
+        {
+          "name": "speaker_offset",
+          "summary": {
+            "en": "Obsolete, only gives a warning. Use the keys for male and female speakers.",
+            "de": "Veraltet, gibt nur eine Warnung aus. Stattdessen die Keys für männliche und weibliche Sprecher benutzen."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/hud_comm.cpp#L1618"
+          ]
+        },
+        {
+          "name": "object",
+          "aliases": [
+            "action",
+            "shut",
+            "open",
+            "delay",
+            "tool_tip_id"
+          ],
+          "summary": {
+            "en": "In the original file, but the game does not read these keys here.",
+            "de": "Steht in der Originaldatei, aber das Spiel liest diese Keys hier nicht."
+          },
+          "status": "ignored"
+        }
+      ],
+      "example": "[Receiver]\nvideo_fovx = 5\nspeaker_rotate = -180, 0, 0\nmale_speaker_offset = 0, -1.25, -2.15\nfemale_speaker_offset = 0, -1.15, -2.15\nstatic = 0"
+    },
+    {
+      "name": "Maneuvers",
+      "summary": {
+        "en": "The bar with free flight, goto, dock and formation at the top of the screen.",
+        "de": "Die Leiste mit Freiflug, Ansteuern, Andocken und Formation am oberen Bildschirmrand."
+      },
+      "keys": [
+        {
+          "name": "maneuver",
+          "summary": {
+            "en": "One button.",
+            "de": "Ein Knopf."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "label": {
+                "en": "Command",
+                "de": "Befehl"
+              },
+              "options": [
+                {
+                  "value": "FreeFlight",
+                  "en": "free flight",
+                  "de": "Freiflug"
+                },
+                {
+                  "value": "Goto",
+                  "en": "go to the target",
+                  "de": "Ziel ansteuern"
+                },
+                {
+                  "value": "Dock",
+                  "en": "dock",
+                  "de": "andocken"
+                },
+                {
+                  "value": "Formation",
+                  "en": "fly in formation",
+                  "de": "in Formation fliegen"
+                }
+              ]
+            },
+            {
+              "type": "ids",
+              "label": {
+                "en": "Tooltip",
+                "de": "Tooltip"
+              }
+            },
+            {
+              "type": "ids",
+              "label": {
+                "en": "Second text, no use was found",
+                "de": "Zweiter Text, ohne gefundene Verwendung"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Model",
+                "de": "Modell"
+              }
+            },
+            {
+              "type": "path",
+              "label": {
+                "en": "Model for active or not available",
+                "de": "Modell für aktiv oder nicht verfügbar"
+              }
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Exactly four lines, in the order FreeFlight, Goto, Dock, Formation. With fewer lines the game reads foreign memory; further lines get no button. The pictures come from the texture if the model is listed in ButtonMontage.ini.",
+            "de": "Genau vier Zeilen in der Reihenfolge FreeFlight, Goto, Dock, Formation. Bei weniger Zeilen liest das Spiel fremden Speicher, weitere bekommen keinen Knopf. Steht das Modell in der ButtonMontage.ini, kommt das Bild aus der Textur."
+          },
+          "source": [
+            "src/freelancer/Client/hud_maneuvers.cpp#L197",
+            "src/freelancer/Client/hud_maneuvers.cpp#L53",
+            "src/freelancer/Client/hud_maneuvers.cpp#L267",
+            "src/freelancer/Client/hud_maneuvers.cpp#L663"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Steer",
+      "summary": {
+        "en": "The arrow that shows the steering direction in mouse flight. Only the display, not the handling of the ship.",
+        "de": "Der Pfeil, der beim Mausflug die Lenkrichtung zeigt. Nur die Anzeige, nicht das Flugverhalten."
+      },
+      "keys": [
+        {
+          "name": "radius",
+          "summary": {
+            "en": "Distance from the centre of the screen below which no arrow appears.",
+            "de": "Abstand von der Bildschirmmitte, unter dem kein Pfeil erscheint."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "40"
+            }
+          ],
+          "notes": {
+            "en": "In pixels at a screen width of 800.",
+            "de": "In Pixeln bei 800 Pixeln Bildbreite."
+          },
+          "source": [
+            "src/freelancer/Client/hud_element_list.cpp#L593",
+            "src/freelancer/Client/hud_element_list.cpp#L675"
+          ]
+        },
+        {
+          "name": "range",
+          "summary": {
+            "en": "Distance at which the arrow has its full length.",
+            "de": "Abstand, bei dem der Pfeil seine volle Länge hat."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "200"
+            }
+          ],
+          "notes": {
+            "en": "In pixels at a screen width of 800. Must not be 0.",
+            "de": "In Pixeln bei 800 Pixeln Bildbreite. Darf nicht 0 sein."
+          },
+          "source": [
+            "src/freelancer/Client/hud_element_list.cpp#L595",
+            "src/freelancer/Client/hud_element_list.cpp#L668"
+          ]
+        },
+        {
+          "name": "color",
+          "summary": {
+            "en": "The game does not read it.",
+            "de": "Das Spiel liest ihn nicht."
+          },
+          "status": "ignored"
+        },
+        {
+          "name": "size",
+          "summary": {
+            "en": "The game does not read it.",
+            "de": "Das Spiel liest ihn nicht."
+          },
+          "status": "ignored"
+        }
+      ],
+      "example": "[Steer]\nradius = 30\nrange = 180"
+    },
+    {
+      "name": "Button",
+      "summary": {
+        "en": "An additional button. The original file has none.",
+        "de": "Ein zusätzlicher Knopf. Die Originaldatei hat keinen."
+      },
+      "keys": [
+        {
+          "name": "action",
+          "summary": {
+            "en": "What the button does.",
+            "de": "Was der Knopf tut."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "radio"
+                },
+                {
+                  "value": "status"
+                },
+                {
+                  "value": "zoom"
+                },
+                {
+                  "value": "navmap"
+                },
+                {
+                  "value": "toggle_manuevers"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "Lower case only. toggle_manuevers is spelled wrong in the game itself.",
+            "de": "Nur in Kleinbuchstaben. toggle_manuevers ist im Spiel selbst falsch geschrieben."
+          },
+          "source": [
+            "src/freelancer/Client/hud_button.cpp#L270"
+          ]
+        },
+        {
+          "name": "object",
+          "summary": {
+            "en": "Model of the button.",
+            "de": "Modell des Knopfs."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_button.cpp#L288"
+          ]
+        },
+        {
+          "name": "object_pos",
+          "summary": {
+            "en": "Position.",
+            "de": "Position."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "X",
+                "de": "X"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Y",
+                "de": "Y"
+              },
+              "default": "0"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Z",
+                "de": "Z"
+              },
+              "default": "-5"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_button.cpp#L293"
+          ]
+        },
+        {
+          "name": "tool_tip_id",
+          "summary": {
+            "en": "Tooltip.",
+            "de": "Tooltip."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/hud_button.cpp#L308"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Waypoint",
+      "summary": {
+        "en": "Marker for the current waypoint. No keys. Without the section the element is missing.",
+        "de": "Markierung für den aktuellen Wegpunkt. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "Status",
+      "summary": {
+        "en": "Hull, shield and energy of the player. No keys. Without the section the element is missing.",
+        "de": "Hülle, Schild und Energie des Spielers. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "Target",
+      "summary": {
+        "en": "Marker and window of the current target. No keys. Without the section the element is missing.",
+        "de": "Markierung und Fenster des aktuellen Ziels. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "Core",
+      "summary": {
+        "en": "Basic parts of the HUD. No keys. Without the section the element is missing.",
+        "de": "Grundbestandteile des HUD. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "ContactList",
+      "summary": {
+        "en": "List of contacts. No keys. Without the section the element is missing.",
+        "de": "Kontaktliste. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "Targetable_Objects",
+      "summary": {
+        "en": "Markers for objects that can be targeted. No keys. Without the section the element is missing.",
+        "de": "Markierungen für anvisierbare Objekte. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "DamageIndicator",
+      "summary": {
+        "en": "Shows from where the player is hit. No keys. Without the section the element is missing.",
+        "de": "Zeigt, aus welcher Richtung der Spieler getroffen wird. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    },
+    {
+      "name": "CruiseProgress",
+      "summary": {
+        "en": "Progress while the cruise engine is charging. No keys. Without the section the element is missing.",
+        "de": "Fortschritt beim Aufladen des Reiseantriebs. Ohne Keys. Fehlt die Sektion, fehlt das Element."
+      },
+      "keys": []
+    }
+  ]
+}

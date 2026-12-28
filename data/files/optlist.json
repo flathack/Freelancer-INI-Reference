@@ -1,0 +1,112 @@
+{
+  "id": "optlist",
+  "title": {
+    "en": "Options pages",
+    "de": "Optionsseiten"
+  },
+  "summary": {
+    "en": "Rows of the options pages for interface, sound and graphics with their default values.",
+    "de": "Zeilen der Optionsseiten für Oberfläche, Ton und Grafik samt Vorgabewerten."
+  },
+  "found": {
+    "en": "Fixed path ..\\Data\\interface\\optlist.ini, counted from the EXE folder. A different data path in freelancer.ini does not apply here.",
+    "de": "Fester Pfad ..\\Data\\interface\\optlist.ini, vom EXE-Ordner aus. Ein anderer Datenpfad in der freelancer.ini gilt hier nicht."
+  },
+  "sections": [
+    {
+      "name": "Interface",
+      "aliases": [
+        "Audio",
+        "Video"
+      ],
+      "summary": {
+        "en": "One options page.",
+        "de": "Eine Optionsseite."
+      },
+      "keys": [
+        {
+          "name": "option",
+          "summary": {
+            "en": "One row. The order of the lines is the order on the page. With only one value the row is a heading.",
+            "de": "Eine Zeile. Die Reihenfolge hier ist die Reihenfolge auf der Seite. Mit nur einem Wert ist die Zeile eine Überschrift."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "label": {
+                "en": "Caption, and at the same time which setting it is; -1 empty row",
+                "de": "Beschriftung und zugleich die Einstellung, um die es geht; -1 leere Zeile"
+              }
+            },
+            {
+              "type": "ids",
+              "label": {
+                "en": "Explanation, -1 none",
+                "de": "Erklärung, -1 keine"
+              },
+              "optional": true
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Default, -1 none",
+                "de": "Vorgabe, -1 keine"
+              },
+              "unit": "%",
+              "optional": true
+            },
+            {
+              "type": "bool",
+              "label": {
+                "en": "true: slider, false: switch",
+                "de": "true: Regler, false: Schalter"
+              },
+              "optional": true
+            },
+            {
+              "type": "bool",
+              "label": {
+                "en": "true: cannot be changed during the flight",
+                "de": "true: im Flug nicht änderbar"
+              },
+              "optional": true
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Value at the lowest graphics preset",
+                "de": "Wert bei der niedrigsten Grafik-Voreinstellung"
+              },
+              "default": "-1",
+              "unit": "%",
+              "optional": true
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Value at the highest graphics preset",
+                "de": "Wert bei der höchsten Grafik-Voreinstellung"
+              },
+              "default": "-1",
+              "unit": "%",
+              "optional": true
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "The first number is fixed in the program: a different caption number is a row without effect, so change the text in the resource DLL instead. Known numbers: 1332 gamma, 1336 effects volume, 1337 music volume, 1400 tooltips, 1401 rollover help, 1402 space dust, 1403 star background, 1404 asteroids, 1405 nebulae, 1407 difficulty, 1409 voice volume, 1411 interface volume, 1412 ambient volume, 1481 atmospheres, 1482 suns, 1483 effects, 1493 model detail, 1495 skip transitions, 1498 cockpit, 1501 mouse speed, 1555 hide manoeuvre bar, 1556 turning, 1585 moving comm portraits, 1622 detail on bases, 1623 reflections, 1624 fine textures, 1630 HUD animations, 1663 dithering, 1671 number of sounds, 1914 sound range, 1915 sound detail, 1918 3D sound; 1334 resolution, 1895 the preset. A page shows 14 rows; rows below that are invisible, but their defaults and preset values still apply. Defaults only count at the first start and with the button for default values.",
+            "de": "Die erste Zahl ist im Programm fest vergeben: Mit einer anderen Nummer ist die Zeile wirkungslos. Wer die Beschriftung ändern will, ändert den Text in der Ressourcen-DLL. Bekannte Nummern: 1332 Gamma, 1336 Lautstärke Effekte, 1337 Lautstärke Musik, 1400 Tooltips, 1401 Rollover-Hilfe, 1402 Weltraumstaub, 1403 Sternenhintergrund, 1404 Asteroiden, 1405 Nebel, 1407 Schwierigkeit, 1409 Lautstärke Stimmen, 1411 Lautstärke Oberfläche, 1412 Lautstärke Umgebung, 1481 Atmosphären, 1482 Sonnen, 1483 Effekte, 1493 Modelldetails, 1495 Übergänge überspringen, 1498 Cockpit, 1501 Mausgeschwindigkeit, 1555 Manöverleiste ausblenden, 1556 Drehen, 1585 bewegte Funkporträts, 1622 Details auf Basen, 1623 Spiegelungen, 1624 feine Texturen, 1630 HUD-Animationen, 1663 Dithering, 1671 Zahl der Geräusche, 1914 Reichweite der Geräusche, 1915 Geräuschdetails, 1918 3D-Klang; 1334 Auflösung, 1895 die Voreinstellung. Eine Seite zeigt 14 Zeilen; weitere sind unsichtbar, ihre Vorgaben und Voreinstellungen wirken aber trotzdem. Vorgaben zählen nur beim ersten Start und beim Knopf für die Standardwerte."
+          },
+          "source": [
+            "src/freelancer/Client/nn_preferences.cpp#L1831",
+            "src/freelancer/Client/nn_preferences.cpp#L1838",
+            "src/freelancer/Client/nn_preferences.cpp#L1846",
+            "src/freelancer/Client/nn_preferences.cpp#L2192",
+            "src/freelancer/Client/perf_options.cpp#L304"
+          ]
+        }
+      ],
+      "example": "[Video]\noption = 1895, 2446, 100, true, false\noption = 1404, 1774, 100, true, false, 0, 100"
+    }
+  ]
+}

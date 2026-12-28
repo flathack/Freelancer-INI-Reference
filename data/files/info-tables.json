@@ -1,0 +1,183 @@
+{
+  "id": "info-tables",
+  "title": {
+    "en": "Infocard, knowledge and rollover tables",
+    "de": "Infocard-, Wissens- und Rollover-Tabellen"
+  },
+  "summary": {
+    "en": "Three tables that connect text numbers: second page of an infocard (InfocardMap.ini), places that become known through a text (KnowledgeMap.ini), and long explanations for tooltips (Rollover.ini).",
+    "de": "Drei Tabellen, die Textnummern verbinden: zweite Seite einer Infocard (InfocardMap.ini), Orte, die durch einen Text bekannt werden (KnowledgeMap.ini), und lange Erklärungen zu Tooltips (Rollover.ini)."
+  },
+  "found": {
+    "en": "Fixed paths: interface\\InfocardMap.ini, interface\\KnowledgeMap.ini, interface\\Rollover.ini. If a file is missing, its table is empty, without a message.",
+    "de": "Feste Pfade: interface\\InfocardMap.ini, interface\\KnowledgeMap.ini, interface\\Rollover.ini. Fehlt eine Datei, bleibt ihre Tabelle ohne Meldung leer."
+  },
+  "sections": [
+    {
+      "name": "InfocardMapTable",
+      "summary": {
+        "en": "In InfocardMap.ini: additional text and lists of goods for an infocard.",
+        "de": "In der InfocardMap.ini: Zusatztext und Warenlisten für eine Infocard."
+      },
+      "keys": [
+        {
+          "name": "Map",
+          "summary": {
+            "en": "Adds a second text to an infocard. It is shown once the player knows more about the object, for example after docking.",
+            "de": "Hängt einen zweiten Text an eine Infocard. Er erscheint, sobald der Spieler mehr über das Objekt weiß, zum Beispiel nach dem Andocken."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "label": {
+                "en": "First text: ids_info of the object",
+                "de": "Erster Text: ids_info des Objekts"
+              }
+            },
+            {
+              "type": "ids",
+              "label": {
+                "en": "Second text",
+                "de": "Zweiter Text"
+              }
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Show equipment",
+                "de": "Ausrüstung zeigen"
+              },
+              "default": "1",
+              "optional": true
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Show commodities",
+                "de": "Handelswaren zeigen"
+              },
+              "default": "1",
+              "optional": true
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Show ships",
+                "de": "Schiffe zeigen"
+              },
+              "default": "1",
+              "optional": true
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "New bases need a line here: without one the infocard on the navigation map shows no goods, not even after a visit. The first line of a text counts. The original files only use two values.",
+            "de": "Neue Basen brauchen hier eine Zeile: Ohne sie zeigt die Infocard auf der Navigationskarte keine Waren, auch nicht nach einem Besuch. Von mehreren Zeilen zu einem Text zählt die erste. Die Originaldateien benutzen nur zwei Werte."
+          },
+          "source": [
+            "src/freelancer/Client/infocard_map.cpp#L33",
+            "src/freelancer/Client/infocard_map.cpp#L59",
+            "src/freelancer/Client/nn_navmap_input.cpp#L1025",
+            "src/freelancer/Client/nn_navmap_input.cpp#L1039"
+          ]
+        }
+      ],
+      "example": "[InfocardMapTable]\nMap = 458900, 458901"
+    },
+    {
+      "name": "KnowledgeMapTable",
+      "summary": {
+        "en": "In KnowledgeMap.ini: what appears on the player's map when a text is shown, such as a rumor, a news item or an infocard.",
+        "de": "In der KnowledgeMap.ini: was auf der Karte des Spielers erscheint, wenn ein Text angezeigt wird, etwa ein Gerücht, eine Nachricht oder eine Infocard."
+      },
+      "keys": [
+        {
+          "name": "Map",
+          "summary": {
+            "en": "Makes an object, base, system, zone or faction known when the text is shown.",
+            "de": "Macht ein Objekt, eine Basis, ein System, eine Zone oder eine Fraktion bekannt, wenn der Text angezeigt wird."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "label": {
+                "en": "Text",
+                "de": "Text"
+              }
+            },
+            {
+              "type": "nickname",
+              "of": "object",
+              "label": {
+                "en": "What becomes known",
+                "de": "Was bekannt wird"
+              }
+            },
+            {
+              "type": "int",
+              "label": {
+                "en": "Sum of: 1 visible, 2 second infocard text, 4 commodities, 8 equipment, 16 ships, 32 for zones, 64 the nickname is a faction, 128 hidden",
+                "de": "Summe aus: 1 sichtbar, 2 zweiter Infocard-Text, 4 Handelswaren, 8 Ausrüstung, 16 Schiffe, 32 bei Zonen, 64 der Nickname ist eine Fraktion, 128 versteckt"
+              },
+              "min": 0,
+              "max": 255
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "All lines of a text count. Flags are only added, never removed. Faction nicknames need 64 (usually 65), otherwise nothing happens; zones usually 33. An unknown nickname is not reported.",
+            "de": "Alle Zeilen zu einem Text zählen. Werte kommen nur dazu und werden nie entfernt. Nicknames von Fraktionen brauchen 64 (üblich: 65), sonst passiert nichts; bei Zonen ist 33 üblich. Ein unbekannter Nickname wird nicht gemeldet."
+          },
+          "source": [
+            "src/freelancer/Client/knowledge_map.cpp#L75",
+            "src/freelancer/Client/knowledge_map.cpp#L85",
+            "src/freelancer/Client/knowledge_map.cpp#L44",
+            "src/freelancer/Client/nn_rollover.cpp#L327",
+            "src/freelancer/Client/nn_news.cpp#L205"
+          ]
+        }
+      ],
+      "example": "[KnowledgeMapTable]\nMap = 458910, Li01_my_hidden_base, 1\nMap = 458910, my_miners_grp, 65"
+    },
+    {
+      "name": "RolloverTable",
+      "summary": {
+        "en": "In Rollover.ini: long explanations.",
+        "de": "In der Rollover.ini: lange Erklärungen."
+      },
+      "keys": [
+        {
+          "name": "map",
+          "summary": {
+            "en": "Long explanation that appears for a tooltip when the option for it is on.",
+            "de": "Lange Erklärung, die zu einem Tooltip erscheint, wenn die Option dafür an ist."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "label": {
+                "en": "Tooltip",
+                "de": "Tooltip"
+              }
+            },
+            {
+              "type": "ids",
+              "label": {
+                "en": "Explanation",
+                "de": "Erklärung"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "The first line of a tooltip counts.",
+            "de": "Von mehreren Zeilen zu einem Tooltip zählt die erste."
+          },
+          "source": [
+            "src/freelancer/Client/nn_rollover.cpp#L176"
+          ]
+        }
+      ]
+    }
+  ]
+}

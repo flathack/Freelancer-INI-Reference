@@ -1,0 +1,86 @@
+{
+ "id": "weaponmoddb",
+ "title": {
+  "en": "Weapon modifiers",
+  "de": "Waffen-Modifikatoren"
+ },
+ "summary": {
+  "en": "How strongly each weapon type hits each shield type.",
+  "de": "Wie stark jeder Waffentyp gegen jeden Schildtyp wirkt."
+ },
+ "found": {
+  "en": "Path in freelancer.ini under [Data] with WeaponModDB.",
+  "de": "Pfad in freelancer.ini unter [Data] mit WeaponModDB."
+ },
+ "sections": [
+  {
+   "name": "WeaponType",
+   "summary": {
+    "en": "One weapon type with its factors against the shield types.",
+    "de": "Ein Waffentyp mit seinen Faktoren gegen die Schildtypen."
+   },
+   "order": {
+    "en": "nickname has to come before the shield_mod lines, otherwise they are dropped.",
+    "de": "nickname muss vor den shield_mod-Zeilen stehen, sonst verfallen sie."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the weapon type. [Munition] refers to it with weapon_type.",
+      "de": "Name des Waffentyps. [Munition] verweist mit weapon_type darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "weapon type"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A second section with the same name adds shield types to the first.",
+      "de": "Eine zweite Sektion mit demselben Namen ergänzt die Schildtypen der ersten."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L284"
+     ]
+    },
+    {
+     "name": "shield_mod",
+     "summary": {
+      "en": "Factor for damage to a shield type: 1.2 is 20 % more, 0.8 is 20 % less.",
+      "de": "Faktor für den Schaden an einem Schildtyp: 1.2 sind 20 % mehr, 0.8 sind 20 % weniger."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shield type",
+       "label": {
+        "en": "Shield type",
+        "de": "Schildtyp"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Factor",
+        "de": "Faktor"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The shield type is the word that is in shield_type of the [ShieldGenerator]; it does not have to be declared anywhere. A combination that is missing here has the factor 1. If a shield type is listed twice, the first line counts. The factor applies only to direct hits on shields, not to the hull and not to explosions.",
+      "de": "Der Schildtyp ist das Wort, das beim [ShieldGenerator] in shield_type steht; anmelden muss man ihn nirgends. Fehlt eine Kombination hier, ist der Faktor 1. Steht ein Schildtyp doppelt da, gilt die erste Zeile. Der Faktor zählt nur bei direkten Treffern auf Schilde, nicht an der Hülle und nicht bei Explosionen."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L297",
+      "src/Server/server_gameobject.cpp#L2987"
+     ]
+    }
+   ],
+   "example": "[WeaponType]\nnickname = W_MyLaser\nshield_mod = S_Graviton01, 1.2\nshield_mod = S_Molecular01, 0.8\nshield_mod = S_Positron01, 1"
+  }
+ ]
+}

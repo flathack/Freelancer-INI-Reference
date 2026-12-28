@@ -1,0 +1,390 @@
+{
+ "id": "soundcfg",
+ "title": {
+  "en": "Sound settings",
+  "de": "Toneinstellungen"
+ },
+ "summary": {
+  "en": "Global sound settings, above all how much everything else gets quieter while someone speaks.",
+  "de": "Allgemeine Toneinstellungen, vor allem wie stark alles andere leiser wird, während jemand spricht."
+ },
+ "found": {
+  "en": "Fixed name AUDIO\\SoundCFG.ini, read when the game starts.",
+  "de": "Fester Name AUDIO\\SoundCFG.ini, wird beim Spielstart gelesen."
+ },
+ "sections": [
+  {
+   "name": "CFG",
+   "summary": {
+    "en": "All settings. Only this section of the file is read.",
+    "de": "Alle Einstellungen. Nur diese Sektion der Datei wird gelesen."
+   },
+   "keys": [
+    {
+     "name": "cockpit_attenuation",
+     "summary": {
+      "en": "Change in loudness of outside sounds in the cockpit view.",
+      "de": "Änderung der Lautstärke von Außengeräuschen in der Cockpitansicht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L73",
+      "src/freelancer/Client/menu_sound_arch.cpp#L576"
+     ]
+    },
+    {
+     "name": "ducking_rtc_down_by",
+     "summary": {
+      "en": "How much background noise and sounds are lowered in cutscenes while someone speaks.",
+      "de": "Wie stark Hintergrund und Geräusche in Zwischensequenzen gesenkt werden, während jemand spricht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-10",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L75"
+     ]
+    },
+    {
+     "name": "ducking_rtc_down_time",
+     "summary": {
+      "en": "How long the lowering takes.",
+      "de": "Wie lange das Absenken dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L77"
+     ]
+    },
+    {
+     "name": "ducking_rtc_up_time",
+     "summary": {
+      "en": "Meant as the time until the normal loudness is back.",
+      "de": "Gedacht als Zeit, bis die normale Lautstärke wieder da ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The original file does not set it.",
+      "de": "In der Originaldatei nicht gesetzt."
+     },
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L79"
+     ]
+    },
+    {
+     "name": "ducking_spaceflight_down_by",
+     "summary": {
+      "en": "How much sound effects, music and ambience are lowered in space while someone speaks.",
+      "de": "Wie stark Soundeffekte, Musik und Umgebungsgeräusche im Flug gesenkt werden, während jemand spricht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-6",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L81",
+      "src/freelancer/Client/menu_sound_arch.cpp#L3278"
+     ]
+    },
+    {
+     "name": "ducking_spaceflight_down_time",
+     "summary": {
+      "en": "How long the lowering takes.",
+      "de": "Wie lange das Absenken dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.2",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L83",
+      "src/freelancer/Client/menu_sound_arch.cpp#L3277"
+     ]
+    },
+    {
+     "name": "ducking_spaceflight_up_time",
+     "summary": {
+      "en": "How long it takes until the normal loudness is back.",
+      "de": "Wie lange es dauert, bis die normale Lautstärke wieder da ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L85",
+      "src/freelancer/Client/menu_sound_arch.cpp#L3290"
+     ]
+    },
+    {
+     "name": "ducking_comm_down_by",
+     "summary": {
+      "en": "Additional lowering while a message plays in the radio window.",
+      "de": "Zusätzliche Absenkung, während im Funkfenster eine Nachricht läuft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-6",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L87",
+      "src/freelancer/Client/hud_comm.cpp#L211"
+     ]
+    },
+    {
+     "name": "ducking_comm_down_time",
+     "summary": {
+      "en": "How long this lowering takes.",
+      "de": "Wie lange diese Absenkung dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L89",
+      "src/freelancer/Client/hud_comm.cpp#L212"
+     ]
+    },
+    {
+     "name": "ducking_comm_up_time",
+     "summary": {
+      "en": "How long it takes until it is undone.",
+      "de": "Wie lange es dauert, bis sie wieder aufgehoben ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L91",
+      "src/freelancer/Client/hud_comm.cpp#L387"
+     ]
+    },
+    {
+     "name": "music_fade_time",
+     "summary": {
+      "en": "How long the change from one piece of music to the next takes.",
+      "de": "Wie lange der Übergang von einem Musikstück zum nächsten dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L93",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2449"
+     ]
+    },
+    {
+     "name": "cross_fade_silence",
+     "summary": {
+      "en": "Loudness that counts as silent at such a change. The old piece is faded down to it.",
+      "de": "Lautstärke, die bei diesem Übergang als stumm gilt. Bis dahin wird das alte Stück ausgeblendet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-96",
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L95",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2448"
+     ]
+    },
+    {
+     "name": "spaceflight_dialogue_pan_range",
+     "summary": {
+      "en": "How far a radio voice moves to the left or right, depending on where the speaker is. Larger moves it further.",
+      "de": "Wie weit eine Funkstimme nach links oder rechts wandert, je nachdem, wo der Sprecher ist. Größer heißt weiter zur Seite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "90",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L97",
+      "src/freelancer/Client/hud_comm.cpp#L686"
+     ]
+    },
+    {
+     "name": "spaceflight_dialogue_pan_factor",
+     "summary": {
+      "en": "Overall strength of this movement to the side.",
+      "de": "Gesamtstärke dieser Verschiebung zur Seite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "20"
+      }
+     ],
+     "notes": {
+      "en": "The original file does not set it.",
+      "de": "In der Originaldatei nicht gesetzt."
+     },
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L99",
+      "src/freelancer/Client/hud_comm.cpp#L687"
+     ]
+    },
+    {
+     "name": "ear_doppler_factor",
+     "summary": {
+      "en": "Strength of the Doppler effect: how much the pitch changes when something flies past.",
+      "de": "Stärke des Dopplereffekts: wie sehr sich die Tonhöhe beim Vorbeiflug ändert."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L101"
+     ]
+    },
+    {
+     "name": "ear_rolloff_factor",
+     "summary": {
+      "en": "How quickly sounds get quieter with distance.",
+      "de": "Wie schnell Geräusche mit der Entfernung leiser werden."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "The original file does not set it.",
+      "de": "In der Originaldatei nicht gesetzt."
+     },
+     "source": [
+      "src/freelancer/Client/sound_config.cpp#L108"
+     ]
+    },
+    {
+     "name": "default_loop_style",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "default_crv_pitch",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "default_crv_attenuation",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "default_reverb",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "master_music",
+     "aliases": [
+      "master_ambient",
+      "master_interface",
+      "master_sfx",
+      "master_voice"
+     ],
+     "summary": {
+      "en": "The game does not read this key. The volumes come from the options.",
+      "de": "Das Spiel liest diesen Key nicht. Die Lautstärken kommen aus den Optionen."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[CFG]\nducking_spaceflight_down_by = -8\nducking_spaceflight_down_time = 0.2\nducking_spaceflight_up_time = 1\nmusic_fade_time = 4\near_doppler_factor = 0.2"
+  },
+  {
+   "name": "reverb",
+   "summary": {
+    "en": "Meant as settings for room echo. The game does not read this section.",
+    "de": "Gedacht als Einstellungen für Raumhall. Das Spiel liest diese Sektion nicht."
+   },
+   "status": "ignored",
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "settings",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    }
+   ]
+  }
+ ]
+}

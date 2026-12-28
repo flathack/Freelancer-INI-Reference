@@ -1,0 +1,414 @@
+{
+  "id": "newcharacter",
+  "title": {
+    "en": "New multiplayer characters",
+    "de": "Neue Multiplayer-Charaktere"
+  },
+  "summary": {
+    "en": "What a new character starts with: base, ship, equipment, money and look. The values are filled into the template MPNewCharacter.fl next to the exe.",
+    "de": "Womit ein neuer Charakter startet: Basis, Schiff, Ausrüstung, Geld und Aussehen. Die Werte werden in die Vorlage MPNewCharacter.fl neben der Exe eingesetzt."
+  },
+  "found": {
+    "en": "[Data] NewCharDB in freelancer.ini.",
+    "de": "[Data] NewCharDB in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "Faction",
+      "summary": {
+        "en": "Joins base, start package and pilot. The game offers no choice: it always takes one faction and one entry of each list.",
+        "de": "Verbindet Basis, Startpaket und Pilot. Das Spiel bietet keine Auswahl: Es nimmt immer eine Fraktion und aus jeder Liste einen Eintrag."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name of the entry.",
+            "de": "Name des Eintrags."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "start faction"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "With several sections the internal order decides which one is used, not the order in the file. Keep exactly one.",
+            "de": "Bei mehreren Sektionen entscheidet die interne Sortierung, welche gilt, nicht die Reihenfolge in der Datei. Am besten genau eine behalten."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L67",
+            "src/freelancer/Client/page_character_select.cpp#L1151"
+          ]
+        },
+        {
+          "name": "rep_group",
+          "summary": {
+            "en": "Faction that is put into the template in place of %%FACTION%%.",
+            "de": "Fraktion, die in der Vorlage an die Stelle von %%FACTION%% kommt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "faction"
+            }
+          ],
+          "notes": {
+            "en": "In the original MPNewCharacter.fl that line is commented out, so this key does not change anything there. The standing of new characters is in the house lines of the template.",
+            "de": "In der originalen MPNewCharacter.fl ist diese Zeile auskommentiert, dort ändert der Key also nichts. Das Ansehen neuer Charaktere steht in den house-Zeilen der Vorlage."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L72"
+          ]
+        },
+        {
+          "name": "base",
+          "summary": {
+            "en": "Base where the character starts.",
+            "de": "Basis, auf der der Charakter startet."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "base"
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Without at least one base the creation screen crashes. Several lines do not give a choice.",
+            "de": "Ohne mindestens eine Basis stürzt der Erstellungsbildschirm ab. Mehrere Zeilen ergeben keine Auswahl."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L77"
+          ]
+        },
+        {
+          "name": "Package",
+          "summary": {
+            "en": "Start package.",
+            "de": "Startpaket."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "start package"
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "At least one is needed, as for base.",
+            "de": "Mindestens eines ist nötig, wie bei base."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L89"
+          ]
+        },
+        {
+          "name": "Pilot",
+          "summary": {
+            "en": "Look and voice.",
+            "de": "Aussehen und Stimme."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "start pilot"
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "At least one is needed, as for base.",
+            "de": "Mindestens einer ist nötig, wie bei base."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L94"
+          ]
+        }
+      ],
+      "example": "[Faction]\nnickname = new_player\nrep_group = fc_freelancer\nbase = li01_02_base\npackage = my_starter\npilot = trent"
+    },
+    {
+      "name": "Package",
+      "summary": {
+        "en": "Ship, equipment and money at the start.",
+        "de": "Schiff, Ausrüstung und Geld zum Start."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name of the package.",
+            "de": "Name des Pakets."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "start package"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "If a nickname exists twice, the first section counts.",
+            "de": "Gibt es einen Nickname doppelt, zählt die erste Sektion."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L114"
+          ]
+        },
+        {
+          "name": "strid_name",
+          "summary": {
+            "en": "Name of the package.",
+            "de": "Name des Pakets."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "notes": {
+            "en": "Apparently not shown anywhere.",
+            "de": "Wird anscheinend nirgends angezeigt."
+          },
+          "status": "unclear",
+          "source": [
+            "src/Common/common_newchar.cpp#L119"
+          ]
+        },
+        {
+          "name": "strid_desc",
+          "summary": {
+            "en": "Description on the character creation screen.",
+            "de": "Beschreibung auf dem Bildschirm zur Charaktererstellung."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the value of the package before it is used.",
+            "de": "Fehlt er, gilt der Wert des Pakets davor."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L124",
+            "src/freelancer/Client/page_character_create.cpp#L374"
+          ]
+        },
+        {
+          "name": "ship",
+          "summary": {
+            "en": "Ship at the start.",
+            "de": "Startschiff."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "ship"
+            }
+          ],
+          "required": true,
+          "source": [
+            "src/Common/common_newchar.cpp#L129"
+          ]
+        },
+        {
+          "name": "loadout",
+          "summary": {
+            "en": "Equipment and cargo of the ship.",
+            "de": "Ausrüstung und Fracht des Schiffs."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "loadout"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "A loadout that does not exist crashes the server when a character is created.",
+            "de": "Ein Loadout, das es nicht gibt, lässt den Server beim Erstellen eines Charakters abstürzen."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L134",
+            "src/Server/server_savegame.cpp#L1188"
+          ]
+        },
+        {
+          "name": "money",
+          "summary": {
+            "en": "Credits at the start.",
+            "de": "Startguthaben."
+          },
+          "values": [
+            {
+              "type": "int",
+              "unit": "credits"
+            }
+          ],
+          "notes": {
+            "en": "If it is missing, the value of the package before it is used.",
+            "de": "Fehlt er, gilt der Wert des Pakets davor."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L139"
+          ]
+        }
+      ],
+      "example": "[Package]\nnickname = my_starter\nstrid_name = 458800\nstrid_desc = 458801\nship = ge_fighter\nloadout = my_starter_loadout\nmoney = 5000"
+    },
+    {
+      "name": "Pilot",
+      "summary": {
+        "en": "Look and voice of the character.",
+        "de": "Aussehen und Stimme des Charakters."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name of the pilot.",
+            "de": "Name des Piloten."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "start pilot"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "If a nickname exists twice, the first section counts.",
+            "de": "Gibt es einen Nickname doppelt, zählt die erste Sektion."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L159"
+          ]
+        },
+        {
+          "name": "body",
+          "summary": {
+            "en": "Costume on bases.",
+            "de": "Kostüm auf Basen."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "costume"
+            }
+          ],
+          "required": true,
+          "source": [
+            "src/Common/common_newchar.cpp#L164",
+            "src/Server/server_savegame.cpp#L1226"
+          ]
+        },
+        {
+          "name": "comm",
+          "summary": {
+            "en": "Costume in the comm window.",
+            "de": "Kostüm im Funkfenster."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "costume"
+            }
+          ],
+          "required": true,
+          "source": [
+            "src/Common/common_newchar.cpp#L183"
+          ]
+        },
+        {
+          "name": "voice",
+          "summary": {
+            "en": "Voice of the character.",
+            "de": "Stimme des Charakters."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "voice"
+            }
+          ],
+          "notes": {
+            "en": "Only works if the template contains %%VOICE%%. In the original MPNewCharacter.fl that line is commented out.",
+            "de": "Wirkt nur, wenn die Vorlage %%VOICE%% enthält. In der originalen MPNewCharacter.fl ist diese Zeile auskommentiert."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L200"
+          ]
+        },
+        {
+          "name": "body.anim",
+          "summary": {
+            "en": "Animations of the figure on bases.",
+            "de": "Animationen der Figur auf Basen."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "animation"
+            }
+          ],
+          "list": true,
+          "repeat": "last",
+          "notes": {
+            "en": "A second line replaces the first; write several on one line.",
+            "de": "Eine zweite Zeile ersetzt die erste; mehrere gehören in eine Zeile."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L169"
+          ]
+        },
+        {
+          "name": "comm.anim",
+          "summary": {
+            "en": "Animations in the comm window.",
+            "de": "Animationen im Funkfenster."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "animation"
+            }
+          ],
+          "list": true,
+          "repeat": "last",
+          "notes": {
+            "en": "A second line replaces the first; write several on one line.",
+            "de": "Eine zweite Zeile ersetzt die erste; mehrere gehören in eine Zeile."
+          },
+          "source": [
+            "src/Common/common_newchar.cpp#L188"
+          ]
+        },
+        {
+          "name": "thumb",
+          "summary": {
+            "en": "Preview picture, judging by the name.",
+            "de": "Dem Namen nach ein Vorschaubild."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "notes": {
+            "en": "Stored, but no use was found.",
+            "de": "Wird gespeichert, eine Verwendung war nicht zu finden."
+          },
+          "status": "unclear",
+          "source": [
+            "src/Common/common_newchar.cpp#L205"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+ "id": "effect-types",
+ "title": {
+  "en": "Effect types",
+  "de": "Effekttypen"
+ },
+ "summary": {
+  "en": "Technical behaviour of the built-in effect types: at which detail setting and distance an effect is still shown and how long it runs. An [Effect] picks one with effect_type.",
+  "de": "Technisches Verhalten der eingebauten Effekttypen: bei welcher Detailstufe und Entfernung ein Effekt noch gezeigt wird und wie lange er läuft. Ein [Effect] wählt seinen Typ mit effect_type."
+ },
+ "found": {
+  "en": "Listed with \"effects = ...\" in the [Data] section of freelancer.ini, one line per file. The files are read in that order when the game starts; a missing file is skipped without a message.",
+  "de": "Steht mit „effects = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Die Dateien werden beim Spielstart in dieser Reihenfolge gelesen; eine fehlende Datei wird ohne Meldung übergangen."
+ },
+ "sections": [
+  {
+   "name": "EffectType",
+   "summary": {
+    "en": "Changes the values of one built-in effect type. No new types can be added.",
+    "de": "Ändert die Werte eines eingebauten Effekttyps. Neue Typen lassen sich nicht hinzufügen."
+   },
+   "order": {
+    "en": "nickname has to come first. The section has to be read before the [Effect] sections that use the type.",
+    "de": "nickname muss zuerst kommen. Die Sektion muss vor den [Effect]-Sektionen gelesen werden, die den Typ benutzen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Which built-in type is changed.",
+      "de": "Welcher eingebaute Typ geändert wird."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "EFT_NONE"
+        },
+        {
+         "value": "EFT_EXPLOSION_SMALL"
+        },
+        {
+         "value": "EFT_EXPLOSION_MEDIUM"
+        },
+        {
+         "value": "EFT_EXPLOSION_LARGE"
+        },
+        {
+         "value": "EFT_EXPLOSION_DEBRIS"
+        },
+        {
+         "value": "EFT_EXPLOSION_SHIP"
+        },
+        {
+         "value": "EFT_EXPLOSION_MISSILE"
+        },
+        {
+         "value": "EFT_EXPLOSION_MINE"
+        },
+        {
+         "value": "EFT_MUZZLE_FLASH"
+        },
+        {
+         "value": "EFT_MUZZLE_LARGE_FLASH"
+        },
+        {
+         "value": "EFT_MISSILE_DRIVE"
+        },
+        {
+         "value": "EFT_WEAPON_PROJ"
+        },
+        {
+         "value": "EFT_WEAPON_LARGE_PROJ"
+        },
+        {
+         "value": "EFT_WEAPON_IMPACT"
+        },
+        {
+         "value": "EFT_WEAPON_LARGE_IMPACT"
+        },
+        {
+         "value": "EFT_WEAPON_COUNTER_MEASURE"
+        },
+        {
+         "value": "EFT_WEAPON_MINE"
+        },
+        {
+         "value": "EFT_DAMAGE_HULL"
+        },
+        {
+         "value": "EFT_DAMAGE_LARGE_SHIELD"
+        },
+        {
+         "value": "EFT_DAMAGE_SHIELD"
+        },
+        {
+         "value": "EFT_DAMAGE_CRUISE"
+        },
+        {
+         "value": "EFT_DAMAGE_SMOKE"
+        },
+        {
+         "value": "EFT_DAMAGE_LARGE_SMOKE"
+        },
+        {
+         "value": "EFT_DEBRIS_TRAIL"
+        },
+        {
+         "value": "EFT_ENGINE_CONTRAIL"
+        },
+        {
+         "value": "EFT_ENGINE_TRAIL"
+        },
+        {
+         "value": "EFT_ENGINE_LARGE_TRAIL"
+        },
+        {
+         "value": "EFT_ENGINE_FIRE"
+        },
+        {
+         "value": "EFT_ENGINE_LARGE_FIRE"
+        },
+        {
+         "value": "EFT_ENGINE_THRUSTER"
+        },
+        {
+         "value": "EFT_EQUIP_CLOAK"
+        },
+        {
+         "value": "EFT_EQUIP_LARGE_CLOAK"
+        },
+        {
+         "value": "EFT_EQUIP_ATTACHED"
+        },
+        {
+         "value": "EFT_EQUIP_ATTACHED_LARGE"
+        },
+        {
+         "value": "EFT_EQUIP_ATTACHED_INSANELY_LARGE"
+        },
+        {
+         "value": "EFT_MISC_DUST"
+        },
+        {
+         "value": "EFT_MOTION_DUST"
+        },
+        {
+         "value": "EFT_JUMP_EFFECTS"
+        },
+        {
+         "value": "EFT_JUMP_GATE_EFFECTS"
+        },
+        {
+         "value": "EFT_LANE_ACTIVE"
+        },
+        {
+         "value": "EFT_LANE_TUBE"
+        },
+        {
+         "value": "EFT_LANE_SHIP"
+        },
+        {
+         "value": "EFT_LANE_SHIP_TRAVEL"
+        },
+        {
+         "value": "EFT_CUSTOM_EFFECTS"
+        },
+        {
+         "value": "EFT_CODE_PROJ_EFFECT"
+        },
+        {
+         "value": "EFT_TRACTORBEAM"
+        },
+        {
+         "value": "EFT_FLASHLIGHT"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Upper and lower case matter here. After an unknown name the following keys change the type named before it in the same section, or nothing at all.",
+      "de": "Groß- und Kleinschreibung zählt hier. Nach einem unbekannten Namen ändern die folgenden Keys den vorher in derselben Sektion genannten Typ oder gar nichts."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L142"
+     ]
+    },
+    {
+     "name": "priority",
+     "summary": {
+      "en": "Up to which effect detail setting the full effect is shown. A higher value keeps the effect visible on weaker settings.",
+      "de": "Bis zu welcher Detailstufe der volle Effekt gezeigt wird. Ein höherer Wert hält den Effekt auch bei schwächeren Einstellungen sichtbar."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "The value is compared with an internal detail number: 1.0 is always shown, small values only at the best settings.",
+      "de": "Der Wert wird mit einer internen Detailzahl verglichen: 1.0 wird immer gezeigt, kleine Werte nur bei den besten Einstellungen."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L160",
+      "src/freelancer/Client/particle_effect.cpp#L293"
+     ]
+    },
+    {
+     "name": "generic_priority",
+     "summary": {
+      "en": "Up to which effect detail setting the simple replacement (vis_generic of the effect) is shown once priority is no longer enough.",
+      "de": "Bis zu welcher Detailstufe der einfache Ersatz (vis_generic des Effekts) gezeigt wird, wenn priority nicht mehr ausreicht."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L162",
+      "src/freelancer/Client/particle_effect.cpp#L293"
+     ]
+    },
+    {
+     "name": "lod_type",
+     "summary": {
+      "en": "Which [EffectLOD] group reduces the effect when it gets small on the screen.",
+      "de": "Welche [EffectLOD]-Gruppe den Effekt ausdünnt, wenn er auf dem Bildschirm klein wird."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "EFT_LOD_TRAIL"
+        },
+        {
+         "value": "EFT_LOD_WEAPON"
+        },
+        {
+         "value": "EFT_LOD_SMALL"
+        },
+        {
+         "value": "EFT_LOD_MEDIUM"
+        },
+        {
+         "value": "EFT_LOD_LARGE"
+        },
+        {
+         "value": "EFT_LOD_SMALL_DISTANT"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "EFT_LOD_NONE, which the original file uses, is not known to the game: like any unknown word it silently leaves the built-in value unchanged.",
+      "de": "EFT_LOD_NONE aus der Originaldatei kennt das Spiel nicht: Wie jedes unbekannte Wort lässt es den eingebauten Wert ohne Meldung unverändert."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L164"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Assumed size of the effect. Decides whether it counts as visible and how large it is on the screen.",
+      "de": "Angenommene Größe des Effekts. Davon hängt ab, ob er als sichtbar gilt und wie groß er auf dem Bildschirm ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "A negative value becomes 1.0.",
+      "de": "Ein negativer Wert wird zu 1.0."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L177"
+     ]
+    },
+    {
+     "name": "visibility",
+     "summary": {
+      "en": "What happens while the effect is out of view.",
+      "de": "Was passiert, solange der Effekt nicht im Bild ist."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "EXIST_OFFSCREEN",
+         "en": "It stays alive.",
+         "de": "Er bleibt bestehen."
+        },
+        {
+         "value": "CULL_OFFSCREEN",
+         "en": "It is ended.",
+         "de": "Er wird beendet."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Every word other than EXIST_OFFSCREEN means ended.",
+      "de": "Jedes andere Wort als EXIST_OFFSCREEN bedeutet beenden."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L190",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L1549"
+     ]
+    },
+    {
+     "name": "update",
+     "summary": {
+      "en": "Whether the particles keep moving while the effect is out of view.",
+      "de": "Ob sich die Partikel weiterbewegen, solange der Effekt nicht im Bild ist."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "UPDATE_OFFSCREEN",
+         "en": "They keep moving.",
+         "de": "Sie laufen weiter."
+        },
+        {
+         "value": "CULL_UPDATE",
+         "en": "They are paused.",
+         "de": "Sie werden angehalten."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Every word other than UPDATE_OFFSCREEN means paused.",
+      "de": "Jedes andere Wort als UPDATE_OFFSCREEN bedeutet anhalten."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L196",
+      "src/freelancer/Client/particle_effect.cpp#L593"
+     ]
+    },
+    {
+     "name": "run_time",
+     "summary": {
+      "en": "After this time the effect ends. A negative value lets it run on.",
+      "de": "Nach dieser Zeit endet der Effekt. Ein negativer Wert lässt ihn weiterlaufen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "A negative value also makes the sound of the effect loop. That is decided while the [Effect] is read, so this file has to be listed before the effect files.",
+      "de": "Ein negativer Wert lässt auch den Ton des Effekts in Schleife laufen. Das wird beim Lesen von [Effect] entschieden, deshalb muss diese Datei vor den Effektdateien stehen."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L202",
+      "src/freelancer/Client/vis_effect_arch.cpp#L440"
+     ]
+    },
+    {
+     "name": "fps",
+     "summary": {
+      "en": "Read, but used nowhere.",
+      "de": "Wird gelesen, aber nirgends benutzt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L204"
+     ]
+    },
+    {
+     "name": "pbubble",
+     "summary": {
+      "en": "Up to which distance the effect is visible: the first value at the lowest effect detail, the second at the highest.",
+      "de": "Bis zu welcher Entfernung der Effekt sichtbar ist: der erste Wert bei niedrigster, der zweite bei höchster Detailstufe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Distance at low detail",
+        "de": "Entfernung bei niedrigen Details"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Distance at high detail",
+        "de": "Entfernung bei hohen Details"
+       },
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Settings in between give distances in between. The second value should not be smaller than the first; that is only logged.",
+      "de": "Einstellungen dazwischen ergeben Entfernungen dazwischen. Der zweite Wert sollte nicht kleiner als der erste sein; das wird nur im Log vermerkt."
+     },
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L206",
+      "src/freelancer/Client/particle_effect.cpp#L500"
+     ]
+    }
+   ],
+   "example": "[EffectType]\nnickname = EFT_EXPLOSION_LARGE\npriority = 0.8\ngeneric_priority = 1.0\nradius = 120\npbubble = 2000, 9000"
+  }
+ ]
+}

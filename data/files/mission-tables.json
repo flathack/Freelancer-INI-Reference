@@ -1,0 +1,221 @@
+{
+ "id": "mission-tables",
+ "title": {
+  "en": "Mission tables",
+  "de": "Missionstabellen"
+ },
+ "summary": {
+  "en": "Small tables behind encounters, player level and random missions.",
+  "de": "Kleine Tabellen hinter Encountern, Spielerstufe und Zufallsmissionen."
+ },
+ "found": {
+  "en": "Fixed names missions\\ptough.ini, missions\\rankdiff.ini and missions\\shipclasses.ini, read by the server. missions\\mshipprops.ini exists but is never read.",
+  "de": "Feste Namen missions\\ptough.ini, missions\\rankdiff.ini und missions\\shipclasses.ini, vom Server gelesen. missions\\mshipprops.ini gibt es, sie wird aber nie gelesen."
+ },
+ "sections": [
+  {
+   "name": "PlayerToughnessScale",
+   "summary": {
+    "en": "ptough.ini: from which worth on a player has which level. Only the first section of the file counts.",
+    "de": "ptough.ini: ab welchem Vermögen ein Spieler welche Stufe hat. Nur die erste Sektion der Datei zählt."
+   },
+   "order": {
+    "en": "Ascending worth.",
+    "de": "Aufsteigendes Vermögen."
+   },
+   "keys": [
+    {
+     "name": "ptough_graph_pt",
+     "summary": {
+      "en": "One level: from this worth on (cash plus ship, equipment and cargo) the player has this level.",
+      "de": "Eine Stufe: Ab diesem Vermögen (Geld plus Schiff, Ausrüstung und Fracht) hat der Spieler diese Stufe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Worth",
+        "de": "Vermögen"
+       },
+       "default": "0",
+       "unit": "$"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Level",
+        "de": "Stufe"
+       },
+       "default": "0",
+       "min": 1,
+       "max": 40
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Sort ascending: a worth below the previous line is raised to it. Levels outside 1 to 40 are moved to the limit. In multiplayer the table goes on by itself, every further level costs one eighth more.",
+      "de": "Aufsteigend sortieren: Ein Vermögen unter dem der vorigen Zeile wird darauf angehoben. Stufen außerhalb von 1 bis 40 werden auf die Grenze gesetzt. Im Multiplayer geht die Tabelle von selbst weiter, jede weitere Stufe kostet ein Achtel mehr."
+     },
+     "source": [
+      "src/Content/Support.cpp#L156"
+     ]
+    }
+   ],
+   "example": "[PlayerToughnessScale]\nptough_graph_pt = 0, 1\nptough_graph_pt = 12000, 2\nptough_graph_pt = 30000, 3"
+  },
+  {
+   "name": "RankDiffDB",
+   "summary": {
+    "en": "rankdiff.ini: difficulty of random missions depending on the progress of the story. Single player only.",
+    "de": "rankdiff.ini: Schwierigkeit der Zufallsmissionen je nach Fortschritt der Story. Nur Einzelspieler."
+   },
+   "keys": [
+    {
+     "name": "rank_diff",
+     "summary": {
+      "en": "Difficulty during one section of the story.",
+      "de": "Schwierigkeit in einem Abschnitt der Story."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Section of the story",
+        "de": "Abschnitt der Story"
+       },
+       "options": [
+        {
+         "value": "Base_0_Rank"
+        },
+        {
+         "value": "FreeTime_01_02"
+        },
+        {
+         "value": "FreeTime_02_03"
+        },
+        {
+         "value": "FreeTime_03_04"
+        },
+        {
+         "value": "FreeTime_04_05"
+        },
+        {
+         "value": "FreeTime_05_06"
+        },
+        {
+         "value": "FreeTime_07_08"
+        },
+        {
+         "value": "FreeTime_08_09"
+        },
+        {
+         "value": "Mission_End"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Difficulty",
+        "de": "Schwierigkeit"
+       },
+       "min": 0,
+       "max": 100
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The numbers have the same scale as Difficulty and Diff2Money of the random missions. With an unknown name the line overwrites the section of the line above.",
+      "de": "Die Zahlen haben denselben Maßstab wie Difficulty und Diff2Money der Zufallsmissionen. Mit einem unbekannten Namen überschreibt die Zeile den Abschnitt der Zeile darüber."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L138"
+     ]
+    }
+   ],
+   "example": "[RankDiffDB]\nrank_diff = Base_0_Rank, 0.08\nrank_diff = FreeTime_01_02, 0.12"
+  },
+  {
+   "name": "ShipClass",
+   "summary": {
+    "en": "shipclasses.ini: a group name for words from npc_class. Encounters (ship_by_class) and density_restriction use it.",
+    "de": "shipclasses.ini: ein Sammelname für Wörter aus npc_class. Benutzt von Encountern (ship_by_class) und density_restriction."
+   },
+   "order": {
+    "en": "Classes used as member have to stand further up.",
+    "de": "Klassen, die als member dienen, müssen weiter oben stehen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the class.",
+      "de": "Name der Klasse."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship class"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the name exists twice, the first one counts. The classes diff1 to diff19 link the level of a zone with d1 to d19; without them levels do not work.",
+      "de": "Gibt es den Namen doppelt, zählt der erste. Die Klassen diff1 bis diff19 verbinden die Stufe einer Zone mit d1 bis d19; ohne sie funktionieren Stufen nicht."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L698"
+     ]
+    },
+    {
+     "name": "member",
+     "summary": {
+      "en": "A word from npc_class or the name of another class. The ship needs only one of the members.",
+      "de": "Ein Wort aus npc_class oder der Name einer anderen Klasse. Dem Schiff genügt eines der Mitglieder."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship class"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Another class only works if it stands further up in the file.",
+      "de": "Eine andere Klasse funktioniert nur, wenn sie weiter oben in der Datei steht."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L702"
+     ]
+    }
+   ],
+   "example": "[ShipClass]\nnickname = my_light_escort\nmember = class_fighter\nmember = class_freighter"
+  },
+  {
+   "name": "mShipProps",
+   "summary": {
+    "en": "mshipprops.ini is never read. The game takes the docking ability from mission_property in shiparch.ini.",
+    "de": "mshipprops.ini wird nie gelesen. Das Spiel nimmt die Andockfähigkeit aus mission_property in shiparch.ini."
+   },
+   "keys": [
+    {
+     "name": "archetype_id",
+     "summary": {
+      "en": "Never read.",
+      "de": "Wird nie gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "prop",
+     "summary": {
+      "en": "Never read. Change mission_property of the ship instead.",
+      "de": "Wird nie gelesen. Stattdessen mission_property des Schiffs ändern."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

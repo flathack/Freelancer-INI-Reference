@@ -1,0 +1,266 @@
+{
+  "id": "keymap",
+  "title": {
+    "en": "Key assignment",
+    "de": "Tastenbelegung"
+  },
+  "summary": {
+    "en": "Default keys of all commands, and which commands work in which situation.",
+    "de": "Standardtasten aller Befehle und in welcher Lage welche Befehle gelten."
+  },
+  "found": {
+    "en": "Fixed path interface\\KeyMap.ini. The player's own keys are in UserKeyMap.ini in the savegame folder and are read afterwards: they replace all keys from here. Players who already have that file therefore get no key for a command you add. A missing KeyMap.ini stops the game.",
+    "de": "Fester Pfad interface\\KeyMap.ini. Die eigenen Tasten des Spielers stehen in der UserKeyMap.ini im Spielstandordner und werden danach gelesen: Sie ersetzen alle Tasten von hier. Wer diese Datei schon hat, bekommt also für einen neu hinzugefügten Befehl keine Taste. Fehlt die KeyMap.ini, startet das Spiel nicht."
+  },
+  "sections": [
+    {
+      "name": "KeyMap=1.1",
+      "summary": {
+        "en": "Version mark, without keys. Has to be the first section. Here a missing mark is only logged; a UserKeyMap.ini without it is ignored completely.",
+        "de": "Versionskennung ohne Keys. Muss die erste Sektion sein. Fehlt sie hier, wird das nur protokolliert; eine UserKeyMap.ini ohne sie wird ganz ignoriert."
+      },
+      "keys": []
+    },
+    {
+      "name": "KeyCmd",
+      "summary": {
+        "en": "One command and its keys.",
+        "de": "Ein Befehl und seine Tasten."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Command.",
+            "de": "Befehl."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "key command"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Fixed list of 204 names that begin with USER_. A section with an unknown name is dropped.",
+            "de": "Feste Liste mit 204 Namen, die mit USER_ beginnen. Eine Sektion mit unbekanntem Namen wird verworfen."
+          },
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L158",
+            "src/freelancer/Client/menu_keymap.cpp#L161"
+          ]
+        },
+        {
+          "name": "ids_name",
+          "summary": {
+            "en": "Name in the key options.",
+            "de": "Name in den Tastenoptionen."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L165"
+          ]
+        },
+        {
+          "name": "ids_info",
+          "summary": {
+            "en": "Explanation in the key options.",
+            "de": "Erklärung in den Tastenoptionen."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L170"
+          ]
+        },
+        {
+          "name": "state",
+          "summary": {
+            "en": "When the key triggers the command.",
+            "de": "Wann die Taste den Befehl auslöst."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "default": "keydown",
+              "options": [
+                {
+                  "value": "keydown",
+                  "en": "when pressed",
+                  "de": "beim Drücken"
+                },
+                {
+                  "value": "keyup",
+                  "en": "when released",
+                  "de": "beim Loslassen"
+                },
+                {
+                  "value": "repeat",
+                  "en": "again and again while held",
+                  "de": "immer wieder, solange gehalten"
+                },
+                {
+                  "value": "shift_ignore",
+                  "en": "no matter whether Shift, Ctrl or Alt is held",
+                  "de": "egal ob Umschalt, Strg oder Alt gehalten wird"
+                }
+              ]
+            }
+          ],
+          "list": true,
+          "notes": {
+            "en": "Unknown words are skipped without a message.",
+            "de": "Unbekannte Wörter werden ohne Meldung übergangen."
+          },
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L174",
+            "src/freelancer/Client/menu_keymap.cpp#L197"
+          ]
+        },
+        {
+          "name": "key",
+          "summary": {
+            "en": "Key, and if needed Shift, Ctrl or Alt.",
+            "de": "Taste und bei Bedarf Umschalt, Strg oder Alt."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Windows key code (decimal), or mouse: -1 to -8 buttons, -9 wheel",
+                "de": "Windows-Tastencode (dezimal) oder Maus: -1 bis -8 Tasten, -9 Rad"
+              }
+            },
+            {
+              "type": "enum",
+              "label": {
+                "en": "Extra key",
+                "de": "Zusatztaste"
+              },
+              "optional": true,
+              "options": [
+                {
+                  "value": "shift"
+                },
+                {
+                  "value": "control"
+                },
+                {
+                  "value": "alt"
+                }
+              ]
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "A code that starts with 0 is read as hexadecimal. ctrl is not understood and drops the binding without a message: write control. Only one extra key counts, and without shift_ignore the combination has to match exactly. The options page shows only the first two keys.",
+            "de": "Ein Code, der mit 0 beginnt, wird hexadezimal gelesen. ctrl wird nicht verstanden, die Belegung fällt ohne Meldung weg: control schreiben. Es zählt nur eine Zusatztaste, und ohne shift_ignore muss die Kombination genau stimmen. Die Optionen zeigen nur die ersten zwei Tasten."
+          },
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L201",
+            "src/freelancer/Client/menu_keymap.cpp#L109",
+            "src/freelancer/Client/menu_keymap.cpp#L122",
+            "src/freelancer/Client/menu_keymap.cpp#L136",
+            "src/freelancer/Client/menu_keymap.cpp#L236",
+            "src/freelancer/Client/nn_preferences.cpp#L71"
+          ]
+        }
+      ],
+      "example": "[KeyCmd]\nnickname = USER_NAV_MAP\nids_name = 1470\nids_info = 3240\nstate = keydown\nkey = 77\nkey = 77, shift"
+    },
+    {
+      "name": "KeyMap",
+      "summary": {
+        "en": "Group of commands that are active together.",
+        "de": "Gruppe von Befehlen, die gemeinsam aktiv sind."
+      },
+      "order": {
+        "en": "The [KeyCmd] sections have to stand before the group that uses them.",
+        "de": "Die [KeyCmd]-Sektionen müssen vor der Gruppe stehen, die sie benutzt."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Group. The game switches them on by itself.",
+            "de": "Gruppe. Das Spiel schaltet sie selbst ein."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "IDR_ALWAYS_PRESENT",
+                  "en": "always",
+                  "de": "immer"
+                },
+                {
+                  "value": "IDR_SPACE",
+                  "en": "in space",
+                  "de": "im Weltraum"
+                },
+                {
+                  "value": "IDR_COCKPIT",
+                  "en": "flight with the normal camera",
+                  "de": "Flug mit der normalen Kamera"
+                },
+                {
+                  "value": "IDR_GAMEFLOW",
+                  "en": "in the original file, but no use was found",
+                  "de": "in der Originaldatei, aber ohne gefundene Verwendung"
+                },
+                {
+                  "value": "IDR_CHASECAM",
+                  "en": "in the original file, but no use was found",
+                  "de": "in der Originaldatei, aber ohne gefundene Verwendung"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "If one of the first three is missing, the message \"Invalid accelerator\" appears.",
+            "de": "Fehlt eine der ersten drei, erscheint die Meldung \"Invalid accelerator\"."
+          },
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L292",
+            "src/freelancer/Client/main.cpp#L801",
+            "src/freelancer/Client/space_state.cpp#L892",
+            "src/freelancer/Client/space_camera_game.cpp#L430"
+          ]
+        },
+        {
+          "name": "key",
+          "summary": {
+            "en": "Command that belongs to the group. A nickname, not a key code.",
+            "de": "Befehl, der zur Gruppe gehört. Ein Nickname, kein Tastencode."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "key command"
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "A command that is in no group has no effect, even if it has a key. Unknown names are ignored.",
+            "de": "Ein Befehl, der in keiner Gruppe steht, wirkt nicht, auch wenn er eine Taste hat. Unbekannte Namen werden ignoriert."
+          },
+          "source": [
+            "src/freelancer/Client/menu_keymap.cpp#L297",
+            "src/freelancer/Client/menu_keymap.cpp#L301"
+          ]
+        }
+      ],
+      "example": "[KeyMap]\nnickname = IDR_SPACE\nkey = USER_NAV_MAP"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+ "id": "sounds",
+ "title": {
+  "en": "Sounds and music",
+  "de": "Sounds und Musik"
+ },
+ "summary": {
+  "en": "Gives every sound file and every piece of music a name and sets loudness and range.",
+  "de": "Gibt jeder Tondatei und jedem Musikstück einen Namen und legt Lautstärke und Reichweite fest."
+ },
+ "found": {
+  "en": "Listed with \"sounds = ...\" in the [Data] section of freelancer.ini, one line per file. Read when the game starts.",
+  "de": "Steht mit „sounds = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Wird beim Spielstart gelesen."
+ },
+ "sections": [
+  {
+   "name": "Sound",
+   "summary": {
+    "en": "One sound.",
+    "de": "Ein Sound."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the sound.",
+      "de": "Name des Sounds."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, the last one counts, unlike in most other files.",
+      "de": "Gibt es einen Namen doppelt, zählt der letzte, anders als in den meisten anderen Dateien."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2802"
+     ]
+    },
+    {
+     "name": "file",
+     "summary": {
+      "en": "The sound file (.wav).",
+      "de": "Die Tondatei (.wav)."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2313"
+     ]
+    },
+    {
+     "name": "attenuation",
+     "summary": {
+      "en": "Reduces the loudness: 0 is full, -96 is silent.",
+      "de": "Senkt die Lautstärke: 0 ist voll, -96 ist stumm."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "min": -96,
+       "max": 0,
+       "unit": "dB"
+      }
+     ],
+     "notes": {
+      "en": "Decimals are cut off. Below -128 the number wraps around and the sound can become loud again.",
+      "de": "Nachkommastellen fallen weg. Unter -128 läuft die Zahl über und der Sound kann wieder laut werden."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2321",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2835"
+     ]
+    },
+    {
+     "name": "range",
+     "summary": {
+      "en": "Distances for sounds in space: up to the first it is at full loudness, from the second it gets no quieter.",
+      "de": "Entfernungen für Sounds im Raum: Bis zur ersten ist er voll zu hören, ab der zweiten wird er nicht mehr leiser."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Full loudness up to",
+        "de": "Volle Lautstärke bis"
+       },
+       "default": "50",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Upper limit",
+        "de": "Obergrenze"
+       },
+       "default": "300",
+       "unit": "m",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "With only one value the second is 30 times the first. The defaults of 50 and 300 apply if the key is missing.",
+      "de": "Bei nur einem Wert ist der zweite das 30-Fache des ersten. Die Standardwerte 50 und 300 gelten, wenn der Key fehlt."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2328"
+     ]
+    },
+    {
+     "name": "type",
+     "summary": {
+      "en": "Which volume slider in the options applies.",
+      "de": "Welcher Lautstärkeregler in den Optionen gilt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "normal",
+       "options": [
+        {
+         "value": "normal",
+         "en": "Sound effects.",
+         "de": "Soundeffekte."
+        },
+        {
+         "value": "interface",
+         "en": "Interface.",
+         "de": "Bedienoberfläche."
+        },
+        {
+         "value": "voice",
+         "en": "Voices.",
+         "de": "Stimmen."
+        },
+        {
+         "value": "music",
+         "en": "Music.",
+         "de": "Musik."
+        },
+        {
+         "value": "ambience",
+         "en": "Background noise.",
+         "de": "Umgebungsgeräusche."
+        }
+       ]
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "While someone speaks, sound effects, music and ambience get quieter; interface and voice do not.",
+      "de": "Während jemand spricht, werden Soundeffekte, Musik und Umgebungsgeräusche leiser, interface und voice nicht."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2352",
+      "src/freelancer/Client/menu_sound_arch.cpp#L595"
+     ]
+    },
+    {
+     "name": "is_2d",
+     "summary": {
+      "en": "Plays the sound without a position in space, equally loud everywhere.",
+      "de": "Spielt den Sound ohne Position im Raum ab, überall gleich laut."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2369"
+     ]
+    },
+    {
+     "name": "streamer",
+     "summary": {
+      "en": "Reads the file bit by bit from the disk instead of loading it completely. Useful for long pieces.",
+      "de": "Liest die Datei stückweise von der Platte, statt sie ganz zu laden. Sinnvoll für lange Stücke."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2363"
+     ]
+    },
+    {
+     "name": "crv_pitch",
+     "summary": {
+      "en": "Changes the pitch at random each time: a whole number between -N and +N is drawn.",
+      "de": "Verändert die Tonhöhe bei jedem Abspielen zufällig: Gezogen wird eine ganze Zahl von -N bis +N."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Values of 1 to 127 work. Also switches pitch_bendable on.",
+      "de": "Werte von 1 bis 127 wirken. Schaltet auch pitch_bendable ein."
+     },
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2381",
+      "src/freelancer/Client/menu_sound_arch.cpp#L520"
+     ]
+    },
+    {
+     "name": "pitch_bendable",
+     "summary": {
+      "en": "Allows the game to change the pitch, for example with the speed of an engine.",
+      "de": "Erlaubt dem Spiel, die Tonhöhe zu verändern, zum Beispiel mit dem Tempo eines Antriebs."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2375",
+      "src/freelancer/Client/menu_sound_arch.cpp#L747"
+     ]
+    },
+    {
+     "name": "persistent",
+     "summary": {
+      "en": "Keeps the loaded sound in memory for a part of the game instead of loading it when needed.",
+      "de": "Hält den geladenen Sound für einen Teil des Spiels im Speicher, statt ihn erst bei Bedarf zu laden."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "space",
+         "en": "While in space.",
+         "de": "Im Weltraum."
+        },
+        {
+         "value": "gameflow",
+         "en": "During the whole game.",
+         "de": "Während des ganzen Spiels."
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2338",
+      "src/freelancer/Client/menu_sound_arch.cpp#L2911"
+     ]
+    },
+    {
+     "name": "lod1",
+     "summary": {
+      "en": "Another sound that is played instead at reduced sound quality. Also applies to lod2 if that is missing.",
+      "de": "Anderer Sound, der bei verringerter Tonqualität stattdessen gespielt wird. Gilt auch für lod2, wenn das fehlt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files. lod1 after lod2 overwrites it.",
+      "de": "In den Originaldateien nicht benutzt. Steht lod1 nach lod2, überschreibt es dieses."
+     },
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2394"
+     ]
+    },
+    {
+     "name": "lod2",
+     "summary": {
+      "en": "Like lod1, for the next lower level.",
+      "de": "Wie lod1, für die nächstniedrigere Stufe."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/menu_sound_arch.cpp#L2396"
+     ]
+    }
+   ],
+   "example": "[Sound]\nnickname = my_reactor_hum\nfile = audio\\sounds\\my_reactor_hum.wav\ntype = ambience\nattenuation = -8\nrange = 40, 900\ncrv_pitch = 5"
+  }
+ ]
+}

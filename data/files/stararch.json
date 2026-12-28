@@ -1,0 +1,1385 @@
+{
+ "id": "stararch",
+ "title": {
+  "en": "Suns",
+  "de": "Sonnen"
+ },
+ "summary": {
+  "en": "How suns look: glow, core, rays, halo and lens flares.",
+  "de": "Aussehen der Sonnen: Leuchten, Kern, Strahlen, Lichthof und Linsenreflexe."
+ },
+ "found": {
+  "en": "Always SOLAR\\stararch.ini; the game has the name built in and ignores the entry in freelancer.ini. An object in a system uses a sun with star = nickname.",
+  "de": "Immer SOLAR\\stararch.ini; der Name ist fest im Spiel eingebaut, der Eintrag in der freelancer.ini wird ignoriert. Ein Objekt im System benutzt eine Sonne mit star = Nickname."
+ },
+ "sections": [
+  {
+   "name": "Texture",
+   "summary": {
+    "en": "A texture file and the named shapes (pictures) cut out of it. All other files use only the shape names.",
+    "de": "Eine Texturdatei und die benannten Shapes (Bildausschnitte) daraus. Alle anderen Dateien benutzen nur die Shape-Namen."
+   },
+   "order": {
+    "en": "file first, then texture_name, shape_name and dim in this order. The lines are worked through one after the other.",
+    "de": "Zuerst file, dann in dieser Reihenfolge texture_name, shape_name und dim. Die Zeilen werden nacheinander abgearbeitet."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "Texture library that contains the texture.",
+      "de": "Texturbibliothek, in der die Textur steckt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to DATA, normally a .txm. A missing file is logged.",
+      "de": "Relativ zu DATA, normalerweise eine .txm. Eine fehlende Datei wird protokolliert."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L355"
+     ]
+    },
+    {
+     "name": "texture_name",
+     "aliases": [
+      "name"
+     ],
+     "summary": {
+      "en": "Picks a texture in the library. The shape_name and dim lines after it belong to this texture.",
+      "de": "Wählt eine Textur der Bibliothek aus. Die folgenden Zeilen shape_name und dim gehören zu dieser Textur."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L405"
+     ]
+    },
+    {
+     "name": "shape_name",
+     "summary": {
+      "en": "Starts a new shape on the current texture. Without a dim line it covers the whole texture.",
+      "de": "Beginnt einen neuen Shape auf der aktuellen Textur. Ohne dim-Zeile umfasst er die ganze Textur."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most 23 characters. Needs a valid texture_name before it. If the name already exists, an error is logged and the first shape stays.",
+      "de": "Höchstens 23 Zeichen. Davor muss ein gültiger texture_name stehen. Gibt es den Namen schon, wird ein Fehler protokolliert und der erste Shape bleibt."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L442"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "Rectangle of the shape in the texture.",
+      "de": "Rechteck des Shapes in der Textur."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner left",
+        "de": "innen links"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner top",
+        "de": "innen oben"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner right",
+        "de": "innen rechts"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner bottom",
+        "de": "innen unten"
+       },
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "X and Y are fractions of the texture if both are 1 or less, otherwise pixels; the same applies to width and height. Width or height 0 means the whole texture. Belongs to the shape_name directly before it; a second dim for the same shape is an error.",
+      "de": "X und Y sind Anteile der Textur, wenn beide höchstens 1 sind, sonst Pixel; für Breite und Höhe gilt dasselbe. Breite oder Höhe 0 bedeutet die ganze Textur. Gehört zum shape_name direkt davor; ein zweites dim für denselben Shape ist ein Fehler."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L525",
+      "src/freelancer/Client/texture_shapes.cpp#L165"
+     ]
+    },
+    {
+     "name": "tex_shape",
+     "summary": {
+      "en": "Short form: a shape that covers the whole texture of the same name.",
+      "de": "Kurzform: ein Shape, der die ganze gleichnamige Textur umfasst."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L479"
+     ]
+    }
+   ],
+   "example": "[Texture]\nfile = fx\\my_clouds.txm\ntexture_name = my_cloud_sheet\nshape_name = my_cloud_left\ndim = 0, 0, 0.5, 1\nshape_name = my_cloud_right\ndim = 0.5, 0, 0.5, 1"
+  },
+  {
+   "name": "Shape",
+   "summary": {
+    "en": "One shape on the texture chosen by the last [Texture] section before it.",
+    "de": "Ein Shape auf der Textur, die die letzte Sektion [Texture] davor ausgewählt hat."
+   },
+   "order": {
+    "en": "A [Texture] section with file and name has to come before.",
+    "de": "Davor muss eine Sektion [Texture] mit file und name stehen."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "aliases": [
+      "shape_name"
+     ],
+     "summary": {
+      "en": "Name of the shape.",
+      "de": "Name des Shapes."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L587",
+      "src/freelancer/Client/texture_shapes.cpp#L647"
+     ]
+    },
+    {
+     "name": "x",
+     "summary": {
+      "en": "Left edge.",
+      "de": "Linke Kante."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Pixels, or a fraction of the texture if x and y are both 1 or less.",
+      "de": "Pixel, oder ein Anteil der Textur, wenn x und y beide höchstens 1 sind."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L600"
+     ]
+    },
+    {
+     "name": "y",
+     "summary": {
+      "en": "Top edge.",
+      "de": "Obere Kante."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Units as for x.",
+      "de": "Einheiten wie bei x."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L604"
+     ]
+    },
+    {
+     "name": "w",
+     "summary": {
+      "en": "Width.",
+      "de": "Breite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Pixels, or a fraction if w and h are both 1 or less. 0 means the whole texture.",
+      "de": "Pixel, oder ein Anteil, wenn w und h beide höchstens 1 sind. 0 bedeutet die ganze Textur."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L608"
+     ]
+    },
+    {
+     "name": "h",
+     "summary": {
+      "en": "Height.",
+      "de": "Höhe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Units as for w.",
+      "de": "Einheiten wie bei w."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L612"
+     ]
+    },
+    {
+     "name": "upper_left",
+     "summary": {
+      "en": "Top left corner of the inner area, for frames whose edge must not be stretched.",
+      "de": "Linke obere Ecke der inneren Fläche, für Rahmen, deren Rand nicht gestreckt werden soll."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "-1 means the edge of the shape.",
+      "de": "-1 bedeutet die Kante des Shapes."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L616"
+     ]
+    },
+    {
+     "name": "lower_right",
+     "summary": {
+      "en": "Bottom right corner of the inner area.",
+      "de": "Rechte untere Ecke der inneren Fläche."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "-1"
+      }
+     ],
+     "notes": {
+      "en": "The game adds 1 to each value. -1 means the edge of the shape.",
+      "de": "Das Spiel zählt zu jedem Wert 1 dazu. -1 bedeutet die Kante des Shapes."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L621"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "All values in one line instead of x, y, w, h, upper_left and lower_right.",
+      "de": "Alle Werte in einer Zeile statt x, y, w, h, upper_left und lower_right."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "left",
+        "de": "links"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "top",
+        "de": "oben"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner left",
+        "de": "innen links"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner top",
+        "de": "innen oben"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner right",
+        "de": "innen rechts"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner bottom",
+        "de": "innen unten"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Here the game does not add 1 to the inner right and bottom values.",
+      "de": "Hier zählt das Spiel zu den inneren Werten rechts und unten nichts dazu."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L628"
+     ]
+    }
+   ],
+   "example": "[Texture]\nfile = interface\\my_icons.txm\nname = my_icon_sheet\n\n[Shape]\nname = my_icon_ore\nx = 0\ny = 64\nw = 32\nh = 32"
+  },
+  {
+   "name": "star",
+   "summary": {
+    "en": "A sun, put together from the parts below.",
+    "de": "Eine Sonne, zusammengesetzt aus den Teilen unten."
+   },
+   "order": {
+    "en": "The parts may stand before or after the sun in the file.",
+    "de": "Die Teile dürfen in der Datei vor oder nach der Sonne stehen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the sun, used by star in system files.",
+      "de": "Name der Sonne, benutzt von star in Systemdateien."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "star"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game skips everything above it. If a name exists twice, the first section counts.",
+      "de": "Muss der erste Key sein: Alles darüber überspringt das Spiel. Gibt es einen Namen doppelt, zählt die erste Sektion."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1586"
+     ]
+    },
+    {
+     "name": "star_glow",
+     "summary": {
+      "en": "Large glow around the sun.",
+      "de": "Großes Leuchten um die Sonne."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "star_glow"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1603"
+     ]
+    },
+    {
+     "name": "star_center",
+     "summary": {
+      "en": "Bright core, drawn over the glow.",
+      "de": "Heller Kern, wird über das Leuchten gezeichnet."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "star_glow"
+      }
+     ],
+     "notes": {
+      "en": "Refers to a [star_glow] section too. Without the key there is no core.",
+      "de": "Verweist ebenfalls auf eine Sektion [star_glow]. Ohne den Key gibt es keinen Kern."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1609"
+     ]
+    },
+    {
+     "name": "lens_flare",
+     "summary": {
+      "en": "Row of lens reflections.",
+      "de": "Reihe von Linsenreflexen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "lens_flare"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1626"
+     ]
+    },
+    {
+     "name": "lens_glow",
+     "summary": {
+      "en": "Halo on the screen when looking at the sun.",
+      "de": "Lichthof auf dem Bildschirm beim Blick in die Sonne."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "lens_glow"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1632"
+     ]
+    },
+    {
+     "name": "spines",
+     "summary": {
+      "en": "Rays around the sun.",
+      "de": "Strahlen um die Sonne."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "spines"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1638"
+     ]
+    },
+    {
+     "name": "intensity_fade_in",
+     "summary": {
+      "en": "Time the glare needs to come back after something covered the sun.",
+      "de": "Zeit, bis die Blendung zurückkehrt, nachdem etwas die Sonne verdeckt hat."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Shares its field with zone_occlusion_fade_in: the later line wins.",
+      "de": "Teilt sich das Feld mit zone_occlusion_fade_in: Die spätere Zeile gewinnt."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1644"
+     ]
+    },
+    {
+     "name": "intensity_fade_out",
+     "summary": {
+      "en": "Time until the glare is gone when something covers the sun.",
+      "de": "Zeit, bis die Blendung verschwindet, wenn etwas die Sonne verdeckt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Shares its field with zone_occlusion_fade_out: the later line wins.",
+      "de": "Teilt sich das Feld mit zone_occlusion_fade_out: Die spätere Zeile gewinnt."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1652"
+     ]
+    },
+    {
+     "name": "zone_occlusion_fade_in",
+     "summary": {
+      "en": "Meant for suns covered by zones, but by a bug it sets intensity_fade_in.",
+      "de": "Gedacht für Sonnen, die von Zonen verdeckt werden, setzt aber durch einen Fehler intensity_fade_in."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The real fade for zones always stays at 2 seconds.",
+      "de": "Die echte Blendzeit für Zonen bleibt immer bei 2 Sekunden."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1659",
+      "src/freelancer/Client/star_sphere.cpp#L1664"
+     ]
+    },
+    {
+     "name": "zone_occlusion_fade_out",
+     "summary": {
+      "en": "By the same bug it sets intensity_fade_out.",
+      "de": "Setzt durch denselben Fehler intensity_fade_out."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The real fade for zones always stays at 2 seconds.",
+      "de": "Die echte Blendzeit für Zonen bleibt immer bei 2 Sekunden."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1668",
+      "src/freelancer/Client/star_sphere.cpp#L1671"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Size of the sun picture. The scale of glow and core is multiplied by it.",
+      "de": "Größe des Sonnenbilds. scale von Leuchten und Kern wird damit multipliziert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Only the picture: the collision body and heat come from the object and its zones.",
+      "de": "Betrifft nur das Bild: Kollisionskörper und Hitze kommen vom Objekt und seinen Zonen."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L1599"
+     ]
+    }
+   ],
+   "example": "[star]\nnickname = my_red_sun\nstar_glow = my_red_glow\nstar_center = my_red_core\nlens_flare = my_red_flare\nlens_glow = my_red_halo\nspines = my_red_rays\nintensity_fade_in = 1\nintensity_fade_out = 1\nradius = 2500"
+  },
+  {
+   "name": "star_glow",
+   "summary": {
+    "en": "A round glow. Used for both star_glow and star_center.",
+    "de": "Ein rundes Leuchten. Wird für star_glow und star_center benutzt."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the glow.",
+      "de": "Name des Leuchtens."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "star_glow"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game skips everything above it. If a name exists twice, the first section counts.",
+      "de": "Muss der erste Key sein: Alles darüber überspringt das Spiel. Gibt es einen Namen doppelt, zählt die erste Sektion."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2249"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture used, a shape from [Texture] of this file.",
+      "de": "Verwendetes Bild, ein Shape aus [Texture] dieser Datei."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "At most 31 characters. Without a valid shape nothing is drawn.",
+      "de": "Höchstens 31 Zeichen. Ohne gültigen Shape wird nichts gezeichnet."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2261",
+      "src/freelancer/Client/star_sphere.cpp#L1457"
+     ]
+    },
+    {
+     "name": "scale",
+     "summary": {
+      "en": "Size as a multiple of the radius of the sun.",
+      "de": "Größe als Vielfaches des Sonnenradius."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2274"
+     ]
+    },
+    {
+     "name": "inner_color",
+     "summary": {
+      "en": "Color in the middle.",
+      "de": "Farbe in der Mitte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Values from 0 to 1, not 0 to 255.",
+      "de": "Werte von 0 bis 1, nicht 0 bis 255."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2278"
+     ]
+    },
+    {
+     "name": "outer_color",
+     "summary": {
+      "en": "Color at the edge.",
+      "de": "Farbe am Rand."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Values from 0 to 1, not 0 to 255.",
+      "de": "Werte von 0 bis 1, nicht 0 bis 255."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2287"
+     ]
+    },
+    {
+     "name": "alpha",
+     "summary": {
+      "en": "Opacity.",
+      "de": "Deckkraft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2296"
+     ]
+    }
+   ],
+   "example": "[star_glow]\nnickname = my_red_glow\nshape = my_round_glow\nscale = 5\ninner_color = 1, 0.7, 0.5\nouter_color = 0.8, 0.1, 0"
+  },
+  {
+   "name": "lens_glow",
+   "summary": {
+    "en": "Halo on the screen that appears while the sun is visible.",
+    "de": "Lichthof auf dem Bildschirm, solange die Sonne zu sehen ist."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the halo.",
+      "de": "Name des Lichthofs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "lens_glow"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game skips everything above it. If a name exists twice, the first section counts.",
+      "de": "Muss der erste Key sein: Alles darüber überspringt das Spiel. Gibt es einen Namen doppelt, zählt die erste Sektion."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2327"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture used, a shape from [Texture] of this file.",
+      "de": "Verwendetes Bild, ein Shape aus [Texture] dieser Datei."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters.",
+      "de": "Höchstens 31 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2339"
+     ]
+    },
+    {
+     "name": "radius_scale",
+     "summary": {
+      "en": "Size as a multiple of the sun on the screen.",
+      "de": "Größe als Vielfaches der Sonne auf dem Bildschirm."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2355"
+     ]
+    },
+    {
+     "name": "inner_color",
+     "summary": {
+      "en": "Color in the middle.",
+      "de": "Farbe in der Mitte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Values from 0 to 1, not 0 to 255.",
+      "de": "Werte von 0 bis 1, nicht 0 bis 255."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2359"
+     ]
+    },
+    {
+     "name": "outer_color",
+     "summary": {
+      "en": "Color at the edge.",
+      "de": "Farbe am Rand."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Values from 0 to 1, not 0 to 255.",
+      "de": "Werte von 0 bis 1, nicht 0 bis 255."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2368"
+     ]
+    },
+    {
+     "name": "glow_fade_in_seconds",
+     "summary": {
+      "en": "Fade-in when the sun comes into view.",
+      "de": "Einblendzeit, wenn die Sonne ins Bild kommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2377",
+      "src/freelancer/Client/star_sphere.cpp#L586"
+     ]
+    },
+    {
+     "name": "glow_fade_out_seconds",
+     "summary": {
+      "en": "Fade-out when it is covered.",
+      "de": "Ausblendzeit, wenn sie verdeckt wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2381",
+      "src/freelancer/Client/star_sphere.cpp#L587"
+     ]
+    },
+    {
+     "name": "interior_tween",
+     "summary": {
+      "en": "Position of the inner ring between middle and edge, for its size and color.",
+      "de": "Lage des inneren Rings zwischen Mitte und Rand, für Größe und Farbe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2385",
+      "src/freelancer/Client/star_sphere.cpp#L1289"
+     ]
+    },
+    {
+     "name": "interior_ray_tween",
+     "summary": {
+      "en": "Stretches the outer points of the halo. Only visible at higher detail.",
+      "de": "Streckt die äußeren Punkte des Lichthofs. Nur bei höherer Detailstufe sichtbar."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2389",
+      "src/freelancer/Client/star_sphere.cpp#L708"
+     ]
+    },
+    {
+     "name": "max_LOD",
+     "summary": {
+      "en": "Highest detail level of the halo.",
+      "de": "Höchste Detailstufe des Lichthofs."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "5"
+      }
+     ],
+     "notes": {
+      "en": "The detail setting for sun effects lowers it further.",
+      "de": "Die Detaileinstellung für Sonneneffekte senkt sie weiter."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2393",
+      "src/freelancer/Client/star_sphere.cpp#L625"
+     ]
+    }
+   ],
+   "example": "[lens_glow]\nnickname = my_red_halo\nshape = my_halo\nradius_scale = 3\ninner_color = 1, 0.8, 0.7\nouter_color = 1, 0.2, 0.1\nglow_fade_in_seconds = 0.25\nglow_fade_out_seconds = 0.25"
+  },
+  {
+   "name": "lens_flare",
+   "summary": {
+    "en": "Row of reflections on the line from the sun through the middle of the screen.",
+    "de": "Reihe von Reflexen auf der Linie von der Sonne durch die Bildschirmmitte."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the lens flare.",
+      "de": "Name der Linsenreflexe."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "lens_flare"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game skips everything above it. If a name exists twice, the first section counts.",
+      "de": "Muss der erste Key sein: Alles darüber überspringt das Spiel. Gibt es einen Namen doppelt, zählt die erste Sektion."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2552"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture used, a shape from [Texture] of this file.",
+      "de": "Verwendetes Bild, ein Shape aus [Texture] dieser Datei."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters.",
+      "de": "Höchstens 31 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2579"
+     ]
+    },
+    {
+     "name": "min_radius",
+     "summary": {
+      "en": "Lower limit for the size of the sun on the screen when the reflections are sized.",
+      "de": "Untergrenze für die Größe der Sonne auf dem Bildschirm, aus der die Größe der Reflexe berechnet wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5",
+       "unit": "px"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2571"
+     ]
+    },
+    {
+     "name": "max_radius",
+     "summary": {
+      "en": "Upper limit for the same size.",
+      "de": "Obergrenze für dieselbe Größe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "800",
+       "unit": "px"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2575"
+     ]
+    },
+    {
+     "name": "bead",
+     "summary": {
+      "en": "One reflection.",
+      "de": "Ein Reflex."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "position",
+        "de": "Position"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "size",
+        "de": "Größe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "opacity",
+        "de": "Deckkraft"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Position: 0 is the sun, 0.33 the middle of the screen, more lies on the other side. Size is a multiple of the sun on the screen, limited by min_radius and max_radius. Colors from 0 to 1. The reflections fade out when the sun is almost in the middle.",
+      "de": "Position: 0 ist die Sonne, 0.33 die Bildschirmmitte, größere Werte liegen auf der anderen Seite. Die Größe ist ein Vielfaches der Sonne auf dem Bildschirm, begrenzt durch min_radius und max_radius. Farben von 0 bis 1. Die Reflexe verblassen, wenn die Sonne fast in der Mitte steht."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2564",
+      "src/freelancer/Client/star_sphere.cpp#L1074"
+     ]
+    }
+   ],
+   "example": "[lens_flare]\nnickname = my_red_flare\nshape = my_hexagon\nmin_radius = 12\nmax_radius = 120\nbead = 0.2, 0.5, 1, 0.3, 0.2, 0.1\nbead = 0.5, 1.1, 0.9, 0.6, 0.2, 0.05"
+  },
+  {
+   "name": "spines",
+   "summary": {
+    "en": "Rays around the sun.",
+    "de": "Strahlen um die Sonne."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the rays.",
+      "de": "Name der Strahlen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "spines"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key: the game skips everything above it. If a name exists twice, the first section counts.",
+      "de": "Muss der erste Key sein: Alles darüber überspringt das Spiel. Gibt es einen Namen doppelt, zählt die erste Sektion."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2642"
+     ]
+    },
+    {
+     "name": "radius_scale",
+     "summary": {
+      "en": "Multiplies length and width of all rays.",
+      "de": "Multipliziert Länge und Breite aller Strahlen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2654"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture used, a shape from [Texture] of this file.",
+      "de": "Verwendetes Bild, ein Shape aus [Texture] dieser Datei."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters.",
+      "de": "Höchstens 31 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2658"
+     ]
+    },
+    {
+     "name": "min_radius",
+     "summary": {
+      "en": "Lower limit for the size of the sun on the screen when the rays are sized.",
+      "de": "Untergrenze für die Größe der Sonne auf dem Bildschirm, aus der die Größe der Strahlen berechnet wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "px"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2674"
+     ]
+    },
+    {
+     "name": "max_radius",
+     "summary": {
+      "en": "Upper limit for the same size.",
+      "de": "Obergrenze für dieselbe Größe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "px"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2678"
+     ]
+    },
+    {
+     "name": "spine",
+     "summary": {
+      "en": "One ray.",
+      "de": "Ein Strahl."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "length",
+        "de": "Länge"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner red",
+        "de": "Rot innen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner green",
+        "de": "Grün innen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "inner blue",
+        "de": "Blau innen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "outer red",
+        "de": "Rot außen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "outer green",
+        "de": "Grün außen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "outer blue",
+        "de": "Blau außen"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "opacity",
+        "de": "Deckkraft"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Length and width are multiples of the sun on the screen. The rays are spread evenly around the circle in file order, starting on the right. Colors from 0 to 1.",
+      "de": "Länge und Breite sind Vielfache der Sonne auf dem Bildschirm. Die Strahlen verteilen sich in Dateireihenfolge gleichmäßig um den Kreis, beginnend rechts. Farben von 0 bis 1."
+     },
+     "source": [
+      "src/freelancer/Client/star_sphere.cpp#L2682",
+      "src/freelancer/Client/star_sphere.cpp#L2703"
+     ]
+    }
+   ],
+   "example": "[spines]\nnickname = my_red_rays\nshape = my_stripe\nmin_radius = 20\nmax_radius = 90\nspine = 6, 0.4, 1, 0.9, 0.8, 1, 0.2, 0, 0.5\nspine = 3, 0.6, 1, 0.9, 0.8, 1, 0.2, 0, 0.5"
+  }
+ ]
+}

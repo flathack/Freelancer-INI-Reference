@@ -1,0 +1,129 @@
+{
+ "id": "vis-effects",
+ "title": {
+  "en": "Particle effects",
+  "de": "Partikeleffekte"
+ },
+ "summary": {
+  "en": "Connects names with the particle effects inside .ale files and loads the textures they need.",
+  "de": "Verbindet Namen mit den Partikeleffekten in .ale-Dateien und lädt die nötigen Texturen."
+ },
+ "found": {
+  "en": "Listed with \"effects = ...\" in the [Data] section of freelancer.ini, one line per file. The files are read in that order when the game starts; a missing file is skipped without a message.",
+  "de": "Steht mit „effects = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Die Dateien werden beim Spielstart in dieser Reihenfolge gelesen; eine fehlende Datei wird ohne Meldung übergangen."
+ },
+ "sections": [
+  {
+   "name": "VisEffect",
+   "summary": {
+    "en": "One particle effect. An [Effect] uses it with vis_effect or vis_generic.",
+    "de": "Ein Partikeleffekt. Ein [Effect] benutzt ihn mit vis_effect oder vis_generic."
+   },
+   "order": {
+    "en": "nickname has to be the first key; keys before it are lost.",
+    "de": "nickname muss der erste Key sein, Keys davor gehen verloren."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the particle effect.",
+      "de": "Name des Partikeleffekts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "VisEffect"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A second section with the same name changes the first one and adds its textures.",
+      "de": "Eine zweite Sektion mit demselben Namen ändert die erste und fügt ihre Texturen hinzu."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L740"
+     ]
+    },
+    {
+     "name": "alchemy",
+     "summary": {
+      "en": "The .ale file with the particle effect.",
+      "de": "Die .ale-Datei mit dem Partikeleffekt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L763"
+     ]
+    },
+    {
+     "name": "effect_crc",
+     "summary": {
+      "en": "Number that picks one effect inside the .ale file.",
+      "de": "Zahl, die einen Effekt innerhalb der .ale-Datei auswählt."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "It is a checksum of the effect name in the .ale file. With a wrong number nothing is shown.",
+      "de": "Es ist eine Prüfsumme des Effektnamens in der .ale-Datei. Bei einer falschen Zahl ist nichts zu sehen."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L753",
+      "src/freelancer/Client/particle_effect.cpp#L198"
+     ]
+    },
+    {
+     "name": "textures",
+     "summary": {
+      "en": "Texture file the particles need. One line per file.",
+      "de": "Texturdatei, die die Partikel brauchen. Eine Zeile pro Datei."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to the DATA folder, .txm. A file that cannot be loaded is left out with an error in the log.",
+      "de": "Relativ zum DATA-Ordner, .txm. Eine Datei, die sich nicht laden lässt, fällt mit einem Fehler im Log weg."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L768"
+     ]
+    },
+    {
+     "name": "has_alpha",
+     "summary": {
+      "en": "Read, but used nowhere.",
+      "de": "Wird gelesen, aber nirgends benutzt."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L758"
+     ]
+    }
+   ],
+   "example": "[VisEffect]\nnickname = my_plasma_impact_vis\nalchemy = fx\\weapons\\my_plasma.ale\neffect_crc = 123456789\ntextures = fx\\smoke.txm"
+  }
+ ]
+}

@@ -1,0 +1,511 @@
+{
+ "id": "collision-group",
+ "title": {
+  "en": "Keys of a part that can break off",
+  "de": "Keys eines Teils, das abbrechen kann"
+ },
+ "keys": [
+  {
+   "name": "obj",
+   "summary": {
+    "en": "Part of the 3D model that can be damaged on its own: the name of the part in the .cmp file.",
+    "de": "Teil des 3D-Modells, das einzeln beschädigt werden kann: der Name des Teils in der .cmp-Datei."
+   },
+   "values": [
+    {
+     "type": "text"
+    }
+   ],
+   "required": true,
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L508"
+   ]
+  },
+  {
+   "name": "type",
+   "summary": {
+    "en": "What the part is, for example a wing or an engine.",
+    "de": "Was das Teil ist, z. B. ein Flügel oder ein Triebwerk."
+   },
+   "values": [
+    {
+     "type": "enum",
+     "options": [
+      {
+       "value": "Fin"
+      },
+      {
+       "value": "Top_Fin"
+      },
+      {
+       "value": "Port_Fin"
+      },
+      {
+       "value": "Starboard_Fin"
+      },
+      {
+       "value": "Port_Wing"
+      },
+      {
+       "value": "Starboard_Wing"
+      },
+      {
+       "value": "Middle_Wing"
+      },
+      {
+       "value": "Engine"
+      },
+      {
+       "value": "Port_Engine"
+      },
+      {
+       "value": "Middle_Engine"
+      },
+      {
+       "value": "Starboard_Engine"
+      },
+      {
+       "value": "Top_Engine"
+      },
+      {
+       "value": "Bottom_Engine"
+      },
+      {
+       "value": "Spoiler"
+      },
+      {
+       "value": "Tail"
+      },
+      {
+       "value": "Port_Side_Panel"
+      },
+      {
+       "value": "Starboard_Side_Panel"
+      },
+      {
+       "value": "Port_Arm"
+      },
+      {
+       "value": "Starboard_Arm"
+      }
+     ]
+    }
+   ],
+   "notes": {
+    "en": "An unknown word or a missing key makes it a part without a kind; there is no message.",
+    "de": "Ein unbekanntes Wort oder ein fehlender Key ergibt ein Teil ohne Art, eine Meldung gibt es nicht."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L512",
+    "src/Common/common_archetype_ships.cpp#L98"
+   ]
+  },
+  {
+   "name": "hit_pts",
+   "summary": {
+    "en": "Hit points of the part. At 0 it is destroyed and, with separable, breaks off.",
+    "de": "Trefferpunkte des Teils. Bei 0 ist es zerstört und bricht mit separable ab."
+   },
+   "values": [
+    {
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L518"
+   ]
+  },
+  {
+   "name": "root_health_proxy",
+   "summary": {
+    "en": "Damage to the part also hits the hull in full. Without it, shots at the part do not hurt the ship itself.",
+    "de": "Schaden am Teil trifft zusätzlich in voller Höhe die Hülle. Ohne den Key schaden Treffer auf das Teil dem Schiff selbst nicht."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "notes": {
+    "en": "The part loses its own hit points as well.",
+    "de": "Das Teil verliert dabei auch seine eigenen Trefferpunkte."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L533",
+    "src/Server/server_gameobject.cpp#L3724"
+   ]
+  },
+  {
+   "name": "separable",
+   "summary": {
+    "en": "The part can break off and drift away. Without it a destroyed part stays in place.",
+    "de": "Das Teil kann abbrechen und davontreiben. Ohne den Key bleibt ein zerstörtes Teil an seinem Platz."
+   },
+   "values": [
+    {
+     "type": "flag"
+    }
+   ],
+   "notes": {
+    "en": "Only the presence of the key counts: \"separable = false\" switches it on too.",
+    "de": "Nur das Vorhandensein des Keys zählt: Auch „separable = false“ schaltet es ein."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L522",
+    "src/Common/common_carchgroup.cpp#L194"
+   ],
+   "repeat": "last"
+  },
+  {
+   "name": "destroy_parent",
+   "summary": {
+    "en": "When this part is destroyed, the whole object is destroyed.",
+    "de": "Wird dieses Teil zerstört, ist das ganze Objekt zerstört."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "notes": {
+    "en": "Without a value it counts as true.",
+    "de": "Ohne Wert gilt true."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L526",
+    "src/Server/server_gameobject.cpp#L3798"
+   ]
+  },
+  {
+   "name": "parent_impulse",
+   "summary": {
+    "en": "Strength of the push the remaining object gets when the part breaks off.",
+    "de": "Stärke des Stoßes, den das verbleibende Objekt beim Abbrechen bekommt."
+   },
+   "values": [
+    {
+     "type": "float"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L537",
+    "src/Common/common_carchgroup.cpp#L208"
+   ]
+  },
+  {
+   "name": "child_impulse",
+   "summary": {
+    "en": "Strength of the push the part gets when it breaks off.",
+    "de": "Stärke des Stoßes, den das Teil beim Abbrechen bekommt."
+   },
+   "values": [
+    {
+     "type": "float"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L541",
+    "src/Common/common_carchgroup.cpp#L211"
+   ]
+  },
+  {
+   "name": "mass",
+   "summary": {
+    "en": "Mass of the part once it has broken off.",
+    "de": "Masse des Teils, sobald es abgebrochen ist."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "1"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L545"
+   ]
+  },
+  {
+   "name": "rotation_inertia",
+   "summary": {
+    "en": "Resistance of the broken-off part to turning around the three axes.",
+    "de": "Widerstand des abgebrochenen Teils gegen Drehung um die drei Achsen."
+   },
+   "values": [
+    {
+     "type": "float",
+     "label": {
+      "en": "X",
+      "de": "X"
+     }
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Y",
+      "de": "Y"
+     }
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Z",
+      "de": "Z"
+     }
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L549"
+   ]
+  },
+  {
+   "name": "debris_type",
+   "summary": {
+    "en": "How the broken-off part behaves as debris, for example how long it drifts and how it disappears.",
+    "de": "Wie sich das abgebrochene Teil als Trümmer verhält, z. B. wie lange es treibt und wie es verschwindet."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "debris"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L560"
+   ]
+  },
+  {
+   "name": "separation_explosion",
+   "summary": {
+    "en": "Explosion at the moment the part breaks off.",
+    "de": "Explosion in dem Moment, in dem das Teil abbricht."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "explosion"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L556"
+   ]
+  },
+  {
+   "name": "explosion_resistance",
+   "summary": {
+    "en": "Factor for damage from explosions to this part: 0 is immune, 1 takes all of it.",
+    "de": "Faktor für Schaden durch Explosionen an diesem Teil: 0 ist immun, 1 nimmt den vollen Schaden."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "1"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L567"
+   ]
+  },
+  {
+   "name": "dmg_hp",
+   "summary": {
+    "en": "Hardpoint on the remaining hull where the torn-off spot gets its damage model from dmg_obj.",
+    "de": "Hardpoint an der verbleibenden Hülle, an dem die Abbruchstelle ihr Schadensmodell aus dmg_obj bekommt."
+   },
+   "values": [
+    {
+     "type": "text"
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "One dmg_hp and one dmg_obj belong together. If the numbers differ, no damage model of this part is attached at all.",
+    "de": "Je ein dmg_hp und ein dmg_obj gehören zusammen. Stimmt die Anzahl nicht, wird an diesem Teil gar kein Schadensmodell angebracht."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L202"
+   ]
+  },
+  {
+   "name": "dmg_obj",
+   "summary": {
+    "en": "Damage model for dmg_hp: a [Simple] section from the ship files. It covers the hole on the remaining hull.",
+    "de": "Schadensmodell zu dmg_hp: eine [Simple]-Sektion aus den Schiffsdateien. Es verdeckt das Loch an der verbleibenden Hülle."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "simple"
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "The model needs a hardpoint named DpConnect.",
+    "de": "Das Modell braucht einen Hardpoint namens DpConnect."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L208",
+    "src/Common/common_carchgroup.cpp#L130"
+   ]
+  },
+  {
+   "name": "group_dmg_hp",
+   "summary": {
+    "en": "Like dmg_hp, but on the part that has broken off.",
+    "de": "Wie dmg_hp, aber am abgebrochenen Teil."
+   },
+   "values": [
+    {
+     "type": "text"
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "Needs one group_dmg_obj for each line.",
+    "de": "Braucht zu jeder Zeile ein group_dmg_obj."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L214"
+   ]
+  },
+  {
+   "name": "group_dmg_obj",
+   "summary": {
+    "en": "Damage model for group_dmg_hp. It covers the broken edge of the part that drifts away.",
+    "de": "Schadensmodell zu group_dmg_hp. Es verdeckt die Bruchkante des davontreibenden Teils."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "simple"
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "The model needs a hardpoint named DpConnect.",
+    "de": "Das Modell braucht einen Hardpoint namens DpConnect."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L220"
+   ]
+  },
+  {
+   "name": "fuse",
+   "summary": {
+    "en": "Fuse (chain of effects, for example smoke, fire, explosions) that is lit when the part has only this many hit points left.",
+    "de": "Fuse (Kette von Effekten, z. B. Rauch, Feuer, Explosionen), die gezündet wird, sobald das Teil nur noch so viele Trefferpunkte hat."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "label": {
+      "en": "Fuse",
+      "de": "Fuse"
+     },
+     "of": "fuse"
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Start position on the fuse, 0 to 1",
+      "de": "Startposition auf der Fuse, 0 bis 1"
+     }
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Hit points",
+      "de": "Trefferpunkte"
+     }
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "The order is easy to mix up: the start position comes first, the hit points second. The hit points are an absolute number, not a percentage. Repair above the value puts the fuse out. -1 never fires through damage; such fuses are lit by missions or scripts. From its start position a fuse burns in both directions, so 0.5 halves its time.",
+    "de": "Die Reihenfolge wird leicht verwechselt: erst die Startposition, dann die Trefferpunkte. Die Trefferpunkte sind ein fester Wert, keine Prozentangabe. Wird über den Wert hinaus repariert, erlischt die Fuse. -1 zündet nie durch Schaden, solche Fuses starten Missionen oder Skripte. Eine Fuse brennt von ihrer Startposition aus in beide Richtungen, 0.5 halbiert also ihre Dauer."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L571"
+   ]
+  },
+  {
+   "name": "linked_equip",
+   "summary": {
+    "en": "When the part is destroyed, all equipment of this kind on the object is damaged too.",
+    "de": "Wird das Teil zerstört, nimmt auch alle Ausrüstung dieser Art am Objekt Schaden."
+   },
+   "values": [
+    {
+     "type": "enum",
+     "label": {
+      "en": "Kind of equipment",
+      "de": "Art der Ausrüstung"
+     },
+     "options": [
+      {
+       "value": "scanner"
+      },
+      {
+       "value": "engine"
+      },
+      {
+       "value": "weapon"
+      },
+      {
+       "value": "shield",
+       "en": "not implemented, only logs an error",
+       "de": "nicht umgesetzt, protokolliert nur einen Fehler"
+      },
+      {
+       "value": "thruster"
+      },
+      {
+       "value": "power"
+      },
+      {
+       "value": "light"
+      },
+      {
+       "value": "tractor"
+      },
+      {
+       "value": "attached_fx"
+      },
+      {
+       "value": "internal_fx"
+      },
+      {
+       "value": "tradelane"
+      },
+      {
+       "value": "repairdroid"
+      },
+      {
+       "value": "cloaking_device"
+      },
+      {
+       "value": "armor"
+      }
+     ]
+    },
+    {
+     "type": "float",
+     "label": {
+      "en": "Damage as a share of the full hit points, 0 to 1",
+      "de": "Schaden als Anteil der vollen Trefferpunkte, 0 bis 1"
+     }
+    }
+   ],
+   "notes": {
+    "en": "Not used in the original game files. An unknown word means no equipment.",
+    "de": "In den Originaldateien nicht benutzt. Ein unbekanntes Wort bedeutet: keine Ausrüstung."
+   },
+   "source": [
+    "src/Common/common_archetype_ships.cpp#L580",
+    "src/Server/server_gameobject.cpp#L3814"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "markets",
+ "title": {
+  "en": "Markets",
+  "de": "Märkte"
+ },
+ "summary": {
+  "en": "Which base sells and buys which goods, at what price and under what conditions. In the original game one file each is for commodities, equipment and ships; the game reads all of them the same way.",
+  "de": "Welche Basis welche Goods verkauft und ankauft, zu welchem Preis und unter welchen Bedingungen. Im Originalspiel gibt es je eine Datei für Waren, Ausrüstung und Schiffe; das Spiel liest alle gleich."
+ },
+ "found": {
+  "en": "Each file is entered in freelancer.ini under [Data] with markets = path. The files are loaded in that order.",
+  "de": "Jede Datei steht in freelancer.ini unter [Data] mit markets = Pfad. Geladen wird in dieser Reihenfolge."
+ },
+ "sections": [
+  {
+   "name": "BaseGood",
+   "summary": {
+    "en": "The market of one base. Several sections for the same base, also in different files, add up.",
+    "de": "Der Markt einer Basis. Mehrere Sektionen für dieselbe Basis, auch in verschiedenen Dateien, ergänzen sich."
+   },
+   "order": {
+    "en": "base has to come before the MarketGood lines, otherwise they are dropped without a message.",
+    "de": "base muss vor den MarketGood-Zeilen stehen, sonst verfallen sie ohne Meldung."
+   },
+   "keys": [
+    {
+     "name": "base",
+     "summary": {
+      "en": "The base from universe.ini.",
+      "de": "Die Basis aus universe.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the base is unknown there is a warning, and all goods of the section are dropped.",
+      "de": "Ist die Basis unbekannt, gibt es eine Warnung und alle Goods der Sektion verfallen."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L418"
+     ]
+    },
+    {
+     "name": "MarketGood",
+     "summary": {
+      "en": "One good and its conditions at this base.",
+      "de": "Ein Good und seine Bedingungen an dieser Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good",
+       "label": {
+        "en": "Good",
+        "de": "Good"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Minimum level",
+        "de": "Mindest-Level"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Minimum reputation",
+        "de": "Mindest-Ansehen"
+       },
+       "default": "-1",
+       "optional": true
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Stock 1",
+        "de": "Bestand 1"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Stock 2",
+        "de": "Bestand 2"
+       },
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Trade",
+        "de": "Handel"
+       },
+       "default": "0",
+       "options": [
+        {
+         "value": "0",
+         "en": "the base sells and buys",
+         "de": "die Basis verkauft und kauft an"
+        },
+        {
+         "value": "1",
+         "en": "the base only buys",
+         "de": "die Basis kauft nur an"
+        },
+        {
+         "value": "2",
+         "en": "the base only sells",
+         "de": "die Basis verkauft nur"
+        }
+       ],
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Price factor",
+        "de": "Preisfaktor"
+       },
+       "default": "1",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Not used",
+        "de": "Unbenutzt"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Price = price from the goods file × factor, decimals cut off. Stock is only a switch: if both numbers are above 0, the good is offered without limit, no matter how large they are; if one is 0, it cannot be bought. For a pure purchase write 0, 0, 1. Without the level or the reputation the good is shown but cannot be bought; the level only counts in single player. Both are checked in the client alone, not on the server. Goods that a base does not list can still be sold there at the base price. If the same good is listed twice for a base, the last line counts. An unknown good, or a line in which every value has its default (such as MarketGood = my_good), is dropped without a message.",
+      "de": "Preis = price aus der Goods-Datei × Faktor, Nachkommastellen fallen weg. Der Bestand ist nur ein Schalter: Sind beide Zahlen über 0, gibt es das Good unbegrenzt, egal wie groß sie sind; ist eine 0, kann man es nicht kaufen. Für reinen Ankauf 0, 0, 1 schreiben. Fehlt das Level oder das Ansehen, wird das Good angezeigt, lässt sich aber nicht kaufen; das Level zählt nur im Einzelspiel. Beides prüft allein der Client, nicht der Server. Goods, die eine Basis nicht aufführt, kann man dort trotzdem zum Grundpreis verkaufen. Steht ein Good für eine Basis doppelt da, gilt die letzte Zeile. Ein unbekanntes Good oder eine Zeile, in der alle Werte dem Standard entsprechen (etwa MarketGood = my_good), verfällt ohne Meldung."
+     },
+     "source": [
+      "src/Common/common_basedata.cpp#L433",
+      "src/Common/common_basedata.cpp#L489",
+      "src/freelancer/Client/client_base_market.cpp#L61",
+      "src/freelancer/Client/nn_dealer.cpp#L759",
+      "src/freelancer/Client/nn_ship_trader.cpp#L518"
+     ]
+    }
+   ],
+   "example": "[BaseGood]\nbase = my01_01_base\n; sold here, cheaper than usual\nMarketGood = my_commodity_tea, 0, -1, 150, 500, 0, 0.8\n; only bought here, at a high price\nMarketGood = my_commodity_silk, 0, -1, 0, 0, 1, 2.4\n; a gun from level 4 and with friendly reputation\nMarketGood = my_laser_mk1, 4, 0.2, 10, 10, 0, 1\n; a ship: always the package, never the hull\nMarketGood = my_fighter_package, 2, -0.2, 1, 1, 0, 1"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "costumes",
+  "title": {
+    "en": "Costumes",
+    "de": "Kostüme"
+  },
+  "summary": {
+    "en": "Puts body parts together to complete characters. Bases, missions and the player refer to them.",
+    "de": "Setzt Körperteile zu ganzen Figuren zusammen. Basen, Missionen und der Spieler verweisen darauf."
+  },
+  "found": {
+    "en": "[Data] costumes in freelancer.ini, after bodyparts.",
+    "de": "[Data] costumes in der freelancer.ini, nach bodyparts."
+  },
+  "sections": [
+    {
+      "name": "Costume",
+      "summary": {
+        "en": "One character. An unknown body part only gives a warning in the log; the part is then missing.",
+        "de": "Eine Figur. Ein unbekanntes Körperteil gibt nur eine Warnung im Protokoll; das Teil fehlt dann."
+      },
+      "order": {
+        "en": "The sex comes from the first part that has one.",
+        "de": "Das Geschlecht kommt vom ersten Teil, das eines hat."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name of the costume.",
+            "de": "Name des Kostüms."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "costume"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Must not start with a digit, otherwise only the number counts. The first of two equal nicknames counts.",
+            "de": "Darf nicht mit einer Ziffer beginnen, sonst zählt nur die Zahl. Von zwei gleichen Nicknames zählt der erste."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L594",
+            "src/Common/common_costume.cpp#L42"
+          ]
+        },
+        {
+          "name": "head",
+          "summary": {
+            "en": "Head.",
+            "de": "Kopf."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "bodypart"
+            }
+          ],
+          "repeat": "last",
+          "source": [
+            "src/Common/common_costume.cpp#L632"
+          ]
+        },
+        {
+          "name": "body",
+          "summary": {
+            "en": "Body.",
+            "de": "Körper."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "bodypart"
+            }
+          ],
+          "repeat": "last",
+          "source": [
+            "src/Common/common_costume.cpp#L632"
+          ]
+        },
+        {
+          "name": "righthand",
+          "summary": {
+            "en": "Right hand.",
+            "de": "Rechte Hand."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "bodypart"
+            }
+          ],
+          "repeat": "last",
+          "source": [
+            "src/Common/common_costume.cpp#L632"
+          ]
+        },
+        {
+          "name": "lefthand",
+          "summary": {
+            "en": "Left hand.",
+            "de": "Linke Hand."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "bodypart"
+            }
+          ],
+          "repeat": "last",
+          "source": [
+            "src/Common/common_costume.cpp#L632"
+          ]
+        },
+        {
+          "name": "accessory",
+          "summary": {
+            "en": "Hat, headset and so on that always belongs to the costume.",
+            "de": "Hut, Headset und Ähnliches, das immer zum Kostüm gehört."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "accessory"
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "At most 8. The original game overwrites memory at the ninth.",
+            "de": "Höchstens 8. Das Originalspiel überschreibt beim neunten fremden Speicher."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L605",
+            "src/Common/common_costume.cpp#L612"
+          ]
+        }
+      ],
+      "example": "[Costume]\nnickname = my_pilot\nhead = my_pilot_head\nbody = my_pilot_body\nrighthand = benchmark_male_hand_right\nlefthand = benchmark_male_hand_left"
+    }
+  ]
+}

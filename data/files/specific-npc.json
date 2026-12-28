@@ -1,0 +1,201 @@
+{
+ "id": "specific-npc",
+ "title": {
+  "en": "Named characters",
+  "de": "Namentliche Personen"
+ },
+ "summary": {
+  "en": "Persons with a fixed name, face and voice for the story: cutscenes and mission files refer to them.",
+  "de": "Personen mit festem Namen, Gesicht und fester Stimme für die Story: Zwischensequenzen und Missionsdateien verweisen darauf."
+ },
+ "found": {
+  "en": "Fixed name missions\\specific_npc.ini. Only read in single player, when the story module runs.",
+  "de": "Fester Name missions\\specific_npc.ini. Wird nur im Einzelspieler gelesen, wenn das Storymodul läuft."
+ },
+ "sections": [
+  {
+   "name": "NPC",
+   "summary": {
+    "en": "One person.",
+    "de": "Eine Person."
+   },
+   "order": {
+    "en": "base_appr first, then single parts that differ from it.",
+    "de": "base_appr zuerst, danach einzelne abweichende Teile."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the entry.",
+      "de": "Name des Eintrags."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "specific-npc"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If it exists twice, the first one counts.",
+      "de": "Gibt es ihn doppelt, zählt der erste."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L202"
+     ]
+    },
+    {
+     "name": "base_appr",
+     "summary": {
+      "en": "Complete look from costumes.ini.",
+      "de": "Komplettes Aussehen aus costumes.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "Overwrites head, body and hands that stand above it. An unknown costume is skipped.",
+      "de": "Überschreibt Kopf, Körper und Hände, die darüber stehen. Ein unbekanntes Kostüm wird übergangen."
+     },
+     "source": [
+      "src/Content/NpcShips.cpp#L168"
+     ]
+    },
+    {
+     "name": "head",
+     "summary": {
+      "en": "Head instead of the one from base_appr.",
+      "de": "Kopf statt des Kopfs aus base_appr."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L176"
+     ]
+    },
+    {
+     "name": "body",
+     "summary": {
+      "en": "Body instead of the one from base_appr.",
+      "de": "Körper statt des Körpers aus base_appr."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L181"
+     ]
+    },
+    {
+     "name": "lefthand",
+     "summary": {
+      "en": "Left hand.",
+      "de": "Linke Hand."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L186"
+     ]
+    },
+    {
+     "name": "righthand",
+     "summary": {
+      "en": "Right hand.",
+      "de": "Rechte Hand."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "bodypart"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L191"
+     ]
+    },
+    {
+     "name": "accessory",
+     "summary": {
+      "en": "Accessory such as a hat or headset. One line per piece.",
+      "de": "Accessoire wie Hut oder Headset. Eine Zeile pro Stück."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "accessory"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/NpcShips.cpp#L196"
+     ]
+    },
+    {
+     "name": "individual_name",
+     "summary": {
+      "en": "Name of the person.",
+      "de": "Name der Person."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L214"
+     ]
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice of the person.",
+      "de": "Stimme der Person."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L209"
+     ]
+    },
+    {
+     "name": "affiliation",
+     "summary": {
+      "en": "Faction of the person.",
+      "de": "Fraktion der Person."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "source": [
+      "src/Content/NpcShips.cpp#L219"
+     ]
+    }
+   ],
+   "example": "[NPC]\nnickname = my_contact\nbase_appr = li_male_guard_1\nindividual_name = 219800\nvoice = pilot_f_mil_m01\naffiliation = li_n_grp"
+  }
+ ]
+}

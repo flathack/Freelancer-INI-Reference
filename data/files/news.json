@@ -1,0 +1,505 @@
+{
+ "id": "news",
+ "title": {
+  "en": "News",
+  "de": "Nachrichten"
+ },
+ "summary": {
+  "en": "The items that the news terminal in the bars shows, by base and progress of the story.",
+  "de": "Die Meldungen, die das Nachrichtenterminal in den Bars zeigt, je nach Basis und Stand der Handlung."
+ },
+ "found": {
+  "en": "Fixed path DATA\\MISSIONS\\news.ini. Which items a base has is decided when the player lands. Sorting: autoselect, critical, breaking, then the rest, each in the order of the file.",
+  "de": "Fester Pfad DATA\\MISSIONS\\news.ini. Welche Nachrichten eine Basis hat, entscheidet sich beim Landen. Sortiert wird: autoselect, critical, breaking, dann der Rest, jeweils in der Reihenfolge der Datei."
+ },
+ "sections": [
+  {
+   "name": "NewsItem",
+   "summary": {
+    "en": "One news item.",
+    "de": "Eine Nachricht."
+   },
+   "keys": [
+    {
+     "name": "rank",
+     "summary": {
+      "en": "Part of the story in which the item is shown.",
+      "de": "Abschnitt der Handlung, in dem die Nachricht gezeigt wird."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "from story stage",
+        "de": "ab Handlungsstufe"
+       },
+       "options": [
+        {
+         "value": "base_0_rank"
+        },
+        {
+         "value": "mission_01a_loaded"
+        },
+        {
+         "value": "mission_01a_accepted"
+        },
+        {
+         "value": "mission_01b_loaded"
+        },
+        {
+         "value": "mission_01b_accepted"
+        },
+        {
+         "value": "freetime_01_02"
+        },
+        {
+         "value": "mission_02_loaded"
+        },
+        {
+         "value": "mission_02_accepted"
+        },
+        {
+         "value": "freetime_02_03"
+        },
+        {
+         "value": "mission_03_loaded"
+        },
+        {
+         "value": "mission_03_accepted"
+        },
+        {
+         "value": "freetime_03_04"
+        },
+        {
+         "value": "mission_04_loaded"
+        },
+        {
+         "value": "mission_04_accepted"
+        },
+        {
+         "value": "freetime_04_05"
+        },
+        {
+         "value": "mission_05_loaded"
+        },
+        {
+         "value": "mission_05_accepted"
+        },
+        {
+         "value": "freetime_05_06"
+        },
+        {
+         "value": "mission_06_loaded"
+        },
+        {
+         "value": "mission_06_accepted"
+        },
+        {
+         "value": "freetime_06_07"
+        },
+        {
+         "value": "mission_07_loaded"
+        },
+        {
+         "value": "mission_07_accepted"
+        },
+        {
+         "value": "freetime_07_08"
+        },
+        {
+         "value": "mission_08_loaded"
+        },
+        {
+         "value": "mission_08_accepted"
+        },
+        {
+         "value": "freetime_08_09"
+        },
+        {
+         "value": "mission_09_loaded"
+        },
+        {
+         "value": "mission_09_accepted"
+        },
+        {
+         "value": "freetime_09_10"
+        },
+        {
+         "value": "mission_10_loaded"
+        },
+        {
+         "value": "mission_10_accepted"
+        },
+        {
+         "value": "freetime_10_11"
+        },
+        {
+         "value": "mission_11_loaded"
+        },
+        {
+         "value": "mission_11_accepted"
+        },
+        {
+         "value": "freetime_11_12"
+        },
+        {
+         "value": "mission_12_loaded"
+        },
+        {
+         "value": "mission_12_accepted"
+        },
+        {
+         "value": "freetime_12_13"
+        },
+        {
+         "value": "mission_13_loaded"
+        },
+        {
+         "value": "mission_13_accepted"
+        },
+        {
+         "value": "mission_end"
+        }
+       ],
+       "default": "base_0_rank"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "to story stage",
+        "de": "bis Handlungsstufe"
+       },
+       "options": [
+        {
+         "value": "base_0_rank"
+        },
+        {
+         "value": "mission_01a_loaded"
+        },
+        {
+         "value": "mission_01a_accepted"
+        },
+        {
+         "value": "mission_01b_loaded"
+        },
+        {
+         "value": "mission_01b_accepted"
+        },
+        {
+         "value": "freetime_01_02"
+        },
+        {
+         "value": "mission_02_loaded"
+        },
+        {
+         "value": "mission_02_accepted"
+        },
+        {
+         "value": "freetime_02_03"
+        },
+        {
+         "value": "mission_03_loaded"
+        },
+        {
+         "value": "mission_03_accepted"
+        },
+        {
+         "value": "freetime_03_04"
+        },
+        {
+         "value": "mission_04_loaded"
+        },
+        {
+         "value": "mission_04_accepted"
+        },
+        {
+         "value": "freetime_04_05"
+        },
+        {
+         "value": "mission_05_loaded"
+        },
+        {
+         "value": "mission_05_accepted"
+        },
+        {
+         "value": "freetime_05_06"
+        },
+        {
+         "value": "mission_06_loaded"
+        },
+        {
+         "value": "mission_06_accepted"
+        },
+        {
+         "value": "freetime_06_07"
+        },
+        {
+         "value": "mission_07_loaded"
+        },
+        {
+         "value": "mission_07_accepted"
+        },
+        {
+         "value": "freetime_07_08"
+        },
+        {
+         "value": "mission_08_loaded"
+        },
+        {
+         "value": "mission_08_accepted"
+        },
+        {
+         "value": "freetime_08_09"
+        },
+        {
+         "value": "mission_09_loaded"
+        },
+        {
+         "value": "mission_09_accepted"
+        },
+        {
+         "value": "freetime_09_10"
+        },
+        {
+         "value": "mission_10_loaded"
+        },
+        {
+         "value": "mission_10_accepted"
+        },
+        {
+         "value": "freetime_10_11"
+        },
+        {
+         "value": "mission_11_loaded"
+        },
+        {
+         "value": "mission_11_accepted"
+        },
+        {
+         "value": "freetime_11_12"
+        },
+        {
+         "value": "mission_12_loaded"
+        },
+        {
+         "value": "mission_12_accepted"
+        },
+        {
+         "value": "freetime_12_13"
+        },
+        {
+         "value": "mission_13_loaded"
+        },
+        {
+         "value": "mission_13_accepted"
+        },
+        {
+         "value": "mission_end"
+        }
+       ],
+       "default": "mission_end"
+      }
+     ],
+     "notes": {
+      "en": "Always write both. A misspelled name gives a wrong stage without a message.",
+      "de": "Immer beide angeben. Ein falsch geschriebener Name ergibt ohne Meldung eine falsche Stufe."
+     },
+     "source": [
+      "src/Content/BaseSupport.cpp#L100"
+     ]
+    },
+    {
+     "name": "icon",
+     "summary": {
+      "en": "Icon in front of the headline.",
+      "de": "Symbol vor der Schlagzeile."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "critical"
+        },
+        {
+         "value": "world"
+        },
+        {
+         "value": "mission"
+        },
+        {
+         "value": "system"
+        },
+        {
+         "value": "faction"
+        },
+        {
+         "value": "universe"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "critical items also move up in the list, right behind the autoselect ones. Any other word gives the standard icon.",
+      "de": "Nachrichten mit critical rücken außerdem in der Liste nach oben, direkt hinter die mit autoselect. Jedes andere Wort ergibt das Standardsymbol."
+     },
+     "source": [
+      "src/Content/BaseSupport.cpp#L115",
+      "src/freelancer/Client/nn_news.cpp#L432"
+     ]
+    },
+    {
+     "name": "logo",
+     "summary": {
+      "en": "Picture next to the text.",
+      "de": "Bild neben dem Text."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "texture"
+      }
+     ],
+     "source": [
+      "src/Content/BaseSupport.cpp#L149"
+     ]
+    },
+    {
+     "name": "headline",
+     "summary": {
+      "en": "Headline, in the list and above the text.",
+      "de": "Schlagzeile, in der Liste und über dem Text."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Content/BaseSupport.cpp#L136",
+      "src/freelancer/Client/nn_news.cpp#L478"
+     ]
+    },
+    {
+     "name": "text",
+     "summary": {
+      "en": "Text of the item.",
+      "de": "Text der Nachricht."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "text",
+        "de": "Text"
+       }
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "texts to insert",
+        "de": "Texte zum Einsetzen"
+       },
+       "optional": true
+      }
+     ],
+     "list": true,
+     "source": [
+      "src/Content/BaseSupport.cpp#L141"
+     ]
+    },
+    {
+     "name": "base",
+     "summary": {
+      "en": "Base on which the item is shown. One line per base.",
+      "de": "Basis, auf der die Nachricht gezeigt wird. Eine Zeile je Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Without a base line nobody ever sees the item.",
+      "de": "Ohne base-Zeile bekommt niemand die Nachricht zu sehen."
+     },
+     "source": [
+      "src/Content/BaseSupport.cpp#L91"
+     ]
+    },
+    {
+     "name": "autoselect",
+     "summary": {
+      "en": "Moves the item to the very top, so it is selected when the news open.",
+      "de": "Setzt die Nachricht ganz nach oben, damit ist sie beim Öffnen ausgewählt."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "source": [
+      "src/Content/BaseSupport.cpp#L111",
+      "src/freelancer/Client/nn_news.cpp#L431"
+     ]
+    },
+    {
+     "name": "breaking",
+     "summary": {
+      "en": "Breaking news: placed before the ordinary items, and the headline runs along in the ticker.",
+      "de": "Eilmeldung: steht vor den gewöhnlichen Nachrichten, und die Schlagzeile läuft im Laufband mit."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "notes": {
+      "en": "The original files do not use it. The key alone switches it on, even breaking = false.",
+      "de": "Die Originaldateien verwenden den Key nicht. Er schaltet allein durch seine Anwesenheit ein, auch breaking = false."
+     },
+     "source": [
+      "src/Content/BaseSupport.cpp#L107",
+      "src/freelancer/Client/nn_news.cpp#L433"
+     ]
+    },
+    {
+     "name": "category",
+     "summary": {
+      "en": "A text number that is read and sent, but the news window does not show it.",
+      "de": "Eine Textnummer, die gelesen und übertragen, vom Nachrichtenfenster aber nicht angezeigt wird."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Content/BaseSupport.cpp#L131"
+     ]
+    },
+    {
+     "name": "audio",
+     "summary": {
+      "en": "Name of a sound. It is stored, but nothing plays it; in the original files the line is always empty.",
+      "de": "Name eines Tons. Er wird gespeichert, aber nirgends abgespielt; in den Originaldateien ist die Zeile immer leer."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Content/BaseSupport.cpp#L155"
+     ]
+    }
+   ],
+   "example": "[NewsItem]\nrank = mission_02_loaded, mission_end\nicon = system\nlogo = news_manhattan\nheadline = 500101\ntext = 500102\nbase = Li01_01_Base\nbase = Li01_02_Base\nautoselect"
+  }
+ ]
+}

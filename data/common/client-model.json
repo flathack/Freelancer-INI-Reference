@@ -1,0 +1,140 @@
+{
+ "id": "client-model",
+ "title": {
+  "en": "Display keys of every template (client only)",
+  "de": "Anzeige-Keys jeder Vorlage (nur Client)"
+ },
+ "keys": [
+  {
+   "name": "material_library",
+   "summary": {
+    "en": "Material file (.mat) or texture file (.txm) the model needs.",
+    "de": "Materialdatei (.mat) oder Texturdatei (.txm), die das Modell braucht."
+   },
+   "values": [
+    {
+     "type": "path"
+    }
+   ],
+   "repeat": "append",
+   "notes": {
+    "en": "Relative to the DATA folder. One file per line; several lines are allowed.",
+    "de": "Relativ zum DATA-Ordner. Eine Datei pro Zeile, mehrere Zeilen sind erlaubt."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L1984"
+   ]
+  },
+  {
+   "name": "LODranges",
+   "summary": {
+    "en": "Distances at which the model switches to the next detail level. The last value is the distance from which the object is no longer drawn.",
+    "de": "Entfernungen, ab denen das Modell auf die nächste Detailstufe wechselt. Ab dem letzten Wert wird das Objekt nicht mehr gezeichnet."
+   },
+   "values": [
+    {
+     "type": "float",
+     "label": {
+      "en": "Distance",
+      "de": "Entfernung"
+     },
+     "unit": "m"
+    }
+   ],
+   "list": true,
+   "repeat": "last",
+   "notes": {
+    "en": "Starts with 0 and rises. At most 8 values, further ones are cut off.",
+    "de": "Beginnt mit 0 und steigt an. Höchstens 8 Werte, weitere fallen weg."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L122"
+   ]
+  },
+  {
+   "name": "MinSpecLOD",
+   "summary": {
+    "en": "How many of the finest detail levels are skipped when the game runs with reduced detail.",
+    "de": "Wie viele der feinsten Detailstufen übersprungen werden, wenn das Spiel mit verringerten Details läuft."
+   },
+   "values": [
+    {
+     "type": "int",
+     "default": "1"
+    }
+   ],
+   "notes": {
+    "en": "Has to come after LODranges, otherwise it is dropped. With fewer than three LODranges values the default is 0.",
+    "de": "Muss nach LODranges stehen, sonst verfällt der Wert. Bei weniger als drei Werten in LODranges gilt ohne den Key 0."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L142",
+    "src/freelancer/Client/client_cliobj.cpp#L1420"
+   ]
+  },
+  {
+   "name": "envmap_material",
+   "summary": {
+    "en": "Material for the reflection on the surface.",
+    "de": "Material für die Spiegelung auf der Oberfläche."
+   },
+   "values": [
+    {
+     "type": "path"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L2003"
+   ]
+  },
+  {
+   "name": "surface_hit_effects",
+   "summary": {
+    "en": "Effects where a shot hits the hull. The line with the highest threshold the damage reaches is used; one of its effects is picked at random.",
+    "de": "Effekte an der Stelle, an der ein Schuss die Hülle trifft. Es gilt die Zeile mit der höchsten Schwelle, die der Schaden erreicht; einer ihrer Effekte wird zufällig gewählt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "label": {
+      "en": "Damage from",
+      "de": "Schaden ab"
+     }
+    },
+    {
+     "type": "nickname",
+     "of": "effect",
+     "label": {
+      "en": "Effect",
+      "de": "Effekt"
+     }
+    }
+   ],
+   "list": true,
+   "repeat": "append",
+   "notes": {
+    "en": "Write the lines in ascending order. Damage below the first threshold shows nothing.",
+    "de": "Zeilen aufsteigend schreiben. Schaden unter der ersten Schwelle zeigt nichts."
+   },
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L2009"
+   ]
+  },
+  {
+   "name": "distance_render",
+   "summary": {
+    "en": "Read, but used nowhere in the game.",
+    "de": "Wird gelesen, aber im Spiel nirgends benutzt."
+   },
+   "values": [
+    {
+     "type": "float"
+    }
+   ],
+   "status": "ignored",
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L1997"
+   ]
+  }
+ ]
+}

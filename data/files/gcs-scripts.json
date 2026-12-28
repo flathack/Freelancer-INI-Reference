@@ -1,0 +1,392 @@
+{
+  "id": "gcs-scripts",
+  "title": {
+    "en": "Gestures of characters on bases",
+    "de": "Gesten der Figuren auf Basen"
+  },
+  "summary": {
+    "en": "Which body movements the people on bases make while they talk or wait (genericScripts.ini), and which voices must not use certain movements (GCSExcl.ini).",
+    "de": "Welche Bewegungen die Leute auf Basen beim Reden oder Warten machen (genericScripts.ini) und welche Stimmen bestimmte Bewegungen nicht benutzen dürfen (GCSExcl.ini)."
+  },
+  "found": {
+    "en": "Fixed paths: scripts\\gcs\\genericScripts.ini and scripts\\gcs\\GCSExcl.ini.",
+    "de": "Feste Pfade: scripts\\gcs\\genericScripts.ini und scripts\\gcs\\GCSExcl.ini."
+  },
+  "sections": [
+    {
+      "name": "GenericScripts",
+      "summary": {
+        "en": "In genericScripts.ini: list of the movements, sorted by situation, sex and posture. One of the matching scripts is picked at random.",
+        "de": "In der genericScripts.ini: Liste der Bewegungen, sortiert nach Situation, Geschlecht und Haltung. Aus den passenden Skripten wird zufällig eines gewählt."
+      },
+      "order": {
+        "en": "All three set_ lines have to stand before the first script of the section, otherwise the game writes to foreign memory. Each new section starts empty again.",
+        "de": "Alle drei set_-Zeilen müssen vor dem ersten script der Sektion stehen, sonst schreibt das Spiel in fremden Speicher. Jede neue Sektion beginnt wieder leer."
+      },
+      "keys": [
+        {
+          "name": "set_segment",
+          "summary": {
+            "en": "Situation or kind of sentence the following scripts are for.",
+            "de": "Situation oder Art des Satzes, für die die folgenden Skripte gelten."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "FIDGET"
+                },
+                {
+                  "value": "A01aG"
+                },
+                {
+                  "value": "A02aG"
+                },
+                {
+                  "value": "A02cG"
+                },
+                {
+                  "value": "A02dG"
+                },
+                {
+                  "value": "A02eB"
+                },
+                {
+                  "value": "A03aG"
+                },
+                {
+                  "value": "A04aG"
+                },
+                {
+                  "value": "C01aR"
+                },
+                {
+                  "value": "D01aN"
+                },
+                {
+                  "value": "D01bG"
+                },
+                {
+                  "value": "D01cG"
+                },
+                {
+                  "value": "D01dG"
+                },
+                {
+                  "value": "D01fG"
+                },
+                {
+                  "value": "D01fGm"
+                },
+                {
+                  "value": "D01hG"
+                },
+                {
+                  "value": "D01kG"
+                },
+                {
+                  "value": "D01kGm"
+                },
+                {
+                  "value": "D02aP"
+                },
+                {
+                  "value": "D02aPm"
+                },
+                {
+                  "value": "D02bP"
+                },
+                {
+                  "value": "D02dP"
+                },
+                {
+                  "value": "D02eP"
+                },
+                {
+                  "value": "D03aN"
+                },
+                {
+                  "value": "D04aG"
+                },
+                {
+                  "value": "D04bB"
+                },
+                {
+                  "value": "D05aP"
+                },
+                {
+                  "value": "D05bP"
+                },
+                {
+                  "value": "D06aG"
+                },
+                {
+                  "value": "D07aG"
+                },
+                {
+                  "value": "D07bG"
+                },
+                {
+                  "value": "F01aB"
+                },
+                {
+                  "value": "F01bB"
+                },
+                {
+                  "value": "F01dG"
+                },
+                {
+                  "value": "F01eG"
+                },
+                {
+                  "value": "F01fG"
+                },
+                {
+                  "value": "F01jG"
+                },
+                {
+                  "value": "F02aP"
+                },
+                {
+                  "value": "F03aR"
+                },
+                {
+                  "value": "F03bR"
+                },
+                {
+                  "value": "F03cR"
+                },
+                {
+                  "value": "F03dR"
+                },
+                {
+                  "value": "F04aG"
+                },
+                {
+                  "value": "F04dG"
+                },
+                {
+                  "value": "F04fG"
+                },
+                {
+                  "value": "F04gP"
+                },
+                {
+                  "value": "F05aG"
+                },
+                {
+                  "value": "F05bG"
+                },
+                {
+                  "value": "F05cG"
+                },
+                {
+                  "value": "F06aP"
+                },
+                {
+                  "value": "F07aP"
+                },
+                {
+                  "value": "F07bP"
+                },
+                {
+                  "value": "F07cP"
+                },
+                {
+                  "value": "F08dR"
+                },
+                {
+                  "value": "F08bR"
+                },
+                {
+                  "value": "F08cR"
+                },
+                {
+                  "value": "F09bP"
+                },
+                {
+                  "value": "F10aR"
+                },
+                {
+                  "value": "F10bR"
+                },
+                {
+                  "value": "F10bRm"
+                },
+                {
+                  "value": "W01cG"
+                },
+                {
+                  "value": "W01bB"
+                },
+                {
+                  "value": "W02aF"
+                },
+                {
+                  "value": "W03bB"
+                },
+                {
+                  "value": "W04bP"
+                },
+                {
+                  "value": "W04cP"
+                }
+              ]
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Fixed list. An unknown name makes the next script line write outside the table and damages memory. Applies until the next set_segment.",
+            "de": "Feste Liste. Bei einem unbekannten Namen schreibt die nächste script-Zeile neben die Tabelle und beschädigt den Speicher. Gilt bis zum nächsten set_segment."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L114",
+            "src/Content/GenericScripts.cpp#L44"
+          ]
+        },
+        {
+          "name": "set_gender",
+          "summary": {
+            "en": "Sex the following scripts are for.",
+            "de": "Geschlecht, für das die folgenden Skripte gelten."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "male"
+                },
+                {
+                  "value": "female"
+                }
+              ]
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Everything that is not male counts as female.",
+            "de": "Alles außer male zählt als female."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L106"
+          ]
+        },
+        {
+          "name": "set_posture",
+          "summary": {
+            "en": "Posture the following scripts are for.",
+            "de": "Haltung, für die die folgenden Skripte gelten."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "options": [
+                {
+                  "value": "stand",
+                  "en": "standing",
+                  "de": "stehend"
+                },
+                {
+                  "value": "sitlow",
+                  "en": "sitting",
+                  "de": "sitzend"
+                }
+              ]
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Everything that is not stand counts as sitlow.",
+            "de": "Alles außer stand zählt als sitlow."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L110"
+          ]
+        },
+        {
+          "name": "script",
+          "summary": {
+            "en": "Adds a script to the situation, sex and posture set above.",
+            "de": "Fügt der oben eingestellten Kombination aus Situation, Geschlecht und Haltung ein Skript hinzu."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Path below DATA, .thn.",
+            "de": "Pfad unterhalb von DATA, .thn."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L127",
+            "src/Content/GenericScripts.cpp#L140"
+          ]
+        }
+      ],
+      "example": "[GenericScripts]\nset_segment = FIDGET\nset_gender = male\nset_posture = stand\nscript = scripts\\gcs\\my_fidget_01.thn\nscript = scripts\\gcs\\my_fidget_02.thn"
+    },
+    {
+      "name": "GCS_Exclusions",
+      "summary": {
+        "en": "In GCSExcl.ini: movements that do not fit a voice.",
+        "de": "In der GCSExcl.ini: Bewegungen, die nicht zu einer Stimme passen."
+      },
+      "order": {
+        "en": "The first line has to be a voice; a script before it crashes the game.",
+        "de": "Die erste Zeile muss eine voice sein; ein script davor lässt das Spiel abstürzen."
+      },
+      "keys": [
+        {
+          "name": "voice",
+          "summary": {
+            "en": "Starts the list of a voice.",
+            "de": "Beginnt die Liste einer Stimme."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "voice"
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "The same voice again continues its list.",
+            "de": "Dieselbe Stimme noch einmal setzt ihre Liste fort."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L753"
+          ]
+        },
+        {
+          "name": "script",
+          "summary": {
+            "en": "This script is never used with the voice above.",
+            "de": "Dieses Skript wird mit der Stimme darüber nie benutzt."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Has to be written exactly like in genericScripts.ini, only upper and lower case do not matter.",
+            "de": "Muss genauso geschrieben sein wie in der genericScripts.ini, nur Groß- und Kleinschreibung ist egal."
+          },
+          "source": [
+            "src/Content/GenericScripts.cpp#L767"
+          ]
+        }
+      ],
+      "example": "[GCS_Exclusions]\nvoice = my_voice\nscript = scripts\\gcs\\my_fidget_02.thn"
+    }
+  ]
+}

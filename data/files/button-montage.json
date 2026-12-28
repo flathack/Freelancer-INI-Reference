@@ -1,0 +1,144 @@
+{
+  "id": "button-montage",
+  "title": {
+    "en": "Texture sheets for HUD symbols",
+    "de": "Sammeltexturen für HUD-Symbole"
+  },
+  "summary": {
+    "en": "Says which part of a shared texture replaces the model of a button or symbol. This is faster to draw than single models.",
+    "de": "Legt fest, welches Stück einer gemeinsamen Textur das Modell eines Knopfs oder Symbols ersetzt. Das lässt sich schneller zeichnen als einzelne Modelle."
+  },
+  "found": {
+    "en": "Fixed path interface\\ButtonMontage.ini. The textures come from Interface\\ButtonTextures.ini.",
+    "de": "Fester Pfad interface\\ButtonMontage.ini. Die Texturen kommen aus der Interface\\ButtonTextures.ini."
+  },
+  "sections": [
+    {
+      "name": "Montage",
+      "summary": {
+        "en": "One texture with tiles of the same size.",
+        "de": "Eine Textur mit gleich großen Kacheln."
+      },
+      "order": {
+        "en": "size and texture have to stand before the tiles. A new size line starts again at the top left.",
+        "de": "size und texture müssen vor den Kacheln stehen. Eine neue size-Zeile beginnt wieder oben links."
+      },
+      "keys": [
+        {
+          "name": "size",
+          "summary": {
+            "en": "Size of a tile. It also selects the texture.",
+            "de": "Größe einer Kachel. Sie wählt zugleich die Textur."
+          },
+          "values": [
+            {
+              "type": "int",
+              "unit": "pixel",
+              "options": [
+                {
+                  "value": "32",
+                  "en": "texture Montage32",
+                  "de": "Textur Montage32"
+                },
+                {
+                  "value": "64",
+                  "en": "texture Montage64",
+                  "de": "Textur Montage64"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "Other sizes have no texture. A row has 256 / size tiles.",
+            "de": "Andere Größen haben keine Textur. Eine Reihe hat 256 / size Kacheln."
+          },
+          "source": [
+            "src/freelancer/Client/nn_montage_draw.cpp#L76"
+          ]
+        },
+        {
+          "name": "texture",
+          "summary": {
+            "en": "Selects one of the special textures instead.",
+            "de": "Wählt stattdessen eine der Sondertexturen."
+          },
+          "values": [
+            {
+              "type": "int",
+              "options": [
+                {
+                  "value": "2",
+                  "en": "HUD_targetingelement",
+                  "de": "HUD_targetingelement"
+                },
+                {
+                  "value": "3",
+                  "en": "HUD_talkelement",
+                  "de": "HUD_talkelement"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "These have 2 x 2 tiles.",
+            "de": "Diese haben 2 x 2 Kacheln."
+          },
+          "source": [
+            "src/freelancer/Client/nn_montage_draw.cpp#L87"
+          ]
+        },
+        {
+          "name": "num_pages",
+          "summary": {
+            "en": "Read and thrown away.",
+            "de": "Wird gelesen und verworfen."
+          },
+          "status": "ignored",
+          "source": [
+            "src/freelancer/Client/nn_montage_draw.cpp#L91"
+          ]
+        },
+        {
+          "name": "*",
+          "label": {
+            "en": "Path of the model, or a fixed name such as CurrentTargetArrow",
+            "de": "Pfad des Modells oder ein fester Name wie CurrentTargetArrow"
+          },
+          "summary": {
+            "en": "Assigns the next tile to a model. Whenever the interface draws this model as a button, the tile appears instead.",
+            "de": "Weist einem Modell die nächste Kachel zu. Immer wenn die Oberfläche dieses Modell als Knopf zeichnet, erscheint stattdessen die Kachel."
+          },
+          "values": [
+            {
+              "type": "text",
+              "label": {
+                "en": "Not used; original picture file in the original files",
+                "de": "Unbenutzt; in den Originaldateien die Vorlage des Bilds"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Size of the symbol; 0: the model is drawn",
+                "de": "Größe des Symbols; 0: das Modell wird gezeichnet"
+              },
+              "default": "0"
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "The order of the lines is the position in the texture: from left to right, then the next row. New lines therefore belong at the end, and a removed line needs a placeholder. The first line of a model counts.",
+            "de": "Die Reihenfolge der Zeilen ist die Position in der Textur: von links nach rechts, dann die nächste Reihe. Neue Zeilen gehören deshalb ans Ende, und eine entfernte Zeile braucht einen Platzhalter. Von einem Modell zählt die erste Zeile."
+          },
+          "source": [
+            "src/freelancer/Client/nn_montage_draw.cpp#L95",
+            "src/freelancer/Client/nn_montage_draw.cpp#L129",
+            "src/freelancer/Client/nn_montage_draw.cpp#L155",
+            "src/freelancer/Client/nn_button_control.cpp#L899"
+          ]
+        }
+      ],
+      "example": "[Montage]\nsize = 32\ninterface\\hud\\my_symbol.3db = none, 0.02\nplaceholder1 = none, 0"
+    }
+  ]
+}

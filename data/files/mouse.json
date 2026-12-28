@@ -1,0 +1,792 @@
+{
+ "id": "mouse",
+ "title": {
+  "en": "Mouse cursors",
+  "de": "Mauszeiger"
+ },
+ "summary": {
+  "en": "Pictures, colours and movement of the mouse cursors.",
+  "de": "Bilder, Farben und Bewegung der Mauszeiger."
+ },
+ "found": {
+  "en": "Fixed name DATA\\mouse.ini, read when the game starts.",
+  "de": "Fester Name DATA\\mouse.ini, wird beim Spielstart gelesen."
+ },
+ "sections": [
+  {
+   "name": "Texture",
+   "summary": {
+    "en": "Loads a texture file and picks a texture from it. The [Shape] sections after it cut their pictures out of it.",
+    "de": "Lädt eine Texturdatei und wählt eine Textur daraus. Die [Shape]-Sektionen danach schneiden ihre Bilder daraus aus."
+   },
+   "order": {
+    "en": "file, then name, then the pictures.",
+    "de": "Erst file, dann name, dann die Bilder."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "The texture file (.txm).",
+      "de": "Die Texturdatei (.txm)."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L355"
+     ]
+    },
+    {
+     "name": "name",
+     "aliases": [
+      "texture_name"
+     ],
+     "summary": {
+      "en": "Name of the texture inside the file.",
+      "de": "Name der Textur in der Datei."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L405"
+     ]
+    },
+    {
+     "name": "shape_name",
+     "summary": {
+      "en": "Defines a picture right here, without a [Shape] section.",
+      "de": "Legt ein Bild gleich hier an, ohne eigene [Shape]-Sektion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "At most 23 characters. Has to come after name.",
+      "de": "Höchstens 23 Zeichen. Muss nach name stehen."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L442"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "Area of the picture from shape_name.",
+      "de": "Ausschnitt für das Bild aus shape_name."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner left",
+        "de": "Innen links"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner top",
+        "de": "Innen oben"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner right",
+        "de": "Innen rechts"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner bottom",
+        "de": "Innen unten"
+       },
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "Values of 0 to 1 are fractions of the texture, larger ones are pixels. Width and height 0 mean the whole texture.",
+      "de": "Werte von 0 bis 1 sind Anteile der Textur, größere sind Pixel. Breite und Höhe 0 bedeuten die ganze Textur."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L525"
+     ]
+    },
+    {
+     "name": "tex_shape",
+     "summary": {
+      "en": "Short form: takes the texture of this name and makes a picture of the same name from all of it.",
+      "de": "Kurzform: nimmt die Textur dieses Namens und macht daraus ein gleichnamiges Bild in voller Größe."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L479"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shape",
+   "summary": {
+    "en": "A picture cut out of the texture before it.",
+    "de": "Ein Bild, das aus der Textur davor ausgeschnitten wird."
+   },
+   "order": {
+    "en": "Belongs to the [Texture] before it.",
+    "de": "Gehört zur [Texture] davor."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "aliases": [
+      "shape_name"
+     ],
+     "summary": {
+      "en": "Name of the picture.",
+      "de": "Name des Bilds."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "At most 23 characters. If a name exists twice, the first one counts.",
+      "de": "Höchstens 23 Zeichen. Gibt es einen Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L587"
+     ]
+    },
+    {
+     "name": "x",
+     "summary": {
+      "en": "Left edge in the texture.",
+      "de": "Linker Rand in der Textur."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L600"
+     ]
+    },
+    {
+     "name": "y",
+     "summary": {
+      "en": "Top edge in the texture.",
+      "de": "Oberer Rand in der Textur."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L604"
+     ]
+    },
+    {
+     "name": "w",
+     "summary": {
+      "en": "Width.",
+      "de": "Breite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Values of 0 to 1 are fractions of the texture, larger ones are pixels. Width and height 0 mean the whole texture.",
+      "de": "Werte von 0 bis 1 sind Anteile der Textur, größere sind Pixel. Breite und Höhe 0 bedeuten die ganze Textur."
+     },
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L608"
+     ]
+    },
+    {
+     "name": "h",
+     "summary": {
+      "en": "Height.",
+      "de": "Höhe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L612"
+     ]
+    },
+    {
+     "name": "dim",
+     "summary": {
+      "en": "All values on one line instead of x, y, w and h.",
+      "de": "Alle Werte in einer Zeile statt x, y, w und h."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Width",
+        "de": "Breite"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Height",
+        "de": "Höhe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner left",
+        "de": "Innen links"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner top",
+        "de": "Innen oben"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner right",
+        "de": "Innen rechts"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Inner bottom",
+        "de": "Innen unten"
+       },
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L628"
+     ]
+    },
+    {
+     "name": "upper_left",
+     "summary": {
+      "en": "Top left corner of an inner area of the picture.",
+      "de": "Linke obere Ecke eines inneren Bereichs des Bilds."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Without use for mouse cursors.",
+      "de": "Für Mauszeiger ohne Bedeutung."
+     },
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L616"
+     ]
+    },
+    {
+     "name": "lower_right",
+     "summary": {
+      "en": "Bottom right corner of that area.",
+      "de": "Rechte untere Ecke dieses Bereichs."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/texture_shapes.cpp#L621"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cursor",
+   "summary": {
+    "en": "One mouse cursor. The game asks for fixed names.",
+    "de": "Ein Mauszeiger. Das Spiel fragt feste Namen ab."
+   },
+   "order": {
+    "en": "nickname has to be the first key. At most 20 cursors are loaded; the original file has 19.",
+    "de": "nickname muss der erste Key sein. Höchstens 20 Mauszeiger werden geladen, die Originaldatei hat 19."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the cursor.",
+      "de": "Name des Mauszeigers."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "Arrow",
+         "en": "Normal pointer.",
+         "de": "Normaler Zeiger."
+        },
+        {
+         "value": "Cross",
+         "en": "Crosshair in flight without a target.",
+         "de": "Fadenkreuz im Flug ohne Ziel."
+        },
+        {
+         "value": "Stretch",
+         "en": "Resizing windows.",
+         "de": "Größe von Fenstern ändern."
+        },
+        {
+         "value": "neutral",
+         "en": "Over a neutral object.",
+         "de": "Über einem neutralen Objekt."
+        },
+        {
+         "value": "friendly",
+         "en": "Over a friendly object.",
+         "de": "Über einem freundlichen Objekt."
+        },
+        {
+         "value": "hostile",
+         "en": "Over a hostile object.",
+         "de": "Über einem feindlichen Objekt."
+        },
+        {
+         "value": "fire",
+         "en": "Aiming at the lead marker of a hostile target.",
+         "de": "Beim Zielen auf die Vorhaltemarke eines feindlichen Ziels."
+        },
+        {
+         "value": "fire_neutral",
+         "en": "The same for a neutral target.",
+         "de": "Dasselbe bei einem neutralen Ziel."
+        },
+        {
+         "value": "fire_friendly",
+         "en": "The same for a friendly target.",
+         "de": "Dasselbe bei einem freundlichen Ziel."
+        },
+        {
+         "value": "talk_blowoff",
+         "en": "On a base: over a person who has nothing to offer.",
+         "de": "Auf einer Basis: über einer Person, die nichts zu bieten hat."
+        },
+        {
+         "value": "talk_bribe",
+         "en": "Person with a bribe.",
+         "de": "Person mit einem Bestechungsangebot."
+        },
+        {
+         "value": "talk_rumor",
+         "en": "Person with a rumor.",
+         "de": "Person mit einem Gerücht."
+        },
+        {
+         "value": "talk_mission",
+         "en": "Person with a mission.",
+         "de": "Person mit einem Auftrag."
+        },
+        {
+         "value": "talk_info",
+         "en": "Person with information.",
+         "de": "Person mit einer Information."
+        },
+        {
+         "value": "talk_story",
+         "en": "Person of the story.",
+         "de": "Person der Handlung."
+        },
+        {
+         "value": "talk_commodity_dealer",
+         "en": "Commodity dealer.",
+         "de": "Warenhändler."
+        },
+        {
+         "value": "talk_equip_dealer",
+         "en": "Equipment dealer.",
+         "de": "Ausrüstungshändler."
+        },
+        {
+         "value": "talk_ship_dealer",
+         "en": "Ship dealer.",
+         "de": "Schiffshändler."
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Other names are loaded but never shown.",
+      "de": "Andere Namen werden geladen, aber nie gezeigt."
+     },
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L871",
+      "src/freelancer/Client/gf_character_object.cpp#L996",
+      "src/freelancer/Client/hud_targetable_objects.cpp#L1634"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Fixed picture without animation.",
+      "de": "Festes Bild ohne Animation."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L896"
+     ]
+    },
+    {
+     "name": "anim",
+     "summary": {
+      "en": "Picture or picture sequence. With several frames the name contains %d, which the frame number replaces.",
+      "de": "Bild oder Bildfolge. Bei mehreren Bildern enthält der Name %d, dort setzt das Spiel die Bildnummer ein."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape",
+       "label": {
+        "en": "Name of the pictures",
+        "de": "Name der Bilder"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Number of frames",
+        "de": "Anzahl der Bilder"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Frames per second",
+        "de": "Bilder pro Sekunde"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Counting starts at 0. For a single picture write \"name, 1, 0\".",
+      "de": "Gezählt wird ab 0. Für ein einzelnes Bild „Name, 1, 0“ schreiben."
+     },
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L933",
+      "src/freelancer/Client/input_manager.cpp#L646"
+     ]
+    },
+    {
+     "name": "hotspot",
+     "summary": {
+      "en": "Point of the picture that clicks, from the top left.",
+      "de": "Punkt des Bilds, der klickt, von links oben gemessen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "0",
+       "unit": "px"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "0",
+       "unit": "px"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L910"
+     ]
+    },
+    {
+     "name": "blend",
+     "summary": {
+      "en": "How the picture is mixed with the background.",
+      "de": "Wie das Bild mit dem Hintergrund gemischt wird."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "1",
+       "options": [
+        {
+         "value": "0",
+         "en": "Solid.",
+         "de": "Deckend."
+        },
+        {
+         "value": "1",
+         "en": "Added as light.",
+         "de": "Als Licht addiert."
+        },
+        {
+         "value": "2",
+         "en": "Soft addition.",
+         "de": "Weiche Addition."
+        },
+        {
+         "value": "3",
+         "en": "Added, with transparency.",
+         "de": "Addiert, mit Transparenz."
+        },
+        {
+         "value": "4",
+         "en": "Normal transparency.",
+         "de": "Normale Transparenz."
+        },
+        {
+         "value": "5",
+         "en": "Soft addition with transparency.",
+         "de": "Weiche Addition mit Transparenz."
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L916",
+      "src/freelancer/Client/input_manager.cpp#L785"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour the picture is tinted with.",
+      "de": "Farbe, mit der das Bild eingefärbt wird."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "min": 0,
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "min": 0,
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "min": 0,
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Opacity",
+        "de": "Deckkraft"
+       },
+       "default": "255",
+       "min": 0,
+       "max": 255,
+       "unit": "0-255",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "An opacity of 0 counts as 255.",
+      "de": "Eine Deckkraft von 0 gilt als 255."
+     },
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L920"
+     ]
+    },
+    {
+     "name": "scale",
+     "summary": {
+      "en": "Size factor.",
+      "de": "Größenfaktor."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L956"
+     ]
+    },
+    {
+     "name": "spin",
+     "summary": {
+      "en": "Turns the cursor all the time.",
+      "de": "Dreht den Mauszeiger ständig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "rad/s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L952",
+      "src/freelancer/Client/input_manager.cpp#L667"
+     ]
+    },
+    {
+     "name": "angle",
+     "summary": {
+      "en": "Fixed rotation.",
+      "de": "Feste Drehung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "rad"
+      }
+     ],
+     "notes": {
+      "en": "Without effect if spin is set.",
+      "de": "Wirkungslos, wenn spin gesetzt ist."
+     },
+     "source": [
+      "src/freelancer/Client/input_manager.cpp#L948"
+     ]
+    }
+   ],
+   "example": "[Cursor]\nnickname = Arrow\nanim = my_arrow, 1, 0\nhotspot = 4, 4\nblend = 4\nscale = 0.6"
+  }
+ ]
+}

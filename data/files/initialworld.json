@@ -1,0 +1,285 @@
+{
+  "id": "initialworld",
+  "title": {
+    "en": "Factions and start of the world",
+    "de": "Fraktionen und Anfangszustand der Welt"
+  },
+  "summary": {
+    "en": "Defines all factions (names, infocards, attitude towards each other) and the jump gates and holes that are locked at the start of a new game.",
+    "de": "Legt alle Fraktionen fest (Namen, Infocards, Haltung untereinander) und dazu die Sprungtore und Sprunglöcher, die beim Start eines neuen Spiels gesperrt sind."
+  },
+  "found": {
+    "en": "Fixed entries in freelancer.ini: [Data] groups (names of the factions) and [Freelancer] initial_world (attitudes, locked gates). Both have to point to the same file. A multiplayer server reads it at every start. In single player a new game copies the whole text of the file into its savegame: existing savegames keep their old attitudes and locks, and the file has to stay plain text. A compressed (BINI) file breaks new games.",
+    "de": "Feste Einträge in der freelancer.ini: [Data] groups (Namen der Fraktionen) und [Freelancer] initial_world (Haltungen, gesperrte Tore). Beide müssen auf dieselbe Datei zeigen. Ein Multiplayer-Server liest sie bei jedem Start. Im Einzelspieler kopiert ein neues Spiel den ganzen Text der Datei in seinen Spielstand: Vorhandene Spielstände behalten also ihre alten Haltungen und Sperren, und die Datei muss reiner Text bleiben. Eine komprimierte Datei (BINI) macht neue Spiele kaputt."
+  },
+  "sections": [
+    {
+      "name": "Group",
+      "summary": {
+        "en": "One faction and what it thinks of the others. A new faction also needs an entry in faction_prop.ini for its ships, and should get a house line in the start files of the player (NewPlayer.fl and MPNewCharacter.fl next to Freelancer.exe), because the player's own standing is not set here.",
+        "de": "Eine Fraktion und was sie von den anderen hält. Eine neue Fraktion braucht außerdem einen Eintrag in der faction_prop.ini für ihre Schiffe und sollte eine house-Zeile in den Startdateien des Spielers (NewPlayer.fl und MPNewCharacter.fl neben der Freelancer.exe) bekommen, denn das Ansehen des Spielers steht nicht hier."
+      },
+      "order": {
+        "en": "The first four lines are read by position: nickname, ids_name, ids_info, ids_short_name. An additional or missing line shifts everything after it. The rep lines come after them.",
+        "de": "Die ersten vier Zeilen werden nach ihrer Position gelesen: nickname, ids_name, ids_info, ids_short_name. Eine zusätzliche oder fehlende Zeile verschiebt alles danach. Die rep-Zeilen folgen dahinter."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name of the faction. Everything else refers to it by this name.",
+            "de": "Name der Fraktion. Alles andere verweist über diesen Namen auf sie."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "faction"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "At most 15 characters, the rest is cut off without a message. Has to be the first line. Only a 16-bit number made from the name is kept: two names with the same number would become one faction, which is rare but not reported.",
+            "de": "Höchstens 15 Zeichen, der Rest wird ohne Meldung abgeschnitten. Muss die erste Zeile sein. Intern bleibt nur eine 16-Bit-Zahl aus dem Namen: Zwei Namen mit derselben Zahl würden zu einer Fraktion, das ist selten, wird aber nicht gemeldet."
+          },
+          "source": [
+            "src/Common/common_reputation.cpp#L129",
+            "src/Common/common_reputation.cpp#L95"
+          ]
+        },
+        {
+          "name": "ids_name",
+          "summary": {
+            "en": "Full name of the faction, as in the player's reputation list.",
+            "de": "Voller Name der Fraktion, etwa in der Ruf-Liste des Spielers."
+          },
+          "values": [
+            {
+              "type": "ids"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Has to be the second line. The game takes the number of the second line whatever its key is called.",
+            "de": "Muss die zweite Zeile sein. Das Spiel nimmt die Zahl aus der zweiten Zeile, egal wie der Key heißt."
+          },
+          "source": [
+            "src/Common/common_reputation.cpp#L141",
+            "src/freelancer/Client/nn_player_info.cpp#L464"
+          ]
+        },
+        {
+          "name": "ids_info",
+          "summary": {
+            "en": "Infocard of the faction.",
+            "de": "Infocard der Fraktion."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only counts as the third line. Anywhere else it is lost without a message.",
+            "de": "Zählt nur als dritte Zeile. An jeder anderen Stelle geht er ohne Meldung verloren."
+          },
+          "source": [
+            "src/Common/common_reputation.cpp#L144",
+            "src/freelancer/Client/nn_player_info.cpp#L702"
+          ]
+        },
+        {
+          "name": "ids_short_name",
+          "summary": {
+            "en": "Short name for the contact list and the target display.",
+            "de": "Kurzname für die Kontaktliste und die Zielanzeige."
+          },
+          "values": [
+            {
+              "type": "ids",
+              "default": "0"
+            }
+          ],
+          "notes": {
+            "en": "Only counts as the fourth line.",
+            "de": "Zählt nur als vierte Zeile."
+          },
+          "source": [
+            "src/Common/common_reputation.cpp#L150",
+            "src/freelancer/Client/hud_target.cpp#L1077"
+          ]
+        },
+        {
+          "name": "rep",
+          "summary": {
+            "en": "What this faction thinks of another one.",
+            "de": "Was diese Fraktion von einer anderen hält."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Attitude: -1 hates, 0 neutral, 1 loves",
+                "de": "Haltung: -1 hasst, 0 neutral, 1 liebt"
+              }
+            },
+            {
+              "type": "nickname",
+              "of": "faction",
+              "label": {
+                "en": "Other faction",
+                "de": "Andere Fraktion"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Works in one direction only: write it in both factions. -0.6 or lower means hostile (red, docking refused), 0.6 or higher friendly (green). Two lines for the same faction: the first one counts. A missing line means 0, an unknown name has no effect and gives no message, and towards itself a faction always has 1, whatever the file says. The value is not checked; during the game changes stay between -1 and 1. The original files only use -0.65, -0.3, 0, 0.65 and 0.91.",
+            "de": "Gilt nur in einer Richtung: in beide Fraktionen eintragen. Ab -0.6 abwärts ist sie feindlich (rot, Andocken verweigert), ab 0.6 freundlich (grün). Bei zwei Zeilen für dieselbe Fraktion zählt die erste. Fehlt eine Zeile, gilt 0; ein unbekannter Name wirkt nicht und wird nicht gemeldet; sich selbst gegenüber hat eine Fraktion immer 1, egal was in der Datei steht. Der Wert wird nicht geprüft, Änderungen im Spiel bleiben zwischen -1 und 1. Die Originaldateien benutzen nur -0.65, -0.3, 0, 0.65 und 0.91."
+          },
+          "source": [
+            "src/Common/common_reputation.cpp#L120",
+            "src/Common/common_reputation.cpp#L214",
+            "src/Common/common_reputation.cpp#L348",
+            "src/Content/DockQueues.cpp#L46",
+            "src/freelancer/Client/hud_target.cpp#L1309"
+          ]
+        }
+      ],
+      "example": "[Group]\nnickname = my_miners_grp\nids_name = 458753\nids_info = 458754\nids_short_name = 458755\nrep = 0.65, co_kt_grp\nrep = -0.65, my_raiders_grp\nrep = 0, li_p_grp"
+    },
+    {
+      "name": "locked_gates",
+      "summary": {
+        "en": "Jump gates, jump holes and other dockable objects that are locked at the start. Missions unlock them later.",
+        "de": "Sprungtore, Sprunglöcher und andere Objekte zum Andocken, die am Anfang gesperrt sind. Missionen geben sie später frei."
+      },
+      "keys": [
+        {
+          "name": "locked_gate",
+          "summary": {
+            "en": "Object that no player can use. Docking is refused, and the route planner avoids it.",
+            "de": "Objekt, das kein Spieler benutzen kann. Das Andocken wird verweigert, und die Routenplanung umgeht es."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Hash of the object's nickname",
+                "de": "Hash des Objekt-Nicknames"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Decimal hash of the nickname in the system file, not the nickname itself: text or a hexadecimal number gives a wrong id without a message. The other end of a connection has its own number and needs its own line. To open everything in multiplayer, delete these lines on the server; in single player it only affects new games.",
+            "de": "Dezimaler Hash des Nicknames aus der Systemdatei, nicht der Nickname selbst: Text oder eine Hexadezimalzahl ergibt ohne Meldung eine falsche Nummer. Das andere Ende einer Verbindung hat eine eigene Nummer und braucht eine eigene Zeile. Um im Multiplayer alles zu öffnen, diese Zeilen auf dem Server löschen; im Einzelspieler wirkt das nur auf neue Spiele."
+          },
+          "source": [
+            "src/Content/SpaceSupport.cpp#L1326",
+            "src/Content/SystemConnections.cpp#L412",
+            "src/Content/DockQueues.cpp#L800"
+          ]
+        },
+        {
+          "name": "npc_locked_gate",
+          "summary": {
+            "en": "Object that the ordinary traffic does not use.",
+            "de": "Objekt, das der gewöhnliche Verkehr nicht benutzt."
+          },
+          "values": [
+            {
+              "type": "int",
+              "label": {
+                "en": "Hash of the object's nickname",
+                "de": "Hash des Objekt-Nicknames"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "Same number format as locked_gate. Ships placed by missions are not affected.",
+            "de": "Gleiches Zahlenformat wie bei locked_gate. Schiffe aus Missionen sind nicht betroffen."
+          },
+          "source": [
+            "src/Content/SpaceSupport.cpp#L1331",
+            "src/Content/SpaceSupport.cpp#L1294"
+          ]
+        }
+      ],
+      "example": "[locked_gates]\nlocked_gate = 2412345678\nnpc_locked_gate = 2412345678"
+    },
+    {
+      "name": "Time",
+      "summary": {
+        "en": "Elapsed game time at the start. The original file does not have this section.",
+        "de": "Vergangene Spielzeit beim Start. Die Originaldatei hat diese Sektion nicht."
+      },
+      "keys": [
+        {
+          "name": "seconds",
+          "summary": {
+            "en": "Seconds that have already passed.",
+            "de": "Sekunden, die schon vergangen sind."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "0",
+              "unit": "s"
+            }
+          ],
+          "notes": {
+            "en": "The first line counts, whatever its key is called.",
+            "de": "Es zählt die erste Zeile, egal wie der Key heißt."
+          },
+          "source": [
+            "src/Server/IServerImpl.cpp#L2887"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DynBaseInfo",
+      "summary": {
+        "en": "Read, but the result is thrown away.",
+        "de": "Wird gelesen, das Ergebnis aber verworfen."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Base. Without effect.",
+            "de": "Basis. Ohne Wirkung."
+          },
+          "status": "ignored",
+          "source": [
+            "src/Content/BaseDB.cpp#L464"
+          ]
+        }
+      ],
+      "status": "ignored"
+    },
+    {
+      "name": "DynSysInfo",
+      "summary": {
+        "en": "Read, but the result is thrown away.",
+        "de": "Wird gelesen, das Ergebnis aber verworfen."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "System. Without effect.",
+            "de": "System. Ohne Wirkung."
+          },
+          "status": "ignored",
+          "source": [
+            "src/Content/SystemInfo.cpp#L2090"
+          ]
+        }
+      ],
+      "status": "ignored"
+    }
+  ]
+}

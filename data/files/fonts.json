@@ -1,0 +1,92 @@
+{
+  "id": "fonts",
+  "title": {
+    "en": "Fonts of the interface",
+    "de": "Schriften der Oberfläche"
+  },
+  "summary": {
+    "en": "Fonts for buttons, titles, the HUD and the navigation map.",
+    "de": "Schriften für Knöpfe, Titel, HUD und Navigationskarte."
+  },
+  "found": {
+    "en": "[Data] fonts in freelancer.ini.",
+    "de": "[Data] fonts in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "TrueType",
+      "summary": {
+        "en": "One font. The game asks for fixed names such as ButtonText and PageHeader; new names are not used by anything.",
+        "de": "Eine Schrift. Das Spiel fragt nach festen Namen wie ButtonText und PageHeader; neue Namen benutzt nichts."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name by which the game finds the font.",
+            "de": "Name, unter dem das Spiel die Schrift findet."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "font"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "If a nickname exists twice, the first section counts.",
+            "de": "Gibt es einen Nickname doppelt, zählt die erste Sektion."
+          },
+          "source": [
+            "src/freelancer/Client/font_imp.cpp#L610",
+            "src/freelancer/Client/font_imp.cpp#L675"
+          ]
+        },
+        {
+          "name": "font",
+          "summary": {
+            "en": "Windows name of the font.",
+            "de": "Windows-Name der Schrift."
+          },
+          "values": [
+            {
+              "type": "text"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "The font has to be installed on the player's computer. Always drawn neither bold nor italic.",
+            "de": "Die Schrift muss auf dem Rechner des Spielers installiert sein. Sie wird nie fett oder kursiv dargestellt."
+          },
+          "source": [
+            "src/freelancer/Client/font_imp.cpp#L623",
+            "src/freelancer/Client/font_imp.cpp#L666"
+          ]
+        },
+        {
+          "name": "fixed_height",
+          "summary": {
+            "en": "Height of the font as a fraction of the screen height.",
+            "de": "Höhe der Schrift als Anteil der Bildschirmhöhe."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "0"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "0.03 is 18 pixels at 800x600. It grows with the resolution. The original files use 0.015 to 0.06.",
+            "de": "0.03 sind 18 Pixel bei 800x600. Die Höhe wächst mit der Auflösung. Die Originaldateien benutzen 0.015 bis 0.06."
+          },
+          "source": [
+            "src/freelancer/Client/font_imp.cpp#L636",
+            "src/freelancer/Client/font_imp.cpp#L310"
+          ]
+        }
+      ],
+      "example": "[TrueType]\nnickname = ButtonText\nfont = Arial\nfixed_height = 0.028"
+    }
+  ]
+}

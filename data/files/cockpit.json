@@ -1,0 +1,262 @@
+{
+ "id": "cockpit",
+ "title": {
+  "en": "Cockpits",
+  "de": "Cockpits"
+ },
+ "summary": {
+  "en": "Cockpit model of a ship, and the positions of its turret and rear view cameras.",
+  "de": "Cockpitmodell eines Schiffs und die Positionen seiner Geschütz- und Rückblickkamera."
+ },
+ "found": {
+  "en": "Named by the cockpit key of the ship. If it names none, cockpits\\cockpit.ini is used.",
+  "de": "Der Key cockpit des Schiffs nennt die Datei. Nennt er keine, wird cockpits\\cockpit.ini genommen."
+ },
+ "sections": [
+  {
+   "name": "Cockpit",
+   "summary": {
+    "en": "The model seen in the first-person view.",
+    "de": "Das Modell, das in der Cockpitansicht zu sehen ist."
+   },
+   "keys": [
+    {
+     "name": "mesh",
+     "summary": {
+      "en": "Model of the cockpit. An empty value shows none.",
+      "de": "Modell des Cockpits. Ein leerer Wert zeigt keines."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to the DATA folder. A part of the model whose name contains \"cam\" sets the position of the head.",
+      "de": "Relativ zum DATA-Ordner. Ein Teil des Modells, dessen Name „cam“ enthält, legt die Position des Kopfes fest."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera_first.cpp#L618"
+     ]
+    },
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Materials for the cockpit model.",
+      "de": "Materialien für das Cockpitmodell."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Only one file. Not used in the original game files.",
+      "de": "Nur eine Datei. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/space_camera_first.cpp#L633"
+     ]
+    },
+    {
+     "name": "int_brightness",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "head_turn",
+     "summary": {
+      "en": "Read, but not used. The view in the cockpit does not turn with it.",
+      "de": "Wird gelesen, aber nicht benutzt. Der Blick im Cockpit ändert sich dadurch nicht."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/space_camera_first.cpp#L648",
+      "src/freelancer/Client/space_camera_first.cpp#L45"
+     ]
+    }
+   ],
+   "example": "[Cockpit]\nmesh = cockpits\\mymod\\my_cockpit.cmp"
+  },
+  {
+   "name": "TurretCamera",
+   "summary": {
+    "en": "Camera of the turret view. If a key is missing, the value of the cockpit used before stays.",
+    "de": "Kamera der Geschützansicht. Fehlt ein Key, bleibt der Wert des vorher benutzten Cockpits stehen."
+   },
+   "keys": [
+    {
+     "name": "tether",
+     "summary": {
+      "en": "Position of the camera relative to the ship.",
+      "de": "Position der Kamera relativ zum Schiff."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Right",
+        "de": "Rechts"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Up",
+        "de": "Oben"
+       },
+       "default": "5",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Back",
+        "de": "Hinten"
+       },
+       "default": "25",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera_turret.cpp#L394"
+     ]
+    },
+    {
+     "name": "yaw_rotate_speed",
+     "summary": {
+      "en": "How fast the camera turns sideways with the mouse.",
+      "de": "Wie schnell die Kamera mit der Maus seitlich dreht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "2.0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera_turret.cpp#L404"
+     ]
+    },
+    {
+     "name": "pitch_rotate_speed",
+     "summary": {
+      "en": "How fast the camera turns up and down with the mouse.",
+      "de": "Wie schnell die Kamera mit der Maus nach oben und unten dreht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera_turret.cpp#L408"
+     ]
+    },
+    {
+     "name": "accel_speed",
+     "summary": {
+      "en": "How quickly the camera reaches its turning speed. Lower values feel softer.",
+      "de": "Wie schnell die Kamera ihre Drehgeschwindigkeit erreicht. Kleinere Werte wirken weicher."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera_turret.cpp#L412"
+     ]
+    }
+   ],
+   "example": "[TurretCamera]\ntether = 0, 11, 36\nyaw_rotate_speed = 2.0\npitch_rotate_speed = 1.5\naccel_speed = 5"
+  },
+  {
+   "name": "RearViewCamera",
+   "summary": {
+    "en": "Camera of the rear view. If a key is missing, the value of the cockpit used before stays.",
+    "de": "Kamera des Rückblicks. Fehlt ein Key, bleibt der Wert des vorher benutzten Cockpits stehen."
+   },
+   "keys": [
+    {
+     "name": "view_position",
+     "summary": {
+      "en": "Position of the camera relative to the ship.",
+      "de": "Position der Kamera relativ zum Schiff."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Right",
+        "de": "Rechts"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Up",
+        "de": "Oben"
+       },
+       "default": "5",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Back",
+        "de": "Hinten"
+       },
+       "default": "20",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/space_camera_rear.cpp#L177"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CockpitCamera",
+   "status": "ignored",
+   "summary": {
+    "en": "Not read from the cockpit files. The camera of the cockpit view is set in cameras.ini.",
+    "de": "Wird aus den Cockpitdateien nicht gelesen. Die Kamera der Cockpitansicht wird in cameras.ini eingestellt."
+   },
+   "keys": [
+    {
+     "name": "znear",
+     "summary": {
+      "en": "Not read here.",
+      "de": "Wird hier nicht gelesen."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "Camera",
+   "aliases": [
+    "ThirdPerson",
+    "Turret",
+    "RearView"
+   ],
+   "status": "ignored",
+   "summary": {
+    "en": "Old section names. The game only logs that they are no longer supported.",
+    "de": "Alte Sektionsnamen. Das Spiel protokolliert nur, dass sie nicht mehr unterstützt werden."
+   }
+  }
+ ]
+}

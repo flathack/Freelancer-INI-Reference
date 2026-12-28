@@ -1,0 +1,881 @@
+{
+ "id": "perf-options",
+ "title": {
+  "en": "Player's settings",
+  "de": "Einstellungen des Spielers"
+ },
+ "summary": {
+  "en": "Stores graphics, sound and control settings of the player. Mods usually set the defaults in optlist.ini instead.",
+  "de": "Speichert die Grafik-, Klang- und Steuerungseinstellungen des Spielers. Mods legen die Standardwerte besser in der optlist.ini fest."
+ },
+ "found": {
+  "en": "PerfOptions.ini in My Games/Freelancer below the documents folder. The game reads it at the start and writes it again there and when leaving the options, so edit it only while the game is closed. If the file is missing or faulty, the game takes the defaults and tests the computer.",
+  "de": "PerfOptions.ini in My Games/Freelancer im Dokumente-Ordner. Das Spiel liest sie beim Start und schreibt sie dabei und beim Verlassen der Optionen neu, also nur bei geschlossenem Spiel ändern. Fehlt die Datei oder ist sie fehlerhaft, nimmt das Spiel die Standardwerte und prüft den Rechner."
+ },
+ "sections": [
+  {
+   "name": "PerfVersion",
+   "summary": {
+    "en": "Version of the file. Has to come before [PerfOptions].",
+    "de": "Version der Datei. Muss vor [PerfOptions] stehen."
+   },
+   "keys": [
+    {
+     "name": "version",
+     "summary": {
+      "en": "Version of the format. Below 5 the whole file is dropped.",
+      "de": "Version des Formats. Unter 5 wird die ganze Datei verworfen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "5"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L531"
+     ]
+    },
+    {
+     "name": "SkipMachineWarnings",
+     "summary": {
+      "en": "Suppresses the warnings about a computer that is too weak.",
+      "de": "Unterdrückt die Warnungen vor einem zu schwachen Rechner."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L533",
+      "src/freelancer/Client/engine_init.cpp#L384"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PerfCount",
+   "summary": {
+    "en": "Check number for [PerfOptions].",
+    "de": "Prüfzahl für [PerfOptions]."
+   },
+   "keys": [
+    {
+     "name": "count",
+     "summary": {
+      "en": "Number of options below. Has to match exactly.",
+      "de": "Zahl der Optionen darunter. Muss genau stimmen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "36"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L546",
+      "src/freelancer/Client/perf_options.cpp#L601"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PerfOptions",
+   "summary": {
+    "en": "The settings from the options menu, normally between 0.0 and 1.0.",
+    "de": "Die Einstellungen aus dem Optionsmenü, in der Regel zwischen 0.0 und 1.0."
+   },
+   "order": {
+    "en": "Has to come after [PerfVersion]. All 36 options have to be there exactly once: if one is missing, twice or negative, the game drops the whole file and uses its defaults. Upper and lower case of the names matter.",
+    "de": "Muss nach [PerfVersion] stehen. Alle 36 Optionen müssen genau einmal da sein: Fehlt eine, steht sie doppelt da oder ist sie negativ, verwirft das Spiel die ganze Datei und nimmt seine Standardwerte. Groß- und Kleinschreibung der Namen zählt."
+   },
+   "keys": [
+    {
+     "name": "mouse_speed",
+     "summary": {
+      "en": "Speed of the mouse pointer.",
+      "de": "Geschwindigkeit des Mauszeigers."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L305"
+     ]
+    },
+    {
+     "name": "gamma_ramp",
+     "summary": {
+      "en": "Brightness of the picture.",
+      "de": "Helligkeit des Bildes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L306"
+     ]
+    },
+    {
+     "name": "DitherControl",
+     "summary": {
+      "en": "Dithering of colours, useful with 16-bit colour.",
+      "de": "Farbrasterung, sinnvoll bei 16 Bit Farbtiefe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On from 0.3.",
+      "de": "Ein ab 0.3."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L307"
+     ]
+    },
+    {
+     "name": "MipFilterControlCallback",
+     "summary": {
+      "en": "Smooth transitions between texture sizes. They are always on, whatever the value.",
+      "de": "Weiche Übergänge zwischen Texturgrößen. Sie sind immer an, egal welcher Wert hier steht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L308"
+     ]
+    },
+    {
+     "name": "TurnSensitivity",
+     "summary": {
+      "en": "How strongly the ship reacts when steering with the mouse.",
+      "de": "Wie stark das Schiff auf das Steuern mit der Maus reagiert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L313",
+      "src/freelancer/Client/perf_options.cpp#L175"
+     ]
+    },
+    {
+     "name": "generic_effect_perf",
+     "summary": {
+      "en": "Detail of effects such as explosions and engine flames.",
+      "de": "Detailgrad von Effekten wie Explosionen und Antriebsflammen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L314",
+      "src/freelancer/Client/perf_options.cpp#L129"
+     ]
+    },
+    {
+     "name": "Nebula",
+     "summary": {
+      "en": "Detail of nebulae.",
+      "de": "Detailgrad der Nebel."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L315"
+     ]
+    },
+    {
+     "name": "SunEffect",
+     "summary": {
+      "en": "Detail of the suns.",
+      "de": "Detailgrad der Sonnen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "0.75 is already the full effect.",
+      "de": "Schon 0.75 bringt die volle Wirkung."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L316",
+      "src/freelancer/Client/perf_options.cpp#L133"
+     ]
+    },
+    {
+     "name": "Asteroids",
+     "summary": {
+      "en": "Detail and number of asteroids.",
+      "de": "Detailgrad und Menge der Asteroiden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L317"
+     ]
+    },
+    {
+     "name": "space_dust_detail",
+     "summary": {
+      "en": "Amount of dust drifting past.",
+      "de": "Menge des vorbeiziehenden Weltraumstaubs."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L318",
+      "src/freelancer/Client/perf_options.cpp#L127"
+     ]
+    },
+    {
+     "name": "star_sphere",
+     "summary": {
+      "en": "Detail of the starry sky.",
+      "de": "Detailgrad des Sternenhimmels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L319"
+     ]
+    },
+    {
+     "name": "AtmosphereMaterialConfig",
+     "summary": {
+      "en": "Atmospheres of planets.",
+      "de": "Atmosphären der Planeten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On only at 1.0.",
+      "de": "Ein nur bei 1.0."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L320",
+      "src/freelancer/Client/perf_options.cpp#L165"
+     ]
+    },
+    {
+     "name": "HUDAnimConfig",
+     "summary": {
+      "en": "Animated surfaces in the cockpit display.",
+      "de": "Animierte Flächen in der Cockpitanzeige."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On only at 1.0.",
+      "de": "Ein nur bei 1.0."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L321",
+      "src/freelancer/Client/perf_options.cpp#L165"
+     ]
+    },
+    {
+     "name": "level_of_detail",
+     "summary": {
+      "en": "Distance up to which models are shown in full detail.",
+      "de": "Entfernung, bis zu der Modelle mit allen Details zu sehen sind."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "Below 0.75 the distances shrink down to half, above it they grow up to double.",
+      "de": "Unter 0.75 schrumpfen die Entfernungen bis auf die Hälfte, darüber wachsen sie bis auf das Doppelte."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L322",
+      "src/freelancer/Client/perf_options.cpp#L258"
+     ]
+    },
+    {
+     "name": "use_environment_maps",
+     "summary": {
+      "en": "Reflections on ships.",
+      "de": "Spiegelungen auf Schiffen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0 if the graphics card can do it.",
+      "de": "Ein ab mehr als 0, wenn die Grafikkarte es kann."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L323",
+      "src/freelancer/Client/perf_options.cpp#L189"
+     ]
+    },
+    {
+     "name": "high_detail_textures",
+     "summary": {
+      "en": "Quality of textures.",
+      "de": "Qualität der Texturen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "Steps above 0.3, 0.4, 0.5 and 0.6; the last one gives the finest textures and needs enough video memory.",
+      "de": "Stufen über 0.3, 0.4, 0.5 und 0.6; die letzte bringt die feinsten Texturen und braucht genug Grafikspeicher."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L324",
+      "src/freelancer/Client/perf_options.cpp#L207"
+     ]
+    },
+    {
+     "name": "sound_max_dist_scale",
+     "summary": {
+      "en": "Distance up to which sounds are heard.",
+      "de": "Entfernung, bis zu der Geräusche zu hören sind."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L325",
+      "src/freelancer/Client/perf_options.cpp#L78"
+     ]
+    },
+    {
+     "name": "sound_level_of_detail",
+     "summary": {
+      "en": "Sound quality: 1.0 best, 0.5 medium, 0.0 lowest.",
+      "de": "Klangqualität: 1.0 beste, 0.5 mittlere, 0.0 niedrigste."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L326",
+      "src/freelancer/Client/perf_options.cpp#L84"
+     ]
+    },
+    {
+     "name": "USE_3D_SOUNDS",
+     "summary": {
+      "en": "3D sound.",
+      "de": "3D-Klang."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On from 1.0.",
+      "de": "Ein ab 1.0."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L327",
+      "src/freelancer/Client/menu_sound_arch.cpp#L3538"
+     ]
+    },
+    {
+     "name": "audio_music",
+     "summary": {
+      "en": "Volume of the music.",
+      "de": "Lautstärke der Musik."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L328"
+     ]
+    },
+    {
+     "name": "audio_ambient",
+     "summary": {
+      "en": "Volume of ambient sounds.",
+      "de": "Lautstärke der Umgebungsgeräusche."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L329"
+     ]
+    },
+    {
+     "name": "audio_sfx",
+     "summary": {
+      "en": "Volume of effects such as weapons and engines.",
+      "de": "Lautstärke der Effekte, etwa Waffen und Antriebe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L330"
+     ]
+    },
+    {
+     "name": "audio_interface",
+     "summary": {
+      "en": "Volume of menu and interface sounds.",
+      "de": "Lautstärke der Menü- und Oberflächengeräusche."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L331"
+     ]
+    },
+    {
+     "name": "audio_voice",
+     "summary": {
+      "en": "Volume of voices.",
+      "de": "Lautstärke der Stimmen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L332"
+     ]
+    },
+    {
+     "name": "rtc_performance",
+     "summary": {
+      "en": "Detail on bases and in cutscenes. rtcslider.ini says what each step means.",
+      "de": "Detailgrad auf Basen und in Zwischensequenzen. Was die Stufen bedeuten, steht in der rtcslider.ini."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L335"
+     ]
+    },
+    {
+     "name": "general_graphics",
+     "summary": {
+      "en": "Preset chosen on the graphics page.",
+      "de": "Auf der Grafikseite gewählte Voreinstellung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0"
+      }
+     ],
+     "notes": {
+      "en": "Kept for the options menu only; the picture is decided by the single settings.",
+      "de": "Nur für das Optionsmenü; über das Bild entscheiden die einzelnen Einstellungen."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L336",
+      "src/freelancer/Client/perf_options.cpp#L123"
+     ]
+    },
+    {
+     "name": "advanced_graphics",
+     "summary": {
+      "en": "Probably whether the page with the single graphics settings is in use.",
+      "de": "Vermutlich, ob die Seite mit den einzelnen Grafikeinstellungen benutzt wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L337",
+      "src/freelancer/Client/perf_options.cpp#L124"
+     ]
+    },
+    {
+     "name": "default_graphics",
+     "summary": {
+      "en": "Preset the game found suitable for this computer.",
+      "de": "Voreinstellung, die das Spiel für diesen Rechner passend fand."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L338",
+      "src/freelancer/Client/perf_options.cpp#L125"
+     ]
+    },
+    {
+     "name": "skip_transition_scripts",
+     "summary": {
+      "en": "Skips the short scenes when changing rooms, docking and launching.",
+      "de": "Überspringt die kurzen Szenen beim Raumwechsel, Andocken und Starten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L339"
+     ]
+    },
+    {
+     "name": "enable_tooltips",
+     "summary": {
+      "en": "Short help texts at the mouse pointer.",
+      "de": "Kurze Hilfetexte am Mauszeiger."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0.5.",
+      "de": "Ein ab mehr als 0.5."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L340",
+      "src/freelancer/Client/perf_options.cpp#L114"
+     ]
+    },
+    {
+     "name": "enable_rollover",
+     "summary": {
+      "en": "Help texts when the pointer is over a button.",
+      "de": "Hilfetexte, wenn der Zeiger über einem Knopf steht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0.5.",
+      "de": "Ein ab mehr als 0.5."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L341",
+      "src/freelancer/Client/perf_options.cpp#L115"
+     ]
+    },
+    {
+     "name": "cockpit",
+     "summary": {
+      "en": "Shows the cockpit in the first-person view.",
+      "de": "Zeigt in der Ich-Perspektive das Cockpit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0.5.",
+      "de": "Ein ab mehr als 0.5."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L342",
+      "src/freelancer/Client/perf_options.cpp#L116"
+     ]
+    },
+    {
+     "name": "USE_DYNAMIC_COMM_HEAD",
+     "summary": {
+      "en": "Moving portraits in the comm window.",
+      "de": "Bewegte Porträts im Funkfenster."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0.",
+      "de": "Ein ab mehr als 0."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L343",
+      "src/freelancer/Client/perf_options.cpp#L97"
+     ]
+    },
+    {
+     "name": "DIFFICULTY_SCALE",
+     "summary": {
+      "en": "Difficulty in single player.",
+      "de": "Schwierigkeit im Einzelspieler."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "2"
+      }
+     ],
+     "notes": {
+      "en": "Larger values count as 2.0.",
+      "de": "Größere Werte zählen als 2.0."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L344",
+      "src/Server/IServerImpl.cpp#L2607"
+     ]
+    },
+    {
+     "name": "autohide_maneuver_bar",
+     "summary": {
+      "en": "Hides the manoeuvre bar at the top until the pointer gets there.",
+      "de": "Blendet die Manöverleiste oben aus, bis der Zeiger dorthin kommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "notes": {
+      "en": "On above 0.5.",
+      "de": "Ein ab mehr als 0.5."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L345",
+      "src/freelancer/Client/perf_options.cpp#L118"
+     ]
+    },
+    {
+     "name": "max_submitted_sounds",
+     "summary": {
+      "en": "Number of sounds at the same time, divided by 100: 0.32 means 32.",
+      "de": "Zahl gleichzeitiger Geräusche, geteilt durch 100: 0.32 heißt 32."
+     },
+     "values": [
+      {
+       "type": "float",
+       "min": "0",
+       "max": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L346",
+      "src/freelancer/Client/perf_options.cpp#L107"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Display",
+   "summary": {
+    "en": "Screen mode.",
+    "de": "Bildschirmmodus."
+   },
+   "keys": [
+    {
+     "name": "size",
+     "summary": {
+      "en": "Resolution. 0, 0 lets the game choose.",
+      "de": "Auflösung. Bei 0, 0 wählt das Spiel selbst."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "width",
+        "de": "Breite"
+       },
+       "unit": "px"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       },
+       "unit": "px"
+      }
+     ],
+     "notes": {
+      "en": "Settings on the command line come first.",
+      "de": "Angaben auf der Kommandozeile gehen vor."
+     },
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L587"
+     ]
+    },
+    {
+     "name": "color_bpp",
+     "summary": {
+      "en": "Colour depth.",
+      "de": "Farbtiefe."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "16",
+         "en": "16 bit",
+         "de": "16 Bit"
+        },
+        {
+         "value": "32",
+         "en": "32 bit",
+         "de": "32 Bit"
+        },
+        {
+         "value": "-1",
+         "en": "the game chooses",
+         "de": "das Spiel wählt"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L592"
+     ]
+    },
+    {
+     "name": "depth_bpp",
+     "summary": {
+      "en": "Precision of the depth buffer in bits; -1 lets the game choose.",
+      "de": "Genauigkeit des Tiefenpuffers in Bit; bei -1 wählt das Spiel."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/perf_options.cpp#L594"
+     ]
+    }
+   ],
+   "example": "[Display]\nsize = 1920, 1080\ncolor_bpp = 32\ndepth_bpp = -1"
+  }
+ ]
+}

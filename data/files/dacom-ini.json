@@ -1,0 +1,1765 @@
+{
+ "id": "dacom-ini",
+ "title": {
+  "en": "Engine configuration",
+  "de": "Engine-Konfiguration"
+ },
+ "summary": {
+  "en": "Which engine parts are loaded and how graphics, sound and effects are set up. For mods mainly the pool sizes in [Alchemy] and the material rules are of interest.",
+  "de": "Welche Engine-Teile geladen werden und wie Grafik, Sound und Effekte eingestellt sind. Für Mods sind vor allem die Poolgrößen in [Alchemy] und die Materialregeln interessant."
+ },
+ "found": {
+  "en": "EXE\\dacom.ini for the client and EXE\\dacomsrv.ini for the dedicated server. These files use a different reader than the other INI files: if a section or a key exists twice, only the first one counts. For yes or no it accepts true, yes, 1, false, no and 0.",
+  "de": "EXE\\dacom.ini für den Client und EXE\\dacomsrv.ini für den eigenständigen Server. Diese Dateien haben einen anderen Leser als die übrigen INI-Dateien: Gibt es eine Sektion oder einen Key doppelt, zählt nur der erste. Für Ja oder Nein nimmt er true, yes, 1, false, no und 0."
+ },
+ "sections": [
+  {
+   "name": "DACOM",
+   "summary": {
+    "en": "Where the engine DLLs are.",
+    "de": "Wo die Engine-DLLs liegen."
+   },
+   "keys": [
+    {
+     "name": "DllPath",
+     "summary": {
+      "en": "Folder of the DLLs from [Libraries], relative to the EXE folder.",
+      "de": "Ordner der DLLs aus [Libraries], relativ zum EXE-Ordner."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Write .\\ or a path beginning with .\\ or ..\\. A single dot makes the game hang.",
+      "de": ".\\ oder einen Pfad mit .\\ oder ..\\ am Anfang schreiben. Ein einzelner Punkt lässt das Spiel hängen."
+     },
+     "source": [
+      "src/dacom/dacom.cpp#L1485"
+     ]
+    },
+    {
+     "name": "IgnoreDACOMEnv",
+     "summary": {
+      "en": "true ignores the environment variable DACOM, which otherwise replaces DllPath.",
+      "de": "true ignoriert die Umgebungsvariable DACOM, die sonst DllPath ersetzt."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Here only true or 1 works, not yes.",
+      "de": "Hier wirkt nur true oder 1, nicht yes."
+     },
+     "source": [
+      "src/dacom/dacom.cpp#L1551"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Libraries",
+   "summary": {
+    "en": "The engine DLLs, one name per line without an equals sign. Patches and plugins for the client are often entered here.",
+    "de": "Die Engine-DLLs, ein Name pro Zeile ohne Gleichheitszeichen. Patches und Plugins für den Client werden oft hier eingetragen."
+   },
+   "order": {
+    "en": "The DLLs are loaded in the order of the lines.",
+    "de": "Die DLLs werden in der Reihenfolge der Zeilen geladen."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "DLL name",
+      "de": "Name der DLL"
+     },
+     "summary": {
+      "en": "File name of a DLL with its ending. A DLL that is not found is skipped without a message on the screen.",
+      "de": "Dateiname einer DLL mit Endung. Eine nicht gefundene DLL wird ohne Meldung auf dem Bildschirm übergangen."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "No spaces in the name. Without an entry no engine part is found and the game does not start.",
+      "de": "Keine Leerzeichen im Namen. Ohne Eintrag wird kein Engine-Teil gefunden und das Spiel startet nicht."
+     },
+     "source": [
+      "src/dacom/dacom.cpp#L1586"
+     ]
+    },
+    {
+     "name": "@include",
+     "aliases": [
+      "@include FL_DevOnlyLibs.ini"
+     ],
+     "summary": {
+      "en": "Inserts another file at this place. Works in every section; a missing file is ignored.",
+      "de": "Fügt an dieser Stelle eine andere Datei ein. Funktioniert in jeder Sektion; eine fehlende Datei wird ignoriert."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Written without an equals sign: @include my_libs.ini",
+      "de": "Ohne Gleichheitszeichen: @include my_libs.ini"
+     },
+     "source": [
+      "src/dacom/dacom.cpp#L492"
+     ]
+    }
+   ],
+   "example": "[Libraries]\nReadFile.dll\nEngBase.dll\nsystem.dll\nmy_plugin.dll"
+  },
+  {
+   "name": "System",
+   "summary": {
+    "en": "System parts to be started, one name per line. They come from the DLLs in [Libraries].",
+    "de": "Systemteile, die gestartet werden, ein Name pro Zeile. Sie stammen aus den DLLs in [Libraries]."
+   },
+   "order": {
+    "en": "The parts are started in the order of the lines.",
+    "de": "Die Teile werden in der Reihenfolge der Zeilen gestartet."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "Part",
+      "de": "Teil"
+     },
+     "summary": {
+      "en": "Name of a part, for example DirectX8, SoundManager, TextureLibrary or Alchemy.",
+      "de": "Name eines Teils, zum Beispiel DirectX8, SoundManager, TextureLibrary oder Alchemy."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Extra text",
+        "de": "Zusatztext"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "DirectX8 = MySection makes the graphics read their settings from [MySection] instead of [RenderPipeline].",
+      "de": "Mit DirectX8 = MySection liest die Grafik ihre Einstellungen aus [MySection] statt aus [RenderPipeline]."
+     },
+     "source": [
+      "src/system/system.cpp#L351",
+      "src/RP8/RP8.cpp#L1146"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Engine",
+   "summary": {
+    "en": "Parts of the 3D engine, one name per line.",
+    "de": "Teile der 3D-Engine, ein Name pro Zeile."
+   },
+   "order": {
+    "en": "The parts are created in the order of the lines.",
+    "de": "Die Teile werden in der Reihenfolge der Zeilen erzeugt."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "Part",
+      "de": "Teil"
+     },
+     "summary": {
+      "en": "Name of a part, for example Animation, Hardpoint, Deformable or RenderManager.",
+      "de": "Name eines Teils, zum Beispiel Animation, Hardpoint, Deformable oder RenderManager."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Extra word",
+        "de": "Zusatzwort"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/EngBase/EngBase.cpp#L3337"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RenderManager",
+   "summary": {
+    "en": "Kinds of models that can be drawn, one name per line. Without this section nothing is drawn.",
+    "de": "Arten von Modellen, die gezeichnet werden können, ein Name pro Zeile. Ohne diese Sektion wird nichts gezeichnet."
+   },
+   "order": {
+    "en": "Objects are tried in the order of the lines.",
+    "de": "Objekte werden in der Reihenfolge der Zeilen ausprobiert."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "Kind",
+      "de": "Art"
+     },
+     "summary": {
+      "en": "Name of the kind: VMesh, TriMesh or SphereMesh.",
+      "de": "Name der Art: VMesh, TriMesh oder SphereMesh."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "TriMesh has to come before SphereMesh.",
+      "de": "TriMesh muss vor SphereMesh stehen."
+     },
+     "source": [
+      "src/RendComp/RenderManager.cpp#L344"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TriMesh",
+   "summary": {
+    "en": "Old model format.",
+    "de": "Altes Modellformat."
+   },
+   "keys": [
+    {
+     "name": "tristrips",
+     "summary": {
+      "en": "Draws these models as triangle strips.",
+      "de": "Zeichnet diese Modelle als Dreiecksstreifen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/RendComp/Plugins.cpp#L241"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RenderPipeline",
+   "summary": {
+    "en": "Graphics through Direct3D 8. Numbers may also be written in hexadecimal like 0x10; there are no decimal fractions.",
+    "de": "Grafik über Direct3D 8. Zahlen dürfen auch hexadezimal wie 0x10 geschrieben werden; Kommazahlen gibt es nicht."
+   },
+   "keys": [
+    {
+     "name": "MGSDB",
+     "summary": {
+      "en": "Database with workarounds for old graphics cards.",
+      "de": "Datenbank mit Umgehungen für alte Grafikkarten."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2602"
+     ]
+    },
+    {
+     "name": "ALPHATESTENABLE",
+     "summary": {
+      "en": "Initial value of the alpha test: transparent pixels are left out.",
+      "de": "Anfangswert des Alphatests: Durchsichtige Pixel werden weggelassen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L152"
+     ]
+    },
+    {
+     "name": "ALPHAREF",
+     "summary": {
+      "en": "Comparison value of the alpha test.",
+      "de": "Vergleichswert des Alphatests."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L158"
+     ]
+    },
+    {
+     "name": "ALPHAFUNC",
+     "summary": {
+      "en": "Comparison of the alpha test.",
+      "de": "Vergleich des Alphatests."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "8",
+       "options": [
+        {
+         "value": "1",
+         "en": "never",
+         "de": "nie"
+        },
+        {
+         "value": "2",
+         "en": "less",
+         "de": "kleiner"
+        },
+        {
+         "value": "3",
+         "en": "equal",
+         "de": "gleich"
+        },
+        {
+         "value": "4",
+         "en": "less or equal",
+         "de": "kleiner oder gleich"
+        },
+        {
+         "value": "5",
+         "en": "greater",
+         "de": "größer"
+        },
+        {
+         "value": "6",
+         "en": "not equal",
+         "de": "ungleich"
+        },
+        {
+         "value": "7",
+         "en": "greater or equal",
+         "de": "größer oder gleich"
+        },
+        {
+         "value": "8",
+         "en": "always",
+         "de": "immer"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L159"
+     ]
+    },
+    {
+     "name": "zfunc",
+     "summary": {
+      "en": "Comparison of the depth test.",
+      "de": "Vergleich des Tiefentests."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "2",
+       "options": [
+        {
+         "value": "1",
+         "en": "never",
+         "de": "nie"
+        },
+        {
+         "value": "2",
+         "en": "less",
+         "de": "kleiner"
+        },
+        {
+         "value": "3",
+         "en": "equal",
+         "de": "gleich"
+        },
+        {
+         "value": "4",
+         "en": "less or equal",
+         "de": "kleiner oder gleich"
+        },
+        {
+         "value": "5",
+         "en": "greater",
+         "de": "größer"
+        },
+        {
+         "value": "6",
+         "en": "not equal",
+         "de": "ungleich"
+        },
+        {
+         "value": "7",
+         "en": "greater or equal",
+         "de": "größer oder gleich"
+        },
+        {
+         "value": "8",
+         "en": "always",
+         "de": "immer"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L157"
+     ]
+    },
+    {
+     "name": "LOCALVIEWER",
+     "summary": {
+      "en": "More exact highlights that depend on the position of the camera.",
+      "de": "Genauere Glanzlichter, die von der Kameraposition abhängen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L195"
+     ]
+    },
+    {
+     "name": "SOFTWARE_VERTEXPROCESSING",
+     "summary": {
+      "en": "Calculates vertices on the processor instead of the graphics card.",
+      "de": "Berechnet Eckpunkte auf dem Prozessor statt auf der Grafikkarte."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2619"
+     ]
+    },
+    {
+     "name": "MIXED_VERTEXPROCESSING",
+     "summary": {
+      "en": "Mixed calculation. Only counts if SOFTWARE_VERTEXPROCESSING is off.",
+      "de": "Gemischte Berechnung. Zählt nur, wenn SOFTWARE_VERTEXPROCESSING aus ist."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2621"
+     ]
+    },
+    {
+     "name": "HARDWARE_VERTEXPROCESSING",
+     "summary": {
+      "en": "Without effect: the graphics card is always used unless one of the two keys above is on.",
+      "de": "Wirkungslos: Die Grafikkarte wird immer benutzt, außer einer der beiden Keys darüber ist an."
+     },
+     "status": "ignored",
+     "source": [
+      "src/RP8/RP8.cpp#L2623"
+     ]
+    },
+    {
+     "name": "USE_SYSLOCK",
+     "summary": {
+      "en": "Holds a Windows-wide lock while graphics memory is being used.",
+      "de": "Hält eine Windows-weite Sperre, solange Grafikspeicher benutzt wird."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2638"
+     ]
+    },
+    {
+     "name": "HANDLE_SWAPLOSS",
+     "summary": {
+      "en": "The graphics part deals with a lost screen (for example after Alt+Tab) itself.",
+      "de": "Der Grafikteil behandelt einen verlorenen Bildschirm (etwa nach Alt+Tab) selbst."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "The original file sets false.",
+      "de": "Die Originaldatei setzt false."
+     },
+     "source": [
+      "src/RP8/RP8.cpp#L2641"
+     ]
+    },
+    {
+     "name": "FPU_PRESERVE",
+     "summary": {
+      "en": "Keeps the calculation accuracy of the processor.",
+      "de": "Behält die Rechengenauigkeit des Prozessors bei."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2611"
+     ]
+    },
+    {
+     "name": "MULTITHREADED",
+     "summary": {
+      "en": "Makes Direct3D safe for several threads.",
+      "de": "Macht Direct3D für mehrere Threads sicher."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2613"
+     ]
+    },
+    {
+     "name": "PUREDEVICE",
+     "summary": {
+      "en": "Creates the Direct3D device as a pure device.",
+      "de": "Erzeugt das Direct3D-Gerät als Pure Device."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2615"
+     ]
+    },
+    {
+     "name": "LOCKABLE_BACKBUFFER",
+     "summary": {
+      "en": "Allows direct access to the finished picture.",
+      "de": "Erlaubt direkten Zugriff auf das fertige Bild."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L2635"
+     ]
+    },
+    {
+     "name": "DeviceId",
+     "aliases": [
+      "DeviceType",
+      "DeviceTypeFallback"
+     ],
+     "summary": {
+      "en": "Read, but not used afterwards.",
+      "de": "Werden gelesen, danach aber nicht benutzt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/RP8/RP8.cpp#L2591"
+     ]
+    },
+    {
+     "name": "TEXTURE_ALLOW_8BIT",
+     "summary": {
+      "en": "Allows textures with 8 bits.",
+      "de": "Erlaubt Texturen mit 8 Bit."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L118"
+     ]
+    },
+    {
+     "name": "TEXTURE_ALLOW_32BIT",
+     "aliases": [
+      "TEXTURE_ALLOW_DXT"
+     ],
+     "summary": {
+      "en": "Allow textures with 32 bits and compressed DXT textures.",
+      "de": "Erlauben Texturen mit 32 Bit und komprimierte DXT-Texturen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L119"
+     ]
+    },
+    {
+     "name": "LIGHTING",
+     "summary": {
+      "en": "Sets lighting in two places at once.",
+      "de": "Stellt die Beleuchtung an zwei Stellen zugleich ein."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "notes": {
+      "en": "Without the key it is on in the engine and off as the initial state of Direct3D.",
+      "de": "Ohne den Key ist sie in der Engine an und als Anfangszustand von Direct3D aus."
+     },
+     "source": [
+      "src/RP8/RP8.cpp#L111"
+     ]
+    },
+    {
+     "name": "TEXTURE",
+     "aliases": [
+      "TEXTURE_LOD",
+      "VIEWSPACE_LIGHTS",
+      "STATE_CACHE",
+      "BROKEN_MULTITEXTURE"
+     ],
+     "summary": {
+      "en": "Internal switches of the graphics part, on by default.",
+      "de": "Interne Schalter des Grafikteils, standardmäßig an."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L110"
+     ]
+    },
+    {
+     "name": "BROKEN_MOD2X",
+     "aliases": [
+      "BROKEN_FLIP"
+     ],
+     "summary": {
+      "en": "Workarounds for faulty graphics drivers.",
+      "de": "Umgehungen für fehlerhafte Grafiktreiber."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L122"
+     ]
+    },
+    {
+     "name": "CLEAR_COLOR",
+     "aliases": [
+      "CLEAR_ZDEPTH",
+      "CLEAR_STENCIL"
+     ],
+     "summary": {
+      "en": "Values with which the picture is cleared.",
+      "de": "Werte, mit denen das Bild gelöscht wird."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L114"
+     ]
+    },
+    {
+     "name": "DEVICE_GEOMETRY",
+     "aliases": [
+      "TEXTURE_SQUARE_ONLY",
+      "TEXTURE_MAX_WIDTH",
+      "TEXTURE_MAX_HEIGHT",
+      "TEXTURE_CUBEMAPS",
+      "DEPTH_BIAS",
+      "FOG_VERTEX",
+      "FOG_PIXEL",
+      "FOG_RANGE",
+      "FOG_W",
+      "RASTER_ANTIALIASEDGES",
+      "DEVICE_SUPPORT_LEVEL",
+      "TEXTURE_TRILINEAR",
+      "DEVICE_BAD_MODE",
+      "DEVICE_BAD_4444"
+     ],
+     "summary": {
+      "en": "Override a detected ability of the graphics card.",
+      "de": "Überschreiben eine erkannte Fähigkeit der Grafikkarte."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Only what is written here is overridden.",
+      "de": "Überschrieben wird nur, was hier steht."
+     },
+     "source": [
+      "src/RP8/RP8.cpp#L128"
+     ]
+    },
+    {
+     "name": "ZENABLE",
+     "aliases": [
+      "FILLMODE",
+      "SHADEMODE",
+      "LINEPATTERN",
+      "ZWRITEENABLE",
+      "LASTPIXEL",
+      "SRCBLEND",
+      "DESTBLEND",
+      "CULLMODE",
+      "DITHERENABLE",
+      "ALPHABLENDENABLE",
+      "FOGENABLE",
+      "SPECULARENABLE",
+      "ZVISIBLE",
+      "FOGCOLOR",
+      "FOGTABLEMODE",
+      "FOGSTART",
+      "FOGEND",
+      "FOGDENSITY",
+      "EDGEANTIALIAS",
+      "ZBIAS",
+      "RANGEFOGENABLE",
+      "STENCILENABLE",
+      "STENCILFAIL",
+      "STENCILZFAIL",
+      "STENCILPASS",
+      "STENCILFUNC",
+      "STENCILREF",
+      "STENCILMASK",
+      "STENCILWRITEMASK",
+      "TEXTUREFACTOR",
+      "WRAP0",
+      "WRAP1",
+      "WRAP2",
+      "WRAP3",
+      "WRAP4",
+      "WRAP5",
+      "WRAP6",
+      "WRAP7",
+      "CLIPPING",
+      "AMBIENT",
+      "FOGVERTEXMODE",
+      "COLORVERTEX",
+      "NORMALIZENORMALS",
+      "DIFFUSEMATERIALSOURCE",
+      "SPECULARMATERIALSOURCE",
+      "AMBIENTMATERIALSOURCE",
+      "EMISSIVEMATERIALSOURCE",
+      "VERTEXBLEND",
+      "CLIPPLANEENABLE",
+      "SOFTWAREVERTEXPROCESSING",
+      "POINTSIZE",
+      "POINTSIZE_MIN",
+      "POINTSPRITEENABLE",
+      "POINTSCALEENABLE",
+      "POINTSCALE_A",
+      "POINTSCALE_B",
+      "POINTSCALE_C",
+      "MULTISAMPLEANTIALIAS",
+      "MULTISAMPLEMASK",
+      "PATCHEDGESTYLE",
+      "PATCHSEGMENTS",
+      "DEBUGMONITORTOKEN",
+      "POINTSIZE_MAX",
+      "INDEXEDVERTEXBLENDENABLE",
+      "COLORWRITEENABLE",
+      "TWEENFACTOR",
+      "BLENDOP",
+      "POSITIONORDER",
+      "NORMALORDER"
+     ],
+     "summary": {
+      "en": "Initial value of the Direct3D 8 setting of the same name.",
+      "de": "Anfangswert der gleichnamigen Direct3D-8-Einstellung."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "notes": {
+      "en": "Passed on without a check. Fractional numbers have to be given as their hexadecimal bit pattern, 1.0 is 0x3F800000.",
+      "de": "Wird ungeprüft weitergereicht. Kommazahlen müssen als hexadezimales Bitmuster stehen, 1.0 ist 0x3F800000."
+     },
+     "source": [
+      "src/RP8/RP8.cpp#L147"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "",
+   "summary": {
+    "en": "A header like [;Name] in the original file is not a header for this reader: the rest of the line is a comment, and the keys below still belong to the previous section.",
+    "de": "Eine Kopfzeile wie [;Name] in der Originaldatei ist für diesen Leser keine Kopfzeile: Der Rest der Zeile ist ein Kommentar, und die Keys darunter gehören noch zur vorigen Sektion."
+   },
+   "keys": [],
+   "status": "ignored"
+  },
+  {
+   "name": "TextureFormatClasses",
+   "summary": {
+    "en": "Optional: which pixel formats are tried for a class of textures.",
+    "de": "Optional: welche Pixelformate für eine Texturklasse ausprobiert werden."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "Four letters of the class",
+      "de": "Vier Buchstaben der Klasse"
+     },
+     "summary": {
+      "en": "Formats for a class such as DAOP, DAA8 or DXT1, separated by commas. Replaces the built-in list of this class.",
+      "de": "Formate für eine Klasse wie DAOP, DAA8 oder DXT1, durch Kommas getrennt. Ersetzt die eingebaute Liste dieser Klasse."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "bits:red:green:blue:alpha",
+        "de": "Bits:Rot:Grün:Blau:Alpha"
+       }
+      }
+     ],
+     "list": true,
+     "source": [
+      "src/RP8/RP8.cpp#L1755"
+     ]
+    },
+    {
+     "name": "clear",
+     "summary": {
+      "en": "Empties all lists, also the built-in ones. Written without a value.",
+      "de": "Leert alle Listen, auch die eingebauten. Steht ohne Wert."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "source": [
+      "src/RP8/RP8.cpp#L1721"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SoundManager",
+   "summary": {
+    "en": "Sound output through DirectSound.",
+    "de": "Tonausgabe über DirectSound."
+   },
+   "keys": [
+    {
+     "name": "maxSoundChannels",
+     "summary": {
+      "en": "How many sounds can be heard at the same time.",
+      "de": "Wie viele Klänge gleichzeitig zu hören sind."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "0 determines the number from the sound card, but at least 8. The original file sets 24.",
+      "de": "0 ermittelt die Anzahl aus der Soundkarte, mindestens aber 8. Die Originaldatei setzt 24."
+     },
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3460"
+     ]
+    },
+    {
+     "name": "3D_SW_Algorithm",
+     "summary": {
+      "en": "Quality of spatial sound calculated by the processor.",
+      "de": "Qualität des räumlichen Klangs, den der Prozessor berechnet."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "LIGHT",
+       "options": [
+        {
+         "value": "FULL",
+         "en": "best, for headphones",
+         "de": "beste, für Kopfhörer"
+        },
+        {
+         "value": "LIGHT",
+         "en": "simplified",
+         "de": "vereinfacht"
+        },
+        {
+         "value": "BASIC",
+         "en": "only left and right",
+         "de": "nur links und rechts"
+        },
+        {
+         "value": "USER"
+        },
+        {
+         "value": "NONE"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3357"
+     ]
+    },
+    {
+     "name": "use2DHW",
+     "summary": {
+      "en": "Uses the sound card for normal sounds.",
+      "de": "Nutzt die Soundkarte für normale Klänge."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3463"
+     ]
+    },
+    {
+     "name": "use3DHW",
+     "summary": {
+      "en": "Uses the sound card for spatial sounds.",
+      "de": "Nutzt die Soundkarte für räumliche Klänge."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3469"
+     ]
+    },
+    {
+     "name": "useNoHW",
+     "summary": {
+      "en": "Switches off the sound card for both kinds.",
+      "de": "Schaltet die Soundkarte für beide Arten ab."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "use2DHW and use3DHW still override it if they are given.",
+      "de": "use2DHW und use3DHW überstimmen das, wenn sie angegeben sind."
+     },
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3402"
+     ]
+    },
+    {
+     "name": "createAll2dInSoftware",
+     "summary": {
+      "en": "Calculates all normal sounds on the processor.",
+      "de": "Berechnet alle normalen Klänge auf dem Prozessor."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3424"
+     ]
+    },
+    {
+     "name": "FORCE_FREQ_CONTROL_TO_SW",
+     "summary": {
+      "en": "Calculates sounds with a changing pitch on the processor.",
+      "de": "Berechnet Klänge mit veränderlicher Tonhöhe auf dem Prozessor."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3487"
+     ]
+    },
+    {
+     "name": "max3DPan",
+     "summary": {
+      "en": "How far spatial sounds may move to one side.",
+      "de": "Wie weit räumliche Klänge zur Seite wandern dürfen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "100"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3496"
+     ]
+    },
+    {
+     "name": "ALLOW_HW_TO_SW",
+     "summary": {
+      "en": "Allows a sound to change from the sound card to the processor.",
+      "de": "Erlaubt einem Klang den Wechsel von der Soundkarte zum Prozessor."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3475"
+     ]
+    },
+    {
+     "name": "ALLOW_SW_TO_HW",
+     "summary": {
+      "en": "Allows a sound to change from the processor to the sound card.",
+      "de": "Erlaubt einem Klang den Wechsel vom Prozessor zur Soundkarte."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3481"
+     ]
+    },
+    {
+     "name": "speakerConfiguration",
+     "summary": {
+      "en": "Kind of loudspeakers. Without the key the Windows setting stays.",
+      "de": "Art der Lautsprecher. Ohne den Key bleibt die Einstellung von Windows."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "1",
+         "en": "headphones",
+         "de": "Kopfhörer"
+        },
+        {
+         "value": "2",
+         "en": "stereo",
+         "de": "Stereo"
+        },
+        {
+         "value": "7",
+         "en": "quadrophonic",
+         "de": "Quadrofonie"
+        },
+        {
+         "value": "8",
+         "en": "surround",
+         "de": "Surround"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3447"
+     ]
+    },
+    {
+     "name": "deviceID",
+     "summary": {
+      "en": "Sound device as a GUID. Without the key the standard device.",
+      "de": "Tongerät als GUID. Ohne den Key das Standardgerät."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3327"
+     ]
+    },
+    {
+     "name": "rightHandedCoordinates",
+     "summary": {
+      "en": "Direction of the coordinate system for spatial sound. Do not change, otherwise directions are swapped.",
+      "de": "Richtung des Koordinatensystems für räumlichen Klang. Nicht ändern, sonst sind Richtungen vertauscht."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3414"
+     ]
+    },
+    {
+     "name": "NEVER_SET_START_POS",
+     "summary": {
+      "en": "Never sets the start position of a sound.",
+      "de": "Setzt nie die Startposition eines Klangs."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3489"
+     ]
+    },
+    {
+     "name": "DISPLAY_EXTRA_DEBUG_INFO",
+     "summary": {
+      "en": "Writes more sound messages to the log.",
+      "de": "Schreibt mehr Tonmeldungen ins Protokoll."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3491"
+     ]
+    }
+   ],
+   "example": "[SoundManager]\nmaxSoundChannels = 64\nuse3DHW = false"
+  },
+  {
+   "name": "AudioProperties",
+   "summary": {
+    "en": "Reverb through EAX. Missing in the original files.",
+    "de": "Hall über EAX. Fehlt in den Originaldateien."
+   },
+   "keys": [
+    {
+     "name": "useEAX",
+     "summary": {
+      "en": "Switches on the reverb.",
+      "de": "Schaltet den Hall ein."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3225"
+     ]
+    },
+    {
+     "name": "reverbBaseEnvironment",
+     "summary": {
+      "en": "Number of the EAX environment.",
+      "de": "Nummer der EAX-Umgebung."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3245"
+     ]
+    },
+    {
+     "name": "reverbMasterVolume",
+     "summary": {
+      "en": "Volume of the reverb.",
+      "de": "Lautstärke des Halls."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3261"
+     ]
+    },
+    {
+     "name": "reverbDecayTime",
+     "summary": {
+      "en": "Time until the reverb has faded.",
+      "de": "Zeit, bis der Hall verklungen ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3277"
+     ]
+    },
+    {
+     "name": "reverbDamping",
+     "summary": {
+      "en": "Damping of the reverb.",
+      "de": "Dämpfung des Halls."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.0"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3293"
+     ]
+    },
+    {
+     "name": "reverbMix",
+     "summary": {
+      "en": "Share of the reverb. Only the whole-number part counts.",
+      "de": "Anteil des Halls. Nur der ganzzahlige Teil zählt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/SoundManager/SoundManager.cpp#L3309"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Alchemy",
+   "summary": {
+    "en": "How many particles of each kind can exist at the same time in the whole scene. If effects are missing in large battles, raise these values.",
+    "de": "Wie viele Partikel jeder Art gleichzeitig in der ganzen Szene bestehen können. Fehlen in großen Kämpfen Effekte, diese Werte erhöhen."
+   },
+   "keys": [
+    {
+     "name": "FxBasicAppearance.poolSize",
+     "summary": {
+      "en": "Normal particles such as smoke, fire and glow.",
+      "de": "Normale Partikel wie Rauch, Feuer und Leuchten."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1786"
+     ]
+    },
+    {
+     "name": "FxRectAppearance.poolSize",
+     "summary": {
+      "en": "Stretched rectangular particles.",
+      "de": "Gestreckte rechteckige Partikel."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1793"
+     ]
+    },
+    {
+     "name": "FxPerpAppearance.poolSize",
+     "summary": {
+      "en": "Flat particles that stand across the direction of flight.",
+      "de": "Flache Partikel, die quer zur Flugrichtung stehen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1795"
+     ]
+    },
+    {
+     "name": "FxOrientedAppearance.poolSize",
+     "summary": {
+      "en": "Particles with a fixed orientation.",
+      "de": "Partikel mit fester Ausrichtung."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "notes": {
+      "en": "The original file sets 0, so particles of this kind never appear.",
+      "de": "Die Originaldatei setzt 0, Partikel dieser Art erscheinen also nie."
+     },
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1799"
+     ]
+    },
+    {
+     "name": "FLBeamAppearance.poolSize",
+     "summary": {
+      "en": "Segments of beams such as shots and engine trails.",
+      "de": "Abschnitte von Strahlen wie Schüssen und Triebwerksspuren."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1803"
+     ]
+    },
+    {
+     "name": "FLDustAppearance.poolSize",
+     "summary": {
+      "en": "Space dust.",
+      "de": "Weltraumstaub."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1801"
+     ]
+    },
+    {
+     "name": "FxMeshAppearance.poolSize",
+     "summary": {
+      "en": "Particles made of 3D models, for example trade lane rings.",
+      "de": "Partikel aus 3D-Modellen, zum Beispiel Ringe der Tradelanes."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1797"
+     ]
+    },
+    {
+     "name": "FxParticleAppearance.poolSize",
+     "summary": {
+      "en": "Particles that are effects themselves.",
+      "de": "Partikel, die selbst wieder Effekte sind."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1000"
+      }
+     ],
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1788"
+     ]
+    },
+    {
+     "name": "Alchemy.useMaterialBatcher",
+     "summary": {
+      "en": "Read, but without effect.",
+      "de": "Wird gelesen, bleibt aber wirkungslos."
+     },
+     "status": "ignored",
+     "source": [
+      "src/alchemy/alchemy_common.cpp#L1805"
+     ]
+    },
+    {
+     "name": "Alchemy.maxVertices",
+     "aliases": [
+      "Alchemy.maxIndices"
+     ],
+     "summary": {
+      "en": "Never read, only mentioned in a comment of the original file.",
+      "de": "Werden nie gelesen, stehen nur in einem Kommentar der Originaldatei."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Alchemy]\nFxBasicAppearance.poolSize = 4000\nFxRectAppearance.poolSize = 1500\nFLBeamAppearance.poolSize = 2000"
+  },
+  {
+   "name": "Deformable",
+   "summary": {
+    "en": "Animated bodies of persons.",
+    "de": "Animierte Körper von Personen."
+   },
+   "keys": [
+    {
+     "name": "DeformRate",
+     "summary": {
+      "en": "How many times per second a body is recalculated at most. 0 recalculates it in every picture.",
+      "de": "Wie oft pro Sekunde ein Körper höchstens neu berechnet wird. 0 berechnet ihn in jedem Bild neu."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Deformable2/Deformable2.cpp#L4726",
+      "src/Deformable2/Deformable2.cpp#L5740"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MaterialBatcher",
+   "summary": {
+    "en": "Sorting of transparent surfaces.",
+    "de": "Sortierung durchsichtiger Flächen."
+   },
+   "keys": [
+    {
+     "name": "BufferSize",
+     "summary": {
+      "en": "Size of the working memory.",
+      "de": "Größe des Arbeitsspeichers."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1048576",
+       "unit": "bytes"
+      }
+     ],
+     "source": [
+      "src/Shading/MaterialBatcher.cpp#L445"
+     ]
+    },
+    {
+     "name": "Bin1SortOrder",
+     "summary": {
+      "en": "Kind of sorting. Only 2 to 5 work, other values draw nothing or incorrectly.",
+      "de": "Art der Sortierung. Nur 2 bis 5 funktionieren, andere Werte zeichnen nichts oder falsch."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "2"
+      }
+     ],
+     "source": [
+      "src/Shading/MaterialBatcher.cpp#L455"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BatchedMaterials",
+   "summary": {
+    "en": "Which materials are collected and drawn sorted. Needed for transparent surfaces that overlap.",
+    "de": "Welche Materialien gesammelt und sortiert gezeichnet werden. Nötig für durchsichtige Flächen, die sich überlagern."
+   },
+   "keys": [
+    {
+     "name": "Type",
+     "summary": {
+      "en": "Search pattern for the type of the material.",
+      "de": "Suchmuster für den Typ des Materials."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Regular expression",
+        "de": "Regulärer Ausdruck"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Shading/MaterialBatcher.cpp#L513"
+     ]
+    },
+    {
+     "name": "Name",
+     "summary": {
+      "en": "Search pattern for the name of the material.",
+      "de": "Suchmuster für den Namen des Materials."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Regular expression",
+        "de": "Regulärer Ausdruck"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The name is compared in lower case, so write the pattern in lower case.",
+      "de": "Der Name wird kleingeschrieben verglichen, das Muster also auch kleinschreiben."
+     },
+     "source": [
+      "src/Shading/MaterialBatcher.cpp#L515"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MaterialMap",
+   "summary": {
+    "en": "Replaces the type of a material when it is loaded. Allows effects such as a detail texture just through the name of the material.",
+    "de": "Ersetzt den Typ eines Materials beim Laden. Erlaubt Effekte wie eine Detailtextur allein über den Namen des Materials."
+   },
+   "order": {
+    "en": "The last matching line wins: put general rules at the top and special ones at the bottom.",
+    "de": "Die letzte passende Zeile gewinnt: allgemeine Regeln nach oben, besondere nach unten."
+   },
+   "keys": [
+    {
+     "name": "Name",
+     "summary": {
+      "en": "Rule by name: name = pattern = new type.",
+      "de": "Regel nach Namen: name = Muster = neuer Typ."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Pattern = new type",
+        "de": "Muster = neuer Typ"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The pattern is a regular expression and must not contain an equals sign.",
+      "de": "Das Muster ist ein regulärer Ausdruck und darf kein Gleichheitszeichen enthalten."
+     },
+     "source": [
+      "src/Shading/MaterialLibrary.cpp#L159",
+      "src/Shading/MaterialLibrary.cpp#L1119"
+     ]
+    },
+    {
+     "name": "*",
+     "label": {
+      "en": "Old type",
+      "de": "Alter Typ"
+     },
+     "summary": {
+      "en": "Rule by type: old type = new type.",
+      "de": "Regel nach Typ: alter Typ = neuer Typ."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "New type",
+        "de": "Neuer Typ"
+       }
+      }
+     ],
+     "source": [
+      "src/Shading/MaterialLibrary.cpp#L1119"
+     ]
+    }
+   ],
+   "example": "[MaterialMap]\nEcEtOcOt = DcDtOcOt\nname = ^my_glass_.* = DcDtTwo"
+  },
+  {
+   "name": "TextureLibrary",
+   "summary": {
+    "en": "Detail levels of textures. The client later overwrites this with the graphics options of the user.",
+    "de": "Detailstufen der Texturen. Der Client überschreibt das später mit den Grafikoptionen des Benutzers."
+   },
+   "keys": [
+    {
+     "name": "TEXTURE_LOD_LOAD",
+     "summary": {
+      "en": "Switches on the detail levels of textures. With 0 only one level is loaded and TEXTURE_LOD_LOAD_MIN has no effect.",
+      "de": "Schaltet die Detailstufen der Texturen ein. Mit 0 wird nur eine Stufe geladen und TEXTURE_LOD_LOAD_MIN wirkt nicht."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Shading/TextureLibrary.cpp#L773",
+      "src/Shading/TextureLibrary.cpp#L1210"
+     ]
+    },
+    {
+     "name": "TEXTURE_LOD_LOAD_MIN",
+     "summary": {
+      "en": "Despite its name an upper limit: larger textures are loaded in a smaller level until both edges fit. 0 loads them in full size.",
+      "de": "Trotz des Namens eine Obergrenze: Größere Texturen werden in einer kleineren Stufe geladen, bis beide Kanten passen. 0 lädt sie in voller Größe."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "unit": "px"
+      }
+     ],
+     "notes": {
+      "en": "The client sets this value itself: 0 for high and 128 for low texture detail.",
+      "de": "Der Client setzt diesen Wert selbst: 0 für hohe und 128 für niedrige Texturdetails."
+     },
+     "source": [
+      "src/Shading/TextureLibrary.cpp#L781",
+      "src/Shading/TextureLibrary.cpp#L1124",
+      "src/freelancer/Client/perf_options.cpp#L230"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TextureFormatMaps",
+   "summary": {
+    "en": "Optional: which texture class is used for which pixel format of a file.",
+    "de": "Optional: welche Texturklasse für welches Pixelformat einer Datei benutzt wird."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "bits:red:green:blue:alpha:alpha",
+      "de": "Bits:Rot:Grün:Blau:Alpha:Alpha"
+     },
+     "summary": {
+      "en": "Class such as DAOP, DAA1, DAA4 or DAA8 for a format. An asterisk in place of a number fits everything.",
+      "de": "Klasse wie DAOP, DAA1, DAA4 oder DAA8 für ein Format. Ein Stern statt einer Zahl passt auf alles."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "Class",
+        "de": "Klasse"
+       }
+      }
+     ],
+     "notes": {
+      "en": "The first matching line counts, the built-in ones come first.",
+      "de": "Die erste passende Zeile zählt, die eingebauten kommen zuerst."
+     },
+     "source": [
+      "src/Shading/TextureLibrary.cpp#L187"
+     ]
+    },
+    {
+     "name": "clear",
+     "summary": {
+      "en": "Empties the table including the built-in lines. Written without a value.",
+      "de": "Leert die Tabelle samt den eingebauten Zeilen. Steht ohne Wert."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "source": [
+      "src/Shading/TextureLibrary.cpp#L152"
+     ]
+    }
+   ]
+  }
+ ]
+}

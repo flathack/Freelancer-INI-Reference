@@ -1,0 +1,76 @@
+{
+ "id": "system-paths",
+ "title": {
+  "en": "Shortest ways between systems",
+  "de": "Kürzeste Wege zwischen Systemen"
+ },
+ "summary": {
+  "en": "Ready-made shortest ways from every system to every other, in three files: over all connections, only over jump gates (legal) and only over jump holes (illegal). The best path of the navigation map, NPCs with a target in another system and random missions use them.",
+  "de": "Fertig berechnete kürzeste Wege von jedem System in jedes andere, in drei Dateien: über alle Verbindungen, nur über Sprungtore (legal) und nur über Sprunglöcher (illegal). Die beste Route der Navigationskarte, NPCs mit einem Ziel in einem anderen System und Zufallsmissionen benutzen sie."
+ },
+ "found": {
+  "en": "Fixed paths under DATA\\UNIVERSE. If systems_shortest_path.ini is missing, the game computes all three files itself and writes them. After new systems, gates or holes, delete that file, otherwise the old ways stay in use.",
+  "de": "Feste Pfade unter DATA\\UNIVERSE. Fehlt systems_shortest_path.ini, berechnet das Spiel alle drei Dateien selbst und schreibt sie. Nach neuen Systemen, Toren oder Löchern diese Datei löschen, sonst gelten weiter die alten Wege."
+ },
+ "sections": [
+  {
+   "name": "SystemConnections",
+   "summary": {
+    "en": "All ways that start in one system.",
+    "de": "Alle Wege, die in einem System beginnen."
+   },
+   "order": {
+    "en": "One section per start system: all lines of a section count for the start system of its last line.",
+    "de": "Je Startsystem eine Sektion: Alle Zeilen einer Sektion gelten für das Startsystem ihrer letzten Zeile."
+   },
+   "keys": [
+    {
+     "name": "Path",
+     "summary": {
+      "en": "One way. The list contains every system on the way, including the first and the last.",
+      "de": "Ein Weg. Die Liste enthält jedes System auf dem Weg, auch das erste und das letzte."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system",
+       "label": {
+        "en": "from",
+        "de": "von"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "system",
+       "label": {
+        "en": "to",
+        "de": "nach"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "system",
+       "label": {
+        "en": "systems on the way, in order",
+        "de": "Systeme auf dem Weg, der Reihe nach"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "If there are two lines for the same target, the first one counts. The best path of the navigation map only uses the file with the legal ways. Write no other key into the section: every unknown line adds an empty way. Locked gates are left out when the game computes the files.",
+      "de": "Gibt es zwei Zeilen für dasselbe Ziel, zählt die erste. Die beste Route der Navigationskarte benutzt nur die Datei mit den legalen Wegen. Keinen anderen Key in die Sektion schreiben: Jede unbekannte Zeile legt einen leeren Weg an. Gesperrte Tore lässt das Spiel beim Berechnen aus."
+     },
+     "source": [
+      "src/Content/SystemConnections.cpp#L324",
+      "src/Content/SystemConnections.cpp#L329",
+      "src/Content/SystemConnections.cpp#L412",
+      "src/Content/GameSupport.cpp#L270"
+     ]
+    }
+   ],
+   "example": "[SystemConnections]\nPath = My01, My02, My01, My02\nPath = My01, My03, My01, My02, My03"
+  }
+ ]
+}

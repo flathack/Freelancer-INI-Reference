@@ -1,0 +1,94 @@
+{
+ "id": "commodities-per-faction",
+ "title": {
+  "en": "Commodities per faction",
+  "de": "Waren pro Fraktion"
+ },
+ "summary": {
+  "en": "Which commodities the traders of a faction have on board.",
+  "de": "Welche Waren die Händler einer Fraktion geladen haben."
+ },
+ "found": {
+  "en": "Fixed path DATA\\EQUIPMENT\\commodities_per_faction.ini; it cannot be changed in freelancer.ini.",
+  "de": "Fester Pfad DATA\\EQUIPMENT\\commodities_per_faction.ini; in freelancer.ini lässt er sich nicht ändern."
+ },
+ "sections": [
+  {
+   "name": "FactionGood",
+   "summary": {
+    "en": "The commodities of one faction.",
+    "de": "Die Waren einer Fraktion."
+   },
+   "order": {
+    "en": "faction has to come before the MarketGood lines, otherwise the game crashes.",
+    "de": "faction muss vor den MarketGood-Zeilen stehen, sonst stürzt das Spiel ab."
+   },
+   "keys": [
+    {
+     "name": "faction",
+     "summary": {
+      "en": "The faction.",
+      "de": "Die Fraktion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "The faction needs a [FactionProps] section in faction_prop.ini. Without one, the game crashes at the first MarketGood.",
+      "de": "Die Fraktion braucht eine Sektion [FactionProps] in faction_prop.ini. Ohne sie stürzt das Spiel beim ersten MarketGood ab."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L907"
+     ]
+    },
+    {
+     "name": "MarketGood",
+     "summary": {
+      "en": "A commodity that ships of the faction carry.",
+      "de": "Eine Ware, die Schiffe der Fraktion befördern."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good",
+       "label": {
+        "en": "Good",
+        "de": "Good"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Not used",
+        "de": "Unbenutzt"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Not used",
+        "de": "Unbenutzt"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only the name is read. The game prefers commodities the starting base sells and the destination buys; if nothing matches, it picks any one from the list.",
+      "de": "Gelesen wird nur der Name. Das Spiel bevorzugt Waren, die die Startbasis verkauft und das Ziel ankauft; passt nichts, nimmt es irgendeine aus der Liste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L916",
+      "src/Content/Cargo.cpp#L533"
+     ]
+    }
+   ],
+   "example": "[FactionGood]\nfaction = my_traders_grp\nMarketGood = my_commodity_tea, 0, 0\nMarketGood = my_commodity_silk, 0, 0"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "projectile",
+ "title": {
+  "en": "Keys of everything that is fired",
+  "de": "Keys von allem, was verschossen wird"
+ },
+ "keys": [
+  {
+   "name": "lifetime",
+   "summary": {
+    "en": "How long the projectile exists.",
+    "de": "Wie lange das Geschoss existiert."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0",
+     "unit": "s"
+    }
+   ],
+   "notes": {
+    "en": "When the time is up, a missile explodes; bolts and mines simply vanish.",
+    "de": "Ist die Zeit um, explodiert eine Rakete; Schüsse und Minen verschwinden einfach."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L479",
+    "src/Server/server_guided.cpp#L206",
+    "src/Server/server_mine.cpp#L179"
+   ]
+  },
+  {
+   "name": "requires_ammo",
+   "summary": {
+    "en": "Whether every shot uses up one unit of this item from the cargo hold.",
+    "de": "Ob jeder Schuss ein Stück dieses Gegenstands aus dem Frachtraum verbraucht."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "notes": {
+    "en": "In [Mine] and [CounterMeasure] the default is true. The ammunition needs a [Good] of its own to be sold.",
+    "de": "In [Mine] und [CounterMeasure] gilt ohne den Key true. Damit man die Munition kaufen kann, braucht sie ein eigenes [Good]."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L491",
+    "src/Common/common_celauncher.cpp#L275"
+   ]
+  },
+  {
+   "name": "owner_safe_time",
+   "summary": {
+    "en": "Time in which the projectile cannot hit the ship that fired it.",
+    "de": "Zeit, in der das Geschoss den eigenen Schützen nicht treffen kann."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "-1",
+     "unit": "s"
+    }
+   ],
+   "notes": {
+    "en": "Negative: never hits the shooter. 0: can hit him at once.",
+    "de": "Negativ: trifft den Schützen nie. 0: kann ihn sofort treffen."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L485",
+    "src/Common/common_cprojectile.cpp#L102"
+   ]
+  },
+  {
+   "name": "force_gun_ori",
+   "summary": {
+    "en": "true: flies straight along the barrel. false: flies to the point aimed at.",
+    "de": "true: fliegt gerade in Richtung des Laufs. false: fliegt zum anvisierten Punkt."
+   },
+   "values": [
+    {
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "repeat": "last",
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L497",
+    "src/freelancer/Client/cli_projectile_fx.cpp#L1312",
+    "src/Server/server_gameobject.cpp#L1881"
+   ]
+  },
+  {
+   "name": "loot_appearance",
+   "summary": {
+    "en": "Crate the item lies in when it floats in space as loot.",
+    "de": "Kiste, in der der Gegenstand als Beute im All liegt."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "equipment"
+    }
+   ],
+   "notes": {
+    "en": "Name of a [LootCrate]. It has to be loaded earlier.",
+    "de": "Name einer [LootCrate]. Sie muss vorher geladen sein."
+   },
+   "source": [
+    "src/Common/common_archetype_weapons.cpp#L503"
+   ]
+  },
+  {
+   "name": "const_effect",
+   "summary": {
+    "en": "Effect of the flying projectile.",
+    "de": "Effekt des fliegenden Geschosses."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "effect"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L2751",
+    "src/freelancer/Client/client_cliobj.cpp#L3350"
+   ]
+  },
+  {
+   "name": "const_effect_delay",
+   "summary": {
+    "en": "Delay before const_effect starts.",
+    "de": "Verzögerung, bis const_effect beginnt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0",
+     "unit": "s"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L2745",
+    "src/freelancer/Client/client_gameobj.cpp#L4510"
+   ]
+  },
+  {
+   "name": "one_shot_sound",
+   "summary": {
+    "en": "Sound of the shot.",
+    "de": "Sound beim Abschuss."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "sound"
+    }
+   ],
+   "source": [
+    "src/freelancer/Client/client_cliobj.cpp#L2757",
+    "src/freelancer/Client/client_cliobj.cpp#L3356"
+   ]
+  }
+ ]
+}

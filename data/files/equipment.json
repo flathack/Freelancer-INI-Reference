@@ -1,0 +1,4015 @@
+{
+ "id": "equipment",
+ "title": {
+  "en": "Equipment",
+  "de": "Ausrüstung"
+ },
+ "summary": {
+  "en": "Everything that can be mounted on a ship or station or carried in the hold: weapons and their ammunition, shields, engines, power plants, lights, effects and commodities. Which section is in which file does not matter; the game reads all of them the same way.",
+  "de": "Alles, was an Schiff oder Station montiert oder im Laderaum getragen wird: Waffen und ihre Munition, Schilde, Antriebe, Reaktoren, Lichter, Effekte und Waren. In welcher Datei eine Sektion steht, ist egal; das Spiel liest alle gleich."
+ },
+ "found": {
+  "en": "Each file is entered in freelancer.ini under [Data] with equipment = path. The files are loaded in that order. An unknown section is skipped without a message, and if a nickname exists twice, the first one counts. So that something can be bought it also needs a [Good] in the goods files and an entry in the markets.",
+  "de": "Jede Datei steht in freelancer.ini unter [Data] mit equipment = Pfad. Geladen wird in dieser Reihenfolge. Eine unbekannte Sektion wird ohne Meldung übergangen, und bei einem doppelten Nickname zählt der erste. Damit man etwas kaufen kann, braucht es außerdem ein [Good] in den Goods-Dateien und einen Eintrag in den Märkten."
+ },
+ "sections": [
+  {
+   "name": "Gun",
+   "summary": {
+    "en": "A gun, turret or missile launcher. The weapon sets rate of fire, energy use and muzzle velocity; damage and lifetime are in the [Munition] it fires.",
+    "de": "Eine Kanone, ein Geschützturm oder ein Raketenwerfer. Die Waffe bestimmt Feuerrate, Energieverbrauch und Mündungsgeschwindigkeit; Schaden und Lebensdauer stehen in der [Munition], die sie verschießt."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment",
+    "launcher"
+   ],
+   "keys": [
+    {
+     "name": "hp_gun_type",
+     "summary": {
+      "en": "Hardpoint types the weapon fits. The highest one is the class shown at the dealer.",
+      "de": "Hardpoint-Typen, auf die die Waffe passt. Der höchste ist die Klasse, die der Händler anzeigt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "hp_gun"
+        },
+        {
+         "value": "hp_gun_special_1"
+        },
+        {
+         "value": "hp_gun_special_2"
+        },
+        {
+         "value": "hp_gun_special_3"
+        },
+        {
+         "value": "hp_gun_special_4"
+        },
+        {
+         "value": "hp_gun_special_5"
+        },
+        {
+         "value": "hp_gun_special_6"
+        },
+        {
+         "value": "hp_gun_special_7"
+        },
+        {
+         "value": "hp_gun_special_8"
+        },
+        {
+         "value": "hp_gun_special_9"
+        },
+        {
+         "value": "hp_gun_special_10"
+        },
+        {
+         "value": "hp_turret_special_1"
+        },
+        {
+         "value": "hp_turret_special_2"
+        },
+        {
+         "value": "hp_turret_special_3"
+        },
+        {
+         "value": "hp_turret_special_4"
+        },
+        {
+         "value": "hp_turret_special_5"
+        },
+        {
+         "value": "hp_turret_special_6"
+        },
+        {
+         "value": "hp_turret_special_7"
+        },
+        {
+         "value": "hp_turret_special_8"
+        },
+        {
+         "value": "hp_turret_special_9"
+        },
+        {
+         "value": "hp_turret_special_10"
+        },
+        {
+         "value": "hp_torpedo_special_1"
+        },
+        {
+         "value": "hp_torpedo_special_2"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "An unknown type is skipped without a message. Without the key the weapon fits all gun, turret and torpedo types.",
+      "de": "Ein unbekannter Typ wird ohne Meldung übergangen. Ohne den Key passt die Waffe auf alle Kanonen-, Turm- und Torpedo-Typen."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L326"
+     ]
+    },
+    {
+     "name": "dispersion_angle",
+     "summary": {
+      "en": "Random spread of the shots.",
+      "de": "Zufällige Streuung der Schüsse."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L277",
+      "src/Common/common_cegun.cpp#L423"
+     ]
+    },
+    {
+     "name": "turn_rate",
+     "summary": {
+      "en": "How fast the barrel turns towards the target.",
+      "de": "Wie schnell sich der Lauf zum Ziel dreht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "15",
+       "unit": "deg/s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L291",
+      "src/Common/common_cegun.cpp#L201"
+     ]
+    },
+    {
+     "name": "auto_turret",
+     "summary": {
+      "en": "true: counts as a turret. It gets its own group in the weapon display and is listed as a turret by the dealer.",
+      "de": "true: zählt als Geschützturm. Er steht in der Waffenanzeige in einer eigenen Gruppe und beim Händler unter den Türmen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L285",
+      "src/freelancer/Client/nn_dealer.cpp#L1660"
+     ]
+    },
+    {
+     "name": "turret_sound",
+     "summary": {
+      "en": "Sound of the turning turret.",
+      "de": "Geräusch des drehenden Geschützturms."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3852"
+     ]
+    },
+    {
+     "name": "gun_azimuth",
+     "summary": {
+      "en": "Read, but used nowhere. How far a barrel can turn sideways comes from the joints of the 3D model.",
+      "de": "Wird gelesen, aber nirgends benutzt. Wie weit der Lauf seitlich schwenkt, steht in den Gelenken des 3D-Modells."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "deg"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L298"
+     ]
+    },
+    {
+     "name": "gun_elevation",
+     "summary": {
+      "en": "Read, but used nowhere. How far a barrel can turn up and down comes from the joints of the 3D model.",
+      "de": "Wird gelesen, aber nirgends benutzt. Wie weit der Lauf nach oben und unten schwenkt, steht in den Gelenken des 3D-Modells."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "deg"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L314"
+     ]
+    }
+   ],
+   "example": "[Gun]\nnickname = my_laser_mk1\nids_name = 0\nids_info = 0\nDA_archetype = equipment\\models\\weapons\\my_laser.cmp\nmaterial_library = equipment\\models\\my_equip.mat\nHP_child = HpConnect\nhit_pts = 1200\nhp_gun_type = hp_gun_special_1, hp_gun_special_2\npower_usage = 18\nrefire_delay = 0.25\nmuzzle_velocity = 650\nturn_rate = 90\nprojectile_archetype = my_laser_mk1_ammo"
+  },
+  {
+   "name": "Munition",
+   "summary": {
+    "en": "The shot of a gun: laser bolt, missile or torpedo.",
+    "de": "Das Geschoss einer Kanone: Laserschuss, Rakete oder Torpedo."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "projectile"
+   ],
+   "keys": [
+    {
+     "name": "hull_damage",
+     "aliases": [
+      "damage"
+     ],
+     "summary": {
+      "en": "Damage to hull and equipment. Shields take it multiplied by HULL_DAMAGE_FACTOR from constants.ini.",
+      "de": "Schaden an Hülle und Ausrüstung. Schilde nehmen ihn multipliziert mit HULL_DAMAGE_FACTOR aus constants.ini."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Damage to a shield = (hull_damage × HULL_DAMAGE_FACTOR + energy_damage) × factor from weaponmoddb.ini. For missiles the damage is usually in the [Explosion].",
+      "de": "Schaden am Schild = (hull_damage × HULL_DAMAGE_FACTOR + energy_damage) × Faktor aus weaponmoddb.ini. Bei Raketen steht der Schaden meist in der [Explosion]."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L567",
+      "src/Server/server_gameobject.cpp#L2989"
+     ]
+    },
+    {
+     "name": "energy_damage",
+     "summary": {
+      "en": "Damage to shields. If the shield is down, the hit drains this much energy from the ship.",
+      "de": "Schaden an Schilden. Ist der Schild weg, zieht der Treffer dem Schiff so viel Energie ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L573",
+      "src/Server/server_gameobject.cpp#L2979"
+     ]
+    },
+    {
+     "name": "weapon_type",
+     "summary": {
+      "en": "Weapon type from weaponmoddb.ini. It decides how strong the shot is against each kind of shield.",
+      "de": "Waffentyp aus weaponmoddb.ini. Er bestimmt, wie stark der Schuss gegen die einzelnen Schildtypen wirkt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "weapon type"
+      }
+     ],
+     "notes": {
+      "en": "Without the key, or if the type does not exist there, the factor is 1.",
+      "de": "Ohne den Key oder wenn es den Typ dort nicht gibt, ist der Faktor 1."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L579"
+     ]
+    },
+    {
+     "name": "hp_type",
+     "summary": {
+      "en": "Hardpoint type of the shot. hp_torpedo makes it count as a torpedo for the display and the AI.",
+      "de": "Hardpoint-Typ des Geschosses. Mit hp_torpedo gilt es für Anzeige und KI als Torpedo."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "hp_gun",
+       "options": [
+        {
+         "value": "hp_gun"
+        },
+        {
+         "value": "hp_torpedo"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "An unknown name counts as hp_gun.",
+      "de": "Ein unbekannter Name gilt als hp_gun."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L645"
+     ]
+    },
+    {
+     "name": "motor",
+     "summary": {
+      "en": "Drive of a missile, a [Motor].",
+      "de": "Antrieb einer Rakete, ein [Motor]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "motor"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L585"
+     ]
+    },
+    {
+     "name": "seeker",
+     "summary": {
+      "en": "Makes the shot a guided missile. Without the key it is a simple bolt.",
+      "de": "Macht aus dem Schuss eine Lenkwaffe. Ohne den Key ist es ein einfaches Geschoss."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "LOCK",
+         "en": "homes in on the target",
+         "de": "verfolgt das Ziel"
+        },
+        {
+         "value": "DUMB",
+         "en": "missile without homing",
+         "de": "Rakete ohne Zielsuche"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Any other word counts as no seeker.",
+      "de": "Jedes andere Wort zählt als „kein Suchkopf“."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L591"
+     ]
+    },
+    {
+     "name": "time_to_lock",
+     "summary": {
+      "en": "Time until the missile has locked on to the target. Only with seeker = LOCK.",
+      "de": "Zeit, bis die Rakete das Ziel erfasst hat. Nur bei seeker = LOCK."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L609",
+      "src/Common/common_cegun.cpp#L855"
+     ]
+    },
+    {
+     "name": "seeker_range",
+     "summary": {
+      "en": "Distance up to which the seeker sees its target. For LOCK missiles this is also the displayed range.",
+      "de": "Entfernung, bis zu der der Suchkopf sein Ziel sieht. Bei LOCK-Raketen ist das auch die angezeigte Reichweite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L615",
+      "src/Common/common_cegun.cpp#L844"
+     ]
+    },
+    {
+     "name": "seeker_fov_deg",
+     "summary": {
+      "en": "Angle from the forward direction within which the seeker sees its target.",
+      "de": "Winkel zur Flugrichtung, in dem der Suchkopf sein Ziel sieht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Half of the full cone: 90 covers everything in front. Without the key the missile sees nothing.",
+      "de": "Der halbe Öffnungswinkel: 90 deckt alles ab, was vorn liegt. Ohne den Key sieht die Rakete nichts."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L621"
+     ]
+    },
+    {
+     "name": "max_angular_velocity",
+     "summary": {
+      "en": "How fast the missile can turn.",
+      "de": "Wie schnell die Rakete drehen kann."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100",
+       "unit": "rad/s"
+      }
+     ],
+     "notes": {
+      "en": "Radians, not degrees: 1 is about 57 degrees per second.",
+      "de": "Bogenmaß, nicht Grad: 1 sind etwa 57 Grad pro Sekunde."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L631",
+      "src/Server/server_guided.cpp#L375"
+     ]
+    },
+    {
+     "name": "detonation_dist",
+     "summary": {
+      "en": "Distance to the target at which a missile explodes. Without a direct hit only the [Explosion] then does damage.",
+      "de": "Abstand zum Ziel, bei dem eine Rakete explodiert. Ohne direkten Treffer schadet dann nur die [Explosion]."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L637",
+      "src/Server/server_guided.cpp#L152"
+     ]
+    },
+    {
+     "name": "cruise_disruptor",
+     "summary": {
+      "en": "The hit knocks the target out of cruise.",
+      "de": "Der Treffer reißt das Ziel aus dem Reiseflug."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Only works for missiles, so together with seeker.",
+      "de": "Wirkt nur bei Raketen, also zusammen mit seeker."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L651",
+      "src/Server/server_guided.cpp#L520"
+     ]
+    },
+    {
+     "name": "munition_hit_effect",
+     "summary": {
+      "en": "Effect at the point of impact.",
+      "de": "Effekt an der Einschlagstelle."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "With several lines one is picked at random.",
+      "de": "Bei mehreren Zeilen wird eine zufällig gewählt."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3362"
+     ]
+    },
+    {
+     "name": "HP_trail_parent",
+     "summary": {
+      "en": "Hardpoint of the missile model where const_effect sits, for example the exhaust.",
+      "de": "Hardpoint am Raketenmodell, an dem const_effect sitzt, zum Beispiel der Auspuff."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3368",
+      "src/freelancer/Client/client_gameobj.cpp#L5028"
+     ]
+    }
+   ],
+   "example": "[Munition]\nnickname = my_laser_mk1_ammo\nhp_type = hp_gun\nrequires_ammo = false\nhit_pts = 2\nhull_damage = 95\nenergy_damage = 0\nweapon_type = W_Laser01\none_shot_sound = my_laser_shot\nmunition_hit_effect = my_laser_impact\nconst_effect = my_laser_bolt\nlifetime = 1\nforce_gun_ori = false\nmass = 1\nvolume = 0\n\n; a homing missile\n[Munition]\nnickname = my_missile_mk1_ammo\nexplosion_arch = my_missile_mk1_explosion\nloot_appearance = my_ammo_crate\nunits_per_container = 10\nrequires_ammo = true\nhit_pts = 2\nmotor = my_missile_mk1_motor\nseeker = LOCK\ntime_to_lock = 0\nseeker_range = 1200\nseeker_fov_deg = 40\nmax_angular_velocity = 3\ndetonation_dist = 4\nlifetime = 12\nDA_archetype = equipment\\models\\weapons\\my_missile.3db\nmass = 1\nvolume = 0"
+  },
+  {
+   "name": "Motor",
+   "summary": {
+    "en": "Drive of a missile. A [Munition] refers to it with motor.",
+    "de": "Antrieb einer Rakete. Eine [Munition] verweist mit motor darauf."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the motor.",
+      "de": "Name des Motors."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "motor"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Must not be missing: without a nickname the game crashes. If a name exists twice, the values of the second section replace those of the first.",
+      "de": "Darf nicht fehlen: Ohne Nickname stürzt das Spiel ab. Gibt es einen Namen doppelt, ersetzen die Werte der zweiten Sektion die der ersten."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L123"
+     ]
+    },
+    {
+     "name": "accel",
+     "summary": {
+      "en": "Acceleration while the motor burns.",
+      "de": "Beschleunigung, solange der Motor brennt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "15",
+       "unit": "m/s²"
+      }
+     ],
+     "notes": {
+      "en": "Final speed of the missile = muzzle_velocity + accel × lifetime.",
+      "de": "Endgeschwindigkeit der Rakete = muzzle_velocity + accel × lifetime."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L129"
+     ]
+    },
+    {
+     "name": "lifetime",
+     "summary": {
+      "en": "Burn time. After that the missile keeps its speed.",
+      "de": "Brenndauer. Danach behält die Rakete ihre Geschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.5",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L135"
+     ]
+    },
+    {
+     "name": "delay",
+     "summary": {
+      "en": "Time after launch until the motor fires.",
+      "de": "Zeit nach dem Abschuss, bis der Motor zündet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L141"
+     ]
+    }
+   ],
+   "example": "[Motor]\nnickname = my_missile_mk1_motor\naccel = 60\nlifetime = 3\ndelay = 0"
+  },
+  {
+   "name": "Explosion",
+   "summary": {
+    "en": "An explosion: damage in a radius, effects and debris. Missiles, mines and destroyed objects refer to it with explosion_arch.",
+    "de": "Eine Explosion: Schaden im Umkreis, Effekte und Trümmer. Raketen, Minen und zerstörte Objekte verweisen mit explosion_arch darauf."
+   },
+   "order": {
+    "en": "nickname has to be the first key: everything before it is ignored.",
+    "de": "nickname muss der erste Key sein: Alles davor wird übergangen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the explosion.",
+      "de": "Name der Explosion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "explosion"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, both sections form one explosion: single values are replaced, effect and debris_type lines are added.",
+      "de": "Gibt es einen Namen doppelt, bilden beide Sektionen eine Explosion: Einzelwerte werden ersetzt, Zeilen mit effect und debris_type kommen dazu."
+     },
+     "source": [
+      "src/Common/common_archetypeloader.cpp#L739"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Reach of the blast.",
+      "de": "Reichweite der Druckwelle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The damage falls in three steps: full up to a third of the radius, 2/3 up to two thirds, 1/3 up to the edge. The distance counts from the outside of the target.",
+      "de": "Der Schaden sinkt in drei Stufen: voll bis zu einem Drittel des Radius, 2/3 bis zu zwei Dritteln, 1/3 bis zum Rand. Der Abstand zählt ab der Außenseite des Ziels."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L181",
+      "src/Server/server_gameobject.cpp#L3015"
+     ]
+    },
+    {
+     "name": "hull_damage",
+     "summary": {
+      "en": "Damage to hull and equipment in the radius.",
+      "de": "Schaden an Hülle und Ausrüstung im Umkreis."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "A working shield absorbs the whole explosion. The shield loses hull_damage × HULL_DAMAGE_FACTOR + energy_damage; weaponmoddb.ini does not count here. The damage is multiplied by explosion_resistance of the target.",
+      "de": "Ein aktiver Schild fängt die ganze Explosion ab. Er verliert hull_damage × HULL_DAMAGE_FACTOR + energy_damage; weaponmoddb.ini zählt hier nicht. Der Schaden wird mit explosion_resistance des Ziels multipliziert."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L191",
+      "src/Server/server_gameobject.cpp#L2995"
+     ]
+    },
+    {
+     "name": "energy_damage",
+     "summary": {
+      "en": "Damage to shields. Without a shield the target loses energy.",
+      "de": "Schaden an Schilden. Ohne Schild verliert das Ziel Energie."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L196",
+      "src/Server/server_gameobject.cpp#L3121"
+     ]
+    },
+    {
+     "name": "impulse",
+     "summary": {
+      "en": "Push that throws objects in the radius away.",
+      "de": "Stoß, der Objekte im Umkreis wegschleudert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L186"
+     ]
+    },
+    {
+     "name": "effect",
+     "summary": {
+      "en": "Effect of the explosion.",
+      "de": "Effekt der Explosion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Effect",
+        "de": "Effekt"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Delay",
+        "de": "Verzögerung"
+       },
+       "default": "-1",
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The second value is a delay from the start. If it is missing, the effect comes at the end of lifetime.",
+      "de": "Der zweite Wert ist eine Verzögerung ab dem Start. Fehlt er, kommt der Effekt am Ende von lifetime."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L210",
+      "src/freelancer/Client/client_explosion.cpp#L182"
+     ]
+    },
+    {
+     "name": "lifetime",
+     "summary": {
+      "en": "Duration until the object is gone. The game picks a random time between the two values.",
+      "de": "Dauer, bis das Objekt verschwunden ist. Das Spiel wählt zufällig eine Zeit zwischen den beiden Werten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Shortest",
+        "de": "Kürzeste"
+       },
+       "default": "0",
+       "unit": "s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Longest",
+        "de": "Längste"
+       },
+       "default": "10000",
+       "unit": "s",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "With only one value both are the same.",
+      "de": "Steht nur ein Wert da, gelten beide als gleich."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L135"
+     ]
+    },
+    {
+     "name": "process",
+     "summary": {
+      "en": "What happens to the exploding object.",
+      "de": "Was mit dem explodierenden Objekt passiert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "disappear",
+       "options": [
+        {
+         "value": "disappear",
+         "en": "it vanishes",
+         "de": "es verschwindet"
+        },
+        {
+         "value": "shatter",
+         "en": "it breaks into its model parts",
+         "de": "es zerfällt in die Teile seines Modells"
+        },
+        {
+         "value": "none",
+         "en": "nothing",
+         "de": "nichts"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L221"
+     ]
+    },
+    {
+     "name": "num_child_pieces",
+     "summary": {
+      "en": "With shatter: largest number of pieces.",
+      "de": "Bei shatter: Höchstzahl der Teile."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L244"
+     ]
+    },
+    {
+     "name": "debris_type",
+     "summary": {
+      "en": "Kind of debris for the pieces and the small wreckage.",
+      "de": "Trümmerart für die Teile und die Kleinteile."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "debris",
+       "label": {
+        "en": "Debris",
+        "de": "Trümmerart"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Chance",
+        "de": "Chance"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The chance would run from 0 to 1, but it is read as a whole number: 0.5 becomes 0. So only 1 works, and only for the first such line. Without it the default debris is used.",
+      "de": "Die Chance ginge von 0 bis 1, wird aber als ganze Zahl gelesen: 0.5 wird zu 0. Es wirkt also nur 1 und nur die erste Zeile damit. Sonst gilt die Standard-Trümmerart."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L234",
+      "src/freelancer/Client/client_explosion.cpp#L589"
+     ]
+    },
+    {
+     "name": "debris_impulse",
+     "summary": {
+      "en": "Force that throws the pieces apart.",
+      "de": "Kraft, die die Teile auseinanderschleudert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L250"
+     ]
+    },
+    {
+     "name": "innards_debris_object",
+     "summary": {
+      "en": "Small wreckage that flies out, a [Simple].",
+      "de": "Kleinteile, die herausfliegen, ein [Simple]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "simple"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L255"
+     ]
+    },
+    {
+     "name": "innards_debris_num",
+     "summary": {
+      "en": "Number of small wreckage objects.",
+      "de": "Anzahl der Kleinteile."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Needs at least one innards_debris_object, otherwise an error is logged.",
+      "de": "Braucht mindestens ein innards_debris_object, sonst gibt es einen Fehler im Protokoll."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L270"
+     ]
+    },
+    {
+     "name": "innards_debris_radius",
+     "summary": {
+      "en": "Radius in which the small wreckage appears.",
+      "de": "Umkreis, in dem die Kleinteile entstehen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "0: size of the object.",
+      "de": "0: Größe des Objekts."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L260"
+     ]
+    },
+    {
+     "name": "innards_debris_start_time",
+     "summary": {
+      "en": "Time until the small wreckage appears.",
+      "de": "Zeit, bis die Kleinteile entstehen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Negative: at the end of lifetime.",
+      "de": "Negativ: am Ende von lifetime."
+     },
+     "source": [
+      "src/Common/common_archetype_misc.cpp#L265"
+     ]
+    },
+    {
+     "name": "strength",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Diesen Key liest das Spiel nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Explosion]\nnickname = my_missile_mk1_explosion\neffect = my_missile_impact\nlifetime = 0, 0\nprocess = disappear\nradius = 12\nhull_damage = 280\nenergy_damage = 0\nimpulse = 0"
+  },
+  {
+   "name": "ShieldGenerator",
+   "summary": {
+    "en": "A shield generator. It sets strength, recharge and energy use of the shield.",
+    "de": "Ein Schildgenerator. Er bestimmt Stärke, Aufladung und Energieverbrauch des Schilds."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment"
+   ],
+   "keys": [
+    {
+     "name": "max_capacity",
+     "summary": {
+      "en": "Hit points of the shield.",
+      "de": "Trefferpunkte des Schilds."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "hit_pts are those of the generator itself. With several generators the capacities add up.",
+      "de": "hit_pts sind die des Generators selbst. Bei mehreren Generatoren addieren sich die Kapazitäten."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L900"
+     ]
+    },
+    {
+     "name": "regeneration_rate",
+     "summary": {
+      "en": "Shield hit points recharged per second.",
+      "de": "Trefferpunkte, die der Schild pro Sekunde auflädt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L894",
+      "src/Common/common_ceshield.cpp#L123"
+     ]
+    },
+    {
+     "name": "offline_threshold",
+     "summary": {
+      "en": "Remaining share of the capacity at which the shield collapses, 0.15 is 15 %.",
+      "de": "Restanteil der Kapazität, bei dem der Schild zusammenbricht, 0.15 sind 15 %."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L924",
+      "src/Common/common_ceshield.cpp#L352"
+     ]
+    },
+    {
+     "name": "offline_rebuild_time",
+     "summary": {
+      "en": "How long the shield stays down at least after a collapse.",
+      "de": "Wie lange der Schild nach dem Zusammenbruch mindestens wegbleibt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "It only returns once it has also recharged above offline_threshold.",
+      "de": "Er kommt erst zurück, wenn er zusätzlich wieder über offline_threshold aufgeladen ist."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L918",
+      "src/Common/common_ceshield.cpp#L286"
+     ]
+    },
+    {
+     "name": "constant_power_draw",
+     "summary": {
+      "en": "Energy the generator uses all the time, per second.",
+      "de": "Energie, die der Generator dauernd verbraucht, pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L906",
+      "src/Common/common_ceshield.cpp#L111"
+     ]
+    },
+    {
+     "name": "rebuild_power_draw",
+     "summary": {
+      "en": "Additional energy per second while the shield is below 100 %.",
+      "de": "Zusätzliche Energie pro Sekunde, solange der Schild unter 100 % ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Applies to every recharge, not only after a collapse. If the ship does not have enough energy, the shield does not recharge at all.",
+      "de": "Gilt bei jedem Aufladen, nicht nur nach einem Zusammenbruch. Reicht die Energie des Schiffs nicht, lädt der Schild gar nicht."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L912",
+      "src/Common/common_ceshield.cpp#L113"
+     ]
+    },
+    {
+     "name": "shield_type",
+     "summary": {
+      "en": "Shield type for the factors in weaponmoddb.ini.",
+      "de": "Schildtyp für die Faktoren in weaponmoddb.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shield type"
+      }
+     ],
+     "notes": {
+      "en": "Without the key every weapon has the factor 1.",
+      "de": "Ohne den Key hat jede Waffe den Faktor 1."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L888"
+     ]
+    },
+    {
+     "name": "hp_type",
+     "summary": {
+      "en": "Type and class of the generator.",
+      "de": "Art und Klasse des Generators."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "hp_shield_generator",
+       "options": [
+        {
+         "value": "hp_shield_generator"
+        },
+        {
+         "value": "hp_fighter_shield_generator"
+        },
+        {
+         "value": "hp_elite_shield_generator"
+        },
+        {
+         "value": "hp_freighter_shield_generator"
+        },
+        {
+         "value": "hp_fighter_shield_special_1"
+        },
+        {
+         "value": "hp_fighter_shield_special_2"
+        },
+        {
+         "value": "hp_fighter_shield_special_3"
+        },
+        {
+         "value": "hp_fighter_shield_special_4"
+        },
+        {
+         "value": "hp_fighter_shield_special_5"
+        },
+        {
+         "value": "hp_fighter_shield_special_6"
+        },
+        {
+         "value": "hp_fighter_shield_special_7"
+        },
+        {
+         "value": "hp_fighter_shield_special_8"
+        },
+        {
+         "value": "hp_fighter_shield_special_9"
+        },
+        {
+         "value": "hp_fighter_shield_special_10"
+        },
+        {
+         "value": "hp_elite_shield_special_1"
+        },
+        {
+         "value": "hp_elite_shield_special_2"
+        },
+        {
+         "value": "hp_elite_shield_special_3"
+        },
+        {
+         "value": "hp_elite_shield_special_4"
+        },
+        {
+         "value": "hp_elite_shield_special_5"
+        },
+        {
+         "value": "hp_elite_shield_special_6"
+        },
+        {
+         "value": "hp_elite_shield_special_7"
+        },
+        {
+         "value": "hp_elite_shield_special_8"
+        },
+        {
+         "value": "hp_elite_shield_special_9"
+        },
+        {
+         "value": "hp_elite_shield_special_10"
+        },
+        {
+         "value": "hp_freighter_shield_special_1"
+        },
+        {
+         "value": "hp_freighter_shield_special_2"
+        },
+        {
+         "value": "hp_freighter_shield_special_3"
+        },
+        {
+         "value": "hp_freighter_shield_special_4"
+        },
+        {
+         "value": "hp_freighter_shield_special_5"
+        },
+        {
+         "value": "hp_freighter_shield_special_6"
+        },
+        {
+         "value": "hp_freighter_shield_special_7"
+        },
+        {
+         "value": "hp_freighter_shield_special_8"
+        },
+        {
+         "value": "hp_freighter_shield_special_9"
+        },
+        {
+         "value": "hp_freighter_shield_special_10"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "An unknown name counts as hp_elite_shield_generator.",
+      "de": "Ein unbekannter Name gilt als hp_elite_shield_generator."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L876"
+     ]
+    },
+    {
+     "name": "hp_shield_type",
+     "summary": {
+      "en": "Hardpoint types the generator fits.",
+      "de": "Hardpoint-Typen, auf die der Generator passt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "hp_shield_generator"
+        },
+        {
+         "value": "hp_fighter_shield_generator"
+        },
+        {
+         "value": "hp_elite_shield_generator"
+        },
+        {
+         "value": "hp_freighter_shield_generator"
+        },
+        {
+         "value": "hp_fighter_shield_special_1"
+        },
+        {
+         "value": "hp_fighter_shield_special_2"
+        },
+        {
+         "value": "hp_fighter_shield_special_3"
+        },
+        {
+         "value": "hp_fighter_shield_special_4"
+        },
+        {
+         "value": "hp_fighter_shield_special_5"
+        },
+        {
+         "value": "hp_fighter_shield_special_6"
+        },
+        {
+         "value": "hp_fighter_shield_special_7"
+        },
+        {
+         "value": "hp_fighter_shield_special_8"
+        },
+        {
+         "value": "hp_fighter_shield_special_9"
+        },
+        {
+         "value": "hp_fighter_shield_special_10"
+        },
+        {
+         "value": "hp_elite_shield_special_1"
+        },
+        {
+         "value": "hp_elite_shield_special_2"
+        },
+        {
+         "value": "hp_elite_shield_special_3"
+        },
+        {
+         "value": "hp_elite_shield_special_4"
+        },
+        {
+         "value": "hp_elite_shield_special_5"
+        },
+        {
+         "value": "hp_elite_shield_special_6"
+        },
+        {
+         "value": "hp_elite_shield_special_7"
+        },
+        {
+         "value": "hp_elite_shield_special_8"
+        },
+        {
+         "value": "hp_elite_shield_special_9"
+        },
+        {
+         "value": "hp_elite_shield_special_10"
+        },
+        {
+         "value": "hp_freighter_shield_special_1"
+        },
+        {
+         "value": "hp_freighter_shield_special_2"
+        },
+        {
+         "value": "hp_freighter_shield_special_3"
+        },
+        {
+         "value": "hp_freighter_shield_special_4"
+        },
+        {
+         "value": "hp_freighter_shield_special_5"
+        },
+        {
+         "value": "hp_freighter_shield_special_6"
+        },
+        {
+         "value": "hp_freighter_shield_special_7"
+        },
+        {
+         "value": "hp_freighter_shield_special_8"
+        },
+        {
+         "value": "hp_freighter_shield_special_9"
+        },
+        {
+         "value": "hp_freighter_shield_special_10"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Without the key it fits all shield types. An unknown type is skipped without a message.",
+      "de": "Ohne den Key passt er auf alle Schildtypen. Ein unbekannter Typ wird ohne Meldung übergangen."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L930"
+     ]
+    },
+    {
+     "name": "shield_hit_effects",
+     "summary": {
+      "en": "Effects when a shot hits the shield. The line with the highest threshold the damage reaches is used; one of its effects is picked at random.",
+      "de": "Effekte, wenn ein Schuss den Schild trifft. Es gilt die Zeile mit der höchsten Schwelle, die der Schaden erreicht; einer ihrer Effekte wird zufällig gewählt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Damage from",
+        "de": "Schaden ab"
+       },
+       "default": "0"
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "Effect",
+        "de": "Effekt"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Write the lines in ascending order and start with 0.",
+      "de": "Zeilen aufsteigend schreiben und mit 0 beginnen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3652"
+     ]
+    },
+    {
+     "name": "shield_collapse_sound",
+     "summary": {
+      "en": "Sound when the shield collapses.",
+      "de": "Sound, wenn der Schild zusammenbricht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3637"
+     ]
+    },
+    {
+     "name": "shield_rebuilt_sound",
+     "summary": {
+      "en": "Sound when the shield is back.",
+      "de": "Sound, wenn der Schild wieder da ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3643"
+     ]
+    },
+    {
+     "name": "shield_collapse_particle",
+     "summary": {
+      "en": "Effect when the shield collapses.",
+      "de": "Effekt, wenn der Schild zusammenbricht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3631"
+     ]
+    }
+   ],
+   "example": "[ShieldGenerator]\nnickname = my_shield_mk1\nids_name = 0\nids_info = 0\nDA_archetype = equipment\\models\\st\\my_shield.3db\nHP_child = HpConnect\nhit_pts = 1500\nhp_type = hp_fighter_shield_special_2\nshield_type = S_Graviton01\nmax_capacity = 900\nregeneration_rate = 18\noffline_threshold = 0.15\noffline_rebuild_time = 12\nconstant_power_draw = 0\nrebuild_power_draw = 10\nshield_hit_effects = 0, my_shield_hit_small\nshield_hit_effects = 300, my_shield_hit_big\nlootable = true"
+  },
+  {
+   "name": "Shield",
+   "summary": {
+    "en": "The shield bubble of a station or another large object: the model that shots hit while the shield is up. Its strength comes from a [ShieldGenerator] on the same object.",
+    "de": "Die Schildblase einer Station oder eines anderen großen Objekts: das Modell, das Schüsse trifft, solange der Schild steht. Die Stärke kommt vom [ShieldGenerator] am selben Objekt."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment"
+   ],
+   "keys": []
+  },
+  {
+   "name": "Power",
+   "summary": {
+    "en": "A power plant. It supplies the energy for weapons and shields and the separate energy for the thruster.",
+    "de": "Ein Reaktor. Er liefert die Energie für Waffen und Schilde und die eigene Energie für den Thruster."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "capacity",
+     "summary": {
+      "en": "Energy store for weapons, shields, engine and scanner.",
+      "de": "Energiespeicher für Waffen, Schilde, Antrieb und Scanner."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L559"
+     ]
+    },
+    {
+     "name": "charge_rate",
+     "summary": {
+      "en": "Energy recharged per second.",
+      "de": "Energie, die pro Sekunde nachlädt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L565"
+     ]
+    },
+    {
+     "name": "thrust_capacity",
+     "summary": {
+      "en": "Energy store of the thruster.",
+      "de": "Energiespeicher des Thrusters."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the thruster does not work.",
+      "de": "Ohne den Key funktioniert der Thruster nicht."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L571"
+     ]
+    },
+    {
+     "name": "thrust_charge_rate",
+     "summary": {
+      "en": "Thruster energy recharged per second.",
+      "de": "Thruster-Energie, die pro Sekunde nachlädt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L577"
+     ]
+    }
+   ],
+   "example": "[Power]\nnickname = my_fighter_power\nvolume = 0\nmass = 10\ncapacity = 2500\ncharge_rate = 250\nthrust_capacity = 1000\nthrust_charge_rate = 100\nlootable = false"
+  },
+  {
+   "name": "Engine",
+   "summary": {
+    "en": "An engine. Its force and drag give the speed without cruise.",
+    "de": "Ein Antrieb. Aus Schub und Widerstand ergibt sich die Geschwindigkeit ohne Reiseflug."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "max_force",
+     "summary": {
+      "en": "Thrust at full throttle.",
+      "de": "Schub bei vollem Gas."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Top speed = max_force / (linear_drag of the ship + linear_drag of the engine). It does not change cruise speed; that is CRUISING_SPEED in constants.ini.",
+      "de": "Höchstgeschwindigkeit = max_force / (linear_drag des Schiffs + linear_drag des Antriebs). Den Reiseflug ändert der Wert nicht, dessen Tempo ist CRUISING_SPEED in constants.ini."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L651",
+      "src/Common/common_ceengine.cpp#L512"
+     ]
+    },
+    {
+     "name": "linear_drag",
+     "summary": {
+      "en": "Drag, added to that of the ship. More drag means lower speed, but also faster braking.",
+      "de": "Widerstand, kommt zu dem des Schiffs dazu. Mehr Widerstand heißt weniger Tempo, aber auch schnelleres Bremsen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "With the engine switched off (engine kill) this part is missing and the ship keeps drifting.",
+      "de": "Bei abgeschaltetem Antrieb fehlt dieser Anteil, das Schiff treibt weiter."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L657"
+     ]
+    },
+    {
+     "name": "reverse_fraction",
+     "summary": {
+      "en": "Share of the thrust available in reverse, 0.2 is 20 %.",
+      "de": "Anteil des Schubs, der rückwärts zur Verfügung steht, 0.2 sind 20 %."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L669",
+      "src/Common/common_ceengine.cpp#L511"
+     ]
+    },
+    {
+     "name": "power_usage",
+     "summary": {
+      "en": "Energy per second at full throttle, less at lower throttle.",
+      "de": "Energie pro Sekunde bei vollem Gas, bei weniger Gas entsprechend weniger."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without enough energy there is no thrust.",
+      "de": "Reicht die Energie nicht, gibt es keinen Schub."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L633",
+      "src/Common/common_ceengine.cpp#L531"
+     ]
+    },
+    {
+     "name": "cruise_charge_time",
+     "summary": {
+      "en": "Charging time until cruise starts.",
+      "de": "Ladezeit, bis der Reiseflug beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L645",
+      "src/Common/common_ceengine.cpp#L506"
+     ]
+    },
+    {
+     "name": "cruise_power_usage",
+     "summary": {
+      "en": "Energy per second while charging and flying in cruise.",
+      "de": "Energie pro Sekunde beim Laden und im Reiseflug."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L639",
+      "src/Common/common_ceengine.cpp#L527"
+     ]
+    },
+    {
+     "name": "indestructible",
+     "summary": {
+      "en": "true: the engine also runs on a ship model without engine nozzles.",
+      "de": "true: Der Antrieb läuft auch an einem Schiffsmodell ohne Triebwerksdüsen."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "With false a ship without nozzle hardpoints cannot move.",
+      "de": "Mit false kommt ein Schiff ohne Düsen-Hardpoints nicht vom Fleck."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L663",
+      "src/Common/common_ceengine.cpp#L168"
+     ]
+    },
+    {
+     "name": "flame_effect",
+     "summary": {
+      "en": "Engine flame at the nozzles.",
+      "de": "Triebwerksflamme an den Düsen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3925"
+     ]
+    },
+    {
+     "name": "trail_effect",
+     "summary": {
+      "en": "Trail behind other ships.",
+      "de": "Schweif hinter fremden Schiffen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3931"
+     ]
+    },
+    {
+     "name": "trail_effect_player",
+     "summary": {
+      "en": "Trail behind the player's own ship.",
+      "de": "Schweif hinter dem eigenen Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "trail_effect does not stand in for it: without this key the own ship has no trail.",
+      "de": "trail_effect springt nicht ein: Ohne diesen Key hat das eigene Schiff keinen Schweif."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3937",
+      "src/freelancer/Client/client_equip_fx.cpp#L1704"
+     ]
+    },
+    {
+     "name": "cruise_disrupt_effect",
+     "summary": {
+      "en": "Effect at the nozzles when cruise or its charging is disrupted.",
+      "de": "Effekt an den Düsen, wenn der Reiseflug oder das Laden gestört wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3943"
+     ]
+    },
+    {
+     "name": "character_start_sound",
+     "summary": {
+      "en": "Sound when the engine starts.",
+      "de": "Sound beim Start des Antriebs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3985"
+     ]
+    },
+    {
+     "name": "character_loop_sound",
+     "summary": {
+      "en": "Running sound of the engine. Its pitch follows the throttle.",
+      "de": "Laufgeräusch des Antriebs. Die Tonhöhe folgt dem Gas."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3991"
+     ]
+    },
+    {
+     "name": "character_pitch_range",
+     "summary": {
+      "en": "Pitch of character_loop_sound at zero and at full throttle.",
+      "de": "Tonhöhe von character_loop_sound ohne Gas und bei vollem Gas."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Low",
+        "de": "Unten"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "High",
+        "de": "Oben"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "The low value first, otherwise an error is logged and both count as the low one.",
+      "de": "Der niedrige Wert zuerst, sonst gibt es einen Fehler im Protokoll und beide gelten als der untere."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3997",
+      "src/freelancer/Client/client_equip_fx.cpp#L3320"
+     ]
+    },
+    {
+     "name": "rumble_sound",
+     "summary": {
+      "en": "Deep engine rumble, heard while the ship moves.",
+      "de": "Tiefes Grollen, das zu hören ist, solange sich das Schiff bewegt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3967"
+     ]
+    },
+    {
+     "name": "rumble_pitch_range",
+     "summary": {
+      "en": "Pitch of rumble_sound at standstill and at cruise speed.",
+      "de": "Tonhöhe von rumble_sound im Stand und bei Reisegeschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Low",
+        "de": "Unten"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "High",
+        "de": "Oben"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3973",
+      "src/freelancer/Client/client_equip_fx.cpp#L3293"
+     ]
+    },
+    {
+     "name": "rumble_atten_range",
+     "summary": {
+      "en": "Loudness of rumble_sound at standstill and at cruise speed.",
+      "de": "Lautstärke von rumble_sound im Stand und bei Reisegeschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Low",
+        "de": "Unten"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "High",
+        "de": "Oben"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Changes against the normal loudness: 0 is unchanged, negative is quieter.",
+      "de": "Abweichung von der normalen Lautstärke: 0 ist unverändert, negativ ist leiser."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3979",
+      "src/freelancer/Client/client_equip_fx.cpp#L3297"
+     ]
+    },
+    {
+     "name": "cruise_start_sound",
+     "summary": {
+      "en": "Sound while cruise charges.",
+      "de": "Sound, während der Reiseflug lädt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4004"
+     ]
+    },
+    {
+     "name": "cruise_loop_sound",
+     "summary": {
+      "en": "Sound during cruise.",
+      "de": "Sound im Reiseflug."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4010"
+     ]
+    },
+    {
+     "name": "cruise_stop_sound",
+     "summary": {
+      "en": "Sound when cruise ends.",
+      "de": "Sound beim Ende des Reiseflugs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4016"
+     ]
+    },
+    {
+     "name": "cruise_disrupt_sound",
+     "summary": {
+      "en": "Sound when cruise is disrupted.",
+      "de": "Sound, wenn der Reiseflug gestört wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4022"
+     ]
+    },
+    {
+     "name": "cruise_backfire_sound",
+     "summary": {
+      "en": "Sound when charging for cruise is disrupted.",
+      "de": "Sound, wenn das Laden für den Reiseflug gestört wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4028"
+     ]
+    },
+    {
+     "name": "engine_kill_sound",
+     "summary": {
+      "en": "Sound when the engine is switched off.",
+      "de": "Sound beim Abschalten des Antriebs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4034"
+     ]
+    },
+    {
+     "name": "inside_sound_cone",
+     "summary": {
+      "en": "Cone behind the ship in which the engine is heard at full volume.",
+      "de": "Kegel, in dem der Antrieb in voller Lautstärke zu hören ist."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3949"
+     ]
+    },
+    {
+     "name": "outside_sound_cone",
+     "summary": {
+      "en": "Cone outside of which outside_cone_attenuation applies. In between the volume changes gradually.",
+      "de": "Kegel, außerhalb dessen outside_cone_attenuation gilt. Dazwischen ändert sich die Lautstärke allmählich."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "360",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3955"
+     ]
+    },
+    {
+     "name": "outside_cone_attenuation",
+     "summary": {
+      "en": "Loudness outside the cone, 0 or negative.",
+      "de": "Lautstärke außerhalb des Kegels, 0 oder negativ."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "max": 0,
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3961"
+     ]
+    }
+   ],
+   "example": "[Engine]\nnickname = my_fighter_engine\nids_name = 0\nids_info = 0\nvolume = 0\nmass = 10\nmax_force = 50000\nlinear_drag = 600\npower_usage = 0\nreverse_fraction = 0.2\ncruise_charge_time = 5\ncruise_power_usage = 20\nflame_effect = my_engine_fire\ntrail_effect = my_engine_trail\ntrail_effect_player = my_engine_playertrail"
+  },
+  {
+   "name": "Thruster",
+   "summary": {
+    "en": "A thruster (afterburner).",
+    "de": "Ein Thruster (Nachbrenner)."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment"
+   ],
+   "keys": [
+    {
+     "name": "max_force",
+     "summary": {
+      "en": "Additional thrust while the thruster burns.",
+      "de": "Zusätzlicher Schub, solange der Thruster brennt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1005"
+     ]
+    },
+    {
+     "name": "power_usage",
+     "summary": {
+      "en": "Thruster energy used per second, taken from thrust_capacity of the power plant.",
+      "de": "Verbrauchte Thruster-Energie pro Sekunde, sie kommt aus thrust_capacity des Reaktors."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Burn time from full = thrust_capacity / (power_usage − thrust_charge_rate).",
+      "de": "Brenndauer bei vollem Speicher = thrust_capacity / (power_usage − thrust_charge_rate)."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L999"
+     ]
+    },
+    {
+     "name": "particles",
+     "summary": {
+      "en": "Flame of the thruster.",
+      "de": "Flamme des Thrusters."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2989"
+     ]
+    },
+    {
+     "name": "hp_particles",
+     "summary": {
+      "en": "Hardpoint of the thruster model where the flame sits.",
+      "de": "Hardpoint am Thruster-Modell, an dem die Flamme sitzt."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2995"
+     ]
+    }
+   ],
+   "example": "[Thruster]\nnickname = my_thruster\nids_name = 0\nids_info = 0\nDA_archetype = equipment\\models\\st\\my_thruster.3db\nHP_child = HpConnect\nhit_pts = 2000\nmax_force = 72000\npower_usage = 150\nparticles = my_thruster_flame\nhp_particles = hpthrust"
+  },
+  {
+   "name": "MineDropper",
+   "summary": {
+    "en": "A mine dropper. The mine itself is a [Mine].",
+    "de": "Ein Minenwerfer. Die Mine selbst ist eine [Mine]."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment",
+    "launcher"
+   ],
+   "keys": [],
+   "example": "[MineDropper]\nnickname = my_mine_dropper\nids_name = 0\nids_info = 0\nDA_archetype = equipment\\models\\weapons\\my_dropper.cmp\nHP_child = HpConnect\nhit_pts = 1000\nrefire_delay = 1\nmuzzle_velocity = 20\nprojectile_archetype = my_mine_ammo"
+  },
+  {
+   "name": "Mine",
+   "summary": {
+    "en": "A mine. The damage is in its [Explosion].",
+    "de": "Eine Mine. Der Schaden steht in ihrer [Explosion]."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "projectile"
+   ],
+   "keys": [
+    {
+     "name": "seek_dist",
+     "summary": {
+      "en": "Distance at which the mine notices a target and flies towards it.",
+      "de": "Entfernung, ab der die Mine ein Ziel bemerkt und darauf zufliegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Without a value above 0 the mine never reacts to anything nearby, not even with detonation_dist.",
+      "de": "Ohne einen Wert über 0 reagiert die Mine auf nichts in der Nähe, auch nicht mit detonation_dist."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L806",
+      "src/Server/server_mine.cpp#L120"
+     ]
+    },
+    {
+     "name": "detonation_dist",
+     "summary": {
+      "en": "Distance to the target at which the mine explodes.",
+      "de": "Abstand zum Ziel, bei dem die Mine explodiert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Only works together with seek_dist.",
+      "de": "Wirkt nur zusammen mit seek_dist."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L800"
+     ]
+    },
+    {
+     "name": "top_speed",
+     "summary": {
+      "en": "Highest speed when flying at a target.",
+      "de": "Höchstgeschwindigkeit beim Anflug auf ein Ziel."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "40",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L818",
+      "src/Server/server_mine.cpp#L399"
+     ]
+    },
+    {
+     "name": "acceleration",
+     "summary": {
+      "en": "Acceleration when flying at a target.",
+      "de": "Beschleunigung beim Anflug auf ein Ziel."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "m/s²"
+      }
+     ],
+     "notes": {
+      "en": "-1: no limit.",
+      "de": "-1: ohne Grenze."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L812",
+      "src/Server/server_mine.cpp#L403"
+     ]
+    },
+    {
+     "name": "linear_drag",
+     "summary": {
+      "en": "Drag that brakes the dropped mine.",
+      "de": "Widerstand, der die abgeworfene Mine abbremst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L794"
+     ]
+    }
+   ],
+   "example": "[Mine]\nnickname = my_mine_ammo\nexplosion_arch = my_mine_explosion\nloot_appearance = my_ammo_crate\nunits_per_container = 10\nrequires_ammo = true\nhit_pts = 2\nDA_archetype = equipment\\models\\mines\\my_mine.3db\nlifetime = 10\nowner_safe_time = 4\nlinear_drag = 0.4\nseek_dist = 300\ndetonation_dist = 4\ntop_speed = 70\nacceleration = 200\nmass = 0.1\nvolume = 0"
+  },
+  {
+   "name": "CounterMeasureDropper",
+   "summary": {
+    "en": "A countermeasure dropper. The countermeasure itself is a [CounterMeasure].",
+    "de": "Ein Täuschkörperwerfer. Der Täuschkörper selbst ist eine [CounterMeasure]."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment",
+    "launcher"
+   ],
+   "keys": [
+    {
+     "name": "AI_range",
+     "summary": {
+      "en": "When a missile aimed at the ship comes closer than this, the dropper fires by itself.",
+      "de": "Kommt eine Rakete, die auf das Schiff zielt, näher als diese Entfernung, löst der Werfer von selbst aus."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "0: never by itself. The ship needs a scanner, and the missile has to be within its range.",
+      "de": "0: nie von selbst. Das Schiff braucht einen Scanner, und die Rakete muss in dessen Reichweite sein."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L431",
+      "src/Common/common_cedroppers.cpp#L116",
+      "src/Server/server_gameobject.cpp#L4546",
+      "src/freelancer/Client/cli_projectile_fx.cpp#L2016"
+     ]
+    }
+   ],
+   "example": "[CounterMeasureDropper]\nnickname = my_cm_dropper\nids_name = 0\nids_info = 0\nDA_archetype = equipment\\models\\weapons\\my_dropper.cmp\nHP_child = HpConnect\nhit_pts = 1000\nrefire_delay = 0.25\nmuzzle_velocity = 10\nprojectile_archetype = my_cm_ammo\nAI_range = 900"
+  },
+  {
+   "name": "CounterMeasure",
+   "summary": {
+    "en": "A countermeasure that lures missiles away.",
+    "de": "Ein Täuschkörper, der Raketen ablenkt."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "projectile"
+   ],
+   "keys": [
+    {
+     "name": "diversion_pctg",
+     "summary": {
+      "en": "Chance that a missile in range follows the countermeasure instead of its target. Rolled once per missile.",
+      "de": "Chance, dass eine Rakete in Reichweite dem Täuschkörper folgt statt ihrem Ziel. Gewürfelt wird einmal pro Rakete."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "unit": "%"
+      }
+     ],
+     "notes": {
+      "en": "Whole percent: write 80, not 0.8.",
+      "de": "Ganze Prozent: 80 schreiben, nicht 0.8."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L893",
+      "src/Server/server_countermeasure.cpp#L152"
+     ]
+    },
+    {
+     "name": "range",
+     "summary": {
+      "en": "Distance up to which missiles are lured away.",
+      "de": "Entfernung, bis zu der Raketen abgelenkt werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "At most 30 objects in range are checked. Missiles of the own ship are not affected.",
+      "de": "Höchstens 30 Objekte im Umkreis werden geprüft. Raketen des eigenen Schiffs sind nicht betroffen."
+     },
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L887",
+      "src/Server/server_countermeasure.cpp#L124"
+     ]
+    },
+    {
+     "name": "linear_drag",
+     "summary": {
+      "en": "Drag that brakes the countermeasure.",
+      "de": "Widerstand, der den Täuschkörper abbremst."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_weapons.cpp#L881"
+     ]
+    }
+   ],
+   "example": "[CounterMeasure]\nnickname = my_cm_ammo\nhit_pts = 2\nloot_appearance = my_cm_crate\nunits_per_container = 10\nrequires_ammo = true\nlifetime = 3\nowner_safe_time = 2\nrange = 1000\ndiversion_pctg = 75\nlinear_drag = 0.5\nDA_archetype = equipment\\models\\countermeasures\\my_cm.3db\nmass = 1\nvolume = 0"
+  },
+  {
+   "name": "Commodity",
+   "summary": {
+    "en": "A commodity: anything that lies in the cargo hold as freight. Price and icon are in the goods files.",
+    "de": "Eine Ware: alles, was als Fracht im Laderaum liegt. Preis und Symbol stehen in den Goods-Dateien."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "hit_pts",
+     "summary": {
+      "en": "Hit points of one unit while it floats in space as loot.",
+      "de": "Trefferpunkte eines Stücks, solange es als Beute im All schwebt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype.cpp#L518",
+      "src/Server/server_loot.cpp#L261"
+     ]
+    },
+    {
+     "name": "decay_per_second",
+     "summary": {
+      "en": "Hit points one unit loses per second while it floats in space. When hit_pts are used up, one unit is gone.",
+      "de": "Trefferpunkte, die ein Stück pro Sekunde verliert, solange es im All schwebt. Sind hit_pts aufgebraucht, ist ein Stück weg."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "At most a quarter of hit_pts per second. In the cargo hold nothing decays.",
+      "de": "Höchstens ein Viertel von hit_pts pro Sekunde. Im Laderaum verdirbt nichts."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1357",
+      "src/Server/server_loot.cpp#L238"
+     ]
+    },
+    {
+     "name": "loot_appearance",
+     "summary": {
+      "en": "Crate the commodity lies in when it floats in space as loot.",
+      "de": "Kiste, in der die Ware als Beute im All liegt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "Name of a [LootCrate]. It has to be loaded earlier.",
+      "de": "Name einer [LootCrate]. Sie muss vorher geladen sein."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1363",
+      "src/Common/common_archetype.cpp#L151"
+     ]
+    },
+    {
+     "name": "pod_appearance",
+     "summary": {
+      "en": "Cargo pod on transports that carry this commodity.",
+      "de": "Frachtcontainer an Transportern, die diese Ware geladen haben."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "Name of a [CargoPod] loaded earlier. Anything else is ignored without a message.",
+      "de": "Name eines vorher geladenen [CargoPod]. Alles andere wird ohne Meldung übergangen."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1366"
+     ]
+    }
+   ],
+   "example": "[Commodity]\nnickname = my_commodity_tea\nids_name = 0\nids_info = 0\nunits_per_container = 20\nloot_appearance = my_loot_crate\npod_appearance = my_cargo_pod\ndecay_per_second = 0\nvolume = 1\nhit_pts = 200"
+  },
+  {
+   "name": "LootCrate",
+   "summary": {
+    "en": "A crate in which loot floats in space. Other records refer to it with loot_appearance.",
+    "de": "Eine Kiste, in der Beute im All schwebt. Andere Datensätze verweisen mit loot_appearance darauf."
+   },
+   "order": {
+    "en": "Has to be loaded before everything that refers to it with loot_appearance.",
+    "de": "Muss vor allem geladen sein, was mit loot_appearance darauf verweist."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [],
+   "example": "[LootCrate]\nnickname = my_loot_crate\nDA_archetype = equipment\\models\\commodities\\crates\\my_crate.3db\nLODranges = 0, 1500\nhit_pts = 300\nmass = 10\nexplosion_arch = my_crate_explosion"
+  },
+  {
+   "name": "CargoPod",
+   "summary": {
+    "en": "An attached part without a function of its own: a cargo container on a transport or a module on a large object.",
+    "de": "Ein angehängtes Teil ohne eigene Funktion: ein Frachtcontainer an einem Transporter oder ein Modul an einem großen Objekt."
+   },
+   "order": {
+    "en": "Has to be loaded before the commodities that refer to it with pod_appearance.",
+    "de": "Muss vor den Waren geladen sein, die mit pod_appearance darauf verweisen."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment"
+   ],
+   "keys": [],
+   "example": "[CargoPod]\nnickname = my_cargo_pod\nDA_archetype = solar\\misc\\my_pod.3db\nLODranges = 0, 1500\nhit_pts = 3000\nmass = 20\nHP_child = HpConnect\nexplosion_arch = my_pod_explosion"
+  },
+  {
+   "name": "RepairKit",
+   "summary": {
+    "en": "A nanobot: repairs the ship when used.",
+    "de": "Ein Nanobot: repariert beim Benutzen das Schiff."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "hit_pts",
+     "summary": {
+      "en": "Hull hit points one unit repairs.",
+      "de": "Trefferpunkte der Hülle, die ein Stück repariert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype.cpp#L518"
+     ]
+    },
+    {
+     "name": "loot_appearance",
+     "summary": {
+      "en": "Crate the item lies in as loot.",
+      "de": "Kiste, in der der Gegenstand als Beute liegt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "Name of a [LootCrate]. It has to be loaded earlier.",
+      "de": "Name einer [LootCrate]. Sie muss vorher geladen sein."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1415",
+      "src/Common/common_archetype.cpp#L151"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ShieldBattery",
+   "summary": {
+    "en": "A shield battery: recharges the shield when used.",
+    "de": "Eine Schildbatterie: lädt beim Benutzen den Schild auf."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "hit_pts",
+     "summary": {
+      "en": "Shield hit points one unit restores.",
+      "de": "Trefferpunkte des Schilds, die ein Stück auflädt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype.cpp#L518"
+     ]
+    },
+    {
+     "name": "loot_appearance",
+     "summary": {
+      "en": "Crate the item lies in as loot.",
+      "de": "Kiste, in der der Gegenstand als Beute liegt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "Name of a [LootCrate]. It has to be loaded earlier.",
+      "de": "Name einer [LootCrate]. Sie muss vorher geladen sein."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1439",
+      "src/Common/common_archetype.cpp#L151"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RepairDroid",
+   "summary": {
+    "en": "Repairs the ship on its own during flight. The original game does not use it.",
+    "de": "Repariert das Schiff während des Flugs selbsttätig. Das Originalspiel benutzt es nicht."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "repair_rate",
+     "summary": {
+      "en": "Hit points repaired per second.",
+      "de": "Trefferpunkte, die pro Sekunde repariert werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "The droid pays for it with its own hit_pts and is used up at some point.",
+      "de": "Der Droide bezahlt das mit den eigenen hit_pts und ist irgendwann verbraucht."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1241",
+      "src/Server/server_gameobject.cpp#L4309"
+     ]
+    },
+    {
+     "name": "active_effect",
+     "summary": {
+      "en": "Effect while it repairs.",
+      "de": "Effekt, während er repariert."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3565"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Armor",
+   "summary": {
+    "en": "Armor for ships and stations: reduces the damage to the hull.",
+    "de": "Panzerung für Schiffe und Stationen: verringert den Schaden an der Hülle."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "hit_pts_scale",
+     "summary": {
+      "en": "The damage to hull and ship parts is divided by this value: 2 doubles the hit points.",
+      "de": "Der Schaden an Hülle und Schiffsteilen wird durch diesen Wert geteilt: 2 verdoppelt die Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Only one armor per object counts. Values below 1 make it more vulnerable.",
+      "de": "Pro Objekt zählt nur eine Panzerung. Werte unter 1 machen es verwundbarer."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L717",
+      "src/Server/server_gameobject.cpp#L3456"
+     ]
+    },
+    {
+     "name": "inherit",
+     "summary": {
+      "en": "Has no effect in [Armor]: nothing is copied.",
+      "de": "Hat in [Armor] keine Wirkung: Es wird nichts kopiert."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L72"
+     ]
+    }
+   ],
+   "example": "[Armor]\nnickname = my_armor_scale_2\nhit_pts_scale = 2"
+  },
+  {
+   "name": "Scanner",
+   "summary": {
+    "en": "A scanner. It sets how far the ship sees contacts and can scan cargo.",
+    "de": "Ein Scanner. Er bestimmt, wie weit das Schiff Kontakte sieht und Fracht scannen kann."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "range",
+     "summary": {
+      "en": "Distance up to which other objects are detected.",
+      "de": "Entfernung, bis zu der andere Objekte erfasst werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Interference in nebulae and asteroid fields shortens the range.",
+      "de": "Störungen in Nebeln und Asteroidenfeldern verkürzen die Reichweite."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1046"
+     ]
+    },
+    {
+     "name": "cargo_scan_range",
+     "summary": {
+      "en": "Distance up to which the cargo of other ships can be scanned.",
+      "de": "Entfernung, bis zu der die Fracht anderer Schiffe gescannt werden kann."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1052"
+     ]
+    },
+    {
+     "name": "power_usage",
+     "summary": {
+      "en": "Energy one cargo scan costs.",
+      "de": "Energie, die ein Frachtscan kostet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without enough energy the scan is refused.",
+      "de": "Reicht die Energie nicht, wird der Scan abgelehnt."
+     },
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1040",
+      "src/Common/common_cescanner.cpp#L479"
+     ]
+    }
+   ],
+   "example": "[Scanner]\nnickname = my_scanner\nids_name = 0\nids_info = 0\nvolume = 0\nmass = 10\nrange = 3000\ncargo_scan_range = 2000\nlootable = false"
+  },
+  {
+   "name": "Tractor",
+   "summary": {
+    "en": "A tractor beam that collects loot.",
+    "de": "Ein Traktorstrahl, der Beute einsammelt."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "max_length",
+     "summary": {
+      "en": "Range of the beam.",
+      "de": "Reichweite des Strahls."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1127"
+     ]
+    },
+    {
+     "name": "reach_speed",
+     "summary": {
+      "en": "Speed at which the beam reaches out.",
+      "de": "Geschwindigkeit, mit der der Strahl ausgreift."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "100",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1132"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the beam.",
+      "de": "Farbe des Strahls."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2921"
+     ]
+    },
+    {
+     "name": "operating_effect",
+     "summary": {
+      "en": "Effect of the beam.",
+      "de": "Effekt des Strahls."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2929"
+     ]
+    },
+    {
+     "name": "tractor_complete_snd",
+     "summary": {
+      "en": "Sound when the loot is on board.",
+      "de": "Sound, wenn die Beute an Bord ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2935"
+     ]
+    }
+   ],
+   "example": "[Tractor]\nnickname = my_tractor\nids_name = 0\nids_info = 0\nmax_length = 2000\nreach_speed = 1500\ncolor = 180, 180, 255\noperating_effect = tractor_beam\ntractor_complete_snd = tractor_complete"
+  },
+  {
+   "name": "Light",
+   "summary": {
+    "en": "A light on a ship or station: a glowing dot, optionally blinking, or a headlight.",
+    "de": "Ein Licht an Schiff oder Station: ein leuchtender Punkt, auf Wunsch blinkend, oder ein Scheinwerfer."
+   },
+   "order": {
+    "en": "inherit first, then the lines that differ from the source.",
+    "de": "Erst inherit, danach die Zeilen, die von der Quelle abweichen."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the light. It also becomes glow_color if that is not set.",
+      "de": "Farbe des Lichts. Sie gilt auch für glow_color, wenn das nicht gesetzt ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3088"
+     ]
+    },
+    {
+     "name": "glow_color",
+     "summary": {
+      "en": "Colour of the glow around the light.",
+      "de": "Farbe des Scheins um das Licht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3109"
+     ]
+    },
+    {
+     "name": "min_color",
+     "summary": {
+      "en": "Colour of the light in the dark phase of blinking.",
+      "de": "Farbe des Lichts in der dunklen Phase beim Blinken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3120"
+     ]
+    },
+    {
+     "name": "bulb_size",
+     "summary": {
+      "en": "Size of the bright core.",
+      "de": "Größe des hellen Kerns."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3143"
+     ]
+    },
+    {
+     "name": "glow_size",
+     "summary": {
+      "en": "Size of the glow.",
+      "de": "Größe des Scheins."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3149"
+     ]
+    },
+    {
+     "name": "avg_delay",
+     "summary": {
+      "en": "Average time from one flash to the next. The game varies it by up to 10 %.",
+      "de": "Durchschnittliche Zeit von einem Blinken zum nächsten. Das Spiel weicht um bis zu 10 % davon ab."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "0: steady light.",
+      "de": "0: Dauerlicht."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3131",
+      "src/freelancer/Client/client_equip_fx.cpp#L329"
+     ]
+    },
+    {
+     "name": "blink_duration",
+     "summary": {
+      "en": "How long the light is on per flash.",
+      "de": "Wie lange das Licht pro Blinken leuchtet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3155",
+      "src/freelancer/Client/client_equip_fx.cpp#L340"
+     ]
+    },
+    {
+     "name": "flare_cone",
+     "summary": {
+      "en": "Angles from the forward direction. Beyond the first the light cannot be seen, within the second it is at full brightness.",
+      "de": "Winkel zur Vorwärtsrichtung. Außerhalb des ersten ist das Licht nicht zu sehen, innerhalb des zweiten leuchtet es voll."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Visible up to",
+        "de": "Sichtbar bis"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Full up to",
+        "de": "Voll bis"
+       },
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Without the key it can be seen from all sides.",
+      "de": "Ohne den Key ist es von allen Seiten zu sehen."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3161",
+      "src/freelancer/Client/client_equip_fx.cpp#L420"
+     ]
+    },
+    {
+     "name": "intensity",
+     "summary": {
+      "en": "Reach of a real light that illuminates the surroundings, for example a headlight.",
+      "de": "Reichweite eines echten Lichts, das die Umgebung beleuchtet, zum Beispiel ein Scheinwerfer."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "0: only a glowing dot. Works on the player's own ship only and does not blink.",
+      "de": "0: nur ein leuchtender Punkt. Wirkt nur am eigenen Schiff und blinkt nicht."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3137",
+      "src/freelancer/Client/client_equip_fx.cpp#L384"
+     ]
+    },
+    {
+     "name": "lightsource_cone",
+     "summary": {
+      "en": "Opening angle of the real light. From 180 on it shines in all directions.",
+      "de": "Öffnungswinkel des echten Lichts. Ab 180 strahlt es in alle Richtungen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "180",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3175",
+      "src/freelancer/Client/client_equip_fx.cpp#L388"
+     ]
+    },
+    {
+     "name": "always_on",
+     "summary": {
+      "en": "false: the light is off until the game switches it on.",
+      "de": "false: Das Licht ist aus, bis das Spiel es einschaltet."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1097"
+     ]
+    },
+    {
+     "name": "docking_light",
+     "summary": {
+      "en": "The light belongs to the docking lights and is switched during docking.",
+      "de": "Das Licht gehört zu den Andocklichtern und wird beim Andocken geschaltet."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1103",
+      "src/Server/server_pub.cpp#L3287"
+     ]
+    }
+   ],
+   "example": "[Light]\nnickname = my_blinker_red\nbulb_size = 0.2\nglow_size = 1\ncolor = 255, 60, 40\nmin_color = 20, 0, 0\navg_delay = 2\nblink_duration = 0.3\nflare_cone = 180, 90\n\n[Light]\nnickname = my_blinker_blue\ninherit = my_blinker_red\ncolor = 60, 90, 255\nglow_color = 60, 90, 255"
+  },
+  {
+   "name": "AttachedFX",
+   "summary": {
+    "en": "An effect that hangs on a hardpoint, for example a contrail or exhaust gas.",
+    "de": "Ein Effekt, der an einem Hardpoint hängt, zum Beispiel ein Kondensstreifen oder Abgase."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "particles",
+     "summary": {
+      "en": "The effect.",
+      "de": "Der Effekt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2811"
+     ]
+    },
+    {
+     "name": "use_throttle",
+     "summary": {
+      "en": "On ships the strength of the effect follows the throttle.",
+      "de": "An Schiffen folgt die Stärke des Effekts dem Gas."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L2817",
+      "src/freelancer/Client/client_equip_fx.cpp#L2491"
+     ]
+    }
+   ],
+   "example": "[AttachedFX]\nnickname = my_exhaust\nparticles = my_exhaust_effect\nuse_throttle = true"
+  },
+  {
+   "name": "InternalFX",
+   "summary": {
+    "en": "A permanent sound or a permanent animation of an object.",
+    "de": "Ein dauerhaftes Geräusch oder eine dauerhafte Animation eines Objekts."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "use_animation",
+     "summary": {
+      "en": "Animation of the model that runs in an endless loop from the start.",
+      "de": "Animation des Modells, die von Anfang an in Endlosschleife läuft."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1208",
+      "src/Common/common_cefx.cpp#L137"
+     ]
+    },
+    {
+     "name": "use_sound",
+     "summary": {
+      "en": "Sound that comes from the object.",
+      "de": "Geräusch, das vom Objekt ausgeht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3278"
+     ]
+    },
+    {
+     "name": "inside_sound_cone",
+     "summary": {
+      "en": "Cone in which the sound is heard at full volume.",
+      "de": "Kegel, in dem das Geräusch in voller Lautstärke zu hören ist."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "360",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3284"
+     ]
+    },
+    {
+     "name": "outside_sound_cone",
+     "summary": {
+      "en": "Cone outside of which outside_cone_attenuation applies.",
+      "de": "Kegel, außerhalb dessen outside_cone_attenuation gilt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "360",
+       "unit": "deg"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3290"
+     ]
+    },
+    {
+     "name": "outside_cone_attenuation",
+     "summary": {
+      "en": "Loudness outside the cone, 0 or negative.",
+      "de": "Lautstärke außerhalb des Kegels, 0 oder negativ."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "max": 0,
+       "unit": "dB"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L3296"
+     ]
+    }
+   ],
+   "example": "[InternalFX]\nnickname = my_station_hum\nuse_sound = my_rumble_station"
+  },
+  {
+   "name": "TradeLane",
+   "summary": {
+    "en": "Look of the trade lanes: effects, timing and the spinning rings.",
+    "de": "Aussehen der Handelsstraßen: Effekte, Zeitpunkte und die drehenden Ringe."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model"
+   ],
+   "keys": [
+    {
+     "name": "tl_ship_enter",
+     "summary": {
+      "en": "Effect when a ship enters the lane.",
+      "de": "Effekt beim Einflug eines Schiffs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4160"
+     ]
+    },
+    {
+     "name": "tl_ship_travel",
+     "summary": {
+      "en": "Effect during the flight.",
+      "de": "Effekt während des Flugs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4161"
+     ]
+    },
+    {
+     "name": "tl_ship_splash",
+     "summary": {
+      "en": "Effect when passing a ring.",
+      "de": "Effekt beim Durchfliegen eines Rings."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4162"
+     ]
+    },
+    {
+     "name": "tl_ship_exit",
+     "summary": {
+      "en": "Effect when leaving the lane.",
+      "de": "Effekt beim Verlassen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4163"
+     ]
+    },
+    {
+     "name": "tl_ship_disrupt",
+     "summary": {
+      "en": "Effect when the flight is interrupted.",
+      "de": "Effekt, wenn der Flug unterbrochen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4164"
+     ]
+    },
+    {
+     "name": "tl_player_enter",
+     "summary": {
+      "en": "Like tl_ship_enter, for the player's own ship.",
+      "de": "Wie tl_ship_enter, für das eigene Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the tl_ship effect is used.",
+      "de": "Ohne den Key gilt der tl_ship-Effekt."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4155"
+     ]
+    },
+    {
+     "name": "tl_player_travel",
+     "summary": {
+      "en": "Like tl_ship_travel, for the player's own ship.",
+      "de": "Wie tl_ship_travel, für das eigene Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "tl_ship_travel does not stand in for it.",
+      "de": "tl_ship_travel springt hier nicht ein."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4156"
+     ]
+    },
+    {
+     "name": "tl_player_splash",
+     "summary": {
+      "en": "Like tl_ship_splash, for the player's own ship.",
+      "de": "Wie tl_ship_splash, für das eigene Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the tl_ship effect is used.",
+      "de": "Ohne den Key gilt der tl_ship-Effekt."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4157"
+     ]
+    },
+    {
+     "name": "tl_player_exit",
+     "summary": {
+      "en": "Like tl_ship_exit, for the player's own ship.",
+      "de": "Wie tl_ship_exit, für das eigene Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the tl_ship effect is used.",
+      "de": "Ohne den Key gilt der tl_ship-Effekt."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4158"
+     ]
+    },
+    {
+     "name": "tl_player_disrupt",
+     "summary": {
+      "en": "Like tl_ship_disrupt, for the player's own ship.",
+      "de": "Wie tl_ship_disrupt, für das eigene Schiff."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the tl_ship effect is used.",
+      "de": "Ohne den Key gilt der tl_ship-Effekt."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4159"
+     ]
+    },
+    {
+     "name": "tl_ring_active",
+     "summary": {
+      "en": "Effect in a ring that is in use.",
+      "de": "Effekt in einem Ring, der gerade benutzt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4165"
+     ]
+    },
+    {
+     "name": "tl_ring_shield",
+     "summary": {
+      "en": "Permanent effect at the hardpoint HpShield01 of the ring.",
+      "de": "Dauerhafter Effekt am Hardpoint HpShield01 des Rings."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4166",
+      "src/freelancer/Client/client_equip_fx.cpp#L1930"
+     ]
+    },
+    {
+     "name": "tl_ring_tube",
+     "summary": {
+      "en": "Permanent effect at the hardpoints HpRightLane and HpLeftLane, one per direction.",
+      "de": "Dauerhafter Effekt an den Hardpoints HpRightLane und HpLeftLane, einer pro Richtung."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4167",
+      "src/freelancer/Client/client_equip_fx.cpp#L1906"
+     ]
+    },
+    {
+     "name": "tl_ring_active_start",
+     "summary": {
+      "en": "Read, but used nowhere. Only tl_ring_active is played.",
+      "de": "Wird gelesen, aber nirgends benutzt. Abgespielt wird nur tl_ring_active."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4168"
+     ]
+    },
+    {
+     "name": "tl_ring_active_loop",
+     "summary": {
+      "en": "Read, but used nowhere. Only tl_ring_active is played.",
+      "de": "Wird gelesen, aber nirgends benutzt. Abgespielt wird nur tl_ring_active."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4169"
+     ]
+    },
+    {
+     "name": "tl_ring_active_end",
+     "summary": {
+      "en": "Read, but used nowhere. Only tl_ring_active is played.",
+      "de": "Wird gelesen, aber nirgends benutzt. Abgespielt wird nur tl_ring_active."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4170"
+     ]
+    },
+    {
+     "name": "secs_before_enter",
+     "summary": {
+      "en": "How long before the ring the enter effect starts.",
+      "de": "Wie lange vor dem Ring der Einflugeffekt beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4190",
+      "src/freelancer/Client/tradelane_fx.cpp#L795"
+     ]
+    },
+    {
+     "name": "secs_before_splash",
+     "summary": {
+      "en": "How long before the ring the passing effect starts.",
+      "de": "Wie lange vor dem Ring der Durchflugeffekt beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4192",
+      "src/freelancer/Client/tradelane_fx.cpp#L816"
+     ]
+    },
+    {
+     "name": "secs_before_exit",
+     "summary": {
+      "en": "How long before the last ring the exit effect starts.",
+      "de": "Wie lange vor dem letzten Ring der Ausflugeffekt beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4191",
+      "src/freelancer/Client/tradelane_fx.cpp#L819"
+     ]
+    },
+    {
+     "name": "activation_start",
+     "summary": {
+      "en": "Distance of an approaching ship at which the ring begins to glow.",
+      "de": "Entfernung eines anfliegenden Schiffs, ab der der Ring zu leuchten beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "600",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4193",
+      "src/freelancer/Client/tradelane_fx.cpp#L1121"
+     ]
+    },
+    {
+     "name": "activation_end",
+     "summary": {
+      "en": "Distance at which the ring glows at full brightness.",
+      "de": "Entfernung, bei der der Ring voll leuchtet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "300",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4194",
+      "src/freelancer/Client/tradelane_fx.cpp#L1120"
+     ]
+    },
+    {
+     "name": "spin_max",
+     "summary": {
+      "en": "Highest speed of the spinning ring parts.",
+      "de": "Höchste Geschwindigkeit der drehenden Ringteile."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "deg/s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4195",
+      "src/freelancer/Client/client_equip_fx.cpp#L2664"
+     ]
+    },
+    {
+     "name": "spin_accel",
+     "summary": {
+      "en": "How fast the ring parts reach their speed and stop again.",
+      "de": "Wie schnell die Ringteile auf Touren kommen und wieder anhalten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "25",
+       "unit": "deg/s²"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L4196",
+      "src/freelancer/Client/client_equip_fx.cpp#L2663"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CloakingDevice",
+   "summary": {
+    "en": "A cloaking device that makes the ship invisible. A fully cloaked ship cannot fire.",
+    "de": "Eine Tarnvorrichtung, die das Schiff unsichtbar macht. Ein voll getarntes Schiff kann nicht schießen."
+   },
+   "include": [
+    "archetype",
+    "equipment",
+    "client-model",
+    "attached-equipment"
+   ],
+   "keys": [
+    {
+     "name": "cloakin_time",
+     "summary": {
+      "en": "Time until the ship is invisible.",
+      "de": "Zeit, bis das Schiff unsichtbar ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1289"
+     ]
+    },
+    {
+     "name": "cloakout_time",
+     "summary": {
+      "en": "Time until it is visible again.",
+      "de": "Zeit, bis es wieder sichtbar ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1295"
+     ]
+    },
+    {
+     "name": "power_usage",
+     "summary": {
+      "en": "Read, but used nowhere: cloaking costs no energy.",
+      "de": "Wird gelesen, aber nirgends benutzt: Tarnen kostet keine Energie."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1283"
+     ]
+    },
+    {
+     "name": "cloakin_fx",
+     "summary": {
+      "en": "Effect when cloaking.",
+      "de": "Effekt beim Tarnen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1301"
+     ]
+    },
+    {
+     "name": "cloakout_fx",
+     "summary": {
+      "en": "Effect when decloaking.",
+      "de": "Effekt beim Enttarnen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/Common/common_archetype_equipment.cpp#L1307"
+     ]
+    }
+   ],
+   "example": "[CloakingDevice]\nnickname = my_cloak\nDA_archetype = equipment\\models\\st\\my_cloak.3db\nHP_child = HpConnect\npower_usage = 0\ncloakin_time = 5\ncloakout_time = 5\ncloakin_fx = my_cloak_effect\ncloakout_fx = my_cloak_effect"
+  },
+  {
+   "name": "LOD",
+   "summary": {
+    "en": "Detail distances for one part of the model of the record above it.",
+    "de": "Detailentfernungen für ein einzelnes Teil des Modells aus dem Datensatz darüber."
+   },
+   "order": {
+    "en": "Has to follow directly after the record it belongs to. After [Motor], [Explosion] or a record whose nickname already existed it has no effect.",
+    "de": "Muss direkt auf den Datensatz folgen, zu dem sie gehört. Nach [Motor], [Explosion] oder einem Datensatz, dessen Nickname es schon gab, bleibt sie wirkungslos."
+   },
+   "keys": [
+    {
+     "name": "obj",
+     "summary": {
+      "en": "Name of the part in the model, Root for the main part.",
+      "de": "Name des Teils im Modell, Root für das Hauptteil."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "last",
+     "required": true,
+     "notes": {
+      "en": "One part per section: with several obj lines only the last counts.",
+      "de": "Ein Teil pro Sektion: Bei mehreren obj-Zeilen zählt nur die letzte."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L161",
+      "src/freelancer/Client/client_cliobj.cpp#L1256"
+     ]
+    },
+    {
+     "name": "LODranges",
+     "summary": {
+      "en": "Distances at which this part switches to the next detail level.",
+      "de": "Entfernungen, ab denen dieses Teil auf die nächste Detailstufe wechselt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Distance",
+        "de": "Entfernung"
+       },
+       "unit": "m"
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "required": true,
+     "notes": {
+      "en": "Has to come after obj. At most 8 values. Without LODranges the section has no effect.",
+      "de": "Muss nach obj stehen. Höchstens 8 Werte. Ohne LODranges ist die Sektion wirkungslos."
+     },
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L122"
+     ]
+    },
+    {
+     "name": "MinSpecLOD",
+     "summary": {
+      "en": "How many of the finest detail levels are skipped when the game runs with reduced detail.",
+      "de": "Wie viele der feinsten Detailstufen übersprungen werden, wenn das Spiel mit verringerten Details läuft."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_cliobj.cpp#L142"
+     ]
+    }
+   ],
+   "example": "[LOD]\nobj = barrel\nLODranges = 0, 40, 80, 400"
+  }
+ ]
+}

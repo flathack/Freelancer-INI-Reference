@@ -1,0 +1,164 @@
+{
+ "id": "loadouts",
+ "title": {
+  "en": "Loadouts",
+  "de": "Loadouts"
+ },
+ "summary": {
+  "en": "Lists of equipment and cargo for NPC ships, stations and other objects, and for the ships the player gets in the story.",
+  "de": "Listen mit Ausrüstung und Fracht für NPC-Schiffe, Stationen und andere Objekte sowie für die Schiffe, die der Spieler in der Handlung bekommt."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], one line \"loadouts = ...\" per file.",
+  "de": "freelancer.ini, [Data], je Datei eine Zeile „loadouts = ...“."
+ },
+ "sections": [
+  {
+   "name": "Loadout",
+   "summary": {
+    "en": "One loadout. If a nickname exists twice, the last section counts, unlike with ships and equipment.",
+    "de": "Ein Loadout. Gibt es einen Nickname doppelt, zählt die letzte Sektion, anders als bei Schiffen und Ausrüstung."
+   },
+   "order": {
+    "en": "nickname has to come first. An equip or cargo line before it crashes the game.",
+    "de": "nickname muss zuerst stehen. Eine equip- oder cargo-Zeile davor lässt das Spiel abstürzen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Unique name of the loadout.",
+      "de": "Eindeutiger Name des Loadouts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "loadout"
+      }
+     ],
+     "required": true,
+     "repeat": "first",
+     "source": [
+      "src/Common/common_loadout.cpp#L198"
+     ]
+    },
+    {
+     "name": "archetype",
+     "summary": {
+      "en": "Recognized, but the value is not used. The ship or object decides itself which loadout it takes.",
+      "de": "Wird erkannt, der Wert aber nicht benutzt. Das Schiff oder Objekt legt selbst fest, welches Loadout es nimmt."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_loadout.cpp#L237"
+     ]
+    },
+    {
+     "name": "equip",
+     "summary": {
+      "en": "Mounted equipment. Without a hardpoint the item is built in, as usual for engine, power plant, scanner and tractor beam.",
+      "de": "Montierte Ausrüstung. Ohne Hardpoint ist sie eingebaut, wie bei Triebwerk, Energieversorgung, Scanner und Traktorstrahl üblich."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Equipment",
+        "de": "Ausrüstung"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Condition, 0 to 1",
+        "de": "Zustand, 0 bis 1"
+       },
+       "default": "1",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Neither the equipment nor the hardpoint is checked when the file is read. A nickname that starts with digits is taken as a number and not found.",
+      "de": "Beim Einlesen wird weder die Ausrüstung noch der Hardpoint geprüft. Ein Nickname, der mit Ziffern beginnt, wird als Zahl gelesen und nicht gefunden."
+     },
+     "source": [
+      "src/Common/common_loadout.cpp#L117",
+      "src/Common/common_loadout.cpp#L216"
+     ]
+    },
+    {
+     "name": "cargo",
+     "summary": {
+      "en": "Cargo in the hold, including ammunition.",
+      "de": "Fracht im Laderaum, auch Munition."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "Item",
+        "de": "Ware"
+       },
+       "of": "equipment"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Amount",
+        "de": "Menge"
+       },
+       "default": "1",
+       "optional": true
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint",
+        "de": "Hardpoint"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Condition, 0 to 1",
+        "de": "Zustand, 0 bis 1"
+       },
+       "default": "1",
+       "optional": true
+      },
+      {
+       "type": "bool",
+       "label": {
+        "en": "Mission item",
+        "de": "Missionsgegenstand"
+       },
+       "default": "false",
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "If the third value is a number other than 0, the rest of the line is ignored. Do not list the same item twice with a different hardpoint or mission setting: the game can hang while loading.",
+      "de": "Ist der dritte Wert eine Zahl ungleich 0, wird der Rest der Zeile übergangen. Dieselbe Ware nicht zweimal mit anderem Hardpoint oder anderer Missionsangabe aufführen: Das Spiel kann beim Laden hängen bleiben."
+     },
+     "source": [
+      "src/Common/common_loadout.cpp#L143",
+      "src/Common/common_loadout.cpp#L224"
+     ]
+    }
+   ],
+   "example": "[Loadout]\nnickname = my_fighter_loadout\nequip = my_fighter_engine\nequip = my_fighter_power\nequip = my_gun, HpWeapon01\nequip = my_gun, HpWeapon02\nequip = my_missile_launcher, HpWeapon03\ncargo = my_missile_ammo, 20"
+  }
+ ]
+}

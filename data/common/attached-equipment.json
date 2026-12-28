@@ -1,0 +1,109 @@
+{
+ "id": "attached-equipment",
+ "title": {
+  "en": "Keys of equipment that sits visibly on a hardpoint",
+  "de": "Keys von Ausrüstung, die sichtbar an einem Hardpoint sitzt"
+ },
+ "keys": [
+  {
+   "name": "HP_child",
+   "summary": {
+    "en": "Hardpoint in the model of the equipment that is joined to the hardpoint of the ship.",
+    "de": "Hardpoint im Modell der Ausrüstung, der mit dem Hardpoint des Schiffs verbunden wird."
+   },
+   "values": [
+    {
+     "type": "text"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L489"
+   ]
+  },
+  {
+   "name": "toughness",
+   "summary": {
+    "en": "Rank of the item among similar ones. The game uses it to compare equipment, for example to pick which shield generator is shown.",
+    "de": "Rang innerhalb gleichartiger Ausrüstung. Das Spiel vergleicht damit, zum Beispiel um zu wählen, welcher Schildgenerator angezeigt wird."
+   },
+   "values": [
+    {
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "notes": {
+    "en": "Whole number: decimals are cut off, 5.3 counts as 5. It has no influence on damage.",
+    "de": "Ganze Zahl: Nachkommastellen fallen weg, 5.3 zählt als 5. Auf den Schaden hat der Wert keinen Einfluss."
+   },
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L495",
+    "src/Common/common_ceshield.cpp#L550"
+   ]
+  },
+  {
+   "name": "separation_explosion",
+   "summary": {
+    "en": "Explosion when the part breaks off the ship.",
+    "de": "Explosion, wenn das Teil vom Schiff abbricht."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "explosion"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L465"
+   ]
+  },
+  {
+   "name": "debris_type",
+   "summary": {
+    "en": "Kind of debris the broken off part becomes.",
+    "de": "Art des Trümmerteils, zu dem das abgebrochene Teil wird."
+   },
+   "values": [
+    {
+     "type": "nickname",
+     "of": "debris"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L471"
+   ]
+  },
+  {
+   "name": "parent_impulse",
+   "summary": {
+    "en": "Push the ship gets when the part breaks off.",
+    "de": "Stoß, den das Schiff beim Abbrechen bekommt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L483"
+   ]
+  },
+  {
+   "name": "child_impulse",
+   "summary": {
+    "en": "Push the broken off part gets.",
+    "de": "Stoß, den das abgebrochene Teil bekommt."
+   },
+   "values": [
+    {
+     "type": "float",
+     "default": "0"
+    }
+   ],
+   "source": [
+    "src/Common/common_archetype_equipment.cpp#L477"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1684 @@
+{
+ "id": "nebula",
+ "title": {
+  "en": "Nebula",
+  "de": "Nebel"
+ },
+ "summary": {
+  "en": "Look of a nebula: outer clouds, fog, clouds inside, lightning, light and holes.",
+  "de": "Aussehen eines Nebels: äußere Wolken, Nebelschleier, Wolken im Innern, Blitze, Licht und Löcher."
+ },
+ "found": {
+  "en": "System file, [Nebula]: file names this file, zone the zone it fills. An unknown zone crashes the game. Only the client reads the file; damage, sensor range and danger come from the zone.",
+  "de": "Systemdatei, [Nebula]: file nennt diese Datei, zone die Zone, die sie füllt. Eine unbekannte Zone lässt das Spiel abstürzen. Nur der Client liest die Datei; Schaden, Sensorreichweite und Gefahr kommen von der Zone."
+ },
+ "sections": [
+  {
+   "name": "TexturePanels",
+   "summary": {
+    "en": "Shape files with the pictures this file uses.",
+    "de": "Shape-Dateien mit den Bildern, die diese Datei benutzt."
+   },
+   "order": {
+    "en": "Has to be the first section: shape names are looked up while the file is read.",
+    "de": "Muss die erste Sektion sein: Shape-Namen werden schon beim Einlesen gesucht."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "A shape file.",
+      "de": "Eine Shape-Datei."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to DATA.",
+      "de": "Relativ zu DATA."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1929"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Exterior",
+   "summary": {
+    "en": "The big cloud pictures on the surface of the zone, seen from outside.",
+    "de": "Die großen Wolkenbilder auf der Oberfläche der Zone, von außen gesehen."
+   },
+   "order": {
+    "en": "After [TexturePanels]. shape before shape_weights.",
+    "de": "Nach [TexturePanels]. shape vor shape_weights."
+   },
+   "keys": [
+    {
+     "name": "shape",
+     "summary": {
+      "en": "A picture for the outer clouds, a shape from [TexturePanels].",
+      "de": "Ein Bild für die äußeren Wolken, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most 8; further ones are ignored. All of them have to be on the same texture as the first one, because only that texture is loaded for drawing.",
+      "de": "Höchstens 8; weitere werden ignoriert. Alle müssen auf derselben Textur liegen wie der erste, denn beim Zeichnen wird nur dessen Textur benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1250",
+      "src/freelancer/Client/cli_nebula.cpp#L3563"
+     ]
+    },
+    {
+     "name": "shape_weights",
+     "summary": {
+      "en": "How often each shape is used, in the same order.",
+      "de": "Wie oft jeder shape vorkommt, in derselben Reihenfolge."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Has to come after the shape lines. Only the ratio matters.",
+      "de": "Muss nach den Zeilen shape stehen. Nur das Verhältnis zählt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1263"
+     ]
+    },
+    {
+     "name": "fill_shape",
+     "summary": {
+      "en": "Picture for two crossing sheets that fill the middle of the nebula seen from outside.",
+      "de": "Bild für zwei gekreuzte Flächen, die die Mitte des Nebels von außen gesehen füllen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the middle stays empty.",
+      "de": "Ohne den Key bleibt die Mitte leer."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1269",
+      "src/freelancer/Client/cli_nebula.cpp#L3268"
+     ]
+    },
+    {
+     "name": "plane_slices",
+     "summary": {
+      "en": "Number of rings of clouds one above the other.",
+      "de": "Anzahl der übereinanderliegenden Wolkenringe."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "With 0 there are no outer clouds. One more cloud is always added at the top and at the bottom.",
+      "de": "Bei 0 gibt es keine äußeren Wolken. Oben und unten kommt immer je eine Wolke dazu."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1275",
+      "src/freelancer/Client/cli_nebula.cpp#L2822"
+     ]
+    },
+    {
+     "name": "min_bits",
+     "summary": {
+      "en": "Number of clouds in the top and bottom ring.",
+      "de": "Anzahl der Wolken im obersten und untersten Ring."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "4"
+      }
+     ],
+     "notes": {
+      "en": "A lower detail setting reduces the number.",
+      "de": "Eine niedrigere Detaileinstellung verringert die Anzahl."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1279",
+      "src/freelancer/Client/cli_nebula.cpp#L2818"
+     ]
+    },
+    {
+     "name": "max_bits",
+     "summary": {
+      "en": "Number of clouds in the middle ring, and in the only ring with plane_slices = 1.",
+      "de": "Anzahl der Wolken im mittleren Ring und im einzigen Ring bei plane_slices = 1."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "8"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1283",
+      "src/freelancer/Client/cli_nebula.cpp#L2816"
+     ]
+    },
+    {
+     "name": "bit_radius",
+     "summary": {
+      "en": "Size of a cloud picture.",
+      "de": "Größe eines Wolkenbilds."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1241"
+     ]
+    },
+    {
+     "name": "bit_radius_random_variation",
+     "summary": {
+      "en": "Random difference in size: 0.2 means up to 20 percent smaller or larger.",
+      "de": "Zufällige Abweichung der Größe: 0.2 bedeutet bis zu 20 Prozent kleiner oder größer."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "min": 0,
+       "max": 0.9999
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1287"
+     ]
+    },
+    {
+     "name": "move_bit_percent",
+     "summary": {
+      "en": "Pulls the clouds in from the surface of the zone, as a share of bit_radius.",
+      "de": "Zieht die Wolken von der Zonenoberfläche nach innen, als Anteil von bit_radius."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75"
+      }
+     ],
+     "notes": {
+      "en": "Not a percentage: 0 puts their middle on the surface, 1 one bit_radius below it.",
+      "de": "Keine Prozentzahl: Bei 0 liegt ihre Mitte auf der Oberfläche, bei 1 um einen bit_radius darunter."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1307",
+      "src/freelancer/Client/cli_nebula.cpp#L2770"
+     ]
+    },
+    {
+     "name": "equator_bias",
+     "summary": {
+      "en": "Pushes the rings towards the middle height: 0 spreads them up to the poles, 1 puts them all on the equator.",
+      "de": "Schiebt die Ringe zur mittleren Höhe: 0 verteilt sie bis zu den Polen, 1 legt alle auf den Äquator."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1301",
+      "src/freelancer/Client/cli_nebula.cpp#L2953"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Color of the outer clouds.",
+      "de": "Farbe der äußeren Wolken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1245"
+     ]
+    },
+    {
+     "name": "opacity",
+     "summary": {
+      "en": "Opacity of the outer clouds.",
+      "de": "Deckkraft der äußeren Wolken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1311"
+     ]
+    },
+    {
+     "name": "thickness_edge",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "fade_range",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "ball_scale",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "flash",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "flash_radius",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "flash_size",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "spin",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Exterior]\nshape = my_outer_a\nshape = my_outer_b\nshape_weights = 2, 1\nfill_shape = my_soft_circle\nplane_slices = 3\nmin_bits = 4\nmax_bits = 9\nbit_radius = 8000\nbit_radius_random_variation = 0.25\nmove_bit_percent = 0.5\nequator_bias = 0.4\ncolor = 90, 130, 170\nopacity = 0.6"
+  },
+  {
+   "name": "Fog",
+   "summary": {
+    "en": "Fog inside the nebula. It decides how far one can see.",
+    "de": "Schleier im Innern des Nebels. Er bestimmt die Sichtweite."
+   },
+   "keys": [
+    {
+     "name": "near",
+     "summary": {
+      "en": "Distance at which the fog begins.",
+      "de": "Entfernung, ab der der Schleier beginnt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1331"
+     ]
+    },
+    {
+     "name": "distance",
+     "summary": {
+      "en": "Depth of the fog. Beyond near + distance nothing can be seen.",
+      "de": "Tiefe des Schleiers. Hinter near + distance ist nichts mehr zu sehen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10000",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Counted from near, not from the player. The same length is also the depth below the edge of the zone at which the nebula reaches full strength.",
+      "de": "Zählt ab near, nicht ab dem Spieler. So tief unter dem Zonenrand erreicht der Nebel auch erst seine volle Stärke."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1327",
+      "src/freelancer/Client/cli_nebula.cpp#L3115"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Color of the fog.",
+      "de": "Farbe des Schleiers."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "max": 255,
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1335"
+     ]
+    },
+    {
+     "name": "fog_enabled",
+     "summary": {
+      "en": "Never read; the fog cannot be switched off this way. Use a large distance instead.",
+      "de": "Wird nie gelesen; der Schleier lässt sich so nicht abschalten. Stattdessen distance groß wählen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "opacity",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Fog]\nnear = 0\ndistance = 2500\ncolor = 40, 60, 80"
+  },
+  {
+   "name": "Clouds",
+   "summary": {
+    "en": "A layer of cloud puffs around the player inside the nebula. Several sections make several layers.",
+    "de": "Eine Schicht aus Wölkchen um den Spieler im Innern des Nebels. Mehrere Sektionen ergeben mehrere Schichten."
+   },
+   "order": {
+    "en": "After [TexturePanels].",
+    "de": "Nach [TexturePanels]."
+   },
+   "keys": [
+    {
+     "name": "max_distance",
+     "summary": {
+      "en": "Diameter of the cloud ball around the player.",
+      "de": "Durchmesser der Wolkenkugel um den Spieler."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The puffs lie within half this value plus puff_radius. Smaller values make them denser.",
+      "de": "Die Wölkchen liegen innerhalb des halben Werts plus puff_radius. Kleinere Werte machen sie dichter."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1108",
+      "src/freelancer/Client/cli_nebula.cpp#L1179"
+     ]
+    },
+    {
+     "name": "puff_count",
+     "summary": {
+      "en": "Number of puffs.",
+      "de": "Anzahl der Wölkchen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key there are none.",
+      "de": "Ohne den Key gibt es keine."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L988"
+     ]
+    },
+    {
+     "name": "puff_radius",
+     "summary": {
+      "en": "Size of a puff.",
+      "de": "Größe eines Wölkchens."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Each one differs at random by up to 20 percent.",
+      "de": "Jedes weicht zufällig um bis zu 20 Prozent ab."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L992",
+      "src/freelancer/Client/cli_nebula.cpp#L422"
+     ]
+    },
+    {
+     "name": "puff_colora",
+     "summary": {
+      "en": "First color. Each puff gets a random mix of both colors.",
+      "de": "Erste Farbe. Jedes Wölkchen bekommt eine zufällige Mischung beider Farben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "puff_colora and puff_colorb are treated alike: the first two lines count, whatever their names. With only one line there is only one color.",
+      "de": "puff_colora und puff_colorb werden gleich behandelt: Die ersten beiden Zeilen zählen, egal wie sie heißen. Bei nur einer Zeile gibt es nur eine Farbe."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L996"
+     ]
+    },
+    {
+     "name": "puff_colorb",
+     "summary": {
+      "en": "Second color.",
+      "de": "Zweite Farbe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L996"
+     ]
+    },
+    {
+     "name": "puff_max_alpha",
+     "summary": {
+      "en": "Highest opacity.",
+      "de": "Höchste Deckkraft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1051"
+     ]
+    },
+    {
+     "name": "puff_shape",
+     "summary": {
+      "en": "A picture for the puffs, a shape from [TexturePanels].",
+      "de": "Ein Bild für die Wölkchen, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "At most 8; further ones are ignored. All of them have to be on the same texture as the first one, because only that texture is loaded for drawing. If the first one is missing, no clouds are drawn.",
+      "de": "Höchstens 8; weitere werden ignoriert. Alle müssen auf derselben Textur liegen wie der erste, denn beim Zeichnen wird nur dessen Textur benutzt. Fehlt der erste, werden keine Wolken gezeichnet."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1019",
+      "src/freelancer/Client/texture_panels.cpp#L1373"
+     ]
+    },
+    {
+     "name": "puff_weights",
+     "summary": {
+      "en": "How often each puff_shape is used, in the same order.",
+      "de": "Wie oft jeder puff_shape vorkommt, in derselben Reihenfolge."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Has to come after the puff_shape lines. Only the ratio matters.",
+      "de": "Muss nach den Zeilen puff_shape stehen. Nur das Verhältnis zählt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1042"
+     ]
+    },
+    {
+     "name": "puff_drift",
+     "summary": {
+      "en": "Highest speed at which the puffs drift.",
+      "de": "Höchste Geschwindigkeit, mit der die Wölkchen treiben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1055",
+      "src/freelancer/Client/cli_nebula.cpp#L706"
+     ]
+    },
+    {
+     "name": "near_fade_distance",
+     "summary": {
+      "en": "Puffs closer than the first distance are invisible, from the second on fully visible.",
+      "de": "Näher als die erste Entfernung sind die Wölkchen unsichtbar, ab der zweiten voll sichtbar."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "invisible up to",
+        "de": "unsichtbar bis"
+       },
+       "default": "50",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fully visible from",
+        "de": "voll sichtbar ab"
+       },
+       "default": "100",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Swapped values are corrected and logged.",
+      "de": "Vertauschte Werte werden berichtigt und protokolliert."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1112",
+      "src/freelancer/Client/texture_panels.cpp#L1549"
+     ]
+    },
+    {
+     "name": "lightning_duration",
+     "summary": {
+      "en": "How long a puff flickers in lightning color.",
+      "de": "Wie lange ein Wölkchen in der Blitzfarbe flackert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "0 switches the lightning off.",
+      "de": "0 schaltet die Blitze aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1088",
+      "src/freelancer/Client/cli_nebula.cpp#L515"
+     ]
+    },
+    {
+     "name": "lightning_gap",
+     "summary": {
+      "en": "Average pause between two flashes of the same puff.",
+      "de": "Durchschnittliche Pause zwischen zwei Blitzen desselben Wölkchens."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The game picks 0.8 to 1.5 times the value at random.",
+      "de": "Das Spiel nimmt zufällig das 0,8- bis 1,5-Fache des Werts."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1084",
+      "src/freelancer/Client/cli_nebula.cpp#L786"
+     ]
+    },
+    {
+     "name": "lightning_color",
+     "summary": {
+      "en": "Color added to the puff during the flash.",
+      "de": "Farbe, die beim Blitz zum Wölkchen dazukommt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1080",
+      "src/freelancer/Client/texture_panels.cpp#L1536"
+     ]
+    },
+    {
+     "name": "lightning_intensity",
+     "summary": {
+      "en": "Multiplies lightning_color.",
+      "de": "Multipliziert lightning_color."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "0 switches the lightning off.",
+      "de": "0 schaltet die Blitze aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1104",
+      "src/freelancer/Client/texture_panels.cpp#L1538"
+     ]
+    },
+    {
+     "name": "disable_lightning_flash",
+     "summary": {
+      "en": "A value other than 0 switches the lightning off.",
+      "de": "Ein anderer Wert als 0 schaltet die Blitze aus."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1144",
+      "src/freelancer/Client/texture_panels.cpp#L1564"
+     ]
+    },
+    {
+     "name": "puff_opacity",
+     "summary": {
+      "en": "Recognized, but the value is not read. The game uses puff_max_alpha.",
+      "de": "Wird erkannt, der Wert aber nicht gelesen. Das Spiel benutzt puff_max_alpha."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1047"
+     ]
+    },
+    {
+     "name": "lightning_shape",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1059"
+     ]
+    },
+    {
+     "name": "lightning_size",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1092"
+     ]
+    },
+    {
+     "name": "llight_range",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1096"
+     ]
+    },
+    {
+     "name": "llight_color",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1100"
+     ]
+    },
+    {
+     "name": "no_cloud_blend",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1128"
+     ]
+    },
+    {
+     "name": "zwrite_clouds",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1132"
+     ]
+    },
+    {
+     "name": "disable_clouds",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1136"
+     ]
+    },
+    {
+     "name": "disable_wisps",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1140"
+     ]
+    },
+    {
+     "name": "disable_lightning_bolts",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1148"
+     ]
+    },
+    {
+     "name": "disable_batcher",
+     "summary": {
+      "en": "Read, but nothing in the game uses the value.",
+      "de": "Wird gelesen, aber nichts im Spiel benutzt den Wert."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1152"
+     ]
+    },
+    {
+     "name": "puff_density",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "puff_cloud_size",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "puff_particles",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "puff_size",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Clouds]\nmax_distance = 600\npuff_count = 25\npuff_radius = 120\npuff_colora = 150, 120, 200\npuff_colorb = 90, 70, 140\npuff_max_alpha = 0.5\npuff_shape = my_cloud_a\npuff_shape = my_cloud_b\npuff_weights = 3, 1\npuff_drift = 1\nnear_fade_distance = 100, 200"
+  },
+  {
+   "name": "NebulaLight",
+   "summary": {
+    "en": "Light inside the nebula.",
+    "de": "Licht im Innern des Nebels."
+   },
+   "keys": [
+    {
+     "name": "ambient",
+     "summary": {
+      "en": "Ambient light that replaces that of the system inside the nebula.",
+      "de": "Umgebungslicht, das im Nebel das des Systems ersetzt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "Whole numbers; values above 255 start again at 0. Without the key the light of the system stays.",
+      "de": "Ganze Zahlen; Werte über 255 fangen wieder bei 0 an. Ohne den Key bleibt das Licht des Systems."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1400"
+     ]
+    },
+    {
+     "name": "sun_burnthrough_intensity",
+     "summary": {
+      "en": "How brightly the sun shines through the nebula.",
+      "de": "Wie hell die Sonne durch den Nebel scheint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5"
+      }
+     ],
+     "notes": {
+      "en": "0 hides it.",
+      "de": "0 verbirgt sie."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1409",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L1851"
+     ]
+    },
+    {
+     "name": "sun_burnthrough_scaler",
+     "summary": {
+      "en": "Size of the sun seen through the nebula.",
+      "de": "Größe der Sonne, wenn man sie durch den Nebel sieht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.75"
+      }
+     ],
+     "notes": {
+      "en": "A multiple of the radius from stararch.ini.",
+      "de": "Ein Vielfaches des Radius aus der stararch.ini."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1413",
+      "src/freelancer/Client/star_sphere.cpp#L1766"
+     ]
+    }
+   ],
+   "example": "[NebulaLight]\nambient = 30, 40, 55\nsun_burnthrough_intensity = 0.4\nsun_burnthrough_scaler = 2"
+  },
+  {
+   "name": "Exclusion Zones",
+   "summary": {
+    "en": "Holes in the nebula, for example around stations.",
+    "de": "Löcher im Nebel, zum Beispiel um Stationen."
+   },
+   "order": {
+    "en": "The keys belong to the last exclusion line before them; shell_scalar, max_alpha and exclusion_tint come after zone_shell.",
+    "de": "Die Keys gehören zur letzten Zeile exclusion davor; shell_scalar, max_alpha und exclusion_tint stehen nach zone_shell."
+   },
+   "keys": [
+    {
+     "name": "exclusion",
+     "summary": {
+      "en": "A zone of the system in which there are no clouds.",
+      "de": "Eine Zone des Systems, in der es keine Wolken gibt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "An unknown zone is logged and left out; the message wrongly speaks of an AsteroidField. The keys after it then change the zone before.",
+      "de": "Eine unbekannte Zone wird protokolliert und ausgelassen; die Meldung spricht fälschlich von einem AsteroidField. Die Keys danach ändern dann die Zone davor."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1434"
+     ]
+    },
+    {
+     "name": "fog_far",
+     "summary": {
+      "en": "Distance one can see inside the zone.",
+      "de": "Sichtweite in der Zone."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only works if it is larger than near from [Fog]. Without the key the normal fog stays. Counts for the exclusion line before it.",
+      "de": "Wirkt nur, wenn der Wert größer ist als near aus [Fog]. Ohne den Key bleibt der normale Schleier. Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1449",
+      "src/freelancer/Client/cli_nebula.cpp#L3164"
+     ]
+    },
+    {
+     "name": "zone_shell",
+     "summary": {
+      "en": "Model drawn as a shell around the hole while one is inside.",
+      "de": "Modell, das als Hülle um das Loch gezeichnet wird, solange man darin ist."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to DATA, a .3db. Counts for the exclusion line before it.",
+      "de": "Relativ zu DATA, eine .3db. Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1457",
+      "src/freelancer/Client/cli_nebula.cpp#L2183"
+     ]
+    },
+    {
+     "name": "shell_scalar",
+     "summary": {
+      "en": "Enlarges the shell.",
+      "de": "Vergrößert die Hülle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Zones with the same zone_shell file share one shell: the last value in the file counts for all of them. Ignored without a loaded zone_shell before it.",
+      "de": "Zonen mit derselben zone_shell-Datei teilen sich eine Hülle: Der letzte Wert in der Datei gilt für alle. Wird ohne geladene zone_shell davor ignoriert."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1507"
+     ]
+    },
+    {
+     "name": "max_alpha",
+     "summary": {
+      "en": "Highest opacity of the shell.",
+      "de": "Höchste Deckkraft der Hülle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "max": 1
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Zones with the same zone_shell file share one shell: the last value in the file counts for all of them. Ignored without a loaded zone_shell before it.",
+      "de": "Zonen mit derselben zone_shell-Datei teilen sich eine Hülle: Der letzte Wert in der Datei gilt für alle. Wird ohne geladene zone_shell davor ignoriert."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1517"
+     ]
+    },
+    {
+     "name": "exclusion_tint",
+     "summary": {
+      "en": "Color of the shell.",
+      "de": "Farbe der Hülle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "max": 255,
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "max": 255,
+       "unit": "0-255"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Zones with the same zone_shell file share one shell: the last value in the file counts for all of them. Ignored without a loaded zone_shell before it.",
+      "de": "Zonen mit derselben zone_shell-Datei teilen sich eine Hülle: Der letzte Wert in der Datei gilt für alle. Wird ohne geladene zone_shell davor ignoriert."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1527",
+      "src/freelancer/Client/cli_nebula.cpp#L1468"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "The game never reads this key; the color of the shell is exclusion_tint.",
+      "de": "Das Spiel liest diesen Key nie; die Farbe der Hülle ist exclusion_tint."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Exclusion Zones]\nexclusion = Zone_My01_station_hole\nfog_far = 7000\nzone_shell = solar\\nebula\\my_shell.3db\nshell_scalar = 1.1\nmax_alpha = 0.6\nexclusion_tint = 90, 130, 170"
+  },
+  {
+   "name": "BackgroundLightning",
+   "summary": {
+    "en": "Flashes that light up the fog.",
+    "de": "Blitze, die den Schleier aufleuchten lassen."
+   },
+   "keys": [
+    {
+     "name": "duration",
+     "summary": {
+      "en": "Length of a flash.",
+      "de": "Dauer eines Blitzes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Works with the default even if the section is missing. 0 switches it off.",
+      "de": "Wirkt mit dem Standardwert auch dann, wenn die Sektion fehlt. 0 schaltet ihn aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1360",
+      "src/freelancer/Client/cli_nebula.cpp#L2343"
+     ]
+    },
+    {
+     "name": "gap",
+     "summary": {
+      "en": "Average pause between two flashes.",
+      "de": "Durchschnittliche Pause zwischen zwei Blitzen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "The game picks 0.8 to 1.5 times the value at random.",
+      "de": "Das Spiel nimmt zufällig das 0,8- bis 1,5-Fache des Werts."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1353",
+      "src/freelancer/Client/cli_nebula.cpp#L2370"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Color added to the fog; it flickers at random.",
+      "de": "Farbe, die zum Schleier dazukommt; sie flackert zufällig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "63.75",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "63.75",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "63.75",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1364"
+     ]
+    },
+    {
+     "name": "intensity",
+     "summary": {
+      "en": "Multiplies the color.",
+      "de": "Multipliziert die Farbe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1368",
+      "src/freelancer/Client/cli_nebula.cpp#L2393"
+     ]
+    }
+   ],
+   "example": "[BackgroundLightning]\nduration = 0.4\ngap = 12\ncolor = 120, 150, 220"
+  },
+  {
+   "name": "DynamicLightning",
+   "summary": {
+    "en": "Flashes that light up ships and stations from a random direction.",
+    "de": "Blitze, die Schiffe und Stationen aus zufälliger Richtung beleuchten."
+   },
+   "keys": [
+    {
+     "name": "gap",
+     "summary": {
+      "en": "Average pause between two flashes.",
+      "de": "Durchschnittliche Pause zwischen zwei Blitzen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1381",
+      "src/freelancer/Client/cli_nebula.cpp#L270"
+     ]
+    },
+    {
+     "name": "duration",
+     "summary": {
+      "en": "Length of a flash.",
+      "de": "Dauer eines Blitzes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.5",
+       "unit": "s"
+      }
+     ],
+     "notes": {
+      "en": "Works with the default even if the section is missing. 0 switches it off.",
+      "de": "Wirkt mit dem Standardwert auch dann, wenn die Sektion fehlt. 0 schaltet ihn aus."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1383",
+      "src/freelancer/Client/cli_nebula.cpp#L1970"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Color of the light.",
+      "de": "Farbe des Lichts."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1385"
+     ]
+    },
+    {
+     "name": "ambient_intensity",
+     "summary": {
+      "en": "Brightness of the flash.",
+      "de": "Helligkeit des Blitzes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.25"
+      }
+     ],
+     "notes": {
+      "en": "In spite of its name it has nothing to do with the ambient light.",
+      "de": "Hat trotz des Namens nichts mit dem Umgebungslicht zu tun."
+     },
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1387",
+      "src/freelancer/Client/cli_nebula.cpp#L297"
+     ]
+    },
+    {
+     "name": "intensity_increase",
+     "summary": {
+      "en": "Extra brightness while a flash of [BackgroundLightning] is running.",
+      "de": "Zusätzliche Helligkeit, während ein Blitz aus [BackgroundLightning] läuft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.75"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1389",
+      "src/freelancer/Client/cli_nebula.cpp#L299"
+     ]
+    }
+   ],
+   "example": "[DynamicLightning]\ngap = 6\nduration = 0.3\ncolor = 200, 215, 255\nambient_intensity = 0.8\nintensity_increase = 0.5"
+  },
+  {
+   "name": "Lightning",
+   "summary": {
+    "en": "A bolt across the nebula. By a bug it is never drawn.",
+    "de": "Ein Blitzstrahl quer durch den Nebel. Durch einen Fehler wird er nie gezeichnet."
+   },
+   "keys": [
+    {
+     "name": "gap",
+     "summary": {
+      "en": "Read, but this lightning never becomes visible. Use [BackgroundLightning], [DynamicLightning] or the lightning keys of [Clouds].",
+      "de": "Wird gelesen, aber dieser Blitz wird nie sichtbar. Stattdessen [BackgroundLightning], [DynamicLightning] oder die Blitz-Keys von [Clouds] benutzen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1599",
+      "src/freelancer/Client/cli_nebula.cpp#L1624"
+     ]
+    },
+    {
+     "name": "duration",
+     "summary": {
+      "en": "Read, but this lightning never becomes visible. Use [BackgroundLightning], [DynamicLightning] or the lightning keys of [Clouds].",
+      "de": "Wird gelesen, aber dieser Blitz wird nie sichtbar. Stattdessen [BackgroundLightning], [DynamicLightning] oder die Blitz-Keys von [Clouds] benutzen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1609"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Read, but this lightning never becomes visible. Use [BackgroundLightning], [DynamicLightning] or the lightning keys of [Clouds].",
+      "de": "Wird gelesen, aber dieser Blitz wird nie sichtbar. Stattdessen [BackgroundLightning], [DynamicLightning] oder die Blitz-Keys von [Clouds] benutzen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1601"
+     ]
+    },
+    {
+     "name": "size",
+     "summary": {
+      "en": "Read, but this lightning never becomes visible. Use [BackgroundLightning], [DynamicLightning] or the lightning keys of [Clouds].",
+      "de": "Wird gelesen, aber dieser Blitz wird nie sichtbar. Stattdessen [BackgroundLightning], [DynamicLightning] oder die Blitz-Keys von [Clouds] benutzen."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/cli_nebula.cpp#L1607"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sound",
+   "summary": {
+    "en": "Never read. The sound of a nebula is set with the key music of the zone in the system file.",
+    "de": "Wird nie gelesen. Den Klang eines Nebels bestimmt der Key music der Zone in der Systemdatei."
+   },
+   "keys": [
+    {
+     "name": "ambient",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "flash",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  },
+  {
+   "name": "FadeChunks",
+   "aliases": [
+    "CloseChunks"
+   ],
+   "summary": {
+    "en": "Never read, a leftover from development.",
+    "de": "Wird nie gelesen, ein Überbleibsel aus der Entwicklung."
+   },
+   "keys": [
+    {
+     "name": "num",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "fade_range",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "size",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "thickness",
+     "summary": {
+      "en": "The game never reads this key.",
+      "de": "Das Spiel liest diesen Key nie."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  },
+  {
+   "name": "properties",
+   "summary": {
+    "en": "Never read. The properties of a nebula come from property_flags of the zone in the system file.",
+    "de": "Wird nie gelesen. Die Eigenschaften eines Nebels kommen von property_flags der Zone in der Systemdatei."
+   },
+   "keys": [
+    {
+     "name": "flag",
+     "summary": {
+      "en": "Has no effect, not even on danger, damage or sensors.",
+      "de": "Hat keine Wirkung, auch nicht auf Gefahr, Schaden oder Sensoren."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  },
+  {
+   "name": "ObjectFog",
+   "summary": {
+    "en": "Recognized and skipped.",
+    "de": "Wird erkannt und übersprungen."
+   },
+   "keys": [],
+   "status": "ignored"
+  }
+ ]
+}

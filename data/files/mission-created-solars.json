@@ -1,0 +1,107 @@
+{
+ "id": "mission-created-solars",
+ "title": {
+  "en": "Bases created by missions",
+  "de": "Von Missionen erzeugte Basen"
+ },
+ "summary": {
+  "en": "Place and infocard of bases that only exist in space while a mission creates them. The navigation map needs them, because such bases have no [Object] in the system file.",
+  "de": "Ort und Infocard von Basen, die es im Weltraum nur gibt, wenn eine Mission sie erzeugt. Die Navigationskarte braucht die Angaben, weil solche Basen kein [Object] in der Systemdatei haben."
+ },
+ "found": {
+  "en": "Fixed path DATA\\UNIVERSE\\missioncreatedsolars.ini, read by the client when the map or an infocard first needs it.",
+  "de": "Fester Pfad DATA\\UNIVERSE\\missioncreatedsolars.ini; der Client liest sie, sobald die Karte oder eine Infocard sie zum ersten Mal braucht."
+ },
+ "sections": [
+  {
+   "name": "MissionCreatedSolar",
+   "summary": {
+    "en": "One base. It does not create anything in space.",
+    "de": "Eine Basis. Im Weltraum entsteht dadurch nichts."
+   },
+   "order": {
+    "en": "All three keys are needed. If one is missing, the section is dropped without a message.",
+    "de": "Alle drei Keys sind nötig. Fehlt einer, wird die Sektion ohne Meldung verworfen."
+   },
+   "keys": [
+    {
+     "name": "base",
+     "summary": {
+      "en": "The base from universe.ini.",
+      "de": "Die Basis aus universe.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/mission_created_solars.cpp#L47"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Place on the system map.",
+      "de": "Platz auf der Systemkarte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "0"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Only used if no [Object] docks with this base (dock_with).",
+      "de": "Wird nur benutzt, wenn kein [Object] zu dieser Basis führt (dock_with)."
+     },
+     "source": [
+      "src/freelancer/Client/mission_created_solars.cpp#L57",
+      "src/freelancer/Client/nn_navmap_update.cpp#L239"
+     ]
+    },
+    {
+     "name": "ids_info",
+     "summary": {
+      "en": "Infocard of the base.",
+      "de": "Infocard der Basis."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/mission_created_solars.cpp#L52",
+      "src/freelancer/Client/nn_help.cpp#L478"
+     ]
+    }
+   ],
+   "example": "[MissionCreatedSolar]\nbase = My01_05_Base\npos = 12000, 0, -8000\nids_info = 500200"
+  }
+ ]
+}

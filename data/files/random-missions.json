@@ -1,0 +1,1767 @@
+{
+ "id": "random-missions",
+ "title": {
+  "en": "Random missions",
+  "de": "Zufallsmissionen"
+ },
+ "summary": {
+  "en": "The missions from the job board: difficulty and pay, possible targets and loot, and the tree from which every mission is put together. Which ships take part is decided by npc_ship in faction_prop.ini, where they take place by mission_type zones in the system files.",
+  "de": "Die Missionen vom Schwarzen Brett: Schwierigkeit und Bezahlung, mögliche Ziele und Beute und der Baum, aus dem jede Mission zusammengesetzt wird. Welche Schiffe mitfliegen, bestimmt npc_ship in faction_prop.ini, wo sie stattfinden, die mission_type-Zonen der Systemdateien."
+ },
+ "found": {
+  "en": "Fixed names in RandomMissions\\, read by the server at start: NpcRankToDiff.ini, Diff2Money.ini, RMLootInfo.ini, SolarFormations.ini, KillableSolars.ini, VignetteCriticalLoot.ini and VignetteParams.ini. A missing file leaves its table empty without a message.",
+  "de": "Feste Namen in RandomMissions\\, vom Server beim Start gelesen: NpcRankToDiff.ini, Diff2Money.ini, RMLootInfo.ini, SolarFormations.ini, KillableSolars.ini, VignetteCriticalLoot.ini und VignetteParams.ini. Eine fehlende Datei lässt ihre Tabelle ohne Meldung leer."
+ },
+ "sections": [
+  {
+   "name": "Diff2Money",
+   "summary": {
+    "en": "Diff2Money.ini: pay for a difficulty.",
+    "de": "Diff2Money.ini: Bezahlung für eine Schwierigkeit."
+   },
+   "keys": [
+    {
+     "name": "Diff2Money",
+     "summary": {
+      "en": "One point of the curve. Between two points the game calculates a straight line and rounds the amount.",
+      "de": "Ein Punkt der Kurve. Zwischen zwei Punkten rechnet das Spiel eine gerade Linie und rundet den Betrag."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Difficulty",
+        "de": "Schwierigkeit"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Pay",
+        "de": "Bezahlung"
+       },
+       "unit": "$"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Above the last point there is no pay, so the table has to reach up to 100. Of two points with the same difficulty the first counts.",
+      "de": "Über dem letzten Punkt gibt es keine Bezahlung, die Tabelle muss also bis 100 reichen. Von zwei Punkten mit gleicher Schwierigkeit zählt der erste."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L336",
+      "src/Content/RandomMissionGen.cpp#L196"
+     ]
+    }
+   ],
+   "example": "[Diff2Money]\nDiff2Money = 0, 1500\nDiff2Money = 1, 6000\nDiff2Money = 100, 200000"
+  },
+  {
+   "name": "RankAndFormationSizeToDifficulty",
+   "summary": {
+    "en": "NpcRankToDiff.ini: how difficult a group of NPCs is. From it the game chooses level and number of the opponents for a mission.",
+    "de": "NpcRankToDiff.ini: wie schwierig eine Gruppe NPCs ist. Daraus wählt das Spiel Stufe und Anzahl der Gegner einer Mission."
+   },
+   "keys": [
+    {
+     "name": "NpcRank",
+     "summary": {
+      "en": "One line per level: difficulty of 1, 2, 3 and more ships of this level.",
+      "de": "Eine Zeile pro Stufe: Schwierigkeit von 1, 2, 3 und mehr Schiffen dieser Stufe."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Level of the NPC ships",
+        "de": "Stufe der NPC-Schiffe"
+       },
+       "min": 1,
+       "max": 25
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Difficulty per number of ships",
+        "de": "Schwierigkeit je Anzahl Schiffe"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "Ascending, at most 8 difficulties per line. Only levels 1 to 25 are used. If the mission is easier than the first or harder than the last value, this level is not used. A second line for the same level is appended to the first.",
+      "de": "Aufsteigend, höchstens 8 Schwierigkeiten pro Zeile. Nur die Stufen 1 bis 25 werden benutzt. Ist die Mission leichter als der erste oder schwerer als der letzte Wert, fällt diese Stufe weg. Eine zweite Zeile für dieselbe Stufe wird an die erste angehängt."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L183",
+      "src/Content/RandomMissionGen.cpp#L1944",
+      "src/Content/RandomMissionGen.cpp#L1847"
+     ]
+    }
+   ],
+   "example": "[RankAndFormationSizeToDifficulty]\nNpcRank = 1, 0.01, 0.04, 0.08\nNpcRank = 2, 0.02, 0.05, 0.11"
+  },
+  {
+   "name": "Global",
+   "summary": {
+    "en": "RMLootInfo.ini: general setting for bonus loot.",
+    "de": "RMLootInfo.ini: allgemeine Einstellung für Bonusbeute."
+   },
+   "keys": [
+    {
+     "name": "BonusLootDropChance",
+     "summary": {
+      "en": "Chance that an NPC of a mission drops bonus loot.",
+      "de": "Wahrscheinlichkeit, dass ein NPC einer Mission Bonusbeute abwirft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "min": 0,
+       "max": 1
+      }
+     ],
+     "notes": {
+      "en": "Without the key there is no bonus loot.",
+      "de": "Ohne den Key gibt es keine Bonusbeute."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L559",
+      "src/Content/RandomMissionGen.cpp#L2159"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RMBonusLoot",
+   "summary": {
+    "en": "RMLootInfo.ini: one possible bonus loot.",
+    "de": "RMLootInfo.ini: eine mögliche Bonusbeute."
+   },
+   "keys": [
+    {
+     "name": "archetype",
+     "summary": {
+      "en": "The equipment or commodity.",
+      "de": "Die Ausrüstung oder Handelsware."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L497"
+     ]
+    },
+    {
+     "name": "num_to_drop",
+     "summary": {
+      "en": "Amount.",
+      "de": "Menge."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Minimum",
+        "de": "Minimum"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Maximum, otherwise like minimum",
+        "de": "Maximum, sonst wie Minimum"
+       },
+       "optional": true
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L501"
+     ]
+    },
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Factions whose ships drop it, or all.",
+      "de": "Fraktionen, deren Schiffe sie abwerfen, oder all."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "Without this key the entry is dropped.",
+      "de": "Ohne diesen Key entfällt der Eintrag."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L509"
+     ]
+    },
+    {
+     "name": "difficulty_range",
+     "summary": {
+      "en": "Difficulties of the mission for which the entry applies.",
+      "de": "Schwierigkeiten der Mission, für die der Eintrag gilt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L527"
+     ]
+    },
+    {
+     "name": "weight",
+     "summary": {
+      "en": "How often this entry is drawn compared with the others.",
+      "de": "Wie oft dieser Eintrag im Vergleich zu den anderen gezogen wird."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Whole numbers only, 0.5 becomes 0 and is never drawn.",
+      "de": "Nur ganze Zahlen, 0.5 wird zu 0 und nie gezogen."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L532"
+     ]
+    }
+   ],
+   "example": "[RMBonusLoot]\narchetype = ge_s_repair_01\nnum_to_drop = 2, 6\nfaction = all\ndifficulty_range = 0, 100\nweight = 3"
+  },
+  {
+   "name": "SolarFormation",
+   "summary": {
+    "en": "SolarFormations.ini: arrangement of stations and platforms at the target.",
+    "de": "SolarFormations.ini: Anordnung von Stationen und Plattformen am Ziel."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the arrangement.",
+      "de": "Name der Anordnung."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "solar formation"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If it exists twice, the first one counts.",
+      "de": "Gibt es ihn doppelt, zählt die erste."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L859"
+     ]
+    },
+    {
+     "name": "type",
+     "summary": {
+      "en": "For which kind of target the arrangement is used.",
+      "de": "Für welche Art Ziel die Anordnung dient."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "Big_Solar_Formation"
+        },
+        {
+         "value": "Defensive_Outpost_Formation"
+        },
+        {
+         "value": "Battle_Background_Formation"
+        },
+        {
+         "value": "Loot_Group_Formation"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L863"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "One place.",
+      "de": "Ein Platz."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Use",
+        "de": "Besetzung"
+       },
+       "options": [
+        {
+         "value": "mandatory",
+         "en": "always filled",
+         "de": "immer besetzt"
+        },
+        {
+         "value": "optional",
+         "en": "filled when the difficulty allows it",
+         "de": "besetzt, wenn die Schwierigkeit es erlaubt"
+        }
+       ]
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Kind of object",
+        "de": "Art des Objekts"
+       },
+       "options": [
+        {
+         "value": "big_solar",
+         "en": "large target such as a base",
+         "de": "großes Ziel wie eine Basis"
+        },
+        {
+         "value": "defensive_solar",
+         "en": "weapons platform",
+         "de": "Waffenplattform"
+        },
+        {
+         "value": "killable_neutral"
+        },
+        {
+         "value": "background_solar"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Rotation w (quaternion)",
+        "de": "Drehung w (Quaternion)"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Rotation x",
+        "de": "Drehung x"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Rotation y",
+        "de": "Drehung y"
+       },
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Rotation z",
+        "de": "Drehung z"
+       },
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "A misspelled word in the first two values silently takes over the value of the previous line.",
+      "de": "Ein falsch geschriebenes Wort in den ersten beiden Werten übernimmt ohne Meldung den Wert der vorigen Zeile."
+     },
+     "source": [
+      "src/Content/RandomMissionDB.cpp#L869"
+     ]
+    }
+   ],
+   "example": "[SolarFormation]\nnickname = My_Outpost\ntype = Big_Solar_Formation\npos = mandatory, Big_Solar, 0, 0, 0\npos = optional, Defensive_Solar, 600, 0, 0"
+  },
+  {
+   "name": "KillableSolar",
+   "summary": {
+    "en": "KillableSolars.ini: one station or platform that a mission may have destroyed. An incomplete or contradictory entry is dropped without a message.",
+    "de": "KillableSolars.ini: eine Station oder Plattform, die eine Mission zerstören lassen darf. Ein unvollständiger oder widersprüchlicher Eintrag entfällt ohne Meldung."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the entry.",
+      "de": "Name des Eintrags."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "killable solar"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If it exists twice, the first valid one counts.",
+      "de": "Gibt es ihn doppelt, zählt der erste gültige."
+     },
+     "source": [
+      "src/Content/RandomEncounters.cpp#L93"
+     ]
+    },
+    {
+     "name": "solar_type",
+     "summary": {
+      "en": "Kind of object.",
+      "de": "Art des Objekts."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "big_solar",
+         "en": "large target such as a base",
+         "de": "großes Ziel wie eine Basis"
+        },
+        {
+         "value": "defensive_solar",
+         "en": "weapons platform",
+         "de": "Waffenplattform"
+        },
+        {
+         "value": "killable_neutral"
+        },
+        {
+         "value": "background_solar"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L97"
+     ]
+    },
+    {
+     "name": "string_id",
+     "summary": {
+      "en": "Name of the object, counted from text 329680: 0 is text 329680, 5 is text 329685.",
+      "de": "Name des Objekts, gezählt ab Text 329680: 0 ist Text 329680, 5 ist Text 329685."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Not a normal resource number. New names need texts directly behind the original ones.",
+      "de": "Keine normale Ressourcennummer. Neue Namen brauchen Texte direkt hinter den originalen."
+     },
+     "source": [
+      "src/Content/RandomEncounters.cpp#L112",
+      "src/Content/RandomMissionMachine.cpp#L1583"
+     ]
+    },
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Factions that own such an object, or all.",
+      "de": "Fraktionen, die ein solches Objekt besitzen, oder all."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L116"
+     ]
+    },
+    {
+     "name": "archetype",
+     "summary": {
+      "en": "The object from solararch.ini.",
+      "de": "Das Objekt aus solararch.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "solar"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L134"
+     ]
+    },
+    {
+     "name": "loadout",
+     "summary": {
+      "en": "Weapons of the object.",
+      "de": "Bewaffnung des Objekts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "loadout"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L138"
+     ]
+    },
+    {
+     "name": "hitpoints",
+     "summary": {
+      "en": "Hit points at the lowest and at the highest difficulty.",
+      "de": "Trefferpunkte bei niedrigster und höchster Schwierigkeit."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Minimum",
+        "de": "Minimum"
+       },
+       "min": 1
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Maximum, otherwise like minimum",
+        "de": "Maximum, sonst wie Minimum"
+       },
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the maximum exceeds the hit points in solararch.ini, both values are set to those.",
+      "de": "Liegt das Maximum über den Trefferpunkten aus solararch.ini, werden beide Werte darauf gesetzt."
+     },
+     "source": [
+      "src/Content/RandomEncounters.cpp#L142",
+      "src/Content/RandomEncounters.cpp#L204"
+     ]
+    },
+    {
+     "name": "difficulty",
+     "summary": {
+      "en": "Difficulties for which the object is used.",
+      "de": "Schwierigkeiten, für die das Objekt benutzt wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "default": "0",
+       "min": 0
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "default": "0",
+       "max": 100
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L151"
+     ]
+    },
+    {
+     "name": "only_allowed_in_zone_type",
+     "summary": {
+      "en": "Uses the object only in fields of this kind. Without the key it is allowed everywhere.",
+      "de": "Benutzt das Objekt nur in Feldern dieser Art. Ohne den Key ist es überall erlaubt."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "rock"
+        },
+        {
+         "value": "debris"
+        },
+        {
+         "value": "ice"
+        },
+        {
+         "value": "lava"
+        },
+        {
+         "value": "crystal"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "source": [
+      "src/Content/RandomEncounters.cpp#L156"
+     ]
+    },
+    {
+     "name": "pilot_choices",
+     "summary": {
+      "en": "How many pilots may be used for the object, in this order: pilot_rm_solar_easiest, pilot_rm_solar_easy, pilot_rm_solar_hard, pilot_rm_solar_hardest. The harder the mission, the later the pilot.",
+      "de": "Wie viele Piloten für das Objekt infrage kommen, in dieser Reihenfolge: pilot_rm_solar_easiest, pilot_rm_solar_easy, pilot_rm_solar_hard, pilot_rm_solar_hardest. Je schwerer die Mission, desto weiter hinten der Pilot."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Only 1 to 4. The value is not checked, a larger one can crash the game.",
+      "de": "Nur 1 bis 4. Der Wert wird nicht geprüft, ein größerer kann das Spiel abstürzen lassen."
+     },
+     "source": [
+      "src/Content/RandomEncounters.cpp#L175",
+      "src/Content/RandomMissionGen.cpp#L1867",
+      "src/Content/RandomMissionGen.cpp#L2505"
+     ]
+    }
+   ],
+   "example": "[KillableSolar]\nnickname = rm_my_platform\nsolar_type = Defensive_Solar\nstring_id = 1\nfaction = fc_c_grp, fc_ou_grp\narchetype = wplatform\nloadout = pirate_weapon_platform_pi_01\nhitpoints = 1600\ndifficulty = 0.2, 3\npilot_choices = 2"
+  },
+  {
+   "name": "critical_loot",
+   "summary": {
+    "en": "VignetteCriticalLoot.ini: an item around which a mission can revolve.",
+    "de": "VignetteCriticalLoot.ini: ein Gegenstand, um den sich eine Mission drehen kann."
+   },
+   "keys": [
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Factions that offer such missions, or all.",
+      "de": "Fraktionen, die solche Missionen anbieten, oder all."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L286"
+     ]
+    },
+    {
+     "name": "archetype",
+     "summary": {
+      "en": "The item.",
+      "de": "Der Gegenstand."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L303"
+     ]
+    },
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the item, counted from text 330680.",
+      "de": "Name des Gegenstands, gezählt ab Text 330680."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Not a normal resource number: 0 is text 330680, 10 is text 330690.",
+      "de": "Keine normale Ressourcennummer: 0 ist Text 330680, 10 ist Text 330690."
+     },
+     "source": [
+      "src/Content/RandomEncounters.cpp#L307",
+      "src/Content/RandomMissionMachine.cpp#L1944"
+     ]
+    },
+    {
+     "name": "type",
+     "summary": {
+      "en": "What the player is to do with it.",
+      "de": "Was der Spieler damit tun soll."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "destroy",
+         "en": "destroy",
+         "de": "zerstören"
+        },
+        {
+         "value": "tractor",
+         "en": "tractor in",
+         "de": "einsammeln"
+        },
+        {
+         "value": "return",
+         "en": "bring back",
+         "de": "zurückbringen"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "required": true,
+     "source": [
+      "src/Content/RandomEncounters.cpp#L316"
+     ]
+    },
+    {
+     "name": "why_desired",
+     "summary": {
+      "en": "Two texts that are read, but no use was found in the game.",
+      "de": "Zwei Texte, die gelesen werden, eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Text 1",
+        "de": "Text 1"
+       },
+       "default": "0"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Text 2",
+        "de": "Text 2"
+       },
+       "default": "0"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Content/RandomEncounters.cpp#L311"
+     ]
+    }
+   ],
+   "example": "[critical_loot]\nfaction = all\narchetype = rm_escape_pod\nname = 0\ntype = tractor, return"
+  },
+  {
+   "name": "DataNode",
+   "summary": {
+    "en": "VignetteParams.ini: a node of the mission tree that adds something to the mission: texts, factions, radio messages, limits. A mission is one way from the top to a node without children; everything found on the way applies. All keys listed here also work in [DecisionNode] and [DocumentationNode].",
+    "de": "VignetteParams.ini: ein Knoten des Missionsbaums, der etwas zur Mission beiträgt: Texte, Fraktionen, Funksprüche, Grenzen. Eine Mission ist ein Weg von oben bis zu einem Knoten ohne Kinder; alles, was darauf liegt, gilt. Alle Keys hier funktionieren auch in [DecisionNode] und [DocumentationNode]."
+   },
+   "keys": [
+    {
+     "name": "node_id",
+     "summary": {
+      "en": "Number of the node.",
+      "de": "Nummer des Knotens."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-1"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a number exists twice, the first node counts.",
+      "de": "Gibt es eine Nummer doppelt, zählt der erste Knoten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1070"
+     ]
+    },
+    {
+     "name": "child_node",
+     "summary": {
+      "en": "Number of a following node.",
+      "de": "Nummer eines folgenden Knotens."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "A node without children is an end. A mission is only offered there if the end itself names Offer_group, Hostile_group and Difficulty.",
+      "de": "Ein Knoten ohne Kinder ist ein Ende. Dort wird nur dann eine Mission angeboten, wenn das Ende selbst Offer_group, Hostile_group und Difficulty nennt."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1075",
+      "src/Content/RandomMissionGen.cpp#L1512"
+     ]
+    },
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the node. random_mission, destroy_ships_mission, destroy_solars_mission, assassinate_mission and loot_item_mission set the kind of mission.",
+      "de": "Name des Knotens. random_mission, destroy_ships_mission, destroy_solars_mission, assassinate_mission und loot_item_mission legen die Missionsart fest."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1086"
+     ]
+    },
+    {
+     "name": "Implemented",
+     "summary": {
+      "en": "false switches off the node and everything below it.",
+      "de": "false schaltet den Knoten und alles darunter ab."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1081"
+     ]
+    },
+    {
+     "name": "Weight",
+     "summary": {
+      "en": "How often this end of the tree is drawn compared with the others.",
+      "de": "Wie oft dieses Ende des Baums im Vergleich zu den anderen gezogen wird."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.0"
+      }
+     ],
+     "notes": {
+      "en": "Only works in nodes without children. 0 counts as 1; use Implemented = false to switch something off.",
+      "de": "Wirkt nur in Knoten ohne Kinder. 0 zählt als 1; zum Abschalten Implemented = false benutzen."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L975",
+      "src/Content/RandomMissionGen.cpp#L1535"
+     ]
+    },
+    {
+     "name": "Difficulty",
+     "summary": {
+      "en": "In a node without children: difficulties for which this mission may be offered.",
+      "de": "In einem Knoten ohne Kinder: Schwierigkeiten, für die diese Mission angeboten werden darf."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key both are 0 and the end is practically never used.",
+      "de": "Ohne den Key sind beide 0 und das Ende kommt praktisch nie vor."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1002",
+      "src/Content/RandomMissionGen.cpp#L610",
+      "src/Content/RandomMissionGen.cpp#L1531"
+     ]
+    },
+    {
+     "name": "Offer_group",
+     "summary": {
+      "en": "Factions that offer missions of this branch, or all.",
+      "de": "Fraktionen, die Missionen dieses Zweigs anbieten, oder all."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "A new faction has to be entered here, otherwise it cannot offer missions.",
+      "de": "Eine neue Fraktion muss hier eingetragen werden, sonst kann sie keine Missionen anbieten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1007"
+     ]
+    },
+    {
+     "name": "Hostile_group",
+     "summary": {
+      "en": "Factions that may be the opponent, or all.",
+      "de": "Fraktionen, die Gegner sein dürfen, oder all."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1012"
+     ]
+    },
+    {
+     "name": "Allowable_zone_types",
+     "summary": {
+      "en": "Where the battle may take place.",
+      "de": "Wo der Kampf stattfinden darf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "open",
+         "en": "open space",
+         "de": "freier Raum"
+        },
+        {
+         "value": "field",
+         "en": "asteroid field or nebula",
+         "de": "Asteroidenfeld oder Nebel"
+        },
+        {
+         "value": "exclusion",
+         "en": "exclusion zone in a field",
+         "de": "Ausschlusszone in einem Feld"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "notes": {
+      "en": "Without the key all three are allowed.",
+      "de": "Ohne den Key sind alle drei erlaubt."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1024"
+     ]
+    },
+    {
+     "name": "offer_text",
+     "summary": {
+      "en": "Part of the text on the job board. After append or replace come one or more parts, each with a text number and its words; singular or plural in front uses the part only for faction names of this number.",
+      "de": "Teil des Textes am Schwarzen Brett. Nach append oder replace folgen ein oder mehrere Teile aus Textnummer und Wörtern; singular oder plural davor benutzt den Teil nur bei Fraktionsnamen in diesem Numerus."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Mode",
+        "de": "Art"
+       },
+       "default": "replace",
+       "options": [
+        {
+         "value": "append",
+         "en": "add to the text so far",
+         "de": "an den bisherigen Text anhängen"
+        },
+        {
+         "value": "replace",
+         "en": "replace the text so far",
+         "de": "bisherigen Text ersetzen"
+        }
+       ]
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Number",
+        "de": "Numerus"
+       },
+       "options": [
+        {
+         "value": "singular"
+        },
+        {
+         "value": "plural"
+        }
+       ],
+       "optional": true
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Text",
+        "de": "Text"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Words filled into the text, then further parts",
+        "de": "Wörter für den Text, danach weitere Teile"
+       },
+       "options": [
+        {
+         "value": "OFFER_GROUP"
+        },
+        {
+         "value": "HOSTILE_GROUP"
+        },
+        {
+         "value": "BIG_SOLAR"
+        },
+        {
+         "value": "OTHER_SOLAR"
+        },
+        {
+         "value": "CRITICAL_LOOT"
+        },
+        {
+         "value": "TARGET_FULL_NAME"
+        },
+        {
+         "value": "REWARD_MONEY"
+        },
+        {
+         "value": "FACTION_REWARD"
+        },
+        {
+         "value": "FACTION_HIT"
+        },
+        {
+         "value": "TIME_TO_RETURN_TO_BATTLE"
+        },
+        {
+         "value": "MISSION_DIFFICULTY"
+        },
+        {
+         "value": "OFFER_BASE"
+        },
+        {
+         "value": "TARGET_ZONE"
+        },
+        {
+         "value": "TARGET_SYSTEM"
+        },
+        {
+         "value": "FSTRING_PARAM_NONE"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "If a node has several lines, one of them is drawn: they are variants. A singular or plural part only appears if OFFER_GROUP or HOSTILE_GROUP is among its words; nickname_plurality in faction_prop.ini decides. Here an unknown word ends the part.",
+      "de": "Hat ein Knoten mehrere Zeilen, wird eine davon ausgelost: Sie sind Varianten. Ein Teil mit singular oder plural erscheint nur, wenn OFFER_GROUP oder HOSTILE_GROUP unter seinen Wörtern ist; es entscheidet nickname_plurality in faction_prop.ini. Ein unbekanntes Wort beendet hier den Teil."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L980",
+      "src/Content/RandomMissionGen.cpp#L719",
+      "src/Content/RandomMissionGen.cpp#L3221"
+     ]
+    },
+    {
+     "name": "objective_text",
+     "summary": {
+      "en": "Text of one mission objective.",
+      "de": "Text eines Missionsziels."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Objective",
+        "de": "Ziel"
+       },
+       "options": [
+        {
+         "value": "guide_to_pre_battle"
+        },
+        {
+         "value": "guide_to_main_battle"
+        },
+        {
+         "value": "guide_to_main_from_pre"
+        },
+        {
+         "value": "kill_big_solar"
+        },
+        {
+         "value": "kill_other_solars"
+        },
+        {
+         "value": "return_to_battle"
+        },
+        {
+         "value": "destroy_loot"
+        },
+        {
+         "value": "tractor_loot"
+        },
+        {
+         "value": "return_loot"
+        },
+        {
+         "value": "jettison_loot"
+        },
+        {
+         "value": "pb_kill_ships"
+        },
+        {
+         "value": "pb_kill_big_ships"
+        },
+        {
+         "value": "pb_dont_kill_ships"
+        },
+        {
+         "value": "mb_kill_ships"
+        },
+        {
+         "value": "mb_kill_big_ships"
+        },
+        {
+         "value": "mb_dont_kill_ships"
+        }
+       ]
+      },
+      {
+       "type": "ids",
+       "label": {
+        "en": "Text",
+        "de": "Text"
+       },
+       "default": "0"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Words filled into the text",
+        "de": "Wörter, die in den Text eingesetzt werden"
+       },
+       "options": [
+        {
+         "value": "OFFER_GROUP"
+        },
+        {
+         "value": "HOSTILE_GROUP"
+        },
+        {
+         "value": "BIG_SOLAR"
+        },
+        {
+         "value": "OTHER_SOLAR"
+        },
+        {
+         "value": "CRITICAL_LOOT"
+        },
+        {
+         "value": "TARGET_FULL_NAME"
+        },
+        {
+         "value": "REWARD_MONEY"
+        },
+        {
+         "value": "FACTION_REWARD"
+        },
+        {
+         "value": "FACTION_HIT"
+        },
+        {
+         "value": "TIME_TO_RETURN_TO_BATTLE"
+        },
+        {
+         "value": "MISSION_DIFFICULTY"
+        },
+        {
+         "value": "OFFER_BASE"
+        },
+        {
+         "value": "TARGET_ZONE"
+        },
+        {
+         "value": "TARGET_SYSTEM"
+        },
+        {
+         "value": "FSTRING_PARAM_NONE"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "mb is the main battle, pb the battle before it. For the same objective the last line counts. The words fill the placeholders of the text in order. An unknown word repeats the previous one.",
+      "de": "mb ist der Hauptkampf, pb der Kampf davor. Beim selben Ziel zählt die letzte Zeile. Die Wörter füllen die Platzhalter des Textes der Reihe nach. Ein unbekanntes Wort wiederholt das vorherige."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L987",
+      "src/Content/RandomMissionGen.cpp#L792"
+     ]
+    },
+    {
+     "name": "Failure_text",
+     "summary": {
+      "en": "Text when the mission fails.",
+      "de": "Text, wenn die Mission scheitert."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "Text",
+        "de": "Text"
+       },
+       "default": "0"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Words filled into the text",
+        "de": "Wörter, die in den Text eingesetzt werden"
+       },
+       "options": [
+        {
+         "value": "OFFER_GROUP"
+        },
+        {
+         "value": "HOSTILE_GROUP"
+        },
+        {
+         "value": "BIG_SOLAR"
+        },
+        {
+         "value": "OTHER_SOLAR"
+        },
+        {
+         "value": "CRITICAL_LOOT"
+        },
+        {
+         "value": "TARGET_FULL_NAME"
+        },
+        {
+         "value": "REWARD_MONEY"
+        },
+        {
+         "value": "FACTION_REWARD"
+        },
+        {
+         "value": "FACTION_HIT"
+        },
+        {
+         "value": "TIME_TO_RETURN_TO_BATTLE"
+        },
+        {
+         "value": "MISSION_DIFFICULTY"
+        },
+        {
+         "value": "OFFER_BASE"
+        },
+        {
+         "value": "TARGET_ZONE"
+        },
+        {
+         "value": "TARGET_SYSTEM"
+        },
+        {
+         "value": "FSTRING_PARAM_NONE"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "notes": {
+      "en": "The words fill the placeholders of the text in order. An unknown word repeats the previous one.",
+      "de": "Die Wörter füllen die Platzhalter des Textes der Reihe nach. Ein unbekanntes Wort wiederholt das vorherige."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L992"
+     ]
+    },
+    {
+     "name": "Reward_text",
+     "summary": {
+      "en": "Text about the reward.",
+      "de": "Text zur Belohnung."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "label": {
+        "en": "Text",
+        "de": "Text"
+       },
+       "default": "0"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Words filled into the text",
+        "de": "Wörter, die in den Text eingesetzt werden"
+       },
+       "options": [
+        {
+         "value": "OFFER_GROUP"
+        },
+        {
+         "value": "HOSTILE_GROUP"
+        },
+        {
+         "value": "BIG_SOLAR"
+        },
+        {
+         "value": "OTHER_SOLAR"
+        },
+        {
+         "value": "CRITICAL_LOOT"
+        },
+        {
+         "value": "TARGET_FULL_NAME"
+        },
+        {
+         "value": "REWARD_MONEY"
+        },
+        {
+         "value": "FACTION_REWARD"
+        },
+        {
+         "value": "FACTION_HIT"
+        },
+        {
+         "value": "TIME_TO_RETURN_TO_BATTLE"
+        },
+        {
+         "value": "MISSION_DIFFICULTY"
+        },
+        {
+         "value": "OFFER_BASE"
+        },
+        {
+         "value": "TARGET_ZONE"
+        },
+        {
+         "value": "TARGET_SYSTEM"
+        },
+        {
+         "value": "FSTRING_PARAM_NONE"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "list": true,
+     "repeat": "last",
+     "notes": {
+      "en": "The words fill the placeholders of the text in order. An unknown word repeats the previous one.",
+      "de": "Die Wörter füllen die Platzhalter des Textes der Reihe nach. Ein unbekanntes Wort wiederholt das vorherige."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L997"
+     ]
+    },
+    {
+     "name": "comm_sequence",
+     "summary": {
+      "en": "Radio messages for an event: who hears them, how long they wait and which lines are spoken by whom.",
+      "de": "Funksprüche zu einem Ereignis: wer sie hört, wie lange gewartet wird und wer welche Zeilen spricht."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Event",
+        "de": "Ereignis"
+       },
+       "default": "NONE",
+       "options": [
+        {
+         "value": "NONE"
+        },
+        {
+         "value": "IN_SPACE_IN_SYSTEM"
+        },
+        {
+         "value": "IN_SPACE_NOT_IN_SYSTEM"
+        },
+        {
+         "value": "PLAYER_IN_PRE_BATTLE_SPAWN_RANGE"
+        },
+        {
+         "value": "SUCCESS_KILLED_ALL_GOING_TO_MAIN"
+        },
+        {
+         "value": "SUCCESS_NOT_KILLED_ALL_GOING_TO_MAIN"
+        },
+        {
+         "value": "PLAYER_IN_MAIN_BATTLE_SOLAR_SPAWN_RANGE"
+        },
+        {
+         "value": "PLAYER_IN_MAIN_BATTLE_SHIP_SPAWN_RANGE"
+        },
+        {
+         "value": "FIRST_FRIENDLY_SPAWN"
+        },
+        {
+         "value": "FIRST_DEFENSIVE_SHIP_SPAWN"
+        },
+        {
+         "value": "FIRST_BIG_SHIP_SPAWN"
+        },
+        {
+         "value": "LEFT_COMBAT_AREA"
+        },
+        {
+         "value": "REENTERED_COMBAT_AREA"
+        },
+        {
+         "value": "GLOBAL_SUCCESS"
+        },
+        {
+         "value": "GLOBAL_FAIL_COMBAT_RANGE"
+        },
+        {
+         "value": "GLOBAL_FAIL_DESTROYED_CRITICAL_LOOT"
+        },
+        {
+         "value": "GLOBAL_FAIL_OTHER"
+        }
+       ]
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Listener",
+        "de": "Empfänger"
+       },
+       "default": "BASE",
+       "options": [
+        {
+         "value": "PLAYER"
+        },
+        {
+         "value": "ALL_PLAYERS"
+        },
+        {
+         "value": "PLAYERS_IN_RANGE"
+        },
+        {
+         "value": "PLAYERS_OUT_OF_RANGE"
+        },
+        {
+         "value": "PLAYERS_IN_SYSTEM"
+        },
+        {
+         "value": "PLAYERS_OUT_OF_SYSTEM"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Not used",
+        "de": "Unbenutzt"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Shortest wait",
+        "de": "Kürzeste Wartezeit"
+       },
+       "default": "0",
+       "unit": "s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Longest wait",
+        "de": "Längste Wartezeit"
+       },
+       "default": "0",
+       "unit": "s"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Speaker",
+        "de": "Sprecher"
+       },
+       "default": "BASE",
+       "options": [
+        {
+         "value": "BASE"
+        },
+        {
+         "value": "BIG_SOLAR"
+        },
+        {
+         "value": "BIG_SHIP"
+        },
+        {
+         "value": "DEFENSIVE_SHIP"
+        },
+        {
+         "value": "FRIENDLY_SHIP"
+        }
+       ]
+      },
+      {
+       "type": "nickname",
+       "of": "voice line",
+       "label": {
+        "en": "Voice line; further pairs of speaker and line may follow",
+        "de": "Sprachzeile; weitere Paare aus Sprecher und Zeile dürfen folgen"
+       }
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "The third value is read, but has no effect. For events beginning with GLOBAL_ the wait is limited to 5 seconds. Names of voice lines are cut off after 63 characters.",
+      "de": "Der dritte Wert wird gelesen, bleibt aber wirkungslos. Bei Ereignissen mit GLOBAL_ ist die Wartezeit auf 5 Sekunden begrenzt. Namen von Sprachzeilen werden nach 63 Zeichen abgeschnitten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1017",
+      "src/Content/RandomMissionGen.cpp#L855",
+      "src/Content/RandomMissionGen.cpp#L3385"
+     ]
+    }
+   ],
+   "example": "[DataNode]\nnode_id = 700\nchild_node = 701\nOffer_group = fc_my_grp, fc_c_grp\nDifficulty = 0, 100\noffer_text = append, singular, 327870, OFFER_GROUP, plural, 327871, OFFER_GROUP\ncomm_sequence = GLOBAL_SUCCESS, ALL_PLAYERS, 1.0, 1.0, 3.0, BASE, my_voice_line"
+  },
+  {
+   "name": "DecisionNode",
+   "summary": {
+    "en": "VignetteParams.ini: a branch. The game follows one of the two children.",
+    "de": "VignetteParams.ini: eine Verzweigung. Das Spiel folgt einem der beiden Kinder."
+   },
+   "keys": [
+    {
+     "name": "node_id",
+     "summary": {
+      "en": "Number of the node.",
+      "de": "Nummer des Knotens."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-1"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a number exists twice, the first node counts.",
+      "de": "Gibt es eine Nummer doppelt, zählt der erste Knoten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1070"
+     ]
+    },
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the branch. Only the names of the mission kinds listed under [DataNode] have an effect.",
+      "de": "Name der Verzweigung. Nur die unter [DataNode] genannten Namen der Missionsarten haben eine Wirkung."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1086"
+     ]
+    },
+    {
+     "name": "child_node",
+     "summary": {
+      "en": "Number of a following node, one line for each of the two.",
+      "de": "Nummer eines folgenden Knotens, je eine Zeile für die beiden."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "At most two, a third one is never followed correctly. A node may be the child of several others. A number without a node becomes an empty node.",
+      "de": "Höchstens zwei, einem dritten folgt das Spiel nie richtig. Ein Knoten darf Kind mehrerer anderer sein. Eine Nummer ohne Knoten wird zu einem leeren Knoten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1075",
+      "src/Content/RandomMissionGen.cpp#L1626"
+     ]
+    }
+   ],
+   "example": "[DecisionNode]\nnode_id = 701\nnickname = branch\nchild_node = 702\nchild_node = 703"
+  },
+  {
+   "name": "DocumentationNode",
+   "summary": {
+    "en": "VignetteParams.ini: a node that only carries a name for the person editing the file.",
+    "de": "VignetteParams.ini: ein Knoten, der nur einen Namen für den Bearbeiter der Datei trägt."
+   },
+   "keys": [
+    {
+     "name": "node_id",
+     "summary": {
+      "en": "Number of the node.",
+      "de": "Nummer des Knotens."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "-1"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a number exists twice, the first node counts.",
+      "de": "Gibt es eine Nummer doppelt, zählt der erste Knoten."
+     },
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1070"
+     ]
+    },
+    {
+     "name": "documentation",
+     "summary": {
+      "en": "Remark. Works like nickname, so do not use the names of the mission kinds here.",
+      "de": "Anmerkung. Wirkt wie nickname, die Namen der Missionsarten also hier nicht benutzen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1086"
+     ]
+    },
+    {
+     "name": "child_node",
+     "summary": {
+      "en": "Number of a following node.",
+      "de": "Nummer eines folgenden Knotens."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/RandomMissionGen.cpp#L1075"
+     ]
+    }
+   ]
+  }
+ ]
+}

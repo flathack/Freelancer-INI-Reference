@@ -1,0 +1,9 @@
+{
+ "/*": "comment marker",
+ "*/": "comment marker",
+ "nebula_view": "only in the decompiled port",
+ "lightning_force": "only in the decompiled port",
+ "lightning_show_positions": "only in the decompiled port",
+ "scene_depth_view": "only in the decompiled port",
+ "scene_depth_view_max": "only in the decompiled port"
+}

@@ -1,0 +1,123 @@
+{
+ "id": "igraph",
+ "title": {
+  "en": "Curves for lights",
+  "de": "Kurven für Lichter"
+ },
+ "summary": {
+  "en": "Named curves over time or distance. Lights use them for flickering, falloff and color changes.",
+  "de": "Benannte Kurven über Zeit oder Entfernung. Lichter benutzen sie für Flackern, Abfall und Farbwechsel."
+ },
+ "found": {
+  "en": "freelancer.ini, [Data], key igraph. Lights refer to a curve with ambient_curve, atten_curve and color_curve. Errors in the file open a message window when the game starts.",
+  "de": "freelancer.ini, [Data], Key igraph. Lichter verweisen mit ambient_curve, atten_curve und color_curve auf eine Kurve. Fehler in der Datei öffnen beim Spielstart ein Meldungsfenster."
+ },
+ "sections": [
+  {
+   "name": "IGraph",
+   "summary": {
+    "en": "One curve.",
+    "de": "Eine Kurve."
+   },
+   "order": {
+    "en": "nickname, then type, then the points.",
+    "de": "nickname, dann type, dann die Punkte."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the curve.",
+      "de": "Name der Kurve."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "curve"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to stand above type, otherwise the game reports an unknown parameter. If a name exists twice, the first curve counts.",
+      "de": "Muss über type stehen, sonst meldet das Spiel einen unbekannten Parameter. Gibt es einen Namen doppelt, zählt die erste Kurve."
+     },
+     "source": [
+      "src/freelancer/Client/graph_library.cpp#L378",
+      "src/freelancer/Client/graph_library.cpp#L450"
+     ]
+    },
+    {
+     "name": "type",
+     "summary": {
+      "en": "Kind of values.",
+      "de": "Art der Werte."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "FLOAT",
+         "en": "Decimal numbers.",
+         "de": "Kommazahlen."
+        },
+        {
+         "value": "COLOR",
+         "en": "A color as one number.",
+         "de": "Eine Farbe als eine Zahl."
+        },
+        {
+         "value": "INTEGER",
+         "en": "Whole numbers.",
+         "de": "Ganze Zahlen."
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "An unknown word opens a message window and the curve is missing. Below type only point lines are allowed.",
+      "de": "Ein unbekanntes Wort öffnet ein Meldungsfenster und die Kurve fehlt. Unter type sind nur noch Zeilen mit point erlaubt."
+     },
+     "source": [
+      "src/freelancer/Client/graph_library.cpp#L393"
+     ]
+    },
+    {
+     "name": "point",
+     "summary": {
+      "en": "A point of the curve. Between two points the value changes evenly.",
+      "de": "Ein Punkt der Kurve. Zwischen zwei Punkten ändert sich der Wert gleichmäßig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "position",
+        "de": "Position"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "value",
+        "de": "Wert"
+       }
+      }
+     ],
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "Write the points with rising position; after the last one the curve starts again. At least one point is needed, more than 1024 crash the game. A color is alpha × 16777216 + red × 65536 + green × 256 + blue, or that minus 4294967296 (-1 is white, -16777216 black); large numbers lose the last digits. By a bug, COLOR curves run backwards between two points and jump at each point.",
+      "de": "Punkte mit steigender Position schreiben; nach dem letzten beginnt die Kurve von vorn. Mindestens ein Punkt ist nötig, mehr als 1024 lassen das Spiel abstürzen. Eine Farbe ist Alpha × 16777216 + Rot × 65536 + Grün × 256 + Blau oder das minus 4294967296 (-1 ist Weiß, -16777216 Schwarz); bei großen Zahlen gehen die letzten Stellen verloren. Durch einen Fehler laufen COLOR-Kurven zwischen zwei Punkten rückwärts und springen an jedem Punkt."
+     },
+     "source": [
+      "src/freelancer/Client/graph_library.cpp#L424",
+      "src/freelancer/Client/graph_library.cpp#L268"
+     ]
+    }
+   ],
+   "example": "[IGraph]\nnickname = my_slow_pulse\ntype = FLOAT\npoint = 0, 0.2\npoint = 1.5, 1\npoint = 3, 0.2"
+  }
+ ]
+}

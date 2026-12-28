@@ -1,0 +1,450 @@
+{
+ "id": "rtc-script",
+ "title": {
+  "en": "Story scenes on bases",
+  "de": "Story-Szenen auf Basen"
+ },
+ "summary": {
+  "en": "A scene with characters in a room of a base: a conversation, a mission offer or a short film.",
+  "de": "Eine Szene mit Figuren in einem Raum einer Basis: ein Gespräch, ein Missionsangebot oder ein kurzer Film."
+ },
+ "found": {
+  "en": "Through the action Act_AddRTC of a mission file; the path is relative to DATA. A few names are fixed in the game, such as missions\\m01a\\rtc_success.ini.",
+  "de": "Über die Aktion Act_AddRTC einer Missionsdatei; der Pfad ist relativ zu DATA. Einzelne Namen sind im Spiel fest eingetragen, etwa missions\\m01a\\rtc_success.ini."
+ },
+ "sections": [
+  {
+   "name": "CharacterEncounter",
+   "summary": {
+    "en": "The scene: where it plays, which scripts run and what happens afterwards.",
+    "de": "Die Szene: wo sie spielt, welche Skripte laufen und was danach geschieht."
+   },
+   "order": {
+    "en": "[CharacterEncounter] has to be the first section, because [Reserve] and [Char] need its room.",
+    "de": "[CharacterEncounter] muss die erste Sektion sein, weil [Reserve] und [Char] ihren Raum brauchen."
+   },
+   "keys": [
+    {
+     "name": "Location",
+     "summary": {
+      "en": "Base and room of the scene.",
+      "de": "Basis und Raum der Szene."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "base",
+        "de": "Basis"
+       },
+       "of": "base"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "room",
+        "de": "Raum"
+       },
+       "of": "room"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Has to be the first key, the others build on it. The scene runs only when the player is on this base.",
+      "de": "Muss der erste Key sein, die anderen bauen darauf auf. Die Szene läuft nur, wenn der Spieler auf dieser Basis ist."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L69",
+      "src/Content/MissionScript.cpp#L731"
+     ]
+    },
+    {
+     "name": "start_room",
+     "summary": {
+      "en": "Room in which the player begins when entering the base.",
+      "de": "Raum, in dem der Spieler beim Betreten der Basis beginnt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "room",
+        "de": "Raum"
+       },
+       "of": "room"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "base",
+        "de": "Basis"
+       },
+       "optional": true,
+       "of": "base"
+      }
+     ],
+     "notes": {
+      "en": "Without a base the one from Location counts.",
+      "de": "Ohne Basis gilt die aus Location."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L129"
+     ]
+    },
+    {
+     "name": "greet",
+     "summary": {
+      "en": "Script when the player speaks to the character.",
+      "de": "Skript, wenn der Spieler die Figur anspricht."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht verwendet."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L85"
+     ]
+    },
+    {
+     "name": "walkup",
+     "summary": {
+      "en": "Script when the player walks up to the character.",
+      "de": "Skript, wenn der Spieler auf die Figur zugeht."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht verwendet."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L83"
+     ]
+    },
+    {
+     "name": "action",
+     "summary": {
+      "en": "Script of a plain scene without an offer.",
+      "de": "Skript einer einfachen Szene ohne Angebot."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "source": [
+      "src/Content/RtcScripts.cpp#L81"
+     ]
+    },
+    {
+     "name": "offer",
+     "summary": {
+      "en": "Script in which the character offers the mission.",
+      "de": "Skript, in dem die Figur die Mission anbietet."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "source": [
+      "src/Content/RtcScripts.cpp#L87"
+     ]
+    },
+    {
+     "name": "decision",
+     "summary": {
+      "en": "Script that runs while the player has to decide.",
+      "de": "Skript, das läuft, während der Spieler sich entscheiden muss."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "source": [
+      "src/Content/RtcScripts.cpp#L89"
+     ]
+    },
+    {
+     "name": "accept",
+     "summary": {
+      "en": "Script after accepting.",
+      "de": "Skript nach dem Annehmen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "source": [
+      "src/Content/RtcScripts.cpp#L91"
+     ]
+    },
+    {
+     "name": "decline",
+     "aliases": [
+      "reject"
+     ],
+     "summary": {
+      "en": "Script after declining.",
+      "de": "Skript nach dem Ablehnen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "decline and reject are the same; the first line counts.",
+      "de": "decline und reject sind dasselbe; es zählt die erste Zeile."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L93"
+     ]
+    },
+    {
+     "name": "mission_text_id",
+     "summary": {
+      "en": "Text of the mission offer that the player accepts or declines.",
+      "de": "Text des Missionsangebots, das der Spieler annimmt oder ablehnt."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "source": [
+      "src/Content/RtcScripts.cpp#L102"
+     ]
+    },
+    {
+     "name": "autoplay",
+     "summary": {
+      "en": "The scene starts by itself; the player does not have to speak to anybody.",
+      "de": "Die Szene startet von selbst, ohne dass der Spieler jemanden anspricht."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "notes": {
+      "en": "The key alone switches it on, even autoplay = false.",
+      "de": "Der Key schaltet allein durch seine Anwesenheit ein, auch autoplay = false."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L98"
+     ]
+    },
+    {
+     "name": "relocate_player",
+     "summary": {
+      "en": "Where the player is after the scene.",
+      "de": "Wo der Spieler nach der Szene ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "label": {
+        "en": "room, or Spaceflight",
+        "de": "Raum oder Spaceflight"
+       },
+       "of": "room"
+      },
+      {
+       "type": "nickname",
+       "label": {
+        "en": "base",
+        "de": "Basis"
+       },
+       "optional": true,
+       "of": "base"
+      }
+     ],
+     "notes": {
+      "en": "Spaceflight sends the player into space. Without a base the one from Location counts.",
+      "de": "Spaceflight schickt den Spieler in den Weltraum. Ohne Basis gilt die aus Location."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L112"
+     ]
+    },
+    {
+     "name": "nooffer_text_id",
+     "summary": {
+      "en": "Read and stored, but nothing uses the text.",
+      "de": "Wird gelesen und gespeichert, der Text aber nirgends verwendet."
+     },
+     "values": [
+      {
+       "type": "ids"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Content/RtcScripts.cpp#L108"
+     ]
+    }
+   ],
+   "example": "[CharacterEncounter]\nLocation = Li01_01_Base, Bar\noffer = scripts\\story\\my_offer.thn\ndecision = scripts\\story\\my_decision.thn\naccept = scripts\\story\\my_accept.thn\ndecline = scripts\\story\\my_decline.thn\nmission_text_id = 500200\nrelocate_player = Deck\n\n[Char]\nnpc = juni\nactor = juni\nfidget = scripts\\extras\\fidget_stand_female_NULL.thn"
+  },
+  {
+   "name": "Char",
+   "summary": {
+    "en": "One character of the scene. The first one carries the scene: this is whom the player speaks to.",
+    "de": "Eine Figur der Szene. Die erste trägt die Szene: Sie spricht der Spieler an."
+   },
+   "keys": [
+    {
+     "name": "npc",
+     "summary": {
+      "en": "The character: a person from the file for special NPCs.",
+      "de": "Die Figur: eine Person aus der Datei der besonderen NPCs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "specific-npc"
+      }
+     ],
+     "notes": {
+      "en": "If neither npc nor actor names a known person and nobody with this role is in the room, the game crashes.",
+      "de": "Nennt weder npc noch actor eine bekannte Person und ist auch niemand mit dieser Rolle im Raum, stürzt das Spiel ab."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L197"
+     ]
+    },
+    {
+     "name": "actor",
+     "summary": {
+      "en": "Role under which the scripts and Cnd_CharSelect address the character.",
+      "de": "Rolle, unter der die Skripte und Cnd_CharSelect die Figur ansprechen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "At most 31 characters. If a person with the same role, such as bartender, already stands in the room, that person is used. If npc is missing, the person of the same name is taken.",
+      "de": "Höchstens 31 Zeichen. Steht schon eine Person mit derselben Rolle im Raum, etwa bartender, wird sie genommen. Fehlt npc, gilt die Person gleichen Namens."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L178"
+     ]
+    },
+    {
+     "name": "fidget",
+     "summary": {
+      "en": "Idle animation while nothing else is going on.",
+      "de": "Ruheanimation, solange nichts anderes passiert."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/Content/RtcScripts.cpp#L205"
+     ]
+    },
+    {
+     "name": "spot",
+     "summary": {
+      "en": "Place in the scene.",
+      "de": "Platz in der Szene."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Content/RtcScripts.cpp#L191"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reserve",
+   "summary": {
+    "en": "Places that stay free for the scene. No fixed person and no random guest stands there.",
+    "de": "Plätze, die für die Szene frei bleiben. Dort steht keine feste Person und kein zufälliger Gast."
+   },
+   "keys": [
+    {
+     "name": "spot",
+     "summary": {
+      "en": "A place in the room of the scene. One line per place.",
+      "de": "Ein Platz im Raum der Szene. Eine Zeile je Platz."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Unknown places are ignored.",
+      "de": "Unbekannte Plätze werden übergangen."
+     },
+     "source": [
+      "src/Content/RtcScripts.cpp#L158"
+     ]
+    }
+   ],
+   "example": "[Reserve]\nspot = Zg/NPC/mFloor2/01/A/Stand"
+  },
+  {
+   "name": "",
+   "summary": {
+    "en": "Sections with an empty header [] in the original files: characters that were taken out. The game skips them.",
+    "de": "Sektionen mit leerem Kopf [] in den Originaldateien: herausgenommene Figuren. Das Spiel überspringt sie."
+   },
+   "status": "ignored",
+   "keys": [
+    {
+     "name": "npc",
+     "summary": {
+      "en": "Not read.",
+      "de": "Wird nicht gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "actor",
+     "summary": {
+      "en": "Not read.",
+      "de": "Wird nicht gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "fidget",
+     "summary": {
+      "en": "Not read.",
+      "de": "Wird nicht gelesen."
+     },
+     "status": "ignored"
+    }
+   ]
+  }
+ ]
+}

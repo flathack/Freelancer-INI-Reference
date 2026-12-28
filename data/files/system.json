@@ -1,0 +1,3113 @@
+{
+ "id": "system",
+ "title": {
+  "en": "Star system",
+  "de": "Sternensystem"
+ },
+ "summary": {
+  "en": "Everything in one star system: objects such as planets, stations, gates and trade lanes, zones with NPC traffic, light, music, background, asteroid fields and nebulae.",
+  "de": "Alles in einem Sternensystem: Objekte wie Planeten, Stationen, Tore und Handelsrouten, Zonen mit NPC-Verkehr, Licht, Musik, Hintergrund, Asteroidenfelder und Nebel."
+ },
+ "found": {
+  "en": "Named by the file key of [system] in universe.ini. Files in the same folder that are not named there are not read.",
+  "de": "Wird vom Key file unter [system] in universe.ini genannt. Dateien im selben Ordner, die dort nicht stehen, werden nicht gelesen."
+ },
+ "sections": [
+  {
+   "name": "SystemInfo",
+   "aliases": [
+    "System"
+   ],
+   "summary": {
+    "en": "Settings of the whole system.",
+    "de": "Angaben zum ganzen System."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Not read. The displayed name comes from strid_name in universe.ini.",
+      "de": "Wird nicht gelesen. Der angezeigte Name kommt von strid_name in universe.ini."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "space_color",
+     "summary": {
+      "en": "Colour of empty space behind the stars.",
+      "de": "Farbe des leeren Weltraums hinter den Sternen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255",
+       "default": "64"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L272"
+     ]
+    },
+    {
+     "name": "space_farclip",
+     "summary": {
+      "en": "View distance: how far away objects are still drawn.",
+      "de": "Sichtweite: bis zu welcher Entfernung Objekte noch gezeichnet werden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m",
+       "default": "21000",
+       "min": 1000
+      }
+     ],
+     "notes": {
+      "en": "Objects vanish 1000 m before this distance. Not used in the original files.",
+      "de": "Objekte verschwinden 1000 m vor dieser Entfernung. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L278",
+      "src/freelancer/Client/space_scene_obj_draw.cpp#L2871"
+     ]
+    },
+    {
+     "name": "local_faction",
+     "summary": {
+      "en": "Meant as the main faction of the system. The game reads it, but no use was found.",
+      "de": "Als Hauptfraktion des Systems gedacht. Das Spiel liest den Key, eine Verwendung wurde aber nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Content/SystemInfo.cpp#L84"
+     ]
+    },
+    {
+     "name": "rpop_solar_detection",
+     "summary": {
+      "en": "If false, NPC ships may also appear close to stations and other objects. Only single player.",
+      "de": "Bei false dürfen NPC-Schiffe auch dicht an Stationen und anderen Objekten erscheinen. Nur im Einzelspieler."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "notes": {
+      "en": "Only works in [SystemInfo], not in [System].",
+      "de": "Wirkt nur in [SystemInfo], nicht in [System]."
+     },
+     "source": [
+      "src/Content/SystemInfo.cpp#L362",
+      "src/Content/SystemInfo.cpp#L377",
+      "src/Content/SpawnPlacement.cpp#L347"
+     ]
+    }
+   ],
+   "example": "[SystemInfo]\nspace_color = 0, 10, 30\nlocal_faction = li_n_grp\nspace_farclip = 30000"
+  },
+  {
+   "name": "EncounterParameters",
+   "summary": {
+    "en": "Makes an encounter file known in this system, so that zones can use it with encounter.",
+    "de": "Macht eine Encounter-Datei in diesem System bekannt, damit Zonen sie mit encounter benutzen können."
+   },
+   "order": {
+    "en": "The game does not look at the key names: the first line is always the name, the second always the file. Everything after that is ignored.",
+    "de": "Das Spiel achtet nicht auf die Namen der Keys: Die erste Zeile ist immer der Name, die zweite immer die Datei. Alles danach wird ignoriert."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name that the encounter lines of the zones use.",
+      "de": "Name, den die encounter-Zeilen der Zonen benutzen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "encounter"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name is given twice, the last file counts.",
+      "de": "Steht ein Name doppelt, zählt die letzte Datei."
+     },
+     "source": [
+      "src/Content/SystemInfo.cpp#L92"
+     ]
+    },
+    {
+     "name": "filename",
+     "summary": {
+      "en": "The encounter file.",
+      "de": "Die Encounter-Datei."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder. If the file is missing there is no message, but the game crashes as soon as a zone uses the encounter.",
+      "de": "Relativ zum DATA-Ordner. Fehlt die Datei, gibt es keine Meldung, aber das Spiel stürzt ab, sobald eine Zone den Encounter benutzt."
+     },
+     "source": [
+      "src/Content/SystemInfo.cpp#L94",
+      "src/Content/SystemInfo.cpp#L107"
+     ]
+    },
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Not read here. Factions belong to the zone, directly after the encounter line.",
+      "de": "Wird hier nicht gelesen. Fraktionen gehören in die Zone, direkt nach der encounter-Zeile."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[EncounterParameters]\nnickname = area_scout\nfilename = missions\\encounters\\area_scout.ini"
+  },
+  {
+   "name": "TexturePanels",
+   "summary": {
+    "en": "Textures needed in this system, for example for nebulae and field billboards.",
+    "de": "Texturen, die in diesem System gebraucht werden, zum Beispiel für Nebel und Feld-Billboards."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file with the list of textures.",
+      "de": "INI-Datei mit der Liste der Texturen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L414"
+     ]
+    }
+   ],
+   "example": "[TexturePanels]\nfile = universe\\heavens\\shapes.ini"
+  },
+  {
+   "name": "Music",
+   "summary": {
+    "en": "Music of the system.",
+    "de": "Musik des Systems."
+   },
+   "keys": [
+    {
+     "name": "space",
+     "summary": {
+      "en": "Music while nothing happens.",
+      "de": "Musik, solange nichts passiert."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L288",
+      "src/Common/common_universe.cpp#L860"
+     ]
+    },
+    {
+     "name": "danger",
+     "summary": {
+      "en": "Music when enemies are near.",
+      "de": "Musik, wenn Feinde in der Nähe sind."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L290"
+     ]
+    },
+    {
+     "name": "battle",
+     "summary": {
+      "en": "Music in combat.",
+      "de": "Musik im Kampf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L292"
+     ]
+    },
+    {
+     "name": "explore",
+     "summary": {
+      "en": "Obsolete: the game only logs a warning. Use space.",
+      "de": "Veraltet: Das Spiel protokolliert nur eine Warnung. Stattdessen space verwenden."
+     },
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L294"
+     ]
+    }
+   ],
+   "example": "[Music]\nspace = music_li_space\ndanger = music_li_danger\nbattle = music_li_battle"
+  },
+  {
+   "name": "Dust",
+   "summary": {
+    "en": "Space dust outside of zones that have their own.",
+    "de": "Weltraumstaub außerhalb von Zonen, die eigenen haben."
+   },
+   "keys": [
+    {
+     "name": "spacedust",
+     "summary": {
+      "en": "The dust effect.",
+      "de": "Der Staubeffekt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L391"
+     ]
+    }
+   ],
+   "example": "[Dust]\nspacedust = Dust"
+  },
+  {
+   "name": "Ambient",
+   "summary": {
+    "en": "Basic brightness that reaches everything in the system.",
+    "de": "Grundhelligkeit, die alles im System trifft."
+   },
+   "keys": [
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour and strength. Bright values make shadows disappear.",
+      "de": "Farbe und Stärke. Helle Werte lassen Schatten verschwinden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L359"
+     ]
+    }
+   ],
+   "example": "[Ambient]\ncolor = 40, 40, 50"
+  },
+  {
+   "name": "Background",
+   "summary": {
+    "en": "The sky: stars and distant nebulae. It moves along with the player.",
+    "de": "Der Himmel: Sterne und ferne Nebel. Er bewegt sich mit dem Spieler mit."
+   },
+   "order": {
+    "en": "Only one section: a second one deletes the values of the first.",
+    "de": "Nur eine Sektion: Eine zweite löscht die Werte der ersten."
+   },
+   "keys": [
+    {
+     "name": "basic_stars",
+     "summary": {
+      "en": "Simple stars, shown at medium graphics detail.",
+      "de": "Einfache Sterne, bei mittleren Grafikdetails zu sehen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L375",
+      "src/freelancer/Client/star_sys.cpp#L721"
+     ]
+    },
+    {
+     "name": "complex_stars",
+     "aliases": [
+      "file"
+     ],
+     "summary": {
+      "en": "Detailed stars, shown at high graphics detail (above 75 %).",
+      "de": "Aufwendige Sterne, bei hohen Grafikdetails (über 75 %) zu sehen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L377",
+      "src/freelancer/Client/star_sys.cpp#L381",
+      "src/freelancer/Client/star_sys.cpp#L716"
+     ]
+    },
+    {
+     "name": "nebulae",
+     "summary": {
+      "en": "Distant nebulae and galaxies, always shown.",
+      "de": "Ferne Nebel und Galaxien, immer zu sehen."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "last",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L379"
+     ]
+    }
+   ],
+   "example": "[Background]\nbasic_stars = solar\\starsphere\\starsphere_stars_basic.cmp\ncomplex_stars = solar\\starsphere\\starsphere_li01_stars.cmp\nnebulae = solar\\starsphere\\starsphere_li01.cmp"
+  },
+  {
+   "name": "LightSource",
+   "summary": {
+    "en": "A light, usually that of a sun. Without a light, objects are only lit by [Ambient].",
+    "de": "Ein Licht, meist das einer Sonne. Ohne Licht werden Objekte nur durch [Ambient] erhellt."
+   },
+   "order": {
+    "en": "type before pos and direction, because both are applied according to the type.",
+    "de": "type vor pos und direction, weil beide je nach Typ übernommen werden."
+   },
+   "keys": [
+    {
+     "name": "type",
+     "summary": {
+      "en": "Kind of light.",
+      "de": "Art des Lichts."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "POINT",
+         "en": "shines from its place in all directions",
+         "de": "strahlt von seinem Ort in alle Richtungen"
+        },
+        {
+         "value": "DIRECTIONAL",
+         "en": "parallel light",
+         "de": "paralleles Licht"
+        },
+        {
+         "value": "CONE",
+         "en": "spotlight",
+         "de": "Scheinwerfer"
+        },
+        {
+         "value": "AMBIENT",
+         "en": "basic brightness around the light",
+         "de": "Grundhelligkeit rund um das Licht"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "An unknown word is logged as an error.",
+      "de": "Ein unbekanntes Wort wird als Fehler protokolliert."
+     },
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L755"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Place of the light. For a sun, the same as the object.",
+      "de": "Ort des Lichts. Bei einer Sonne derselbe wie beim Objekt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L707"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the light.",
+      "de": "Farbe des Lichts."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L732"
+     ]
+    },
+    {
+     "name": "range",
+     "summary": {
+      "en": "How far the light reaches.",
+      "de": "Wie weit das Licht reicht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L726"
+     ]
+    },
+    {
+     "name": "atten_curve",
+     "summary": {
+      "en": "Curve by which the light changes with the distance, and optionally a new type.",
+      "de": "Kurve, nach der sich das Licht mit der Entfernung ändert, auf Wunsch mit einem neuen Typ."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "graph",
+       "label": {
+        "en": "curve, e.g. DYNAMIC_DIRECTION",
+        "de": "Kurve, z. B. DYNAMIC_DIRECTION"
+       }
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "new type",
+        "de": "neuer Typ"
+       },
+       "options": [
+        {
+         "value": "POINT"
+        },
+        {
+         "value": "DIRECTIONAL"
+        },
+        {
+         "value": "CONE"
+        },
+        {
+         "value": "AMBIENT"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "An unknown curve opens a message window at the start of the system.",
+      "de": "Eine unbekannte Kurve öffnet beim Laden des Systems ein Meldungsfenster."
+     },
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L819"
+     ]
+    },
+    {
+     "name": "attenuation",
+     "summary": {
+      "en": "How quickly the light gets weaker with the distance d: 1 / (a + b·d + c·d²).",
+      "de": "Wie schnell das Licht mit der Entfernung d schwächer wird: 1 / (a + b·d + c·d²)."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "constant part a",
+        "de": "fester Anteil a"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "linear part b",
+        "de": "linearer Anteil b"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "quadratic part c",
+        "de": "quadratischer Anteil c"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L763"
+     ]
+    },
+    {
+     "name": "direction",
+     "summary": {
+      "en": "Direction of the light, for CONE and DIRECTIONAL. The length does not matter.",
+      "de": "Richtung des Lichts, für CONE und DIRECTIONAL. Die Länge ist egal."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       }
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L773"
+     ]
+    },
+    {
+     "name": "color_curve",
+     "summary": {
+      "en": "Lets colour and brightness change over time, for example flicker.",
+      "de": "Lässt Farbe und Helligkeit im Lauf der Zeit wechseln, zum Beispiel flackern."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "graph",
+       "label": {
+        "en": "curve",
+        "de": "Kurve"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "duration of one round",
+        "de": "Dauer eines Durchlaufs"
+       },
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L829"
+     ]
+    },
+    {
+     "name": "ambient_curve",
+     "summary": {
+      "en": "Curve for the basic brightness of a light of type AMBIENT.",
+      "de": "Kurve für die Grundhelligkeit eines Lichts vom Typ AMBIENT."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "graph"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/freelancer/Client/engine_light.cpp#L801"
+     ]
+    },
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Only for the reader; the game does not use it.",
+      "de": "Nur für den Leser; das Spiel benutzt ihn nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "ids_name",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "rotate",
+     "summary": {
+      "en": "Not read. Use direction.",
+      "de": "Wird nicht gelesen. Stattdessen direction verwenden."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "behavior",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[LightSource]\nnickname = My01_sun_light\ntype = DIRECTIONAL\npos = 0, 0, 0\ncolor = 255, 240, 210\nrange = 100000\natten_curve = DYNAMIC_DIRECTION"
+  },
+  {
+   "name": "Object",
+   "summary": {
+    "en": "An object in space: planet, sun, station, jump gate, trade lane ring, wreck and so on.",
+    "de": "Ein Objekt im Weltraum: Planet, Sonne, Station, Sprungtor, Ring einer Handelsroute, Wrack und so weiter."
+   },
+   "order": {
+    "en": "nickname must stand before goto.",
+    "de": "nickname muss vor goto stehen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Unique name of the object.",
+      "de": "Eindeutiger Name des Objekts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "object"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Common/common_csolar.cpp#L740",
+      "src/Common/common_csolar.cpp#L936"
+     ]
+    },
+    {
+     "name": "archetype",
+     "summary": {
+      "en": "Kind of object, from solararch.ini. It brings the model, the type and the docking points.",
+      "de": "Art des Objekts aus der solararch.ini. Sie bringt Modell, Typ und Andockstellen mit."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "solar"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the archetype does not exist, the object is missing. NPC traffic only recognises jump gates, jump holes and trade lanes if the archetype is called exactly jumpgate, jumphole or Trade_Lane_Ring; with a type of your own, players can dock but NPCs do not use it.",
+      "de": "Gibt es den Archetype nicht, fehlt das Objekt. Der NPC-Verkehr erkennt Sprungtore, Sprunglöcher und Handelsrouten nur, wenn der Archetype genau jumpgate, jumphole oder Trade_Lane_Ring heißt; mit einer eigenen Art können Spieler andocken, NPCs benutzen sie aber nicht."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L716",
+      "src/Common/common_csolar.cpp#L733",
+      "src/Content/SystemInfo.cpp#L200"
+     ]
+    },
+    {
+     "name": "ids_name",
+     "summary": {
+      "en": "Displayed name.",
+      "de": "Angezeigter Name."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "For a base it must be the same number as strid_name of the base in universe.ini.",
+      "de": "Bei einer Basis muss es dieselbe Nummer sein wie strid_name der Basis in universe.ini."
+     },
+     "source": [
+      "src/Common/common_cobjdb.cpp#L86",
+      "src/Common/common_universe.cpp#L610",
+      "src/Common/common_universe.cpp#L810"
+     ]
+    },
+    {
+     "name": "ids_info",
+     "aliases": [
+      "infocard_ids",
+      "ids_info_card"
+     ],
+     "summary": {
+      "en": "Infocard.",
+      "de": "Infocard."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "ids_info_card only counts on the navigation map, not for the object in space.",
+      "de": "ids_info_card zählt nur auf der Navigationskarte, nicht am Objekt im Weltraum."
+     },
+     "source": [
+      "src/Common/common_cobjdb.cpp#L90",
+      "src/Common/common_universe.cpp#L614"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Place in the system. X is east, Z is south, Y is up.",
+      "de": "Ort im System. X zeigt nach Osten, Z nach Süden, Y nach oben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_csolar.cpp#L746"
+     ]
+    },
+    {
+     "name": "rotate",
+     "summary": {
+      "en": "Rotation.",
+      "de": "Drehung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "around X",
+        "de": "um X"
+       },
+       "unit": "deg",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Y",
+        "de": "um Y"
+       },
+       "unit": "deg",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Z",
+        "de": "um Z"
+       },
+       "unit": "deg",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_csolar.cpp#L752"
+     ]
+    },
+    {
+     "name": "spin",
+     "summary": {
+      "en": "Constant rotation around the own axes, for planets and wrecks.",
+      "de": "Ständige Drehung um die eigenen Achsen, für Planeten und Wracks."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "around X",
+        "de": "um X"
+       },
+       "default": "0",
+       "unit": "rad/s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Y",
+        "de": "um Y"
+       },
+       "default": "0",
+       "unit": "rad/s"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Z",
+        "de": "um Z"
+       },
+       "default": "0",
+       "unit": "rad/s"
+      }
+     ],
+     "notes": {
+      "en": "Usual are small values up to 0.02.",
+      "de": "Üblich sind kleine Werte bis 0.02."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L760",
+      "src/Common/common_csolar.cpp#L401"
+     ]
+    },
+    {
+     "name": "visit",
+     "summary": {
+      "en": "What the player knows about the object on the map. The bits can be added up; during the game more are added.",
+      "de": "Was der Spieler auf der Karte über das Objekt weiß. Die Bits lassen sich addieren; im Spiel kommen weitere dazu."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "options": [
+        {
+         "value": "1",
+         "en": "known from the start",
+         "de": "von Anfang an bekannt"
+        },
+        {
+         "value": "2",
+         "en": "second part of the infocard",
+         "de": "zweiter Teil der Infocard"
+        },
+        {
+         "value": "4",
+         "en": "commodity prices of the base",
+         "de": "Warenpreise der Basis"
+        },
+        {
+         "value": "8",
+         "en": "equipment for sale",
+         "de": "angebotene Ausrüstung"
+        },
+        {
+         "value": "16",
+         "en": "ships for sale; also discovered only from 7000 m",
+         "de": "angebotene Schiffe; außerdem erst ab 7000 m entdeckt"
+        },
+        {
+         "value": "128",
+         "en": "never discovered",
+         "de": "wird nie entdeckt"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Without 1 and 128, the player discovers the object at 10000 m, large ones at seven times their radius. Suns and trade lane rings are always known. 128 is right for secret wrecks and jump holes that should not get onto the map.",
+      "de": "Ohne 1 und 128 entdeckt der Spieler das Objekt auf 10000 m, große auf das Siebenfache ihres Radius. Sonnen und Ringe von Handelsrouten sind immer bekannt. 128 ist richtig für geheime Wracks und Sprunglöcher, die nicht auf die Karte sollen."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L766",
+      "src/freelancer/Client/space_camera_game.cpp#L632",
+      "src/freelancer/Client/nn_help.cpp#L499",
+      "src/freelancer/Client/commodity_by_base.cpp#L154"
+     ]
+    },
+    {
+     "name": "reputation",
+     "summary": {
+      "en": "Faction the object belongs to. It decides friend or foe and whether docking is allowed.",
+      "de": "Fraktion, der das Objekt gehört. Davon hängen Freund oder Feind und die Andockerlaubnis ab."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "repeat": "last",
+     "source": [
+      "src/Content/NpcCreate.cpp#L46",
+      "src/Content/NpcCreate.cpp#L103",
+      "src/Content/SystemInfo.cpp#L226",
+      "src/Common/common_universe.cpp#L627"
+     ]
+    },
+    {
+     "name": "group",
+     "summary": {
+      "en": "Sets the faction already when the object is created. The original files use reputation instead.",
+      "de": "Setzt die Fraktion schon beim Erzeugen des Objekts. Die Originaldateien benutzen stattdessen reputation."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "notes": {
+      "en": "At most 15 characters. An ids_info below nickname, ids_name and group is no longer read.",
+      "de": "Höchstens 15 Zeichen. Ein ids_info unterhalb von nickname, ids_name und group wird nicht mehr gelesen."
+     },
+     "source": [
+      "src/Common/common_cobjdb.cpp#L94"
+     ]
+    },
+    {
+     "name": "base",
+     "summary": {
+      "en": "The base this object stands for. The base gets its place on the map from it.",
+      "de": "Die Basis, für die dieses Objekt steht. Die Basis bekommt dadurch ihren Platz auf der Karte."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "notes": {
+      "en": "The [Base] must stand before the [system] in universe.ini. On its own the key does not allow docking, see dock_with.",
+      "de": "Die [Base] muss in universe.ini vor dem [system] stehen. Zum Andocken reicht der Key allein nicht, siehe dock_with."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L786",
+      "src/Common/common_universe.cpp#L635",
+      "src/Common/common_universe.cpp#L795"
+     ]
+    },
+    {
+     "name": "dock_with",
+     "summary": {
+      "en": "Base the player enters when docking with this object. For a planet this is usually the docking ring, while base stands at the planet.",
+      "de": "Basis, die der Spieler betritt, wenn er an diesem Objekt andockt. Bei einem Planeten steht der Key meist am Andockring, base dagegen am Planeten."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "notes": {
+      "en": "An object of a dockable type without dock_with or goto logs an error.",
+      "de": "Ein Objekt einer andockbaren Art ohne dock_with und goto meldet einen Fehler."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L797",
+      "src/Common/common_csolar.cpp#L154",
+      "src/freelancer/Client/client_iclient_space.cpp#L1222",
+      "src/Server/server_pub.cpp#L2876"
+     ]
+    },
+    {
+     "name": "goto",
+     "summary": {
+      "en": "Destination of a jump gate or jump hole.",
+      "de": "Ziel eines Sprungtors oder Sprunglochs."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system",
+       "label": {
+        "en": "target system",
+        "de": "Zielsystem"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "object",
+       "label": {
+        "en": "gate or hole where the ship comes out",
+        "de": "Tor oder Loch, an dem das Schiff herauskommt"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "effect",
+       "label": {
+        "en": "tunnel effect, not read",
+        "de": "Tunneleffekt, wird nicht gelesen"
+       },
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "Only leads in one direction: the other side needs its own goto. Must come after nickname. After changes, have the files with the shortest ways computed again, see systems_shortest_path.ini.",
+      "de": "Führt nur in eine Richtung: Die Gegenseite braucht ein eigenes goto. Muss nach nickname stehen. Nach Änderungen die Dateien mit den kürzesten Wegen neu berechnen lassen, siehe systems_shortest_path.ini."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L774",
+      "src/Common/common_universe.cpp#L764",
+      "src/Server/IServerImpl.cpp#L1211"
+     ]
+    },
+    {
+     "name": "jump_effect",
+     "summary": {
+      "en": "Effect of the gate or hole during a jump.",
+      "de": "Effekt des Tors oder Lochs beim Sprung."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "jump effect",
+       "default": "jump_effect_default"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_gameobj.cpp#L2217",
+      "src/freelancer/Client/jump_effect.cpp#L103"
+     ]
+    },
+    {
+     "name": "prev_ring",
+     "summary": {
+      "en": "Trade lane: the ring before this one. The first ring does not have the key.",
+      "de": "Handelsroute: der Ring davor. Beim ersten Ring fehlt der Key."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "object"
+      }
+     ],
+     "source": [
+      "src/Common/common_csolar.cpp#L826",
+      "src/Content/SystemInfo.cpp#L213"
+     ]
+    },
+    {
+     "name": "next_ring",
+     "summary": {
+      "en": "Trade lane: the ring after this one. The last ring does not have the key.",
+      "de": "Handelsroute: der Ring danach. Beim letzten Ring fehlt der Key."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "object"
+      }
+     ],
+     "notes": {
+      "en": "prev_ring and next_ring of neighbouring rings must match, otherwise the lane is interrupted.",
+      "de": "prev_ring und next_ring benachbarter Ringe müssen zueinander passen, sonst ist die Route unterbrochen."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L830",
+      "src/Content/SystemInfo.cpp#L217"
+     ]
+    },
+    {
+     "name": "tradelane_space_name",
+     "summary": {
+      "en": "Trade lane: name of the place at this end, for \"A -> B\" and for the text on arrival.",
+      "de": "Handelsroute: Name des Ortes an diesem Ende, für „A -> B“ und den Text bei der Ankunft."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Only needed on the first and the last ring. If one of them is missing, the lane has no direction text.",
+      "de": "Nur am ersten und am letzten Ring nötig. Fehlt er an einem davon, hat die Route keine Richtungsangabe."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L834",
+      "src/freelancer/Client/hud_target.cpp#L956",
+      "src/freelancer/Client/hud_target.cpp#L970",
+      "src/freelancer/Client/tradelane_fx.cpp#L627"
+     ]
+    },
+    {
+     "name": "parent",
+     "summary": {
+      "en": "Object this one belongs to. Clicking on it selects the parent, and it does not appear in the contact list.",
+      "de": "Objekt, zu dem dieses gehört. Ein Klick wählt das Hauptobjekt aus, und in der Kontaktliste erscheint es nicht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "object"
+      }
+     ],
+     "source": [
+      "src/Common/common_csolar.cpp#L770",
+      "src/freelancer/Client/hud_targetable_objects.cpp#L830",
+      "src/freelancer/Client/hud_contact_list.cpp#L1380"
+     ]
+    },
+    {
+     "name": "loadout",
+     "summary": {
+      "en": "Equipment such as weapons, lights and cargo.",
+      "de": "Ausrüstung wie Waffen, Lichter und Fracht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "loadout"
+      }
+     ],
+     "notes": {
+      "en": "Without the key, the loadout of the archetype counts. An unknown loadout is only logged.",
+      "de": "Ohne den Key zählt das Loadout des Archetypes. Ein unbekanntes Loadout wird nur protokolliert."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L808",
+      "src/Common/common_csolar.cpp#L957"
+     ]
+    },
+    {
+     "name": "behavior",
+     "summary": {
+      "en": "AI script. Needed so that the object fires its weapons; usual is NOTHING.",
+      "de": "KI-Skript. Nötig, damit das Objekt seine Waffen benutzt; üblich ist NOTHING."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "state graph"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Only works together with reputation. Without a valid name the object does not fight.",
+      "de": "Wirkt nur zusammen mit reputation. Ohne gültigen Namen kämpft das Objekt nicht."
+     },
+     "source": [
+      "src/Content/NpcCreate.cpp#L60",
+      "src/Content/NpcCreate.cpp#L147"
+     ]
+    },
+    {
+     "name": "pilot",
+     "summary": {
+      "en": "Fighting skill of an armed object, from pilots_population.ini.",
+      "de": "Kampfstärke eines bewaffneten Objekts, aus der pilots_population.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "pilot"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Only works together with behavior and reputation.",
+      "de": "Wirkt nur zusammen mit behavior und reputation."
+     },
+     "source": [
+      "src/Content/NpcCreate.cpp#L53",
+      "src/Content/NpcCreate.cpp#L153"
+     ]
+    },
+    {
+     "name": "difficulty_level",
+     "summary": {
+      "en": "Never read, although 1489 objects have it. The strength comes from pilot and loadout.",
+      "de": "Wird nie gelesen, obwohl 1489 Objekte ihn haben. Die Stärke kommt von pilot und loadout."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice that answers over the radio, for example when asking to dock.",
+      "de": "Stimme, die über Funk antwortet, zum Beispiel bei der Andockanfrage."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice"
+      }
+     ],
+     "source": [
+      "src/Common/common_csolar.cpp#L899"
+     ]
+    },
+    {
+     "name": "space_costume",
+     "summary": {
+      "en": "Person seen in the radio window.",
+      "de": "Person, die im Funkfenster zu sehen ist."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "head",
+       "label": {
+        "en": "head",
+        "de": "Kopf"
+       },
+       "optional": true
+      },
+      {
+       "type": "nickname",
+       "of": "body",
+       "label": {
+        "en": "body",
+        "de": "Körper"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "accessory",
+       "label": {
+        "en": "accessory",
+        "de": "Accessoire"
+       },
+       "optional": true
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "At most 8 accessories. An unknown accessory crashes the game; an unknown head or body is only logged.",
+      "de": "Höchstens 8 Accessoires. Ein unbekanntes Accessoire lässt das Spiel abstürzen, ein unbekannter Kopf oder Körper wird nur protokolliert."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L843",
+      "src/Common/common_csolar.cpp#L892"
+     ]
+    },
+    {
+     "name": "comm_appr",
+     "summary": {
+      "en": "Complete costume for the radio window, instead of space_costume.",
+      "de": "Fertiges Kostüm für das Funkfenster, anstelle von space_costume."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "costume"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files. The later of the two lines wins.",
+      "de": "In den Originaldateien nicht benutzt. Die spätere der beiden Zeilen gewinnt."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L904"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Start of the names of the voice lines with which pilots speak the name of the object.",
+      "de": "Anfang der Namen der Sprachzeilen, mit denen Piloten den Namen des Objekts aussprechen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "At most 63 characters.",
+      "de": "Höchstens 63 Zeichen."
+     },
+     "source": [
+      "src/Common/common_watchable.cpp#L81",
+      "src/Content/NpcCreate.cpp#L51"
+     ]
+    },
+    {
+     "name": "atmosphere_range",
+     "summary": {
+      "en": "Radius of the atmosphere of a planet or sun, from the centre.",
+      "de": "Radius der Atmosphäre eines Planeten oder einer Sonne, vom Mittelpunkt aus."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Should be larger than solar_radius of the archetype, otherwise an error is logged. NPC pilots keep this distance as well. The damage in the atmosphere comes from a zone with damage.",
+      "de": "Sollte größer sein als solar_radius des Archetypes, sonst wird ein Fehler protokolliert. Auch NPC-Piloten halten diesen Abstand. Der Schaden in der Atmosphäre kommt von einer Zone mit damage."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L812",
+      "src/Common/common_csolar.cpp#L915",
+      "src/Common/common_aitarget.cpp#L80"
+     ]
+    },
+    {
+     "name": "burn_color",
+     "summary": {
+      "en": "Read as a colour of the atmosphere; no use in the game was found.",
+      "de": "Wird als Farbe der Atmosphäre gelesen; eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/client_gameobj.cpp#L2191"
+     ]
+    },
+    {
+     "name": "star",
+     "summary": {
+      "en": "Look of a sun, from stararch.ini.",
+      "de": "Aussehen einer Sonne, aus der stararch.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "star"
+      }
+     ],
+     "notes": {
+      "en": "The light of the sun does not come from this but from a [LightSource] at the same place.",
+      "de": "Das Licht der Sonne kommt nicht daher, sondern von einer [LightSource] an derselben Stelle."
+     },
+     "source": [
+      "src/freelancer/Client/client_gameobj.cpp#L2222",
+      "src/Common/common_universe.cpp#L640"
+     ]
+    },
+    {
+     "name": "ring",
+     "summary": {
+      "en": "Ring around a planet or a sun.",
+      "de": "Ring um einen Planeten oder eine Sonne."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone",
+       "label": {
+        "en": "zone that gives place and size",
+        "de": "Zone, die Ort und Größe vorgibt"
+       }
+      },
+      {
+       "type": "path",
+       "label": {
+        "en": "ring file",
+        "de": "Ringdatei"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The zone normally has shape RING and must exist, otherwise the game crashes. Its nickname may have at most 31 characters.",
+      "de": "Die Zone hat normalerweise die Form RING und muss existieren, sonst stürzt das Spiel ab. Ihr Nickname darf höchstens 31 Zeichen haben."
+     },
+     "source": [
+      "src/freelancer/Client/client_gameobj.cpp#L2179"
+     ]
+    },
+    {
+     "name": "destructible",
+     "summary": {
+      "en": "Whether the object can be destroyed. Replaces the value of the archetype.",
+      "de": "Ob das Objekt zerstört werden kann. Ersetzt den Wert des Archetypes."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files.",
+      "de": "In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L838",
+      "src/Common/common_csolar.cpp#L978"
+     ]
+    },
+    {
+     "name": "anim",
+     "summary": {
+      "en": "Animation of the model that runs all the time.",
+      "de": "Animation des Modells, die ständig läuft."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "animation"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Not used in the original files. An unknown name is logged.",
+      "de": "In den Originaldateien nicht benutzt. Ein unbekannter Name wird protokolliert."
+     },
+     "source": [
+      "src/Common/common_csolar.cpp#L818",
+      "src/Common/common_csolar.cpp#L171"
+     ]
+    },
+    {
+     "name": "dock_script",
+     "summary": {
+      "en": "Read as a script for docking; no use in the game was found.",
+      "de": "Wird als Skript zum Andocken gelesen; eine Verwendung im Spiel wurde nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/freelancer/Client/client_gameobj.cpp#L2203"
+     ]
+    },
+    {
+     "name": "ambient_color",
+     "aliases": [
+      "Ambient"
+     ],
+     "summary": {
+      "en": "Not read. The basic brightness belongs into [Ambient], coloured light into [LightSource].",
+      "de": "Wird nicht gelesen. Die Grundhelligkeit gehört in [Ambient], farbiges Licht in [LightSource]."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "size",
+     "summary": {
+      "en": "Not read. The size comes from the archetype.",
+      "de": "Wird nicht gelesen. Die Größe kommt vom Archetype."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Not read. The faction is set with reputation.",
+      "de": "Wird nicht gelesen. Die Fraktion steht bei reputation."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "info_ids",
+     "aliases": [
+      "info_card_ids",
+      "info_card"
+     ],
+     "summary": {
+      "en": "Wrong names in the original files; the game reads ids_info.",
+      "de": "Falsche Namen in den Originaldateien; das Spiel liest ids_info."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "260800",
+     "summary": {
+      "en": "Broken line in the original files: a number without a key.",
+      "de": "Kaputte Zeile in den Originaldateien: eine Zahl ohne Key."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "; station\n[Object]\nnickname = My01_01\nids_name = 500001\nids_info = 500101\npos = 12000, 0, -8000\nrotate = 0, 45, 0\narchetype = space_station_a\nbase = My01_01_Base\ndock_with = My01_01_Base\nreputation = li_n_grp\nbehavior = NOTHING\npilot = pilot_solar_hard\nloadout = my_station_loadout\nvoice = atc_leg_f01\n\n; jump gate to My02\n[Object]\nnickname = My01_to_My02\nids_name = 500002\nids_info = 500102\npos = -40000, 0, 15000\narchetype = jumpgate\ngoto = My02, My02_to_My01, gate_tunnel_bretonia\njump_effect = jump_effect_bretonia\nreputation = li_n_grp\nbehavior = NOTHING\n\n; first ring of a trade lane\n[Object]\nnickname = My01_Lane_1\nids_name = 500003\npos = 10000, 0, -5000\nrotate = 0, 30, 0\narchetype = Trade_Lane_Ring\nnext_ring = My01_Lane_2\ntradelane_space_name = 500004\nreputation = li_n_grp\nbehavior = NOTHING\nloadout = trade_lane_ring_li_01"
+  },
+  {
+   "name": "zone",
+   "summary": {
+    "en": "An area of space. It can do harm, carry music, mark a field on the map and, above all, decide which NPC ships fly there.",
+    "de": "Ein Bereich im Weltraum. Er kann Schaden machen, Musik haben, ein Feld auf der Karte zeigen und vor allem bestimmen, welche NPC-Schiffe dort fliegen."
+   },
+   "order": {
+    "en": "The faction lines of an encounter must follow directly after it. Otherwise the order of the keys does not matter.",
+    "de": "Die faction-Zeilen eines Encounters müssen direkt auf ihn folgen. Sonst ist die Reihenfolge der Keys egal."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "aliases": [
+      "name"
+     ],
+     "summary": {
+      "en": "Unique name of the zone.",
+      "de": "Eindeutiger Name der Zone."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Unique across all systems: a second zone with the same name is dropped without a message. Some names have a meaning, with exactly this upper and lower case: a long thin BOX with Tradelane in its name (length more than ten times width and height) is the traffic zone of a trade lane, and a name with vignette makes the zone a lawful mission zone.",
+      "de": "Eindeutig über alle Systeme: Eine zweite Zone mit demselben Namen wird ohne Meldung verworfen. Manche Namen haben eine Bedeutung, genau in dieser Groß- und Kleinschreibung: Eine lange, schmale BOX mit Tradelane im Namen (Länge mehr als das Zehnfache von Breite und Höhe) ist die Verkehrszone einer Handelsroute, und ein Name mit vignette macht die Zone zu einer legalen Missionszone."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L363",
+      "src/Common/common_universe.cpp#L539",
+      "src/Content/Zones.cpp#L165",
+      "src/Content/Zones.cpp#L180"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Centre of the zone.",
+      "de": "Mittelpunkt der Zone."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L368"
+     ]
+    },
+    {
+     "name": "rotate",
+     "summary": {
+      "en": "Rotation of the zone. Has no effect on spheres.",
+      "de": "Drehung der Zone. Bei Kugeln ohne Wirkung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "around X",
+        "de": "um X"
+       },
+       "unit": "deg",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Y",
+        "de": "um Y"
+       },
+       "unit": "deg",
+       "default": "0"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "around Z",
+        "de": "um Z"
+       },
+       "unit": "deg",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L374"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Shape of the zone. It decides what the numbers of size mean.",
+      "de": "Form der Zone. Sie bestimmt, was die Zahlen bei size bedeuten."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "SPHERE",
+         "en": "sphere; size = radius",
+         "de": "Kugel; size = Radius"
+        },
+        {
+         "value": "ELLIPSOID",
+         "en": "size = three radii, measured from the centre",
+         "de": "size = drei Radien, vom Mittelpunkt aus gemessen"
+        },
+        {
+         "value": "BOX",
+         "en": "size = full length of the three edges",
+         "de": "size = volle Länge der drei Kanten"
+        },
+        {
+         "value": "CYLINDER",
+         "en": "size = radius, height; the axis is the local Y axis",
+         "de": "size = Radius, Höhe; die Achse ist die lokale Y-Achse"
+        },
+        {
+         "value": "RING",
+         "en": "size = outer radius, inner radius, height",
+         "de": "size = Außenradius, Innenradius, Höhe"
+        },
+        {
+         "value": "MESH",
+         "en": "model from the key mesh; nothing is ever inside such a zone",
+         "de": "Modell aus dem Key mesh; in so einer Zone ist nie etwas"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "An unknown word is logged and the zone does not work. On the navigation map only SPHERE and ELLIPSOID are drawn as fields. RING does not cover its inner part: the zone only begins at a little more than twice the inner radius.",
+      "de": "Ein unbekanntes Wort wird protokolliert, und die Zone funktioniert nicht. Auf der Navigationskarte werden nur SPHERE und ELLIPSOID als Felder gezeichnet. RING hat innen eine Lücke: Die Zone beginnt erst bei etwas mehr als dem doppelten Innenradius."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L384",
+      "src/Common/common_universe.cpp#L303",
+      "src/Common/common_zone.cpp#L1460"
+     ]
+    },
+    {
+     "name": "size",
+     "summary": {
+      "en": "Size of the zone. Meaning by shape: SPHERE radius. ELLIPSOID three radii. BOX three full edge lengths. CYLINDER radius, height. RING outer radius, inner radius, height.",
+      "de": "Größe der Zone. Bedeutung je nach shape: SPHERE Radius. ELLIPSOID drei Radien. BOX drei volle Kantenlängen. CYLINDER Radius, Höhe. RING Außenradius, Innenradius, Höhe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X or radius",
+        "de": "X oder Radius"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y, height or inner radius",
+        "de": "Y, Höhe oder Innenradius"
+       },
+       "unit": "m",
+       "default": "0",
+       "optional": true
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z or height of the ring",
+        "de": "Z oder Höhe des Rings"
+       },
+       "unit": "m",
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Where only the smallest zone counts, the game compares the radius around the whole zone. A long thin box therefore counts as large.",
+      "de": "Wo nur die kleinste Zone zählt, vergleicht das Spiel den Radius um die ganze Zone. Eine lange, schmale Box gilt deshalb als groß."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L388",
+      "src/Common/common_zone.cpp#L1294",
+      "src/Common/common_zone.cpp#L1351",
+      "src/Common/common_zone.cpp#L1453"
+     ]
+    },
+    {
+     "name": "mesh",
+     "summary": {
+      "en": "Model for shape MESH.",
+      "de": "Modell für die Form MESH."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Of no use: nothing is ever inside a MESH zone. Not used in the original files.",
+      "de": "Nutzlos: In einer MESH-Zone ist nie etwas. In den Originaldateien nicht benutzt."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L400",
+      "src/Common/common_zone.cpp#L1460"
+     ]
+    },
+    {
+     "name": "edge_fraction",
+     "summary": {
+      "en": "Width of the soft edge as a share of the zone. In this outer part damage, interference, drag and dust fade out; with 0 they stop abruptly.",
+      "de": "Breite des weichen Rands als Anteil der Zone. In diesem äußeren Teil lassen Schaden, Störung, Widerstand und Staub nach; bei 0 enden sie schlagartig."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "min": 0,
+       "max": 1
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L406",
+      "src/Common/common_zone.cpp#L1219"
+     ]
+    },
+    {
+     "name": "ids_name",
+     "summary": {
+      "en": "Name of the field on the navigation map.",
+      "de": "Name des Felds auf der Navigationskarte."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L510"
+     ]
+    },
+    {
+     "name": "ids_info",
+     "summary": {
+      "en": "Infocard of the field on the navigation map.",
+      "de": "Infocard des Felds auf der Navigationskarte."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "repeat": "last",
+     "source": [
+      "src/Common/common_universe.cpp#L514"
+     ]
+    },
+    {
+     "name": "visit",
+     "summary": {
+      "en": "Whether the player knows the zone on the map. The bits can be added up.",
+      "de": "Ob der Spieler die Zone auf der Karte kennt. Die Bits lassen sich addieren."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "32",
+       "options": [
+        {
+         "value": "1",
+         "en": "shown on the map from the start",
+         "de": "von Anfang an auf der Karte"
+        },
+        {
+         "value": "4",
+         "en": "shown in the mining view of the map",
+         "de": "in der Bergbau-Ansicht der Karte gezeigt"
+        },
+        {
+         "value": "32",
+         "en": "always added by the game",
+         "de": "setzt das Spiel immer dazu"
+        },
+        {
+         "value": "128",
+         "en": "never discovered",
+         "de": "wird nie entdeckt"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Without 1 and 128, the player discovers the zone when coming within 7500 m. 36 (32 + 4) marks a mining field.",
+      "de": "Ohne 1 und 128 entdeckt der Spieler die Zone, sobald er ihr auf 7500 m nahe kommt. 36 (32 + 4) kennzeichnet ein Abbaufeld."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L505",
+      "src/Common/common_zone.cpp#L2060",
+      "src/freelancer/Client/space_camera_game.cpp#L686",
+      "src/freelancer/Client/nn_navmap_draw.cpp#L534"
+     ]
+    },
+    {
+     "name": "property_flags",
+     "summary": {
+      "en": "What kind of area this is. The numbers are added up. They choose the drawing on the navigation map and tell NPC pilots how crowded and dangerous it is.",
+      "de": "Was für ein Gebiet das ist. Die Zahlen werden addiert. Sie bestimmen die Zeichnung auf der Navigationskarte und sagen NPC-Piloten, wie dicht und gefährlich es ist."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "options": [
+        {
+         "value": "1",
+         "en": "few objects",
+         "de": "wenige Objekte"
+        },
+        {
+         "value": "2",
+         "en": "medium number of objects",
+         "de": "mittlere Zahl an Objekten"
+        },
+        {
+         "value": "4",
+         "en": "many objects",
+         "de": "viele Objekte"
+        },
+        {
+         "value": "8",
+         "en": "little danger",
+         "de": "geringe Gefahr"
+        },
+        {
+         "value": "16",
+         "en": "medium danger",
+         "de": "mittlere Gefahr"
+        },
+        {
+         "value": "32",
+         "en": "great danger",
+         "de": "große Gefahr"
+        },
+        {
+         "value": "64",
+         "en": "rock asteroids",
+         "de": "Gesteinsasteroiden"
+        },
+        {
+         "value": "128",
+         "en": "debris",
+         "de": "Trümmer"
+        },
+        {
+         "value": "256",
+         "en": "ice asteroids",
+         "de": "Eisasteroiden"
+        },
+        {
+         "value": "512",
+         "en": "lava asteroids",
+         "de": "Lava-Asteroiden"
+        },
+        {
+         "value": "1024",
+         "en": "nomad asteroids",
+         "de": "Nomaden-Asteroiden"
+        },
+        {
+         "value": "2048",
+         "en": "crystal asteroids; drawn like ice",
+         "de": "Kristallasteroiden; auf der Karte wie Eis"
+        },
+        {
+         "value": "4096",
+         "en": "mines",
+         "de": "Minen"
+        },
+        {
+         "value": "8192",
+         "en": "badlands",
+         "de": "Badlands"
+        },
+        {
+         "value": "16384",
+         "en": "gas pockets; not drawn on the map",
+         "de": "Gastaschen; auf der Karte nicht gezeichnet"
+        },
+        {
+         "value": "32768",
+         "en": "nebula",
+         "de": "Nebel"
+        },
+        {
+         "value": "65536",
+         "en": "exclusion zone, cuts a hole into the field on the map",
+         "de": "Ausschlusszone, schneidet auf der Karte ein Loch in das Feld"
+        },
+        {
+         "value": "131072",
+         "en": "exclusion zone, same effect on the map",
+         "de": "Ausschlusszone, gleiche Wirkung auf der Karte"
+        },
+        {
+         "value": "262144",
+         "en": "damage; set automatically",
+         "de": "Schaden; wird automatisch gesetzt"
+        },
+        {
+         "value": "524288",
+         "en": "drag; set automatically",
+         "de": "Widerstand; wird automatisch gesetzt"
+        },
+        {
+         "value": "1048576",
+         "en": "interference; set automatically",
+         "de": "Scannerstörung; wird automatisch gesetzt"
+        },
+        {
+         "value": "2097152",
+         "en": "space dust; set automatically",
+         "de": "Weltraumstaub; wird automatisch gesetzt"
+        },
+        {
+         "value": "4194304",
+         "en": "music; set automatically",
+         "de": "Musik; wird automatisch gesetzt"
+        }
+       ]
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The flags create neither asteroids nor fog: that needs [Asteroids] or [Nebula] for the same zone. Example: 65 = rock (64) with few objects (1). Of the kinds 64 to 16384 only the first one in the order of the list is drawn. An exclusion zone here only changes the map; the hole in space is made in the asteroid or nebula file.",
+      "de": "Die Flags erzeugen weder Asteroiden noch Nebel: Dafür braucht es [Asteroids] oder [Nebula] zur selben Zone. Beispiel: 65 = Gestein (64) mit wenigen Objekten (1). Von den Arten 64 bis 16384 wird nur die erste in der Reihenfolge der Liste gezeichnet. Eine Ausschlusszone ändert hier nur die Karte; das Loch im Weltraum entsteht in der Asteroiden- oder Nebeldatei."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L418",
+      "src/Common/common_targetmanager.cpp#L189",
+      "src/freelancer/Client/nn_navmap_draw.cpp#L2204",
+      "src/freelancer/Client/nn_navmap.cpp#L102",
+      "src/Common/common_universe_system.cpp#L162"
+     ]
+    },
+    {
+     "name": "property_fog_color",
+     "summary": {
+      "en": "Colour of a nebula on the navigation map. Only with flag 32768.",
+      "de": "Farbe eines Nebels auf der Navigationskarte. Nur mit Flag 32768."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255",
+       "default": "255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255",
+       "default": "255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255",
+       "default": "255"
+      }
+     ],
+     "notes": {
+      "en": "The map shows it one and a half times as bright. The fog in space is coloured in the nebula file.",
+      "de": "Die Karte zeigt sie anderthalbmal so hell. Die Farbe des Nebels im Weltraum steht in der Nebeldatei."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L422",
+      "src/freelancer/Client/nn_navmap_draw.cpp#L2223"
+     ]
+    },
+    {
+     "name": "damage",
+     "summary": {
+      "en": "Hull damage per second for ships in the zone. Typical for suns, planets (death zones) and radioactive fields.",
+      "de": "Hüllenschaden pro Sekunde für Schiffe in der Zone. Typisch für Sonnen, Planeten (Todeszonen) und strahlende Felder."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "1/s",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Where zones overlap, only the smallest zone with damage or interference works. The damage is applied in portions of more than 1 % of the hit points.",
+      "de": "Überlappen sich Zonen, wirkt nur die kleinste mit Schaden oder Störung. Der Schaden kommt in Portionen von mehr als 1 % der Trefferpunkte."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L459",
+      "src/Server/server_gameobject.cpp#L4965",
+      "src/Common/common_universe_system.cpp#L259"
+     ]
+    },
+    {
+     "name": "interference",
+     "summary": {
+      "en": "Reduces the scanner range: 0.4 means 40 % interference.",
+      "de": "Stört den Scanner: 0.4 heißt 40 % Störung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Where zones overlap, only the smallest zone with damage or interference works. More than 1 has no further effect.",
+      "de": "Überlappen sich Zonen, wirkt nur die kleinste mit Schaden oder Störung. Mehr als 1 bringt nichts."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L468",
+      "src/Common/common_csimple.cpp#L209",
+      "src/Common/common_cescanner.cpp#L333"
+     ]
+    },
+    {
+     "name": "drag_modifier",
+     "summary": {
+      "en": "Extra drag that slows ships down. 1 adds the normal drag of the ship once more.",
+      "de": "Zusätzlicher Widerstand, der Schiffe bremst. 1 legt den normalen Widerstand des Schiffs noch einmal obendrauf."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "notes": {
+      "en": "Only works in a zone that also has damage or interference; alone it does nothing. Because 1 is the default, every zone with damage or interference slows ships down. Values below 1 are an error and count as 1.",
+      "de": "Wirkt nur in einer Zone, die auch damage oder interference hat; allein bewirkt er nichts. Weil 1 der Standard ist, bremst jede Zone mit Schaden oder Störung die Schiffe. Werte unter 1 sind ein Fehler und zählen als 1."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L430",
+      "src/Common/common_zone.cpp#L1941",
+      "src/Common/common_cship.cpp#L1142"
+     ]
+    },
+    {
+     "name": "Music",
+     "summary": {
+      "en": "Music inside the zone. It replaces the space track of the system.",
+      "de": "Musik in der Zone. Sie ersetzt das Stück space des Systems."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "notes": {
+      "en": "Danger and battle music of the system still take over. The smallest zone with music counts.",
+      "de": "Die Gefahr- und Kampfmusik des Systems läuft weiterhin. Es zählt die kleinste Zone mit Musik."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L477",
+      "src/freelancer/Client/star_sys.cpp#L1010"
+     ]
+    },
+    {
+     "name": "spacedust",
+     "summary": {
+      "en": "Dust that drifts past the ship in the zone.",
+      "de": "Staub, der in der Zone am Schiff vorbeizieht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "notes": {
+      "en": "Only with a high graphics detail for space dust (above 75 %). The smallest zone with dust counts.",
+      "de": "Nur bei hohen Grafikdetails für Weltraumstaub (über 75 %). Es zählt die kleinste Zone mit Staub."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L482",
+      "src/freelancer/Client/space_dust.cpp#L192"
+     ]
+    },
+    {
+     "name": "spacedust_maxparticles",
+     "summary": {
+      "en": "Number of dust particles.",
+      "de": "Zahl der Staubteilchen."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "50"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L488",
+      "src/freelancer/Client/space_dust.cpp#L38",
+      "src/freelancer/Client/space_dust.cpp#L201"
+     ]
+    },
+    {
+     "name": "density",
+     "summary": {
+      "en": "How many NPC ships may be near the player here. As long as there are fewer, new ones keep coming.",
+      "de": "Wie viele NPC-Schiffe hier in der Nähe des Spielers sein dürfen. Solange es weniger sind, kommen neue."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Near means 3750 m in single player and 9200 m in multiplayer. With 0, a zone that has population keys blocks all new NPC ships as long as the player is inside, including those of patrol paths.",
+      "de": "Nähe heißt 3750 m im Einzelspieler und 9200 m im Mehrspieler. Mit 0 sperrt eine Zone, die Bevölkerungs-Keys hat, alle neuen NPC-Schiffe, solange der Spieler darin ist, auch die von Patrouillenwegen."
+     },
+     "source": [
+      "src/Content/Zones.cpp#L220",
+      "src/Content/Encounters.cpp#L434",
+      "src/Content/Populators.cpp#L719"
+     ]
+    },
+    {
+     "name": "repop_time",
+     "summary": {
+      "en": "How quickly new ships arrive. With one ship missing it takes about this long; the more are missing, the faster.",
+      "de": "Wie schnell neue Schiffe kommen. Fehlt ein Schiff, dauert es etwa so lange; je mehr fehlen, desto schneller geht es."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "10"
+      }
+     ],
+     "notes": {
+      "en": "0 and less count as 1.",
+      "de": "0 und weniger zählen als 1."
+     },
+     "source": [
+      "src/Content/Zones.cpp#L224",
+      "src/Content/Encounters.cpp#L445"
+     ]
+    },
+    {
+     "name": "max_battle_size",
+     "summary": {
+      "en": "While the player is in combat, new ships only arrive as long as fewer than this number of enemies are fighting them.",
+      "de": "Während der Spieler kämpft, kommen neue Schiffe nur, solange weniger als diese Zahl von Feinden gegen ihn kämpft."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key, or with 0, no new ships arrive during a fight.",
+      "de": "Ohne den Key oder mit 0 kommen während eines Kampfs keine neuen Schiffe."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L284",
+      "src/Content/EncounterParams.cpp#L803"
+     ]
+    },
+    {
+     "name": "relief_time",
+     "summary": {
+      "en": "Rest after a fight before new ships may arrive.",
+      "de": "Ruhe nach einem Kampf, bevor neue Schiffe kommen dürfen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "15"
+      }
+     ],
+     "source": [
+      "src/Content/Encounters.cpp#L288",
+      "src/Content/EncounterParams.cpp#L816"
+     ]
+    },
+    {
+     "name": "density_restriction",
+     "summary": {
+      "en": "Upper limit for one kind of ship among the ships nearby.",
+      "de": "Obergrenze für eine Schiffsart unter den Schiffen in der Nähe."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "maximum number",
+        "de": "Höchstzahl"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "ship class",
+       "label": {
+        "en": "ship class",
+        "de": "Schiffsklasse"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/Content/Encounters.cpp#L266"
+     ]
+    },
+    {
+     "name": "population_additive",
+     "summary": {
+      "en": "If true, the zone also sends ships while the player is only near it: up to 2000 m, and up to 4000 m if it lies ahead. With false it only works when the player is inside.",
+      "de": "Bei true schickt die Zone auch dann Schiffe, wenn der Spieler ihr nur nahe ist: bis 2000 m und bis 4000 m, wenn sie voraus liegt. Bei false wirkt sie nur, wenn der Spieler darin ist."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Content/Encounters.cpp#L275",
+      "src/Content/Populators.cpp#L744",
+      "src/Content/Populators.cpp#L787"
+     ]
+    },
+    {
+     "name": "encounter",
+     "summary": {
+      "en": "Group of NPC ships that can appear here. The factions follow in the lines after it.",
+      "de": "Gruppe von NPC-Schiffen, die hier auftauchen kann. Die Fraktionen folgen in den Zeilen danach."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "encounter",
+       "label": {
+        "en": "encounter",
+        "de": "Encounter"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "difficulty level of the ships",
+        "de": "Schwierigkeitsstufe der Schiffe"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "weight in the draw among the encounters of the zone",
+        "de": "Gewicht bei der Auswahl unter den Encountern der Zone"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The name must come from an [EncounterParameters] of this file, otherwise the game crashes when it loads the system. Of several overlapping zones, only the smallest one counts, apart from patrol paths, which always count too.",
+      "de": "Der Name muss aus einem [EncounterParameters] dieser Datei stammen, sonst stürzt das Spiel beim Laden des Systems ab. Von mehreren überlappenden Zonen zählt nur die kleinste, abgesehen von Patrouillenwegen, die immer mitzählen."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L223",
+      "src/Content/SystemInfo.cpp#L1079"
+     ]
+    },
+    {
+     "name": "faction",
+     "summary": {
+      "en": "Faction that flies the encounter above it, with its weight in the draw.",
+      "de": "Fraktion, die den Encounter darüber fliegt, mit ihrem Gewicht bei der Auswahl."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction",
+       "label": {
+        "en": "faction",
+        "de": "Fraktion"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "weight",
+        "de": "Gewicht"
+       }
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Must stand directly below its encounter line; several lines are possible. After any other key a faction line no longer reaches an encounter. It still counts for the ownership shown on the navigation map and for attacks on trade lanes. If the encounter file names factions itself, they win.",
+      "de": "Muss direkt unter der zugehörigen encounter-Zeile stehen, mehrere Zeilen sind möglich. Nach einem anderen Key erreicht eine faction-Zeile keinen Encounter mehr. Für die Gebietsanzeige der Navigationskarte und für Angriffe auf Handelsrouten zählt sie trotzdem. Nennt die Encounter-Datei selbst Fraktionen, gehen diese vor."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L248",
+      "src/Content/Encounters.cpp#L254",
+      "src/Common/common_universe.cpp#L492"
+     ]
+    },
+    {
+     "name": "path_label",
+     "summary": {
+      "en": "Makes the zone a section of a patrol or trade path. All zones of the system with the same label form one path.",
+      "de": "Macht die Zone zu einem Teilstück eines Patrouillen- oder Handelswegs. Alle Zonen des Systems mit demselben Label bilden einen Weg."
+     },
+     "values": [
+      {
+       "type": "text",
+       "label": {
+        "en": "label",
+        "de": "Label"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "position in the path, from 1",
+        "de": "Platz im Weg, ab 1"
+       }
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "The numbers must run from 1 without a gap, otherwise the game can crash while loading. The path follows the Y axis of the zone, so use a CYLINDER whose height is the length. If start and end are less than 5000 m apart, the path becomes a loop. One zone can hold several positions.",
+      "de": "Die Nummern müssen ab 1 lückenlos laufen, sonst kann das Spiel beim Laden abstürzen. Der Weg folgt der Y-Achse der Zone, also einen CYLINDER nehmen, dessen Höhe die Länge ist. Liegen Anfang und Ende weniger als 5000 m auseinander, wird der Weg zum Rundkurs. Eine Zone kann mehrere Plätze haben."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L501",
+      "src/Content/Zones.cpp#L185",
+      "src/Content/PatrolPaths.cpp#L94",
+      "src/Content/PatrolPaths.cpp#L177"
+     ]
+    },
+    {
+     "name": "usage",
+     "summary": {
+      "en": "What the path is for. Only with path_label.",
+      "de": "Wofür der Weg da ist. Nur mit path_label."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "patrol",
+         "en": "ships move to and fro on the whole path",
+         "de": "Schiffe pendeln auf dem ganzen Weg"
+        },
+        {
+         "value": "trade",
+         "en": "ships travel the path in one direction",
+         "de": "Schiffe befahren den Weg in einer Richtung"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "notes": {
+      "en": "Write the same usage into all zones of a path: the game takes it from one of them.",
+      "de": "In alle Zonen eines Wegs dieselbe usage schreiben: Das Spiel nimmt sie nur aus einer davon."
+     },
+     "source": [
+      "src/Content/Zones.cpp#L198",
+      "src/Content/Zones.cpp#L205",
+      "src/Content/SpawnPlacement.cpp#L1435"
+     ]
+    },
+    {
+     "name": "mission_eligible",
+     "summary": {
+      "en": "Meant to allow random missions on the path. The game stores the value, but no use was found.",
+      "de": "Soll Zufallsmissionen auf dem Weg erlauben. Das Spiel merkt sich den Wert, eine Verwendung wurde aber nicht gefunden."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "status": "unclear",
+     "source": [
+      "src/Content/Zones.cpp#L212",
+      "src/Content/PatrolPaths.cpp#L82"
+     ]
+    },
+    {
+     "name": "tradelane_attack",
+     "summary": {
+      "en": "Weight with which ships of this path attack traffic on a nearby trade lane, in percent.",
+      "de": "Gewicht, mit dem Schiffe dieses Wegs den Verkehr auf einer nahen Handelsroute angreifen, in Prozent."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "%",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Only counts for zones with path_label whose factions are hostile to the owner of the lane.",
+      "de": "Zählt nur bei Zonen mit path_label, deren Fraktionen dem Besitzer der Route feindlich gesinnt sind."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L279",
+      "src/Content/SystemInfo.cpp#L1462"
+     ]
+    },
+    {
+     "name": "mission_type",
+     "summary": {
+      "en": "Makes the zone a possible place for random missions: lawful for lawful clients, unlawful for unlawful ones.",
+      "de": "Macht die Zone zu einem möglichen Ort für Zufallsmissionen: lawful für legale Auftraggeber, unlawful für illegale."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "lawful"
+        },
+        {
+         "value": "unlawful"
+        }
+       ]
+      }
+     ],
+     "list": true,
+     "repeat": "append",
+     "notes": {
+      "en": "For both, write them on one line: a second line deletes an earlier lawful, but not an earlier unlawful. An unknown word counts as lawful.",
+      "de": "Für beides beide Wörter in eine Zeile schreiben: Eine zweite Zeile löscht ein früheres lawful, aber kein früheres unlawful. Ein unbekanntes Wort zählt als lawful."
+     },
+     "source": [
+      "src/Content/Zones.cpp#L231",
+      "src/Content/DestroyMission.cpp#L980"
+     ]
+    },
+    {
+     "name": "vignette_type",
+     "summary": {
+      "en": "Which random missions fit into the zone. It is compared with allowable_zone_types of the mission building blocks.",
+      "de": "Welche Zufallsmissionen in die Zone passen. Wird mit allowable_zone_types der Missionsbausteine verglichen."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "open",
+       "options": [
+        {
+         "value": "open",
+         "en": "open space",
+         "de": "freier Raum"
+        },
+        {
+         "value": "field",
+         "en": "asteroid or debris field",
+         "de": "Asteroiden- oder Trümmerfeld"
+        },
+        {
+         "value": "exclusion",
+         "en": "hole in a field",
+         "de": "Loch in einem Feld"
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Every other word counts as open.",
+      "de": "Jedes andere Wort zählt als open."
+     },
+     "source": [
+      "src/Content/Zones.cpp#L247",
+      "src/Content/RandomMissionGen.cpp#L3117"
+     ]
+    },
+    {
+     "name": "sort",
+     "summary": {
+      "en": "Not read, although almost every zone has it. It has no effect.",
+      "de": "Wird nicht gelesen, obwohl fast jede Zone ihn hat. Er hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "toughness",
+     "aliases": [
+      "difficulty"
+     ],
+     "summary": {
+      "en": "Not read. The difficulty is the second value of encounter.",
+      "de": "Wird nicht gelesen. Die Schwierigkeit ist der zweite Wert von encounter."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "pop_type",
+     "summary": {
+      "en": "Not read. What appears is decided by the encounter lines alone.",
+      "de": "Wird nicht gelesen. Was auftaucht, bestimmen allein die encounter-Zeilen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "faction_weight",
+     "summary": {
+      "en": "Not read. The weight is the second value of faction.",
+      "de": "Wird nicht gelesen. Das Gewicht ist der zweite Wert von faction."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "attack_ids",
+     "summary": {
+      "en": "Not read. Attacks on trade lanes are controlled by tradelane_attack.",
+      "de": "Wird nicht gelesen. Angriffe auf Handelsrouten steuert tradelane_attack."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "tradelane_down",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "lane_id",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "comment",
+     "summary": {
+      "en": "Not read. A note by the designers.",
+      "de": "Wird nicht gelesen. Eine Notiz der Entwickler."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "zone_creation_distance",
+     "summary": {
+      "en": "Only read in the encounter file.",
+      "de": "Wird nur in der Encounter-Datei gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "power_modifier",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "reputation",
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "spin",
+     "summary": {
+      "en": "Only read in [Object].",
+      "de": "Wird nur in [Object] gelesen."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "pacedust",
+     "summary": {
+      "en": "Typo in the original files; the game reads spacedust.",
+      "de": "Tippfehler in den Originaldateien; das Spiel liest spacedust."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "spacedust_maxdust",
+     "aliases": [
+      "spacedust_masparticles",
+      "spacedusr_maxparticles",
+      "spacedust _maxparticles"
+     ],
+     "summary": {
+      "en": "Wrong names in the original files; the game reads spacedust_maxparticles.",
+      "de": "Falsche Namen in den Originaldateien; das Spiel liest spacedust_maxparticles."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "; asteroid field with pirates\n[zone]\nnickname = Zone_My01_north_field\nids_name = 500020\nids_info = 500021\npos = 20000, 0, -35000\nrotate = 0, 30, 0\nshape = ELLIPSOID\nsize = 9000, 2500, 6000\nproperty_flags = 66\nvisit = 36\nedge_fraction = 0.2\ninterference = 0.3\nspacedust = asteroiddust\nspacedust_maxparticles = 80\ndensity = 5\nrepop_time = 20\nmax_battle_size = 4\nrelief_time = 30\nencounter = area_scout, 8, 0.6\nfaction = fc_ro_grp, 1\nencounter = area_defend, 8, 0.4\nfaction = fc_ro_grp, 0.7\nfaction = fc_lh_grp, 0.3\n\n; first section of a patrol path\n[zone]\nnickname = Zone_My01_patrol_1\npos = 5000, 0, 10000\nrotate = 90, 0, 0\nshape = CYLINDER\nsize = 750, 20000\npath_label = mypatrol, 1\nusage = patrol\ndensity = 3\nrepop_time = 40\nencounter = patrolp_police_patrol, 8, 1\nfaction = li_p_grp, 1"
+  },
+  {
+   "name": "Asteroids",
+   "summary": {
+    "en": "Fills a zone with asteroids, debris or mines. One section per field.",
+    "de": "Füllt eine Zone mit Asteroiden, Trümmern oder Minen. Je Feld eine Sektion."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file that describes the field.",
+      "de": "INI-Datei, die das Feld beschreibt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L432",
+      "src/Server/server_classes.cpp#L5823"
+     ]
+    },
+    {
+     "name": "zone",
+     "summary": {
+      "en": "Zone that is filled.",
+      "de": "Zone, die gefüllt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Must exist in this system. At most 63 characters. For the drawing on the navigation map, the zone also needs property_flags.",
+      "de": "Muss in diesem System existieren. Höchstens 63 Zeichen. Für die Zeichnung auf der Navigationskarte braucht die Zone außerdem property_flags."
+     },
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L434",
+      "src/Server/server_classes.cpp#L5831"
+     ]
+    }
+   ],
+   "example": "[Asteroids]\nfile = solar\\asteroids\\my01_north_field.ini\nzone = Zone_My01_north_field"
+  },
+  {
+   "name": "Nebula",
+   "summary": {
+    "en": "Fills a zone with fog. One section per nebula.",
+    "de": "Füllt eine Zone mit Nebel. Je Nebel eine Sektion."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file that describes the nebula.",
+      "de": "INI-Datei, die den Nebel beschreibt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L448"
+     ]
+    },
+    {
+     "name": "zone",
+     "summary": {
+      "en": "Zone that is filled.",
+      "de": "Zone, die gefüllt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "At most 63 characters.",
+      "de": "Höchstens 63 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L455"
+     ]
+    }
+   ],
+   "example": "[Nebula]\nfile = solar\\nebula\\my01_cloud.ini\nzone = Zone_My01_cloud"
+  },
+  {
+   "name": "Archetype",
+   "summary": {
+    "en": "Loads things in advance when the system is entered, so that the game does not falter later. Has no other effect. Mainly for story systems.",
+    "de": "Lädt Dinge schon beim Betreten des Systems, damit das Spiel später nicht stockt. Sonst ohne Wirkung. Vor allem für Story-Systeme."
+   },
+   "keys": [
+    {
+     "name": "ship",
+     "summary": {
+      "en": "Ship to load.",
+      "de": "Schiff, das geladen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L324"
+     ]
+    },
+    {
+     "name": "solar",
+     "summary": {
+      "en": "Kind of space object to load.",
+      "de": "Art von Weltraumobjekt, die geladen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "solar"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L330"
+     ]
+    },
+    {
+     "name": "equipment",
+     "summary": {
+      "en": "Equipment to load.",
+      "de": "Ausrüstung, die geladen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L326"
+     ]
+    },
+    {
+     "name": "simple",
+     "summary": {
+      "en": "Simple object to load, for example a debris part.",
+      "de": "Einfaches Objekt, das geladen wird, zum Beispiel ein Trümmerteil."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "simple"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L328"
+     ]
+    },
+    {
+     "name": "asteroid",
+     "summary": {
+      "en": "Asteroid to load. Not used in the original files.",
+      "de": "Asteroid, der geladen wird. In den Originaldateien nicht benutzt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L332"
+     ]
+    },
+    {
+     "name": "snd",
+     "summary": {
+      "en": "Sound to load.",
+      "de": "Sound, der geladen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L306"
+     ]
+    },
+    {
+     "name": "voice",
+     "summary": {
+      "en": "Voice line to load.",
+      "de": "Sprachzeile, die geladen wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice",
+       "label": {
+        "en": "voice",
+        "de": "Stimme"
+       }
+      },
+      {
+       "type": "nickname",
+       "of": "voice line",
+       "label": {
+        "en": "line",
+        "de": "Zeile"
+       }
+      }
+     ],
+     "repeat": "append",
+     "source": [
+      "src/freelancer/Client/star_sys.cpp#L314"
+     ]
+    }
+   ],
+   "example": "[Archetype]\nship = li_elite\nsnd = rumble_lifter"
+  },
+  {
+   "name": "Field",
+   "aliases": [
+    "AsteroidBillboards"
+   ],
+   "summary": {
+    "en": "Belongs into an asteroid file. In a system file the game does not read this section.",
+    "de": "Gehört in eine Asteroidendatei. In einer Systemdatei liest das Spiel diese Sektion nicht."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "any key",
+      "de": "beliebiger Key"
+     },
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  },
+  {
+   "name": "BaseInfo",
+   "aliases": [
+    "Room"
+   ],
+   "summary": {
+    "en": "Belongs into a base file. In a system file the game does not read this section.",
+    "de": "Gehört in eine Basisdatei. In einer Systemdatei liest das Spiel diese Sektion nicht."
+   },
+   "keys": [
+    {
+     "name": "*",
+     "label": {
+      "en": "any key",
+      "de": "beliebiger Key"
+     },
+     "summary": {
+      "en": "Not read by the game. It has no effect.",
+      "de": "Wird vom Spiel nicht gelesen. Der Key hat keine Wirkung."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

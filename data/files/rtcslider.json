@@ -1,0 +1,94 @@
+{
+  "id": "rtcslider",
+  "title": {
+    "en": "Detail settings on bases",
+    "de": "Detailstufen auf Basen"
+  },
+  "summary": {
+    "en": "Says from which position of the detail slider for bases and cutscenes an effect is switched on. The slider in the options goes from 0 to 1.",
+    "de": "Legt fest, ab welcher Stellung des Detailreglers für Basen und Zwischensequenzen ein Effekt eingeschaltet wird. Der Regler in den Optionen geht von 0 bis 1."
+  },
+  "found": {
+    "en": "[Data] rtcslider in freelancer.ini.",
+    "de": "[Data] rtcslider in der freelancer.ini."
+  },
+  "sections": [
+    {
+      "name": "RtcSlider",
+      "summary": {
+        "en": "Table of switches. Names used by the game itself: player_ship, ship_loadouts, shadow_glare, fog, script_particles, low_character_lod, fps_20_cap, fps_30_cap. All other names belong to room files and scripts, and you can add your own.",
+        "de": "Tabelle der Schalter. Namen, die das Spiel selbst benutzt: player_ship, ship_loadouts, shadow_glare, fog, script_particles, low_character_lod, fps_20_cap, fps_30_cap. Alle anderen Namen gehören zu Raumdateien und Skripten, eigene sind möglich."
+      },
+      "keys": [
+        {
+          "name": "set",
+          "summary": {
+            "en": "On when the slider is at this value or higher.",
+            "de": "An, wenn der Regler auf diesem Wert oder höher steht."
+          },
+          "values": [
+            {
+              "type": "text",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Threshold",
+                "de": "Schwelle"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "-1 means always on. A name without a line counts as on as well. Both values are needed. The first line of a name counts, also across set and set_less.",
+            "de": "-1 heißt immer an. Auch ein Name ohne Zeile gilt als an. Beide Werte sind nötig. Von einem Namen zählt die erste Zeile, auch über set und set_less hinweg."
+          },
+          "source": [
+            "src/Common/common_rtcslider.cpp#L92",
+            "src/Common/common_rtcslider.cpp#L33",
+            "src/Common/common_rtcslider.cpp#L136"
+          ]
+        },
+        {
+          "name": "set_less",
+          "summary": {
+            "en": "On when the slider is below this value. For savings such as simple characters or a frame rate limit.",
+            "de": "An, wenn der Regler unter diesem Wert steht. Für Sparmaßnahmen wie einfache Figuren oder eine Begrenzung der Bildrate."
+          },
+          "values": [
+            {
+              "type": "text",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              }
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Threshold",
+                "de": "Schwelle"
+              }
+            }
+          ],
+          "repeat": "append",
+          "notes": {
+            "en": "fps_20_cap and fps_30_cap limit bases to 20 or 30 frames per second. Deleting their lines switches the limit on for good, because a missing name counts as on. To get rid of the limit, set the threshold to 0.",
+            "de": "fps_20_cap und fps_30_cap begrenzen Basen auf 20 oder 30 Bilder pro Sekunde. Wer ihre Zeilen löscht, schaltet die Grenze dauerhaft ein, weil ein fehlender Name als an gilt. Um die Grenze loszuwerden, die Schwelle auf 0 setzen."
+          },
+          "source": [
+            "src/Common/common_rtcslider.cpp#L107",
+            "src/Common/common_rtcslider.cpp#L35",
+            "src/Common/common_rtcslider.cpp#L176",
+            "src/Common/common_rtcslider.cpp#L186"
+          ]
+        }
+      ],
+      "example": "[RtcSlider]\nset = my_bar_smoke, 0.5\nset_less = fps_20_cap, 0\nset_less = fps_30_cap, 0"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+ "id": "universe",
+ "title": {
+  "en": "Universe: systems and bases",
+  "de": "Universum: Systeme und Basen"
+ },
+ "summary": {
+  "en": "The list of all star systems and bases. A system or base that is not listed here does not exist for the game.",
+  "de": "Die Liste aller Sternensysteme und Basen. Ein System oder eine Basis, die hier fehlt, gibt es für das Spiel nicht."
+ },
+ "found": {
+  "en": "Loaded once at the start; the path is set in freelancer.ini ([Data] universe).",
+  "de": "Wird einmal beim Start geladen; der Pfad steht in freelancer.ini ([Data] universe)."
+ },
+ "sections": [
+  {
+   "name": "Time",
+   "summary": {
+    "en": "Speed of the game clock.",
+    "de": "Geschwindigkeit der Spieluhr."
+   },
+   "keys": [
+    {
+     "name": "seconds_per_day",
+     "summary": {
+      "en": "How many real seconds one game day lasts.",
+      "de": "Wie viele echte Sekunden ein Spieltag dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "s",
+       "default": "60"
+      }
+     ],
+     "repeat": "first",
+     "notes": {
+      "en": "Never use 0: the game divides by this value.",
+      "de": "Niemals 0 verwenden: Das Spiel teilt durch diesen Wert."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L158",
+      "src/Common/common_universe.cpp#L161",
+      "src/Common/common_misc.cpp#L391"
+     ]
+    }
+   ],
+   "example": "[Time]\nseconds_per_day = 1800"
+  },
+  {
+   "name": "Base",
+   "summary": {
+    "en": "One base: its name, its system and its INI file. The place in space comes from the [Object] in the system file whose base key names this base.",
+    "de": "Eine Basis: Name, System und INI-Datei. Der Ort im Weltraum kommt von dem [Object] in der Systemdatei, dessen Key base diese Basis nennt."
+   },
+   "order": {
+    "en": "Put all [Base] sections before the [system] sections. A system file is read at the moment its [system] section is read, and base keys in it that name a base not known yet are lost with a warning.",
+    "de": "Alle [Base]-Sektionen vor die [system]-Sektionen stellen. Eine Systemdatei wird in dem Moment gelesen, in dem ihre [system]-Sektion gelesen wird. Nennt ein Key base darin eine noch unbekannte Basis, geht die Zuordnung mit einer Warnung verloren."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Unique name of the base.",
+      "de": "Eindeutiger Name der Basis."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "base"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a nickname exists twice, the first section counts and the second is dropped.",
+      "de": "Gibt es einen Nickname doppelt, zählt die erste Sektion, die zweite wird verworfen."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L878"
+     ]
+    },
+    {
+     "name": "system",
+     "summary": {
+      "en": "System the base belongs to.",
+      "de": "System, zu dem die Basis gehört."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Common/common_universe.cpp#L892"
+     ]
+    },
+    {
+     "name": "strid_name",
+     "summary": {
+      "en": "Displayed name.",
+      "de": "Angezeigter Name."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Must be the same number as ids_name of the [Object] in the system file. Otherwise the game does not link the base to that object, and the base is missing for example in the list of bases that sell a commodity.",
+      "de": "Muss dieselbe Nummer sein wie ids_name am [Object] in der Systemdatei. Sonst verknüpft das Spiel Basis und Objekt nicht, und die Basis fehlt zum Beispiel in der Liste der Basen, die eine Ware verkaufen."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L884",
+      "src/Common/common_universe.cpp#L810"
+     ]
+    },
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file of the base.",
+      "de": "INI-Datei der Basis."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the DATA folder, unlike file under [system].",
+      "de": "Relativ zum DATA-Ordner, anders als file unter [system]."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L888"
+     ]
+    },
+    {
+     "name": "BGCS_base_run_by",
+     "summary": {
+      "en": "Voice line with the name of the faction that runs the base. Characters in the bar use it when they talk about the owner.",
+      "de": "Sprachzeile mit dem Namen der Fraktion, die die Basis betreibt. Figuren in der Bar benutzen sie, wenn sie über den Betreiber reden."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "voice line"
+      }
+     ],
+     "notes": {
+      "en": "Without the key such a line stays incomplete and an error is logged.",
+      "de": "Ohne den Key bleibt eine solche Zeile unvollständig, und ein Fehler wird protokolliert."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L896",
+      "src/freelancer/Client/gf_character_object.cpp#L1243"
+     ]
+    },
+    {
+     "name": "terrain_tiny",
+     "summary": {
+      "en": "Tiny asteroids in the background of the base scenes.",
+      "de": "Winzige Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L938",
+      "src/freelancer/Client/object_prop.cpp#L311"
+     ]
+    },
+    {
+     "name": "terrain_sml",
+     "summary": {
+      "en": "Small asteroids in the background of the base scenes.",
+      "de": "Kleine Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L942",
+      "src/freelancer/Client/object_prop.cpp#L313"
+     ]
+    },
+    {
+     "name": "terrain_mdm",
+     "summary": {
+      "en": "Medium asteroids in the background of the base scenes.",
+      "de": "Mittlere Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L946",
+      "src/freelancer/Client/object_prop.cpp#L315"
+     ]
+    },
+    {
+     "name": "terrain_lrg",
+     "summary": {
+      "en": "Large asteroids in the background of the base scenes.",
+      "de": "Große Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L950",
+      "src/freelancer/Client/object_prop.cpp#L317"
+     ]
+    },
+    {
+     "name": "terrain_dyna_01",
+     "summary": {
+      "en": "First kind of moving asteroid in the background of the base scenes.",
+      "de": "Erste Sorte beweglicher Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L954",
+      "src/freelancer/Client/object_prop.cpp#L319"
+     ]
+    },
+    {
+     "name": "terrain_dyna_02",
+     "summary": {
+      "en": "Second kind of moving asteroid in the background of the base scenes.",
+      "de": "Zweite Sorte beweglicher Asteroiden im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L958",
+      "src/freelancer/Client/object_prop.cpp#L321"
+     ]
+    },
+    {
+     "name": "ship_sml_01",
+     "aliases": [
+      "ship_sml_02",
+      "ship_sml_03"
+     ],
+     "summary": {
+      "en": "Small ship shown in the background of the base scenes.",
+      "de": "Kleines Schiff im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files. A scene script asks for it with the placeholder $ship_sml_01.",
+      "de": "In den Originaldateien nicht benutzt. Ein Szenenskript fragt mit dem Platzhalter $ship_sml_01 danach."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L902",
+      "src/Common/common_universe.cpp#L906",
+      "src/Common/common_universe.cpp#L910",
+      "src/freelancer/Client/object_prop.cpp#L293"
+     ]
+    },
+    {
+     "name": "ship_mdm_01",
+     "aliases": [
+      "ship_mdm_02",
+      "ship_mdm_03"
+     ],
+     "summary": {
+      "en": "Medium ship shown in the background of the base scenes.",
+      "de": "Mittleres Schiff im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files. A scene script asks for it with the placeholder $ship_mdm_01.",
+      "de": "In den Originaldateien nicht benutzt. Ein Szenenskript fragt mit dem Platzhalter $ship_mdm_01 danach."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L914",
+      "src/Common/common_universe.cpp#L918",
+      "src/Common/common_universe.cpp#L922",
+      "src/freelancer/Client/object_prop.cpp#L299"
+     ]
+    },
+    {
+     "name": "ship_lrg_01",
+     "aliases": [
+      "ship_lrg_02",
+      "ship_lrg_03"
+     ],
+     "summary": {
+      "en": "Large ship shown in the background of the base scenes.",
+      "de": "Großes Schiff im Hintergrund der Basisszenen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "notes": {
+      "en": "Not used in the original files. A scene script asks for it with the placeholder $ship_lrg_01.",
+      "de": "In den Originaldateien nicht benutzt. Ein Szenenskript fragt mit dem Platzhalter $ship_lrg_01 danach."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L926",
+      "src/Common/common_universe.cpp#L930",
+      "src/Common/common_universe.cpp#L934",
+      "src/freelancer/Client/object_prop.cpp#L305"
+     ]
+    },
+    {
+     "name": "autosave_forbidden",
+     "summary": {
+      "en": "If true, single player does not save automatically at this base.",
+      "de": "Bei true speichert der Einzelspielermodus auf dieser Basis nicht automatisch."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L962",
+      "src/Server/server_savegame.cpp#L794"
+     ]
+    }
+   ],
+   "example": "[Base]\nnickname = My01_01_Base\nsystem = My01\nstrid_name = 500001\nfile = Universe\\Systems\\My01\\Bases\\My01_01_Base.ini\nBGCS_base_run_by = W02bF01"
+  },
+  {
+   "name": "system",
+   "summary": {
+    "en": "One star system.",
+    "de": "Ein Sternensystem."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Unique name of the system.",
+      "de": "Eindeutiger Name des Systems."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "system"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Must come before file. If a nickname exists twice, the first section counts and the second is dropped.",
+      "de": "Muss vor file stehen. Gibt es einen Nickname doppelt, zählt die erste Sektion, die zweite wird verworfen."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L178",
+      "src/Common/common_universe.cpp#L843"
+     ]
+    },
+    {
+     "name": "file",
+     "summary": {
+      "en": "INI file of the system.",
+      "de": "INI-Datei des Systems."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Relative to the folder of universe.ini, not to DATA. If the file cannot be opened there is no message: the system is simply empty.",
+      "de": "Relativ zum Ordner der universe.ini, nicht zu DATA. Lässt sich die Datei nicht öffnen, gibt es keine Meldung: Das System ist einfach leer."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L189",
+      "src/Common/common_universe.cpp#L825"
+     ]
+    },
+    {
+     "name": "strid_name",
+     "summary": {
+      "en": "Displayed name.",
+      "de": "Angezeigter Name."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L196"
+     ]
+    },
+    {
+     "name": "ids_info",
+     "summary": {
+      "en": "Infocard of the system on the universe map.",
+      "de": "Infocard des Systems auf der Universumskarte."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L200",
+      "src/freelancer/Client/nn_navmap.cpp#L1249"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Place on the universe map, on a grid from 0 to 15. 0, 0 is the top left corner.",
+      "de": "Platz auf der Universumskarte in einem Raster von 0 bis 15. 0, 0 ist die Ecke oben links."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "column",
+        "de": "Spalte"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "row",
+        "de": "Zeile"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       },
+       "default": "0",
+       "optional": true
+      }
+     ],
+     "notes": {
+      "en": "The map only uses the first two values. Without the key, the system lands on the place of the system before it.",
+      "de": "Die Karte benutzt nur die ersten beiden Werte. Ohne den Key landet das System auf dem Platz des vorherigen Systems."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L216",
+      "src/freelancer/Client/nn_navmap.cpp#L1239"
+     ]
+    },
+    {
+     "name": "real_pos",
+     "summary": {
+      "en": "Writes to the same place as pos; the later line wins. Not used in the original files.",
+      "de": "Schreibt an dieselbe Stelle wie pos; die spätere Zeile gewinnt. In den Originaldateien nicht benutzt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "column",
+        "de": "Spalte"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "row",
+        "de": "Zeile"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "height",
+        "de": "Höhe"
+       }
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L226"
+     ]
+    },
+    {
+     "name": "NavMapScale",
+     "summary": {
+      "en": "Zoom of the system map. A larger value enlarges the map and suits a small system.",
+      "de": "Vergrößerung der Systemkarte. Ein größerer Wert vergrößert die Karte und passt zu einem kleinen System."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Sector names such as \"C4\" and the sector texts of random missions follow the scale too.",
+      "de": "Auch Sektornamen wie „C4“ und die Sektorangaben der Zufallsmissionen richten sich danach."
+     },
+     "source": [
+      "src/Common/common_universe.cpp#L208",
+      "src/Common/common_universe_system.cpp#L56",
+      "src/freelancer/Client/nn_navmap_build.cpp#L78",
+      "src/freelancer/Client/hud_target.cpp#L824"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Start of the names of the voice lines with which pilots and stations speak the system name.",
+      "de": "Anfang der Namen der Sprachzeilen, mit denen Piloten und Stationen den Systemnamen aussprechen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "At most 63 characters. If it is missing, an error is logged, except for the story systems.",
+      "de": "Höchstens 63 Zeichen. Fehlt er, wird ein Fehler protokolliert, außer bei den Story-Systemen."
+     },
+     "source": [
+      "src/Common/common_watchable.cpp#L81",
+      "src/Common/common_universe.cpp#L266"
+     ]
+    },
+    {
+     "name": "visit",
+     "summary": {
+      "en": "Whether the player knows the system. The bits can be added up.",
+      "de": "Ob der Spieler das System kennt. Die Bits lassen sich addieren."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "options": [
+        {
+         "value": "0",
+         "en": "discovered on the first visit",
+         "de": "wird beim ersten Besuch entdeckt"
+        },
+        {
+         "value": "1",
+         "en": "known from the start",
+         "de": "von Anfang an bekannt"
+        },
+        {
+         "value": "128",
+         "en": "never marked as discovered",
+         "de": "wird nie als entdeckt vermerkt"
+        }
+       ]
+      }
+     ],
+     "source": [
+      "src/Common/common_universe.cpp#L204",
+      "src/freelancer/Client/character_select_equip.cpp#L457"
+     ]
+    },
+    {
+     "name": "links",
+     "summary": {
+      "en": "The game knows the key but does not use the value. Connections come from the goto lines in the system files.",
+      "de": "Das Spiel kennt den Key, benutzt den Wert aber nicht. Verbindungen entstehen durch die goto-Zeilen in den Systemdateien."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_universe.cpp#L212"
+     ]
+    }
+   ],
+   "example": "[system]\nnickname = My01\nfile = Systems\\My01\\My01.ini\npos = 7, 4\nmsg_id_prefix = gcs_refer_system_My01\nvisit = 0\nstrid_name = 500000\nids_info = 500010\nNavMapScale = 1.5"
+  }
+ ]
+}

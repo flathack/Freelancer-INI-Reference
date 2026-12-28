@@ -1,0 +1,1597 @@
+{
+ "id": "fuses",
+ "title": {
+  "en": "Fuses",
+  "de": "Fuses (Zündfolgen)"
+ },
+ "summary": {
+  "en": "Timed sequences of effects and damage on ships and stations: burning, breaking apart, dying. Lit by hits, by missions or by other fuses.",
+  "de": "Zeitlich gesteuerte Abläufe aus Effekten und Schaden an Schiffen und Stationen: brennen, zerbrechen, sterben. Gezündet durch Treffer, Missionen oder andere Fuses."
+ },
+ "found": {
+  "en": "Listed with \"fuses = ...\" in the [Data] section of freelancer.ini, one line per file. Client and server read the same files: the client takes effects, the server takes damage and destruction.",
+  "de": "Steht mit „fuses = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Client und Server lesen dieselben Dateien: der Client die Effekte, der Server Schaden und Zerstörung."
+ },
+ "sections": [
+  {
+   "name": "fuse",
+   "summary": {
+    "en": "One sequence, for example the burning and breaking apart of a ship. The sections after it, up to the next [fuse], are its steps.",
+    "de": "Ein Ablauf, zum Beispiel das Brennen und Zerbrechen eines Schiffs. Die Sektionen danach bis zur nächsten [fuse] sind seine Schritte."
+   },
+   "order": {
+    "en": "Steps always belong to the [fuse] before them.",
+    "de": "Schritte gehören immer zur [fuse] davor."
+   },
+   "keys": [
+    {
+     "name": "name",
+     "summary": {
+      "en": "Name of the fuse.",
+      "de": "Name der Fuse."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "fuse"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, the first one counts, without a message. \"death_comm\" is special: it lets wingmen report the death of their leader.",
+      "de": "Gibt es einen Namen doppelt, zählt ohne Meldung der erste. „death_comm“ ist besonders: Damit melden Flügelleute den Tod ihres Anführers."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L556"
+     ]
+    },
+    {
+     "name": "lifetime",
+     "summary": {
+      "en": "How long the whole sequence takes.",
+      "de": "Wie lange der ganze Ablauf dauert."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1",
+       "unit": "s"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "With 0 everything happens at once. Without this key the fuse never runs. Whoever lights the fuse can set a different time.",
+      "de": "Bei 0 passiert alles auf einmal. Ohne diesen Key läuft die Fuse nie. Wer die Fuse zündet, kann eine andere Zeit vorgeben."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L558"
+     ]
+    },
+    {
+     "name": "death_fuse",
+     "summary": {
+      "en": "Marks the object as dying while the fuse burns. Meant for fuses that end with the destruction of the object.",
+      "de": "Das Objekt gilt als sterbend, solange die Fuse brennt. Gedacht für Fuses, die mit der Zerstörung des Objekts enden."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "source": [
+      "src/Common/common_fuses.cpp#L560"
+     ]
+    },
+    {
+     "name": "LODranges",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[fuse]\nname = my_ship_death\nlifetime = 4\ndeath_fuse = true\n\n[start_effect]\nat_t = 0\neffect = my_hull_fire\nhardpoint = HpEngine01\nattached = true\n\n[destroy_root]\nat_t = 1"
+  },
+  {
+   "name": "start_effect",
+   "summary": {
+    "en": "Plays an effect on the object.",
+    "de": "Spielt einen Effekt am Objekt ab."
+   },
+   "order": {
+    "en": "pos_offset and ori_offset come after the hardpoint they belong to.",
+    "de": "pos_offset und ori_offset stehen hinter dem Hardpoint, zu dem sie gehören."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "repeat": "last",
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "effect",
+     "summary": {
+      "en": "The effect.",
+      "de": "Der Effekt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "repeat": "last",
+     "required": true,
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L431"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "Hardpoint where the effect appears. With several lines one is picked at random.",
+      "de": "Hardpoint, an dem der Effekt erscheint. Bei mehreren Zeilen wird einer ausgelost."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Without a hardpoint, or with ROOT, it appears at the centre of the object. If the picked one does not exist, another is tried.",
+      "de": "Ohne Hardpoint oder mit ROOT erscheint er in der Mitte des Objekts. Gibt es den ausgelosten nicht, wird ein anderer versucht."
+     },
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L439"
+     ]
+    },
+    {
+     "name": "pos_offset",
+     "summary": {
+      "en": "Moves the effect away from the hardpoint.",
+      "de": "Verschiebt den Effekt gegenüber dem Hardpoint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "unit": "m"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Belongs to the hardpoint line before it. In front of the first hardpoint it is ignored.",
+      "de": "Gehört zur hardpoint-Zeile davor. Vor dem ersten Hardpoint wird es ignoriert."
+     },
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L452"
+     ]
+    },
+    {
+     "name": "ori_offset",
+     "summary": {
+      "en": "Turns the effect relative to the hardpoint.",
+      "de": "Dreht den Effekt gegenüber dem Hardpoint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "Around X",
+        "de": "Um X"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Around Z",
+        "de": "Um Z"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Around Y",
+        "de": "Um Y"
+       },
+       "unit": "deg"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Mind the order X, Z, Y. Belongs to the hardpoint line before it.",
+      "de": "Auf die Reihenfolge X, Z, Y achten. Gehört zur hardpoint-Zeile davor."
+     },
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L469"
+     ]
+    },
+    {
+     "name": "attached",
+     "summary": {
+      "en": "Whether the effect moves along with the object.",
+      "de": "Ob sich der Effekt mit dem Objekt mitbewegt."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "repeat": "last",
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L435"
+     ]
+    },
+    {
+     "name": "particles",
+     "summary": {
+      "en": "Not read here. The key is called effect.",
+      "de": "Wird hier nicht gelesen. Der Key heißt effect."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "age_fire",
+     "aliases": [
+      "ONLY"
+     ],
+     "summary": {
+      "en": "Leftover of a broken comment line, not a key.",
+      "de": "Rest einer kaputten Kommentarzeile, kein Key."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[start_effect]\nat_t = 0.2, 0.5\neffect = my_spark_burst\nhardpoint = HpFX01\npos_offset = 0, 2, -5\nhardpoint = HpFX02\nattached = true"
+  },
+  {
+   "name": "start_cam_particles",
+   "summary": {
+    "en": "Plays an effect directly in front of the camera, for example a white flash.",
+    "de": "Spielt einen Effekt direkt vor der Kamera ab, zum Beispiel einen weißen Blitz."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "effect",
+     "summary": {
+      "en": "The effect.",
+      "de": "Der Effekt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L325"
+     ]
+    },
+    {
+     "name": "pos_offset",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "ori_offset",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "start_explosion",
+   "summary": {
+    "en": "Starts an explosion at a hardpoint without the object going away.",
+    "de": "Startet eine Explosion an einem Hardpoint, ohne dass das Objekt verschwindet."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "explosion",
+     "summary": {
+      "en": "The explosion.",
+      "de": "Die Explosion."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "explosion"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Only explosions with process = none work here.",
+      "de": "Hier gehen nur Explosionen mit process = none."
+     },
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L201"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "Hardpoint where it explodes.",
+      "de": "Hardpoint, an dem es explodiert."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L205"
+     ]
+    },
+    {
+     "name": "pos_offset",
+     "summary": {
+      "en": "Moves the explosion away from the hardpoint.",
+      "de": "Verschiebt die Explosion gegenüber dem Hardpoint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/client_fuse.cpp#L209"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ignite_fuse",
+   "summary": {
+    "en": "Lights another fuse on the same object.",
+    "de": "Zündet eine weitere Fuse am selben Objekt."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "fuse",
+     "summary": {
+      "en": "The other fuse.",
+      "de": "Die andere Fuse."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "fuse"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Server/server_fuse.cpp#L223",
+      "src/freelancer/Client/client_fuse.cpp#L873"
+     ]
+    },
+    {
+     "name": "fuse_t",
+     "summary": {
+      "en": "At which point the other fuse starts: 0 at its beginning, 0.5 in the middle.",
+      "de": "An welcher Stelle die andere Fuse beginnt: 0 am Anfang, 0.5 in der Mitte."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "0-1"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L225"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "destroy_root",
+   "summary": {
+    "en": "Destroys the whole object.",
+    "de": "Zerstört das ganze Objekt."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "damage_root",
+   "summary": {
+    "en": "Takes hit points from the hull of the object.",
+    "de": "Zieht der Hülle des Objekts Trefferpunkte ab."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "damage_type",
+     "summary": {
+      "en": "Whether the damage may destroy the object.",
+      "de": "Ob der Schaden das Objekt zerstören darf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "relative",
+       "options": [
+        {
+         "value": "absolute",
+         "en": "Cannot destroy the target.",
+         "de": "Kann das Ziel nicht zerstören."
+        },
+        {
+         "value": "relative",
+         "en": "Can destroy the target.",
+         "de": "Kann das Ziel zerstören."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Every word other than absolute means it can destroy.",
+      "de": "Jedes andere Wort als absolute bedeutet: kann zerstören."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L335"
+     ]
+    },
+    {
+     "name": "hitpoints",
+     "summary": {
+      "en": "Hit points taken away.",
+      "de": "Abgezogene Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L343"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "destroy_group",
+   "summary": {
+    "en": "Breaks a part off the object, for example a wing.",
+    "de": "Bricht ein Teil vom Objekt ab, zum Beispiel einen Flügel."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "group_name",
+     "summary": {
+      "en": "Name of the part, the obj of a [CollisionGroup].",
+      "de": "Name des Teils, das obj einer [CollisionGroup]."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "\"random\" picks one by chance. Because of a counting error sometimes nothing happens, and never anything if only one is left.",
+      "de": "„random“ wählt zufällig aus. Durch einen Zählfehler passiert manchmal nichts, und wenn nur noch eines übrig ist, nie etwas."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L406"
+     ]
+    },
+    {
+     "name": "fate",
+     "summary": {
+      "en": "What happens to the part.",
+      "de": "Was mit dem Teil passiert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "debris",
+         "en": "It flies on as wreckage.",
+         "de": "Es fliegt als Trümmerteil weiter."
+        },
+        {
+         "value": "disappear",
+         "en": "It disappears.",
+         "de": "Es verschwindet."
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Upper and lower case matter here.",
+      "de": "Groß- und Kleinschreibung zählt hier."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L410"
+     ]
+    },
+    {
+     "name": "dmg_hp",
+     "aliases": [
+      "dmg_obj",
+      "separable"
+     ],
+     "summary": {
+      "en": "Not read here. The key belongs to [CollisionGroup].",
+      "de": "Wird hier nicht gelesen. Der Key gehört in [CollisionGroup]."
+     },
+     "status": "ignored"
+    }
+   ]
+  },
+  {
+   "name": "damage_group",
+   "summary": {
+    "en": "Takes hit points from one part of the object.",
+    "de": "Zieht einem Teil des Objekts Trefferpunkte ab."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "group_name",
+     "summary": {
+      "en": "Name of the part, the obj of a [CollisionGroup].",
+      "de": "Name des Teils, das obj einer [CollisionGroup]."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "\"random\" does not work here.",
+      "de": "„random“ geht hier nicht."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L523"
+     ]
+    },
+    {
+     "name": "damage_type",
+     "summary": {
+      "en": "Whether the damage may destroy the part.",
+      "de": "Ob der Schaden das Teil zerstören darf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "relative",
+       "options": [
+        {
+         "value": "absolute",
+         "en": "Cannot destroy the target.",
+         "de": "Kann das Ziel nicht zerstören."
+        },
+        {
+         "value": "relative",
+         "en": "Can destroy the target.",
+         "de": "Kann das Ziel zerstören."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Upper and lower case matter here.",
+      "de": "Groß- und Kleinschreibung zählt hier."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L527"
+     ]
+    },
+    {
+     "name": "hitpoints",
+     "summary": {
+      "en": "Hit points taken away.",
+      "de": "Abgezogene Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L538"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "destroy_hp_attachment",
+   "summary": {
+    "en": "Destroys the equipment on a hardpoint.",
+    "de": "Zerstört die Ausrüstung an einem Hardpoint."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "The hardpoint.",
+      "de": "Der Hardpoint."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "\"random\" picks one by chance. Because of a counting error sometimes nothing happens, and never anything if only one is left.",
+      "de": "„random“ wählt zufällig aus. Durch einen Zählfehler passiert manchmal nichts, und wenn nur noch eines übrig ist, nie etwas."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L602"
+     ]
+    },
+    {
+     "name": "fate",
+     "summary": {
+      "en": "What happens to the equipment.",
+      "de": "Was mit der Ausrüstung passiert."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "debris",
+         "en": "It flies on as wreckage.",
+         "de": "Sie fliegt als Trümmerteil weiter."
+        },
+        {
+         "value": "disappear",
+         "en": "It disappears.",
+         "de": "Sie verschwindet."
+        },
+        {
+         "value": "loot",
+         "en": "It can be picked up.",
+         "de": "Sie lässt sich einsammeln."
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Upper and lower case matter here.",
+      "de": "Groß- und Kleinschreibung zählt hier."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L606"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "damage_hp_attachment",
+   "summary": {
+    "en": "Takes hit points from the equipment on a hardpoint.",
+    "de": "Zieht der Ausrüstung an einem Hardpoint Trefferpunkte ab."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "The hardpoint.",
+      "de": "Der Hardpoint."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/Server/server_fuse.cpp#L731"
+     ]
+    },
+    {
+     "name": "damage_type",
+     "summary": {
+      "en": "Whether the damage may destroy the equipment.",
+      "de": "Ob der Schaden die Ausrüstung zerstören darf."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "default": "relative",
+       "options": [
+        {
+         "value": "absolute",
+         "en": "Cannot destroy the target.",
+         "de": "Kann das Ziel nicht zerstören."
+        },
+        {
+         "value": "relative",
+         "en": "Can destroy the target.",
+         "de": "Kann das Ziel zerstören."
+        }
+       ]
+      }
+     ],
+     "notes": {
+      "en": "Upper and lower case matter here.",
+      "de": "Groß- und Kleinschreibung zählt hier."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L735"
+     ]
+    },
+    {
+     "name": "hitpoints",
+     "summary": {
+      "en": "Hit points taken away.",
+      "de": "Abgezogene Trefferpunkte."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L745"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "impulse",
+   "summary": {
+    "en": "A shock wave that pushes everything around it away and can do damage.",
+    "de": "Eine Druckwelle, die alles in der Umgebung wegstößt und Schaden machen kann."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "hardpoint",
+     "summary": {
+      "en": "Hardpoint the shock wave starts from.",
+      "de": "Hardpoint, von dem die Druckwelle ausgeht."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the object does not have it, nothing happens.",
+      "de": "Hat das Objekt ihn nicht, passiert nichts."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L815",
+      "src/freelancer/Client/client_fuse.cpp#L714"
+     ]
+    },
+    {
+     "name": "pos_offset",
+     "summary": {
+      "en": "Moves the starting point away from the hardpoint.",
+      "de": "Verschiebt den Ausgangspunkt gegenüber dem Hardpoint."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "X",
+        "de": "X"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Y",
+        "de": "Y"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Z",
+        "de": "Z"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L831",
+      "src/freelancer/Client/client_fuse.cpp#L726"
+     ]
+    },
+    {
+     "name": "radius",
+     "summary": {
+      "en": "Range of the shock wave.",
+      "de": "Reichweite der Druckwelle."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L823",
+      "src/freelancer/Client/client_fuse.cpp#L722"
+     ]
+    },
+    {
+     "name": "force",
+     "summary": {
+      "en": "Strength of the push.",
+      "de": "Stärke des Stoßes."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "Moves ships, but not loose debris: the part meant for that does not work.",
+      "de": "Bewegt Schiffe, aber keine losen Trümmer: Der dafür gedachte Teil funktioniert nicht."
+     },
+     "source": [
+      "src/Server/server_fuse.cpp#L819",
+      "src/freelancer/Client/client_fuse.cpp#L718"
+     ]
+    },
+    {
+     "name": "damage",
+     "summary": {
+      "en": "Hull damage to everything in range.",
+      "de": "Hüllenschaden für alles in Reichweite."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L827"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tumble",
+   "summary": {
+    "en": "Makes a ship spin out of control. Only works on ships without a player and without an active AI.",
+    "de": "Lässt ein Schiff unkontrolliert trudeln. Wirkt nur bei Schiffen ohne Spieler und ohne aktive KI."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "ang_drag_scale",
+     "summary": {
+      "en": "Factor for the braking of the turning. Small values make it spin faster.",
+      "de": "Faktor für die Bremsung der Drehung. Kleine Werte lassen es schneller trudeln."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L967"
+     ]
+    },
+    {
+     "name": "turn_throttle_x",
+     "summary": {
+      "en": "Meant as the range for the random turning around the X axis.",
+      "de": "Gedacht als Bereich für die zufällige Drehung um die X-Achse."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       }
+      }
+     ],
+     "notes": {
+      "en": "The values are lost when the fuse is lit; the game always turns by a random value from 0 to 1.",
+      "de": "Die Werte gehen beim Zünden der Fuse verloren, das Spiel dreht immer mit einem Zufallswert von 0 bis 1."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Server/server_fuse.cpp#L971",
+      "src/Server/server_fuse.cpp#L1002"
+     ]
+    },
+    {
+     "name": "turn_throttle_y",
+     "summary": {
+      "en": "Meant as the range for the random turning around the Y axis.",
+      "de": "Gedacht als Bereich für die zufällige Drehung um die Y-Achse."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       }
+      }
+     ],
+     "notes": {
+      "en": "The values are lost when the fuse is lit; the game always turns by a random value from 0 to 1.",
+      "de": "Die Werte gehen beim Zünden der Fuse verloren, das Spiel dreht immer mit einem Zufallswert von 0 bis 1."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Server/server_fuse.cpp#L976",
+      "src/Server/server_fuse.cpp#L1002"
+     ]
+    },
+    {
+     "name": "turn_throttle_z",
+     "summary": {
+      "en": "Meant as the range for the random turning around the Z axis.",
+      "de": "Gedacht als Bereich für die zufällige Drehung um die Z-Achse."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       }
+      }
+     ],
+     "notes": {
+      "en": "The values are lost when the fuse is lit; the game always turns by a random value from 0 to 1.",
+      "de": "Die Werte gehen beim Zünden der Fuse verloren, das Spiel dreht immer mit einem Zufallswert von 0 bis 1."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Server/server_fuse.cpp#L981",
+      "src/Server/server_fuse.cpp#L1002"
+     ]
+    },
+    {
+     "name": "throttle",
+     "summary": {
+      "en": "Throttle, picked at random between the two values.",
+      "de": "Schub, zufällig zwischen den beiden Werten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       }
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L986"
+     ]
+    },
+    {
+     "name": "engine_kill",
+     "summary": {
+      "en": "Switches the engine off.",
+      "de": "Schaltet den Antrieb ab."
+     },
+     "values": [
+      {
+       "type": "bool"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L991"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "make_invincible",
+   "summary": {
+    "en": "Makes the object invulnerable or vulnerable again.",
+    "de": "Macht das Objekt unverwundbar oder wieder verwundbar."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "turn_on",
+     "summary": {
+      "en": "true makes it invulnerable, false takes that back.",
+      "de": "true macht unverwundbar, false hebt es wieder auf."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "true"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L1114"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dump_cargo",
+   "summary": {
+    "en": "Throws the cargo out into space.",
+    "de": "Wirft die Ladung in den Weltraum."
+   },
+   "keys": [
+    {
+     "name": "at_t",
+     "summary": {
+      "en": "When it happens, as a fraction of the lifetime of the fuse: 0 is the start, 1 the end. With two values at a random point in between.",
+      "de": "Wann es passiert, als Anteil an der lifetime der Fuse: 0 ist der Anfang, 1 das Ende. Bei zwei Werten zu einem zufälligen Zeitpunkt dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "From",
+        "de": "Von"
+       },
+       "unit": "0-1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "To",
+        "de": "Bis"
+       },
+       "unit": "0-1",
+       "optional": true
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Not seconds. Above 1, or without this key, it never happens.",
+      "de": "Keine Sekunden. Über 1 oder ohne diesen Key passiert es nie."
+     },
+     "source": [
+      "src/Common/common_fuses.cpp#L459"
+     ]
+    },
+    {
+     "name": "origin_hardpoint",
+     "summary": {
+      "en": "Hardpoint where the cargo comes out.",
+      "de": "Hardpoint, an dem die Ladung austritt."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Server/server_fuse.cpp#L1177"
+     ]
+    }
+   ]
+  }
+ ]
+}

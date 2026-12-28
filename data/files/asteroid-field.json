@@ -1,0 +1,1843 @@
+{
+ "id": "asteroid-field",
+ "title": {
+  "en": "Asteroid field",
+  "de": "Asteroidenfeld"
+ },
+ "summary": {
+  "en": "Rocks, mines, bands, distant pictures, drifting pieces and loot of an asteroid field.",
+  "de": "Felsen, Minen, Bänder, Bilder für die Ferne, treibende Brocken und Beute eines Asteroidenfelds."
+ },
+ "found": {
+  "en": "System file, [Asteroids]: file names this file, zone the zone it fills. Client and server each read it.",
+  "de": "Systemdatei, [Asteroids]: file nennt diese Datei, zone die Zone, die sie füllt. Client und Server lesen sie jeweils selbst."
+ },
+ "sections": [
+  {
+   "name": "TexturePanels",
+   "summary": {
+    "en": "Shape files with the pictures this file uses.",
+    "de": "Shape-Dateien mit den Bildern, die diese Datei benutzt."
+   },
+   "order": {
+    "en": "Has to be the first section: shape names are looked up while the file is read.",
+    "de": "Muss die erste Sektion sein: Shape-Namen werden schon beim Einlesen gesucht."
+   },
+   "keys": [
+    {
+     "name": "file",
+     "summary": {
+      "en": "A shape file.",
+      "de": "Eine Shape-Datei."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Relative to DATA.",
+      "de": "Relativ zu DATA."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L936"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Field",
+   "summary": {
+    "en": "Size, density and color of the field.",
+    "de": "Größe, Dichte und Farbe des Feldes."
+   },
+   "order": {
+    "en": "Before [Band] and [AsteroidBillboards]: both take over the colors while the file is read.",
+    "de": "Vor [Band] und [AsteroidBillboards]: Beide übernehmen die Farben schon beim Einlesen."
+   },
+   "keys": [
+    {
+     "name": "cube_size",
+     "summary": {
+      "en": "Edge length of the cubes the field is built from. Each cube holds the rocks from [Cube]. Smaller cubes make the field denser.",
+      "de": "Kantenlänge der Würfel, aus denen das Feld besteht. Jeder Würfel enthält die Felsen aus [Cube]. Kleinere Würfel machen das Feld dichter."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "250",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Whole numbers only.",
+      "de": "Nur ganze Zahlen."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L811",
+      "src/Server/server_classes.cpp#L5691"
+     ]
+    },
+    {
+     "name": "fill_dist",
+     "summary": {
+      "en": "Distance around the player that is filled with rocks.",
+      "de": "Entfernung um den Spieler, die mit Felsen gefüllt wird."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1200",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Always write it: without it the server uses 0, so the rocks are only a picture. The client shortens the distance with the detail setting.",
+      "de": "Immer angeben: Ohne den Key rechnet der Server mit 0, die Felsen sind dann nur ein Bild. Der Client kürzt die Entfernung je nach Detaileinstellung."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L815",
+      "src/Server/server_classes.cpp#L5693"
+     ]
+    },
+    {
+     "name": "empty_cube_frequency",
+     "summary": {
+      "en": "Share of cubes that stay empty.",
+      "de": "Anteil der Würfel, die leer bleiben."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "0 to 1. The server drops the decimals: everything below 1 counts as 0 there, so client and server can disagree about where rocks are.",
+      "de": "0 bis 1. Der Server schneidet die Nachkommastellen ab: Alles unter 1 zählt dort als 0, Client und Server können sich also uneinig sein, wo Felsen stehen."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L855",
+      "src/Server/server_classes.cpp#L5695"
+     ]
+    },
+    {
+     "name": "diffuse_color",
+     "summary": {
+      "en": "Color of the rocks in the light.",
+      "de": "Farbe der Felsen im Licht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L837"
+     ]
+    },
+    {
+     "name": "ambient_color",
+     "summary": {
+      "en": "Color of the rocks in the shadow.",
+      "de": "Farbe der Felsen im Schatten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L843"
+     ]
+    },
+    {
+     "name": "tint_field",
+     "summary": {
+      "en": "Sets diffuse_color and ambient_color together.",
+      "de": "Setzt diffuse_color und ambient_color zusammen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "The later line wins.",
+      "de": "Die spätere Zeile gewinnt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L825"
+     ]
+    },
+    {
+     "name": "ambient_increase",
+     "summary": {
+      "en": "Extra ambient light on the bands.",
+      "de": "Zusätzliches Umgebungslicht auf den Bändern."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "0",
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "Whole numbers. Values above 255 start again at 0.",
+      "de": "Ganze Zahlen. Werte über 255 fangen wieder bei 0 an."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L849",
+      "src/freelancer/Client/cli_asteroid.cpp#L957"
+     ]
+    },
+    {
+     "name": "max_alpha",
+     "summary": {
+      "en": "Opacity of the rocks.",
+      "de": "Deckkraft der Felsen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Below 1 the rocks are transparent.",
+      "de": "Unter 1 sind die Felsen durchsichtig."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L859",
+      "src/freelancer/Client/cli_asteroid.cpp#L2565"
+     ]
+    },
+    {
+     "name": "contains_fog_zone",
+     "summary": {
+      "en": "For fields that contain or touch a nebula: the light on the rocks takes the fog into account.",
+      "de": "Für Felder, die einen Nebel enthalten oder berühren: Das Licht auf den Felsen berücksichtigt den Nebel."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "notes": {
+      "en": "The value does not matter, false switches it on as well. Leave the line out to switch it off.",
+      "de": "Der Wert ist egal, auch false schaltet ein. Zum Ausschalten die Zeile weglassen."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L867",
+      "src/freelancer/Client/cli_asteroid.cpp#L2159"
+     ]
+    },
+    {
+     "name": "LOD",
+     "summary": {
+      "en": "Detail level of the rock models used for the field.",
+      "de": "Detailstufe der Felsmodelle, die das Feld benutzt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Limited to the levels the models have.",
+      "de": "Begrenzt auf die Stufen, die die Modelle haben."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L819"
+     ]
+    },
+    {
+     "name": "test_asteroid_placement",
+     "summary": {
+      "en": "Test switch: nearby rocks are not drawn.",
+      "de": "Testschalter: Nahe Felsen werden nicht gezeichnet."
+     },
+     "values": [
+      {
+       "type": "flag"
+      }
+     ],
+     "notes": {
+      "en": "The value does not matter.",
+      "de": "Der Wert ist egal."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L863"
+     ]
+    }
+   ],
+   "example": "[Field]\ncube_size = 400\nfill_dist = 1600\ndiffuse_color = 200, 190, 170\nambient_color = 90, 85, 80\nempty_cube_frequency = 0.3\nmax_alpha = 1"
+  },
+  {
+   "name": "Exclusion Zones",
+   "summary": {
+    "en": "Zones in which the field has gaps. Also usable to thin it out.",
+    "de": "Zonen, in denen das Feld Lücken hat. Damit lässt es sich auch ausdünnen."
+   },
+   "order": {
+    "en": "The keys belong to the last exclusion line before them.",
+    "de": "Die Keys gehören zur letzten Zeile exclusion davor."
+   },
+   "keys": [
+    {
+     "name": "exclusion",
+     "summary": {
+      "en": "A zone of the system. Without the other keys it has no fixed rocks.",
+      "de": "Eine Zone des Systems. Ohne die anderen Keys gibt es dort keine festen Felsen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "An unknown zone is logged and left out. The keys after it then change the zone before, and crash the game if there is none.",
+      "de": "Eine unbekannte Zone wird protokolliert und ausgelassen. Die Keys danach ändern dann die Zone davor; gibt es keine, stürzt das Spiel ab."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L261"
+     ]
+    },
+    {
+     "name": "empty_cube_frequency",
+     "summary": {
+      "en": "Does not empty the zone but sets a share of empty cubes of its own.",
+      "de": "Leert die Zone nicht, sondern gibt ihr einen eigenen Anteil leerer Würfel."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "0 to 1. Without the key, or with a negative value, there are no rocks at all. Applies to the exclusion line before it.",
+      "de": "0 bis 1. Ohne den Key oder bei negativem Wert gibt es gar keine Felsen. Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L313",
+      "src/Common/common_exclusionzone.cpp#L602"
+     ]
+    },
+    {
+     "name": "exclude_billboards",
+     "summary": {
+      "en": "With 1 the distant pictures from [AsteroidBillboards] are left out too.",
+      "de": "Mit 1 fehlen auch die Bilder aus [AsteroidBillboards]."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Applies to the exclusion line before it.",
+      "de": "Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L284"
+     ]
+    },
+    {
+     "name": "billboard_count",
+     "summary": {
+      "en": "Own number of distant pictures in this zone.",
+      "de": "Eigene Anzahl der Bilder in dieser Zone."
+     },
+     "values": [
+      {
+       "type": "int"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Applies to the exclusion line before it.",
+      "de": "Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L291"
+     ]
+    },
+    {
+     "name": "exclude_dynamic_asteroids",
+     "summary": {
+      "en": "With 1 the drifting pieces are left out too.",
+      "de": "Mit 1 fehlen auch die treibenden Brocken."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Only works in zones of shape SPHERE or ELLIPSOID. Applies to the exclusion line before it.",
+      "de": "Wirkt nur in Zonen der Form SPHERE oder ELLIPSOID. Gilt für die Zeile exclusion davor."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L299",
+      "src/Common/common_casteroidfield.cpp#L309"
+     ]
+    },
+    {
+     "name": "exclude",
+     "summary": {
+      "en": "Typo in the original files; the game reads exclusion.",
+      "de": "Tippfehler in den Originaldateien; das Spiel liest exclusion."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Exclusion Zones]\nexclusion = Zone_My01_station_gap\nexclude_billboards = 1\nexclude_dynamic_asteroids = 1\nexclusion = Zone_My01_thin_part\nempty_cube_frequency = 0.8"
+  },
+  {
+   "name": "Cube",
+   "summary": {
+    "en": "The pattern of rocks that fills every cube.",
+    "de": "Das Muster aus Felsen, das jeden Würfel füllt."
+   },
+   "keys": [
+    {
+     "name": "xaxis_rotation",
+     "summary": {
+      "en": "Angles around the X axis from which each cube gets one, so that the pattern does not repeat visibly.",
+      "de": "Winkel um die X-Achse, von denen jeder Würfel einen bekommt, damit sich das Muster nicht sichtbar wiederholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 1",
+        "de": "Winkel 1"
+       },
+       "default": "0",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 2",
+        "de": "Winkel 2"
+       },
+       "default": "90",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 3",
+        "de": "Winkel 3"
+       },
+       "default": "180",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 4",
+        "de": "Winkel 4"
+       },
+       "default": "270",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Give all four values; missing ones become 0.",
+      "de": "Alle vier Werte angeben; fehlende werden 0."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L105"
+     ]
+    },
+    {
+     "name": "yaxis_rotation",
+     "summary": {
+      "en": "Angles around the Y axis from which each cube gets one, so that the pattern does not repeat visibly.",
+      "de": "Winkel um die Y-Achse, von denen jeder Würfel einen bekommt, damit sich das Muster nicht sichtbar wiederholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 1",
+        "de": "Winkel 1"
+       },
+       "default": "0",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 2",
+        "de": "Winkel 2"
+       },
+       "default": "90",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 3",
+        "de": "Winkel 3"
+       },
+       "default": "180",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 4",
+        "de": "Winkel 4"
+       },
+       "default": "270",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Give all four values; missing ones become 0.",
+      "de": "Alle vier Werte angeben; fehlende werden 0."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L110"
+     ]
+    },
+    {
+     "name": "zaxis_rotation",
+     "summary": {
+      "en": "Angles around the Z axis from which each cube gets one, so that the pattern does not repeat visibly.",
+      "de": "Winkel um die Z-Achse, von denen jeder Würfel einen bekommt, damit sich das Muster nicht sichtbar wiederholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 1",
+        "de": "Winkel 1"
+       },
+       "default": "0",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 2",
+        "de": "Winkel 2"
+       },
+       "default": "90",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 3",
+        "de": "Winkel 3"
+       },
+       "default": "180",
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "angle 4",
+        "de": "Winkel 4"
+       },
+       "default": "270",
+       "unit": "deg"
+      }
+     ],
+     "notes": {
+      "en": "Give all four values; missing ones become 0.",
+      "de": "Alle vier Werte angeben; fehlende werden 0."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L115"
+     ]
+    },
+    {
+     "name": "asteroid",
+     "summary": {
+      "en": "One rock in the cube.",
+      "de": "Ein Felsen im Würfel."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "asteroid",
+       "label": {
+        "en": "template",
+        "de": "Vorlage"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "position X",
+        "de": "Position X"
+       },
+       "min": -1,
+       "max": 1
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "position Y",
+        "de": "Position Y"
+       },
+       "min": -1,
+       "max": 1
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "position Z",
+        "de": "Position Z"
+       },
+       "min": -1,
+       "max": 1
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "rotation X",
+        "de": "Drehung X"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "rotation Y",
+        "de": "Drehung Y"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "rotation Z",
+        "de": "Drehung Z"
+       },
+       "unit": "deg"
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "behavior",
+        "de": "Verhalten"
+       },
+       "options": [
+        {
+         "value": "mine",
+         "en": "Explodes when a ship comes near.",
+         "de": "Explodiert, wenn ein Schiff in die Nähe kommt."
+        },
+        {
+         "value": "instant_kill",
+         "en": "Destroys a ship on contact.",
+         "de": "Zerstört ein Schiff bei Berührung."
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "The position is a share of half the cube: 0 is the middle, 1 and -1 the faces. An unknown template crashes the game. If one of the three angles is missing, all are 0. mine and instant_kill only work in lower case.",
+      "de": "Die Position ist ein Anteil des halben Würfels: 0 ist die Mitte, 1 und -1 sind die Seiten. Eine unbekannte Vorlage lässt das Spiel abstürzen. Fehlt einer der drei Winkel, sind alle 0. mine und instant_kill wirken nur in Kleinschreibung."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L120",
+      "src/Common/common_casteroidfield.cpp#L241",
+      "src/Server/server_classes.cpp#L5608",
+      "src/freelancer/Client/cli_asteroid_med.cpp#L66"
+     ]
+    }
+   ],
+   "example": "[Cube]\nxaxis_rotation = 0, 90, 180, 270\nyaxis_rotation = 0, 45, 120, 200\nzaxis_rotation = 0, 90, 180, 270\nasteroid = my_big_rock, 0.4, -0.2, 0.1, 0, 30, 0\nasteroid = my_gas_mine, -0.6, 0.5, 0, 0, 0, 0, mine"
+  },
+  {
+   "name": "Band",
+   "summary": {
+    "en": "A ring of dust and rocks at the edge of the field, visible from far away.",
+    "de": "Ein Ring aus Staub und Felsen am Rand des Feldes, der von weitem zu sehen ist."
+   },
+   "order": {
+    "en": "After [TexturePanels] and [Field].",
+    "de": "Nach [TexturePanels] und [Field]."
+   },
+   "keys": [
+    {
+     "name": "render_parts",
+     "summary": {
+      "en": "Number of pieces the visible part of the band is drawn from.",
+      "de": "Anzahl der Teile, aus denen der sichtbare Abschnitt des Bandes gezeichnet wird."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "notes": {
+      "en": "At most half of the ring is drawn.",
+      "de": "Es wird höchstens die Hälfte des Rings gezeichnet."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L250",
+      "src/freelancer/Client/cli_asteroid.cpp#L3447"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture of the band, a shape from [TexturePanels].",
+      "de": "Bild des Bandes, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L204"
+     ]
+    },
+    {
+     "name": "height",
+     "summary": {
+      "en": "Height of the band.",
+      "de": "Höhe des Bandes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L216"
+     ]
+    },
+    {
+     "name": "offset_dist",
+     "summary": {
+      "en": "How far the band lies inside the edge of the zone.",
+      "de": "Wie weit das Band innerhalb des Zonenrands liegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The radius is the zone size minus this value; negative values put it outside. Of offset_dist and offset_percent the last line counts.",
+      "de": "Der Radius ist die Zonengröße minus diesem Wert; negative Werte legen das Band nach außen. Von offset_dist und offset_percent zählt die letzte Zeile."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L220",
+      "src/freelancer/Client/cli_asteroid.cpp#L3350"
+     ]
+    },
+    {
+     "name": "offset_percent",
+     "summary": {
+      "en": "Radius of the band as a fraction of the zone size.",
+      "de": "Radius des Bandes als Anteil der Zonengröße."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "1 is the edge of the zone. It is not a percentage.",
+      "de": "1 ist der Rand der Zone. Es ist keine Prozentzahl."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L225",
+      "src/freelancer/Client/cli_asteroid.cpp#L3357"
+     ]
+    },
+    {
+     "name": "fade",
+     "summary": {
+      "en": "Distances for fading in and out.",
+      "de": "Entfernungen zum Ein- und Ausblenden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "fade-in starts",
+        "de": "Einblenden ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fully visible from",
+        "de": "voll sichtbar ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fade-out starts",
+        "de": "Ausblenden ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "gone at",
+        "de": "verschwunden ab"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Not in metres but in multiples of height: with height 1000, 2 means 2000 m.",
+      "de": "Nicht in Metern, sondern in Vielfachen von height: Bei height 1000 bedeutet 2 also 2000 m."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L236",
+      "src/freelancer/Client/cli_asteroid.cpp#L3318"
+     ]
+    },
+    {
+     "name": "texture_aspect",
+     "summary": {
+      "en": "Width of one picture as a multiple of height. Larger values stretch it and need fewer repeats.",
+      "de": "Breite eines Bildes als Vielfaches von height. Größere Werte strecken es und brauchen weniger Wiederholungen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L210",
+      "src/freelancer/Client/cli_asteroid.cpp#L3292"
+     ]
+    },
+    {
+     "name": "color_shift",
+     "summary": {
+      "en": "Multiplies the colors of the field for the band.",
+      "de": "Multipliziert die Farben des Feldes für das Band."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "1 is unchanged. The result is limited to full brightness.",
+      "de": "1 bedeutet unverändert. Das Ergebnis ist auf volle Helligkeit begrenzt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L230"
+     ]
+    },
+    {
+     "name": "ambient_intensity",
+     "summary": {
+      "en": "Multiplies the ambient light on the band.",
+      "de": "Multipliziert das Umgebungslicht auf dem Band."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L261"
+     ]
+    },
+    {
+     "name": "cull_mode",
+     "summary": {
+      "en": "Leaves out one side of the band: 1 or 2 skips one of the two drawing passes, 0 draws both.",
+      "de": "Lässt eine Seite des Bandes weg: 1 oder 2 überspringt einen der zwei Zeichendurchgänge, 0 zeichnet beide."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L257",
+      "src/freelancer/Client/cli_asteroid.cpp#L1694"
+     ]
+    },
+    {
+     "name": "vert_increase",
+     "summary": {
+      "en": "Multiplies the number of corners, for a rounder ring.",
+      "de": "Vervielfacht die Zahl der Eckpunkte für einen runderen Ring."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L243",
+      "src/freelancer/Client/cli_asteroid.cpp#L3294"
+     ]
+    }
+   ],
+   "example": "[Band]\nrender_parts = 8\nshape = my_dust_band\nheight = 6000\noffset_dist = 500\nfade = 1, 1.5, 20, 25\ntexture_aspect = 2\ncolor_shift = 1, 0.9, 0.8\nambient_intensity = 1\nvert_increase = 2"
+  },
+  {
+   "name": "ExclusionBand",
+   "summary": {
+    "en": "Such a band around an exclusion zone, so that the gap has a visible edge.",
+    "de": "Ein solches Band um eine Ausschlusszone, damit die Lücke einen sichtbaren Rand hat."
+   },
+   "order": {
+    "en": "After [TexturePanels]. One section for each zone.",
+    "de": "Nach [TexturePanels]. Eine Sektion pro Zone."
+   },
+   "keys": [
+    {
+     "name": "zone",
+     "summary": {
+      "en": "Zone the band goes around.",
+      "de": "Zone, um die das Band läuft."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "An unknown zone is logged. If several are given, the last valid one counts.",
+      "de": "Eine unbekannte Zone wird protokolliert. Bei mehreren Angaben zählt die letzte gültige."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L984"
+     ]
+    },
+    {
+     "name": "render_parts",
+     "summary": {
+      "en": "Number of pieces the visible part of the band is drawn from.",
+      "de": "Anzahl der Teile, aus denen der sichtbare Abschnitt des Bandes gezeichnet wird."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "notes": {
+      "en": "At most half of the ring is drawn.",
+      "de": "Es wird höchstens die Hälfte des Rings gezeichnet."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L250",
+      "src/freelancer/Client/cli_asteroid.cpp#L3447"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture of the band, a shape from [TexturePanels].",
+      "de": "Bild des Bandes, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L204"
+     ]
+    },
+    {
+     "name": "height",
+     "summary": {
+      "en": "Height of the band.",
+      "de": "Höhe des Bandes."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1000",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L216"
+     ]
+    },
+    {
+     "name": "offset_dist",
+     "summary": {
+      "en": "How far the band lies inside the edge of the zone.",
+      "de": "Wie weit das Band innerhalb des Zonenrands liegt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "The radius is the zone size minus this value; negative values put it outside. Of offset_dist and offset_percent the last line counts.",
+      "de": "Der Radius ist die Zonengröße minus diesem Wert; negative Werte legen das Band nach außen. Von offset_dist und offset_percent zählt die letzte Zeile."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L220",
+      "src/freelancer/Client/cli_asteroid.cpp#L3350"
+     ]
+    },
+    {
+     "name": "offset_percent",
+     "summary": {
+      "en": "Radius of the band as a fraction of the zone size.",
+      "de": "Radius des Bandes als Anteil der Zonengröße."
+     },
+     "values": [
+      {
+       "type": "float"
+      }
+     ],
+     "notes": {
+      "en": "1 is the edge of the zone. It is not a percentage.",
+      "de": "1 ist der Rand der Zone. Es ist keine Prozentzahl."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L225",
+      "src/freelancer/Client/cli_asteroid.cpp#L3357"
+     ]
+    },
+    {
+     "name": "fade",
+     "summary": {
+      "en": "Distances for fading in and out.",
+      "de": "Entfernungen zum Ein- und Ausblenden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "fade-in starts",
+        "de": "Einblenden ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fully visible from",
+        "de": "voll sichtbar ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "fade-out starts",
+        "de": "Ausblenden ab"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "gone at",
+        "de": "verschwunden ab"
+       }
+      }
+     ],
+     "notes": {
+      "en": "Not in metres but in multiples of height: with height 1000, 2 means 2000 m.",
+      "de": "Nicht in Metern, sondern in Vielfachen von height: Bei height 1000 bedeutet 2 also 2000 m."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L236",
+      "src/freelancer/Client/cli_asteroid.cpp#L3318"
+     ]
+    },
+    {
+     "name": "texture_aspect",
+     "summary": {
+      "en": "Width of one picture as a multiple of height. Larger values stretch it and need fewer repeats.",
+      "de": "Breite eines Bildes als Vielfaches von height. Größere Werte strecken es und brauchen weniger Wiederholungen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L210",
+      "src/freelancer/Client/cli_asteroid.cpp#L3292"
+     ]
+    },
+    {
+     "name": "color_shift",
+     "summary": {
+      "en": "Multiplies the colors of the field for the band.",
+      "de": "Multipliziert die Farben des Feldes für das Band."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "1 is unchanged. The result is limited to full brightness.",
+      "de": "1 bedeutet unverändert. Das Ergebnis ist auf volle Helligkeit begrenzt."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L230"
+     ]
+    },
+    {
+     "name": "ambient_intensity",
+     "summary": {
+      "en": "Multiplies the ambient light on the band.",
+      "de": "Multipliziert das Umgebungslicht auf dem Band."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L261"
+     ]
+    },
+    {
+     "name": "cull_mode",
+     "summary": {
+      "en": "Leaves out one side of the band: 1 or 2 skips one of the two drawing passes, 0 draws both.",
+      "de": "Lässt eine Seite des Bandes weg: 1 oder 2 überspringt einen der zwei Zeichendurchgänge, 0 zeichnet beide."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L257",
+      "src/freelancer/Client/cli_asteroid.cpp#L1694"
+     ]
+    },
+    {
+     "name": "vert_increase",
+     "summary": {
+      "en": "Multiplies the number of corners, for a rounder ring.",
+      "de": "Vervielfacht die Zahl der Eckpunkte für einen runderen Ring."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L243",
+      "src/freelancer/Client/cli_asteroid.cpp#L3294"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AsteroidBillboards",
+   "summary": {
+    "en": "Flat pictures of rocks that fill the distance.",
+    "de": "Flache Bilder von Felsen, die die Ferne füllen."
+   },
+   "order": {
+    "en": "After [TexturePanels] and [Field]. Only one per field: a second one overwrites the first.",
+    "de": "Nach [TexturePanels] und [Field]. Nur eine pro Feld: Eine zweite überschreibt die erste."
+   },
+   "keys": [
+    {
+     "name": "count",
+     "summary": {
+      "en": "Number of pictures around the player.",
+      "de": "Anzahl der Bilder um den Spieler."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "100"
+      }
+     ],
+     "notes": {
+      "en": "Raised to the highest billboard_count of the exclusion zones.",
+      "de": "Wird auf den höchsten billboard_count der Ausschlusszonen angehoben."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L466"
+     ]
+    },
+    {
+     "name": "start_dist",
+     "summary": {
+      "en": "Distance at which the pictures begin.",
+      "de": "Entfernung, ab der die Bilder beginnen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1500",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Should fit fill_dist, so that the pictures begin where the real rocks end.",
+      "de": "Sollte zu fill_dist passen, damit die Bilder dort beginnen, wo die echten Felsen aufhören."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L483",
+      "src/freelancer/Client/cli_asteroid.cpp#L571"
+     ]
+    },
+    {
+     "name": "fade_dist_percent",
+     "summary": {
+      "en": "Share of the depth used for fading in and out.",
+      "de": "Anteil der Tiefe, der zum Ein- und Ausblenden dient."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.3",
+       "min": 0,
+       "max": 1
+      }
+     ],
+     "notes": {
+      "en": "0 to 1, not a percentage.",
+      "de": "0 bis 1, keine Prozentzahl."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L487"
+     ]
+    },
+    {
+     "name": "shape",
+     "summary": {
+      "en": "Picture, a shape from [TexturePanels].",
+      "de": "Bild, ein Shape aus [TexturePanels]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "shape"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L460"
+     ]
+    },
+    {
+     "name": "size",
+     "summary": {
+      "en": "Smallest and largest size; each picture gets a random one in between.",
+      "de": "Kleinste und größte Größe; jedes Bild bekommt eine zufällige dazwischen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "smallest",
+        "de": "kleinste"
+       },
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "largest",
+        "de": "größte"
+       },
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L470"
+     ]
+    },
+    {
+     "name": "color_shift",
+     "summary": {
+      "en": "Multiplies the color of the field for the pictures.",
+      "de": "Multipliziert die Farbe des Feldes für die Bilder."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Only affects diffuse_color.",
+      "de": "Wirkt nur auf diffuse_color."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L500",
+      "src/freelancer/Client/cli_asteroid.cpp#L440"
+     ]
+    },
+    {
+     "name": "ambient_intensity",
+     "summary": {
+      "en": "Multiplies the ambient light on the pictures.",
+      "de": "Multipliziert das Umgebungslicht auf den Bildern."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L496"
+     ]
+    }
+   ],
+   "example": "[AsteroidBillboards]\ncount = 300\nstart_dist = 1200\nfade_dist_percent = 0.4\nshape = my_far_rocks\ncolor_shift = 1, 1, 1\nambient_intensity = 1\nsize = 40, 90"
+  },
+  {
+   "name": "DynamicAsteroids",
+   "summary": {
+    "en": "Small pieces drifting around the player. Only these can drop loot.",
+    "de": "Kleine Brocken, die um den Spieler treiben. Nur sie können Beute geben."
+   },
+   "order": {
+    "en": "Several sections add several groups.",
+    "de": "Mehrere Sektionen ergeben mehrere Gruppen."
+   },
+   "keys": [
+    {
+     "name": "asteroid",
+     "summary": {
+      "en": "Template, a [DynamicAsteroid].",
+      "de": "Vorlage, ein [DynamicAsteroid]."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "dynamic asteroid"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "An unknown one is logged and nothing appears.",
+      "de": "Eine unbekannte wird protokolliert und es erscheint nichts."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L433"
+     ]
+    },
+    {
+     "name": "count",
+     "summary": {
+      "en": "Number of pieces around the player.",
+      "de": "Anzahl der Brocken um den Spieler."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "10"
+      }
+     ],
+     "notes": {
+      "en": "At a low detail setting only down to half as many appear.",
+      "de": "Bei niedriger Detaileinstellung erscheinen bis zu halb so viele."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L455",
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L493"
+     ]
+    },
+    {
+     "name": "placement_radius",
+     "summary": {
+      "en": "Radius around the player in which they appear.",
+      "de": "Radius um den Spieler, in dem sie erscheinen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "150",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "New ones appear between 70 and 100 percent of the radius.",
+      "de": "Neue erscheinen zwischen 70 und 100 Prozent des Radius."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L460"
+     ]
+    },
+    {
+     "name": "max_velocity",
+     "summary": {
+      "en": "Highest random speed.",
+      "de": "Höchste zufällige Geschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m/s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L467"
+     ]
+    },
+    {
+     "name": "max_angular_velocity",
+     "summary": {
+      "en": "Highest random rotation speed.",
+      "de": "Höchste zufällige Drehgeschwindigkeit."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "5"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L471"
+     ]
+    },
+    {
+     "name": "color_shift",
+     "summary": {
+      "en": "Multiplies the color of the field for these pieces.",
+      "de": "Multipliziert die Farbe des Feldes für diese Brocken."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "red",
+        "de": "Rot"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "green",
+        "de": "Grün"
+       },
+       "default": "1"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "blue",
+        "de": "Blau"
+       },
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L475"
+     ]
+    },
+    {
+     "name": "zone",
+     "summary": {
+      "en": "Only in this zone instead of the whole field.",
+      "de": "Nur in dieser Zone statt im ganzen Feld."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "notes": {
+      "en": "An unknown zone is logged; then the whole field counts.",
+      "de": "Eine unbekannte Zone wird protokolliert; dann gilt das ganze Feld."
+     },
+     "source": [
+      "src/freelancer/Client/cli_asteroid.cpp#L1048"
+     ]
+    },
+    {
+     "name": "placement_offset",
+     "summary": {
+      "en": "Written in almost all original files, but the game never reads it.",
+      "de": "Steht in fast allen Originaldateien, wird vom Spiel aber nie gelesen."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[DynamicAsteroids]\nasteroid = my_small_rock\ncount = 20\nplacement_radius = 200\nmax_velocity = 30\nmax_angular_velocity = 4\ncolor_shift = 1, 1, 1"
+  },
+  {
+   "name": "LootableZone",
+   "summary": {
+    "en": "Loot from shooting the drifting pieces.",
+    "de": "Beute beim Abschießen der treibenden Brocken."
+   },
+   "keys": [
+    {
+     "name": "zone",
+     "summary": {
+      "en": "Zone with this loot.",
+      "de": "Zone mit dieser Beute."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "zone"
+      }
+     ],
+     "notes": {
+      "en": "Without the key, or if the zone is unknown, the loot counts for the whole field. The first [LootableZone] whose zone fits is used.",
+      "de": "Ohne den Key oder bei unbekannter Zone gilt die Beute für das ganze Feld. Benutzt wird die erste passende [LootableZone]."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L370",
+      "src/Common/common_casteroidfield.cpp#L414"
+     ]
+    },
+    {
+     "name": "dynamic_loot_container",
+     "summary": {
+      "en": "Container the loot floats in.",
+      "de": "Behälter, in dem die Beute schwebt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "The section only counts if this key or dynamic_loot_commodity is set.",
+      "de": "Die Sektion zählt nur, wenn dieser Key oder dynamic_loot_commodity gesetzt ist."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L358"
+     ]
+    },
+    {
+     "name": "dynamic_loot_commodity",
+     "summary": {
+      "en": "Commodity that drops.",
+      "de": "Ware, die herausfällt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "commodity"
+      }
+     ],
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L364"
+     ]
+    },
+    {
+     "name": "dynamic_loot_count",
+     "summary": {
+      "en": "Smallest and largest amount.",
+      "de": "Kleinste und größte Menge."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "smallest",
+        "de": "kleinste"
+       },
+       "default": "1",
+       "min": 1
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "largest",
+        "de": "größte"
+       },
+       "default": "1",
+       "min": 1
+      }
+     ],
+     "notes": {
+      "en": "If the second value is smaller, it counts for both. Always give both values. At a low detail setting the amount can come out higher.",
+      "de": "Ist der zweite Wert kleiner, gilt er für beide. Immer beide Werte angeben. Bei niedriger Detaileinstellung kann die Menge höher ausfallen."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L376",
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L212"
+     ]
+    },
+    {
+     "name": "dynamic_loot_difficulty",
+     "summary": {
+      "en": "How rarely loot drops: the chance is 1 divided by this value.",
+      "de": "Wie selten Beute fällt: Die Chance ist 1 geteilt durch diesen Wert."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "1",
+       "min": 1,
+       "max": 100
+      }
+     ],
+     "notes": {
+      "en": "1 always gives loot, 20 on average every 20th time. Only hits by the player count.",
+      "de": "1 gibt immer Beute, 20 im Schnitt jedes 20. Mal. Nur Treffer des Spielers zählen."
+     },
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L391",
+      "src/freelancer/Client/cli_asteroid_dynamic.cpp#L206"
+     ]
+    },
+    {
+     "name": "asteroid_loot_container",
+     "summary": {
+      "en": "Recognized, but has no effect: fixed asteroids never drop loot.",
+      "de": "Wird erkannt, hat aber keine Wirkung: Feste Asteroiden geben nie Beute."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L402"
+     ]
+    },
+    {
+     "name": "asteroid_loot_commodity",
+     "summary": {
+      "en": "Recognized, but has no effect: fixed asteroids never drop loot.",
+      "de": "Wird erkannt, hat aber keine Wirkung: Feste Asteroiden geben nie Beute."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L402"
+     ]
+    },
+    {
+     "name": "asteroid_loot_count",
+     "summary": {
+      "en": "Recognized, but has no effect: fixed asteroids never drop loot.",
+      "de": "Wird erkannt, hat aber keine Wirkung: Feste Asteroiden geben nie Beute."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L402"
+     ]
+    },
+    {
+     "name": "asteroid_loot_difficulty",
+     "summary": {
+      "en": "Recognized, but has no effect: fixed asteroids never drop loot.",
+      "de": "Wird erkannt, hat aber keine Wirkung: Feste Asteroiden geben nie Beute."
+     },
+     "status": "ignored",
+     "source": [
+      "src/Common/common_casteroidfield.cpp#L402"
+     ]
+    }
+   ],
+   "example": "[LootableZone]\nzone = Zone_My01_rich_part\ndynamic_loot_container = lootcrate_ast_loot_metal\ndynamic_loot_commodity = commodity_my_ore\ndynamic_loot_count = 1, 4\ndynamic_loot_difficulty = 6"
+  },
+  {
+   "name": "properties",
+   "summary": {
+    "en": "Never read. Properties such as ore, ice or lava come from property_flags of the zone in the system file.",
+    "de": "Wird nie gelesen. Eigenschaften wie Erz, Eis oder Lava kommen von property_flags der Zone in der Systemdatei."
+   },
+   "keys": [
+    {
+     "name": "flag",
+     "summary": {
+      "en": "Has no effect, not even for the danger or type of the field.",
+      "de": "Hat keine Wirkung, auch nicht auf Gefahr oder Art des Feldes."
+     },
+     "status": "ignored"
+    }
+   ],
+   "status": "ignored"
+  }
+ ]
+}

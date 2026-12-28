@@ -1,0 +1,375 @@
+{
+  "id": "bodyparts",
+  "title": {
+    "en": "Bodies, heads and hands",
+    "de": "Körper, Köpfe und Hände"
+  },
+  "summary": {
+    "en": "Models of the characters on bases and in the comm window, their animations and detail levels. Costumes are put together from them.",
+    "de": "Modelle der Figuren auf Basen und im Funkfenster samt Animationen und Detailstufen. Daraus werden die Kostüme zusammengesetzt."
+  },
+  "found": {
+    "en": "[Data] bodyparts in freelancer.ini. The entry has to come before costumes.",
+    "de": "[Data] bodyparts in der freelancer.ini. Der Eintrag muss vor costumes stehen."
+  },
+  "sections": [
+    {
+      "name": "Animations",
+      "summary": {
+        "en": "Animation files that are always available.",
+        "de": "Animationsdateien, die immer bereitstehen."
+      },
+      "keys": [
+        {
+          "name": "anim",
+          "summary": {
+            "en": "Animation file (.anm).",
+            "de": "Animationsdatei (.anm)."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "source": [
+            "src/Common/common_costume.cpp#L478"
+          ]
+        },
+        {
+          "name": "preload",
+          "summary": {
+            "en": "Animation file to be loaded early, judging by the name.",
+            "de": "Dem Namen nach eine Animationsdatei, die früh geladen wird."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "status": "unclear",
+          "source": [
+            "src/Common/common_costume.cpp#L484"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DetailSwitchTable",
+      "summary": {
+        "en": "From which distance simpler models are used. Applies to all parts below it until the next table.",
+        "de": "Ab welcher Entfernung einfachere Modelle benutzt werden. Gilt für alle Teile darunter bis zur nächsten Tabelle."
+      },
+      "keys": [
+        {
+          "name": "switch",
+          "summary": {
+            "en": "Distance for a level of detail. Values in between are calculated.",
+            "de": "Entfernung für eine Detailstufe. Werte dazwischen werden berechnet."
+          },
+          "values": [
+            {
+              "type": "float",
+              "label": {
+                "en": "Detail, 100 is the best model",
+                "de": "Detail, 100 ist das beste Modell"
+              },
+              "unit": "%"
+            },
+            {
+              "type": "float",
+              "label": {
+                "en": "Distance",
+                "de": "Entfernung"
+              }
+            }
+          ],
+          "repeat": "append",
+          "required": true,
+          "notes": {
+            "en": "Detail comes first, then distance. List the lines from the highest to the lowest detail. A table without any line crashes the game.",
+            "de": "Erst das Detail, dann die Entfernung. Die Zeilen vom höchsten zum niedrigsten Detail ordnen. Eine Tabelle ohne Zeile lässt das Spiel abstürzen."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L319",
+            "src/Common/common_costume.cpp#L268"
+          ]
+        },
+        {
+          "name": "fovx",
+          "summary": {
+            "en": "Field of view for which the distances were chosen. Other fields of view are converted.",
+            "de": "Sichtfeld, für das die Entfernungen gewählt wurden. Andere Sichtfelder werden umgerechnet."
+          },
+          "values": [
+            {
+              "type": "float",
+              "default": "40",
+              "unit": "deg"
+            }
+          ],
+          "source": [
+            "src/Common/common_costume.cpp#L325"
+          ]
+        },
+        {
+          "name": "sizex",
+          "summary": {
+            "en": "Read (default 1280), but never used.",
+            "de": "Wird gelesen (Vorgabe 1280), aber nie benutzt."
+          },
+          "status": "ignored",
+          "source": [
+            "src/Common/common_costume.cpp#L329"
+          ]
+        }
+      ],
+      "example": "[DetailSwitchTable]\nswitch = 100, 10\nswitch = 60, 30\nswitch = 10, 200"
+    },
+    {
+      "name": "PetalAnimations",
+      "summary": {
+        "en": "Animation files for the parts below it, until the next section of this kind.",
+        "de": "Animationsdateien für die Teile darunter, bis zur nächsten Sektion dieser Art."
+      },
+      "keys": [
+        {
+          "name": "anim",
+          "summary": {
+            "en": "Animation file (.anm).",
+            "de": "Animationsdatei (.anm)."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "source": [
+            "src/Common/common_costume.cpp#L504"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "summary": {
+        "en": "Sex of the parts below it, until the next section of this kind.",
+        "de": "Geschlecht der Teile darunter, bis zur nächsten Sektion dieser Art."
+      },
+      "keys": [
+        {
+          "name": "sex",
+          "summary": {
+            "en": "Decides which skeleton and animations fit.",
+            "de": "Entscheidet, welches Skelett und welche Animationen passen."
+          },
+          "values": [
+            {
+              "type": "enum",
+              "default": "none",
+              "options": [
+                {
+                  "value": "male"
+                },
+                {
+                  "value": "female"
+                },
+                {
+                  "value": "none"
+                }
+              ]
+            }
+          ],
+          "notes": {
+            "en": "An unknown word counts as none.",
+            "de": "Ein unbekanntes Wort zählt als none."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L458"
+          ]
+        },
+        {
+          "name": "nomotion",
+          "summary": {
+            "en": "Obsolete, only gives a warning.",
+            "de": "Veraltet, gibt nur eine Warnung aus."
+          },
+          "status": "ignored",
+          "source": [
+            "src/Common/common_costume.cpp#L453"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Body",
+      "aliases": [
+        "Head",
+        "LeftHand",
+        "RightHand"
+      ],
+      "summary": {
+        "en": "One body, head or hand. The section name says which.",
+        "de": "Ein Körper, Kopf oder eine Hand. Der Name der Sektion sagt, was es ist."
+      },
+      "order": {
+        "en": "Uses the last [Skeleton], [DetailSwitchTable] and [PetalAnimations] above it. Put new parts into the matching block, male or female.",
+        "de": "Benutzt die letzte [Skeleton], [DetailSwitchTable] und [PetalAnimations] darüber. Neue Teile gehören in den passenden Block, männlich oder weiblich."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name for costumes.ini.",
+            "de": "Name für die costumes.ini."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "bodypart"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Must not start with a digit: then only the number in front counts, and 01_head and 01_body are the same. If a nickname exists twice, the first section counts.",
+            "de": "Darf nicht mit einer Ziffer beginnen: Dann zählt nur die Zahl am Anfang, und 01_head und 01_body sind dasselbe. Gibt es einen Nickname doppelt, zählt die erste Sektion."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L348",
+            "src/Common/common_costume.cpp#L42"
+          ]
+        },
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model (.dfm).",
+            "de": "Modell (.dfm)."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Without nickname or mesh the part is dropped without a message.",
+            "de": "Ohne nickname oder mesh wird das Teil ohne Meldung verworfen."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L352",
+            "src/Common/common_costume.cpp#L364"
+          ]
+        },
+        {
+          "name": "multilevel",
+          "summary": {
+            "en": "Obsolete.",
+            "de": "Veraltet."
+          },
+          "status": "ignored",
+          "source": [
+            "src/Common/common_costume.cpp#L356"
+          ]
+        }
+      ],
+      "example": "[Head]\nnickname = my_pilot_head\nmesh = characters\\heads\\my_pilot_head.dfm"
+    },
+    {
+      "name": "Accessory",
+      "summary": {
+        "en": "Hat, headset, glasses and so on.",
+        "de": "Hut, Headset, Brille und Ähnliches."
+      },
+      "keys": [
+        {
+          "name": "nickname",
+          "summary": {
+            "en": "Name for costumes and base files.",
+            "de": "Name für Kostüme und Basisdateien."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "accessory"
+            }
+          ],
+          "required": true,
+          "notes": {
+            "en": "Must not start with a digit. The first of two equal nicknames counts.",
+            "de": "Darf nicht mit einer Ziffer beginnen. Von zwei gleichen Nicknames zählt der erste."
+          },
+          "source": [
+            "src/Common/common_costume.cpp#L395"
+          ]
+        },
+        {
+          "name": "mesh",
+          "summary": {
+            "en": "Model (.3db).",
+            "de": "Modell (.3db)."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "required": true,
+          "source": [
+            "src/Common/common_costume.cpp#L397"
+          ]
+        },
+        {
+          "name": "hardpoint",
+          "summary": {
+            "en": "Hardpoint on the accessory.",
+            "de": "Hardpoint am Accessoire."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/Common/common_costume.cpp#L399"
+          ]
+        },
+        {
+          "name": "body_hardpoint",
+          "summary": {
+            "en": "Hardpoint on the character to which it is attached.",
+            "de": "Hardpoint an der Figur, an dem es sitzt."
+          },
+          "values": [
+            {
+              "type": "nickname",
+              "of": "hardpoint"
+            }
+          ],
+          "source": [
+            "src/Common/common_costume.cpp#L401"
+          ]
+        },
+        {
+          "name": "material_library",
+          "summary": {
+            "en": "Additional material file (.mat).",
+            "de": "Zusätzliche Materialdatei (.mat)."
+          },
+          "values": [
+            {
+              "type": "path"
+            }
+          ],
+          "repeat": "append",
+          "source": [
+            "src/Common/common_costume.cpp#L403"
+          ]
+        }
+      ],
+      "example": "[Accessory]\nnickname = my_cap\nmesh = characters\\props\\my_cap.3db\nhardpoint = hp_hat\nbody_hardpoint = hp_hat"
+    }
+  ]
+}

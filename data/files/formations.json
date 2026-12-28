@@ -1,0 +1,143 @@
+{
+ "id": "formations",
+ "title": {
+  "en": "Formations",
+  "de": "Formationen"
+ },
+ "summary": {
+  "en": "The shapes in which NPC ships fly together. Encounter files, [FactionProps] and mission files refer to them by nickname.",
+  "de": "Die Anordnungen, in denen NPC-Schiffe zusammen fliegen. Encounter-Dateien, [FactionProps] und Missionsdateien verweisen per Nickname darauf."
+ },
+ "found": {
+  "en": "Fixed name missions\\formations.ini, read by the server.",
+  "de": "Fester Name missions\\formations.ini, vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "Formation",
+   "summary": {
+    "en": "One formation: a list of places relative to the leader.",
+    "de": "Eine Formation: eine Liste von Plätzen relativ zum Anführer."
+   },
+   "order": {
+    "en": "The order of the pos and pl_pos lines numbers the places.",
+    "de": "Die Reihenfolge der Zeilen mit pos und pl_pos nummeriert die Plätze."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the formation.",
+      "de": "Name der Formation."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "formation"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If the name exists twice, the first one counts.",
+      "de": "Gibt es den Namen doppelt, zählt die erste Formation."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L162"
+     ]
+    },
+    {
+     "name": "pos",
+     "summary": {
+      "en": "Place of one ship. The first line is the leader, usually 0, 0, 0; the next ships take the next lines.",
+      "de": "Platz eines Schiffs. Die erste Zeile ist der Anführer, meist 0, 0, 0; die nächsten Schiffe nehmen die nächsten Zeilen."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "repeat": "append",
+     "required": true,
+     "notes": {
+      "en": "x is right, y up, negative z is ahead. Give at least as many places as the largest encounter using it has ships: a surplus ship is created exactly at the place of the ship before it.",
+      "de": "x ist rechts, y oben, negatives z vorn. Mindestens so viele Plätze angeben, wie der größte Encounter damit Schiffe hat: Ein überzähliges Schiff entsteht genau am Platz des Schiffs davor."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L168",
+      "src/Content/DockQueues.cpp#L2183"
+     ]
+    },
+    {
+     "name": "pl_pos",
+     "summary": {
+      "en": "Place that is kept free for a player who joins the formation.",
+      "de": "Platz, der für einen Spieler freigehalten wird, der sich der Formation anschließt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "label": {
+        "en": "x",
+        "de": "x"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "y",
+        "de": "y"
+       },
+       "default": "0",
+       "unit": "m"
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "z",
+        "de": "z"
+       },
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "It shares the list with pos. Put it at the end, otherwise an NPC ship of an encounter loses its place. Without pl_pos a player gets no place in this formation.",
+      "de": "Steht in derselben Liste wie pos. An das Ende setzen, sonst verliert ein NPC-Schiff eines Encounters seinen Platz. Ohne pl_pos bekommt ein Spieler in dieser Formation keinen Platz."
+     },
+     "source": [
+      "src/Content/Encounters.cpp#L178",
+      "src/Content/DockQueues.cpp#L421"
+     ]
+    }
+   ],
+   "example": "[Formation]\nnickname = my_wing\npos = 0, 0, 0\npos = 80, 0, 60\npos = -80, 0, 60\npl_pos = 0, 40, 90"
+  }
+ ]
+}

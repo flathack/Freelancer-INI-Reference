@@ -1,0 +1,139 @@
+{
+ "id": "empathy",
+ "title": {
+  "en": "Reputation changes",
+  "de": "Rufänderungen"
+ },
+ "summary": {
+  "en": "How your reputation changes when you destroy ships of a faction or fly missions for it, and which other factions react to that.",
+  "de": "Wie sich der Ruf ändert, wenn man Schiffe einer Fraktion zerstört oder Missionen für sie fliegt, und welche anderen Fraktionen darauf reagieren."
+ },
+ "found": {
+  "en": "Fixed name missions\\empathy.ini, read by the server.",
+  "de": "Fester Name missions\\empathy.ini, vom Server gelesen."
+ },
+ "sections": [
+  {
+   "name": "RepChangeEffects",
+   "summary": {
+    "en": "The effects of one faction.",
+    "de": "Die Auswirkungen einer Fraktion."
+   },
+   "keys": [
+    {
+     "name": "group",
+     "summary": {
+      "en": "The faction whose ship was destroyed or whose mission was flown.",
+      "de": "Die Fraktion, deren Schiff zerstört oder deren Mission geflogen wurde."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a faction has two sections, the first one counts.",
+      "de": "Hat eine Fraktion zwei Sektionen, zählt die erste."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L964"
+     ]
+    },
+    {
+     "name": "event",
+     "summary": {
+      "en": "Change of the reputation with this faction for one event.",
+      "de": "Änderung des Rufs bei dieser Fraktion für ein Ereignis."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "label": {
+        "en": "Event",
+        "de": "Ereignis"
+       },
+       "options": [
+        {
+         "value": "object_destruction",
+         "en": "one of its ships or stations destroyed",
+         "de": "eines ihrer Schiffe oder Objekte zerstört"
+        },
+        {
+         "value": "random_mission_success",
+         "en": "mission fulfilled",
+         "de": "Mission erfüllt"
+        },
+        {
+         "value": "random_mission_failure",
+         "en": "mission failed",
+         "de": "Mission gescheitert"
+        },
+        {
+         "value": "random_mission_abortion",
+         "en": "mission aborted",
+         "de": "Mission abgebrochen"
+        }
+       ]
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Change",
+        "de": "Änderung"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "For the same event the last line counts. Unknown events are skipped. Reputation changed this way stays between -0.9 and 0.9.",
+      "de": "Beim selben Ereignis zählt die letzte Zeile. Unbekannte Ereignisse werden übergangen. So geänderter Ruf bleibt zwischen -0,9 und 0,9."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L968",
+      "src/Content/FactionProps.cpp#L1105",
+      "src/Content/FactionProps.cpp#L200"
+     ]
+    },
+    {
+     "name": "empathy_rate",
+     "summary": {
+      "en": "How strongly another faction shares the change: its reputation changes by event value times this factor.",
+      "de": "Wie stark eine andere Fraktion mitzieht: Ihr Ruf ändert sich um Ereigniswert mal diesen Faktor."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "faction",
+       "label": {
+        "en": "Other faction",
+        "de": "Andere Fraktion"
+       }
+      },
+      {
+       "type": "float",
+       "label": {
+        "en": "Factor",
+        "de": "Faktor"
+       },
+       "default": "0"
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "Negative means enemy: it is pleased when you harm the faction. Factions with a negative factor are also taken as opponents in random missions, the most negative first.",
+      "de": "Negativ heißt Feind: Er freut sich, wenn man der Fraktion schadet. Fraktionen mit negativem Faktor dienen in Zufallsmissionen auch als Gegner, die negativste zuerst."
+     },
+     "source": [
+      "src/Content/FactionProps.cpp#L958",
+      "src/Content/FactionProps.cpp#L1045",
+      "src/Content/FactionProps.cpp#L1088"
+     ]
+    }
+   ],
+   "example": "[RepChangeEffects]\ngroup = fc_my_grp\nevent = object_destruction, -0.03\nevent = random_mission_success, 0.08\nevent = random_mission_failure, -0.03\nevent = random_mission_abortion, -0.05\nempathy_rate = li_p_grp, -0.4\nempathy_rate = co_shi_grp, 0.2"
+  }
+ ]
+}

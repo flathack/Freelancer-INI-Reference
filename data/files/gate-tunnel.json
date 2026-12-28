@@ -1,0 +1,630 @@
+{
+ "id": "gate-tunnel",
+ "title": {
+  "en": "Jump tunnels",
+  "de": "Sprungtunnel"
+ },
+ "summary": {
+  "en": "The tunnel you fly through during a jump between two systems.",
+  "de": "Der Tunnel, durch den man beim Sprung zwischen zwei Systemen fliegt."
+ },
+ "found": {
+  "en": "Listed with \"gate_tunnels = ...\" in the [Data] section of freelancer.ini. Read every time space is entered.",
+  "de": "Steht mit „gate_tunnels = ...“ in der Sektion [Data] der freelancer.ini. Wird bei jedem Eintritt in den Weltraum gelesen."
+ },
+ "sections": [
+  {
+   "name": "gate_tunnel",
+   "summary": {
+    "en": "One tunnel. The jump effect of a gate picks it with jump_tunnel.",
+    "de": "Ein Tunnel. Der Sprungeffekt eines Tors wählt ihn mit jump_tunnel."
+   },
+   "order": {
+    "en": "Each tunnel is followed by its [layer] sections.",
+    "de": "Auf jeden Tunnel folgen seine [layer]-Sektionen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the tunnel.",
+      "de": "Name des Tunnels."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "gate tunnel"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, the first one counts.",
+      "de": "Gibt es einen Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1071"
+     ]
+    },
+    {
+     "name": "write_depth_buffer",
+     "summary": {
+      "en": "0 lets things behind the tunnel wall shine through; everything else makes the wall cover them.",
+      "de": "Bei 0 scheint durch, was hinter der Tunnelwand liegt, bei allem anderen verdeckt die Wand es."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "Write 0, not false.",
+      "de": "0 schreiben, nicht false."
+     },
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1073"
+     ]
+    },
+    {
+     "name": "num_spline_control_points",
+     "summary": {
+      "en": "Number of bends in the tunnel.",
+      "de": "Anzahl der Biegungen im Tunnel."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "11"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1078"
+     ]
+    },
+    {
+     "name": "x_range",
+     "summary": {
+      "en": "How far the tunnel swings sideways, over the full width.",
+      "de": "Wie weit der Tunnel seitlich ausschlägt, über die ganze Breite."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1080"
+     ]
+    },
+    {
+     "name": "y_range",
+     "summary": {
+      "en": "How far the tunnel swings up and down, over the full height.",
+      "de": "Wie weit der Tunnel nach oben und unten ausschlägt, über die ganze Höhe."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1082"
+     ]
+    },
+    {
+     "name": "z_range",
+     "summary": {
+      "en": "Length of the tunnel.",
+      "de": "Länge des Tunnels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1084"
+     ]
+    },
+    {
+     "name": "min_radius",
+     "summary": {
+      "en": "Smallest radius of the tunnel.",
+      "de": "Kleinster Radius des Tunnels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1086"
+     ]
+    },
+    {
+     "name": "max_radius",
+     "summary": {
+      "en": "Largest radius. The width changes at random between the two.",
+      "de": "Größter Radius. Die Weite wechselt zufällig zwischen beiden."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "50",
+       "unit": "m"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1088"
+     ]
+    },
+    {
+     "name": "far_radius_factor",
+     "summary": {
+      "en": "Factor for the radius at the far end. 0 lets the tunnel run out to a point.",
+      "de": "Faktor für den Radius am fernen Ende. Bei 0 läuft der Tunnel spitz zu."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1090"
+     ]
+    },
+    {
+     "name": "min_speed",
+     "summary": {
+      "en": "Speed at the start, as a fraction of the tunnel per second.",
+      "de": "Tempo am Anfang, als Anteil des Tunnels pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.00003"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1092"
+     ]
+    },
+    {
+     "name": "max_speed",
+     "summary": {
+      "en": "Full speed, as a fraction of the tunnel per second.",
+      "de": "Höchsttempo, als Anteil des Tunnels pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.06"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1094"
+     ]
+    },
+    {
+     "name": "time_to_max_speed",
+     "summary": {
+      "en": "Time until full speed is reached.",
+      "de": "Zeit, bis das Höchsttempo erreicht ist."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "8",
+       "unit": "s"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1096"
+     ]
+    },
+    {
+     "name": "num_t_steps",
+     "summary": {
+      "en": "Number of sections the tunnel is drawn with along its length. More looks smoother and costs more.",
+      "de": "In wie viele Abschnitte der Tunnel der Länge nach zerlegt wird. Mehr sieht glatter aus und kostet mehr Leistung."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "200"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1098"
+     ]
+    },
+    {
+     "name": "num_s_steps",
+     "summary": {
+      "en": "Number of corners around the tunnel.",
+      "de": "Anzahl der Ecken rund um den Tunnel."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "12"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1100"
+     ]
+    },
+    {
+     "name": "min_rotation",
+     "summary": {
+      "en": "Read, but without any visible effect.",
+      "de": "Wird gelesen, hat aber keine sichtbare Wirkung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-3.14159",
+       "unit": "rad"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1102"
+     ]
+    },
+    {
+     "name": "max_rotation",
+     "summary": {
+      "en": "Read, but without any visible effect.",
+      "de": "Wird gelesen, hat aber keine sichtbare Wirkung."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "3.14159",
+       "unit": "rad"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1104"
+     ]
+    },
+    {
+     "name": "min_rgb",
+     "summary": {
+      "en": "Lower limit of the random colour change along the tunnel. It is added to the colour of the layers.",
+      "de": "Untere Grenze der zufälligen Farbänderung entlang des Tunnels. Sie kommt zur Farbe der Schichten hinzu."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "0",
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "The blue value is not used: blue changes together with red.",
+      "de": "Der Blauwert wird nicht benutzt: Blau ändert sich zusammen mit Rot."
+     },
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1106"
+     ]
+    },
+    {
+     "name": "max_rgb",
+     "summary": {
+      "en": "Upper limit of the random colour change.",
+      "de": "Obere Grenze der zufälligen Farbänderung."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "0",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "0",
+       "unit": "0-255"
+      }
+     ],
+     "notes": {
+      "en": "The blue value is not used: blue changes together with red.",
+      "de": "Der Blauwert wird nicht benutzt: Blau ändert sich zusammen mit Rot."
+     },
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1119"
+     ]
+    },
+    {
+     "name": "near_alpha",
+     "summary": {
+      "en": "Not read here, only in [layer].",
+      "de": "Wird hier nicht gelesen, nur in [layer]."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "far_alpha",
+     "summary": {
+      "en": "Not read here, only in [layer].",
+      "de": "Wird hier nicht gelesen, nur in [layer]."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "fade_distance",
+     "summary": {
+      "en": "The game does not read this key.",
+      "de": "Das Spiel liest diesen Key nicht."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[gate_tunnel]\nnickname = my_blue_tunnel\nwrite_depth_buffer = 0\nnum_spline_control_points = 9\nx_range = 300\ny_range = 300\nz_range = 20000\nmin_radius = 60\nmax_radius = 90\nmax_speed = 0.08\ntime_to_max_speed = 3\n\n[layer]\ntexture = jumptube\ncolor = 40, 90, 255\nnear_alpha = 1\nfar_alpha = 0.2"
+  },
+  {
+   "name": "layer",
+   "summary": {
+    "en": "One skin of the tunnel wall. The first is blended normally, the second is added as light.",
+    "de": "Eine Schicht der Tunnelwand. Die erste wird normal überblendet, die zweite als Licht addiert."
+   },
+   "order": {
+    "en": "Belongs to the [gate_tunnel] before it, at most two per tunnel. A [layer] before the first [gate_tunnel] crashes the game.",
+    "de": "Gehört zur [gate_tunnel] davor, höchstens zwei pro Tunnel. Eine [layer] vor der ersten [gate_tunnel] lässt das Spiel abstürzen."
+   },
+   "keys": [
+    {
+     "name": "texture",
+     "summary": {
+      "en": "Texture of the layer.",
+      "de": "Textur der Schicht."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect shape"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "A name from the files listed with effect_shapes in freelancer.ini.",
+      "de": "Ein Name aus den Dateien, die in der freelancer.ini mit effect_shapes eingetragen sind."
+     },
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1206"
+     ]
+    },
+    {
+     "name": "color",
+     "summary": {
+      "en": "Colour of the layer.",
+      "de": "Farbe der Schicht."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "127",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "127",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "127",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1178"
+     ]
+    },
+    {
+     "name": "near_alpha",
+     "summary": {
+      "en": "Opacity close to the viewer.",
+      "de": "Deckkraft nahe beim Betrachter."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1190"
+     ]
+    },
+    {
+     "name": "far_alpha",
+     "summary": {
+      "en": "Opacity at the far end.",
+      "de": "Deckkraft am fernen Ende."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1192"
+     ]
+    },
+    {
+     "name": "near_alpha_factor",
+     "summary": {
+      "en": "Not read, although the original file uses it. The key is called near_alpha.",
+      "de": "Wird nicht gelesen, obwohl die Originaldatei ihn benutzt. Der Key heißt near_alpha."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "far_alpha_factor",
+     "summary": {
+      "en": "Not read, although the original file uses it. The key is called far_alpha.",
+      "de": "Wird nicht gelesen, obwohl die Originaldatei ihn benutzt. Der Key heißt far_alpha."
+     },
+     "status": "ignored"
+    },
+    {
+     "name": "radius_factor",
+     "summary": {
+      "en": "Factor for the radius of this layer.",
+      "de": "Faktor für den Radius dieser Schicht."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1194"
+     ]
+    },
+    {
+     "name": "u_offset",
+     "summary": {
+      "en": "Start position of the texture around the tunnel.",
+      "de": "Startposition der Textur rund um den Tunnel."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1196"
+     ]
+    },
+    {
+     "name": "v_offset",
+     "summary": {
+      "en": "Start position of the texture along the tunnel.",
+      "de": "Startposition der Textur entlang des Tunnels."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1198"
+     ]
+    },
+    {
+     "name": "du",
+     "summary": {
+      "en": "How fast the texture turns around the tunnel, in texture widths per second.",
+      "de": "Wie schnell die Textur um den Tunnel wandert, in Texturbreiten pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.09"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1200"
+     ]
+    },
+    {
+     "name": "dv",
+     "summary": {
+      "en": "How fast the texture moves along the tunnel, in texture lengths per second.",
+      "de": "Wie schnell die Textur den Tunnel entlangwandert, in Texturlängen pro Sekunde."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.07"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1202"
+     ]
+    },
+    {
+     "name": "v_scale",
+     "summary": {
+      "en": "How often the texture repeats along the tunnel.",
+      "de": "Wie oft sich die Textur entlang des Tunnels wiederholt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "10"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/gate_tunnel.cpp#L1204"
+     ]
+    }
+   ]
+  }
+ ]
+}

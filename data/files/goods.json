@@ -1,0 +1,563 @@
+{
+ "id": "goods",
+ "title": {
+  "en": "Goods",
+  "de": "Goods"
+ },
+ "summary": {
+  "en": "Turns equipment, commodities and ships into something that can be bought and sold: base price, icon and name in the shop. Where it is available is in the market files.",
+  "de": "Macht aus Ausrüstung, Waren und Schiffen etwas, das man kaufen und verkaufen kann: Grundpreis, Symbol und Name im Shop. Wo es das gibt, steht in den Marktdateien."
+ },
+ "found": {
+  "en": "Each file is entered in freelancer.ini under [Data] with goods = path. The files are loaded in that order, after the equipment files.",
+  "de": "Jede Datei steht in freelancer.ini unter [Data] mit goods = Pfad. Geladen wird in dieser Reihenfolge, nach den Ausrüstungsdateien."
+ },
+ "sections": [
+  {
+   "name": "Good",
+   "summary": {
+    "en": "One good. Commodities and equipment need one section, a ship needs two: the ShipHull with the price and the Ship with the hull and the parts it is sold with.",
+    "de": "Ein Good. Waren und Ausrüstung brauchen eine Sektion, ein Schiff zwei: das ShipHull mit dem Preis und das Ship mit dem Rumpf und den Teilen, mit denen es verkauft wird."
+   },
+   "order": {
+    "en": "price before the good_/bad_ prices, and a ShipHull before the Ship that refers to it.",
+    "de": "price vor den good_-/bad_-Preisen und ein ShipHull vor dem Ship, das darauf verweist."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the good. Markets refer to it.",
+      "de": "Name des Goods. Märkte verweisen darauf."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Give it the same nickname as the equipment, otherwise there is a warning. If a nickname exists twice, the second section is dropped without a message.",
+      "de": "Denselben Nickname wie die Ausrüstung nehmen, sonst gibt es eine Warnung. Bei einem doppelten Nickname wird die zweite Sektion ohne Meldung verworfen."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L328"
+     ]
+    },
+    {
+     "name": "category",
+     "summary": {
+      "en": "Kind of good. It decides which keys are needed and which dealer sells it.",
+      "de": "Art des Goods. Sie bestimmt, welche Keys nötig sind und welcher Händler es verkauft."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "Commodity",
+         "en": "goods for the commodity dealer: equipment, price, combinable = true",
+         "de": "Ware beim Warenhändler: equipment, price, combinable = true"
+        },
+        {
+         "value": "Equipment",
+         "en": "equipment and ammunition for the equipment dealer: equipment, price, item_icon or shop_archetype; free_ammo for launchers",
+         "de": "Ausrüstung und Munition beim Ausrüstungshändler: equipment, price, item_icon oder shop_archetype; free_ammo bei Werfern"
+        },
+        {
+         "value": "ShipHull",
+         "en": "the bare ship: ship, price, item_icon",
+         "de": "das nackte Schiff: ship, price, item_icon"
+        },
+        {
+         "value": "Ship",
+         "en": "the package the ship dealer sells: hull and addon lines",
+         "de": "das Paket, das der Schiffshändler verkauft: hull und addon-Zeilen"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "Any other word is an error, and the good then belongs to no dealer.",
+      "de": "Jedes andere Wort ist ein Fehler, das Good gehört dann zu keinem Händler."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L356"
+     ]
+    },
+    {
+     "name": "equipment",
+     "summary": {
+      "en": "Commodity and Equipment: the record from the equipment files that is sold.",
+      "de": "Commodity und Equipment: der Datensatz aus den Ausrüstungsdateien, der verkauft wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment"
+      }
+     ],
+     "notes": {
+      "en": "Required for these two categories. If the equipment does not exist, the game crashes while loading.",
+      "de": "Bei diesen beiden Arten Pflicht. Gibt es die Ausrüstung nicht, stürzt das Spiel beim Laden ab."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L339",
+      "src/Common/common_goodinfo.cpp#L520"
+     ]
+    },
+    {
+     "name": "ship",
+     "summary": {
+      "en": "ShipHull: the ship from shiparch.ini.",
+      "de": "ShipHull: das Schiff aus shiparch.ini."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "ship"
+      }
+     ],
+     "source": [
+      "src/Common/common_goodinfo.cpp#L378"
+     ]
+    },
+    {
+     "name": "hull",
+     "summary": {
+      "en": "Ship: the ShipHull good this package is built on.",
+      "de": "Ship: das ShipHull-Good, auf dem das Paket aufbaut."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "good"
+      }
+     ],
+     "notes": {
+      "en": "Has to be loaded earlier, so be further up in the file. Otherwise the game crashes while loading.",
+      "de": "Muss vorher geladen sein, also weiter oben in der Datei stehen. Sonst stürzt das Spiel beim Laden ab."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L445"
+     ]
+    },
+    {
+     "name": "addon",
+     "summary": {
+      "en": "Ship: a piece of equipment the ship is sold with. One line per piece.",
+      "de": "Ship: ein Ausrüstungsteil, mit dem das Schiff verkauft wird. Eine Zeile pro Teil."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment",
+       "label": {
+        "en": "Equipment",
+        "de": "Ausrüstung"
+       }
+      },
+      {
+       "type": "text",
+       "label": {
+        "en": "Hardpoint or internal",
+        "de": "Hardpoint oder internal"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Count",
+        "de": "Anzahl"
+       },
+       "default": "1",
+       "min": 1
+      },
+      {
+       "type": "enum",
+       "label": {
+        "en": "Equipment level",
+        "de": "Ausbaustufe"
+       },
+       "options": [
+        {
+         "value": "mid",
+         "en": "read, but never used",
+         "de": "wird gelesen, aber nie benutzt"
+        },
+        {
+         "value": "high",
+         "en": "read, but never used",
+         "de": "wird gelesen, aber nie benutzt"
+        }
+       ],
+       "optional": true
+      }
+     ],
+     "repeat": "append",
+     "notes": {
+      "en": "internal is for parts without a hardpoint: engine, power plant, scanner. A line with mid or high as fourth value does not end up on the ship.",
+      "de": "internal ist für Teile ohne Hardpoint: Antrieb, Reaktor, Scanner. Eine Zeile mit mid oder high als viertem Wert kommt nicht ans Schiff."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L457",
+      "src/freelancer/Client/nn_ship_trader.cpp#L185"
+     ]
+    },
+    {
+     "name": "price",
+     "summary": {
+      "en": "Base price. The market of a base multiplies it by its own factor.",
+      "de": "Grundpreis. Der Markt einer Basis multipliziert ihn mit seinem eigenen Faktor."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "0",
+       "unit": "credits"
+      }
+     ],
+     "notes": {
+      "en": "A Ship has no price of its own: the dealer adds up the hull and all addons that are goods themselves.",
+      "de": "Ein Ship hat keinen eigenen Preis: Der Händler zählt den Rumpf und alle addons zusammen, die selbst ein Good sind."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L382",
+      "src/Common/common_basedata.cpp#L489"
+     ]
+    },
+    {
+     "name": "combinable",
+     "summary": {
+      "en": "true: units are stacked on one line and sell at full price. false: every piece is separate and sells for 30 % of the price times its condition.",
+      "de": "true: Stücke liegen gestapelt in einer Zeile und bringen beim Verkauf den vollen Preis. false: Jedes Teil steht einzeln und bringt 30 % des Preises mal Zustand."
+     },
+     "values": [
+      {
+       "type": "bool",
+       "default": "false"
+      }
+     ],
+     "notes": {
+      "en": "Ammunition, nanobots and commodities need true.",
+      "de": "Munition, Nanobots und Waren brauchen true."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L502",
+      "src/freelancer/Client/nn_inventory.cpp#L732",
+      "src/Server/server_pub.cpp#L4602"
+     ]
+    },
+    {
+     "name": "free_ammo",
+     "summary": {
+      "en": "Ammunition that comes with the purchase of a launcher.",
+      "de": "Munition, die es beim Kauf eines Werfers dazugibt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "equipment",
+       "label": {
+        "en": "Ammunition",
+        "de": "Munition"
+       }
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Count",
+        "de": "Anzahl"
+       },
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Only if the base sells the ammunition, and only as much as fits into the hold.",
+      "de": "Nur, wenn die Basis die Munition verkauft, und nur so viel, wie in den Laderaum passt."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L343",
+      "src/freelancer/Client/nn_inventory.cpp#L1532"
+     ]
+    },
+    {
+     "name": "ids_name",
+     "aliases": [
+      "name"
+     ],
+     "summary": {
+      "en": "Displayed name.",
+      "de": "Angezeigter Name."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the name of the equipment is used.",
+      "de": "Ohne den Key gilt der Name der Ausrüstung."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L348"
+     ]
+    },
+    {
+     "name": "ids_info",
+     "aliases": [
+      "info_desc"
+     ],
+     "summary": {
+      "en": "Infocard.",
+      "de": "Infocard."
+     },
+     "values": [
+      {
+       "type": "ids",
+       "default": "0"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the infocard of the equipment is used.",
+      "de": "Ohne den Key gilt die Infocard der Ausrüstung."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L352"
+     ]
+    },
+    {
+     "name": "item_icon",
+     "summary": {
+      "en": "Icon in the dealer and cargo lists, a flat 3D model (.3db). For a ShipHull it is the picture at the ship dealer.",
+      "de": "Symbol in den Händler- und Frachtlisten, ein flaches 3D-Modell (.3db). Bei einem ShipHull ist es das Bild beim Schiffshändler."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Relative to the DATA folder.",
+      "de": "Relativ zum DATA-Ordner."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L433",
+      "src/freelancer/Client/nn_inventory.cpp#L3483",
+      "src/freelancer/Client/nn_ship_trader.cpp#L211"
+     ]
+    },
+    {
+     "name": "shop_archetype",
+     "summary": {
+      "en": "3D model shown in the shop if there is no item_icon.",
+      "de": "3D-Modell, das im Shop gezeigt wird, wenn item_icon fehlt."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the model of the equipment is used.",
+      "de": "Ohne den Key gilt das Modell der Ausrüstung."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L425",
+      "src/freelancer/Client/trade_equip_list.cpp#L123"
+     ]
+    },
+    {
+     "name": "material_library",
+     "summary": {
+      "en": "Material file for shop_archetype.",
+      "de": "Materialdatei zu shop_archetype."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "repeat": "last",
+     "notes": {
+      "en": "Only one file: with several lines the last one counts.",
+      "de": "Nur eine Datei: Bei mehreren Zeilen gilt die letzte."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L429"
+     ]
+    },
+    {
+     "name": "attachment_archetype",
+     "summary": {
+      "en": "Model that is mounted on the ship in the shop view.",
+      "de": "Modell, das in der Shop-Ansicht am Schiff montiert wird."
+     },
+     "values": [
+      {
+       "type": "path"
+      }
+     ],
+     "notes": {
+      "en": "Without the key the model of the equipment is used.",
+      "de": "Ohne den Key gilt das Modell der Ausrüstung."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L441"
+     ]
+    },
+    {
+     "name": "HP_child",
+     "summary": {
+      "en": "Hardpoint of that model that is joined to the ship.",
+      "de": "Hardpoint dieses Modells, der mit dem Schiff verbunden wird."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "notes": {
+      "en": "Without the key that of the equipment is used.",
+      "de": "Ohne den Key gilt der Hardpoint der Ausrüstung."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L437"
+     ]
+    },
+    {
+     "name": "good_buy_price",
+     "summary": {
+      "en": "Up to this share of the price buying is shown as a good deal.",
+      "de": "Bis zu diesem Anteil des Preises gilt Einkaufen als gutes Geschäft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.95"
+      }
+     ],
+     "notes": {
+      "en": "Has to come after price, otherwise the default applies. Only a hint for the player, it does not change any price.",
+      "de": "Muss nach price stehen, sonst gilt der Standardwert. Nur ein Hinweis für den Spieler, kein Preis ändert sich."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L402",
+      "src/freelancer/Client/nn_inventory.cpp#L3445",
+      "src/freelancer/Client/nn_help.cpp#L269"
+     ]
+    },
+    {
+     "name": "bad_buy_price",
+     "summary": {
+      "en": "From this share on buying is shown as a bad deal.",
+      "de": "Ab diesem Anteil gilt Einkaufen als schlechtes Geschäft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.05"
+      }
+     ],
+     "notes": {
+      "en": "Has to come after price.",
+      "de": "Muss nach price stehen."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L409",
+      "src/freelancer/Client/nn_inventory.cpp#L3450"
+     ]
+    },
+    {
+     "name": "good_sell_price",
+     "summary": {
+      "en": "From this share on selling is shown as a good deal.",
+      "de": "Ab diesem Anteil gilt Verkaufen als gutes Geschäft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1.05"
+      }
+     ],
+     "notes": {
+      "en": "Has to come after price.",
+      "de": "Muss nach price stehen."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L413",
+      "src/freelancer/Client/nn_inventory.cpp#L3421",
+      "src/freelancer/Client/nn_help.cpp#L294"
+     ]
+    },
+    {
+     "name": "bad_sell_price",
+     "summary": {
+      "en": "Up to this share selling is shown as a bad deal.",
+      "de": "Bis zu diesem Anteil gilt Verkaufen als schlechtes Geschäft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0.95"
+      }
+     ],
+     "notes": {
+      "en": "Has to come after price.",
+      "de": "Muss nach price stehen."
+     },
+     "source": [
+      "src/Common/common_goodinfo.cpp#L417",
+      "src/freelancer/Client/nn_inventory.cpp#L3426"
+     ]
+    },
+    {
+     "name": "msg_id_prefix",
+     "summary": {
+      "en": "Start of the voice line names with which pilots name this cargo on the radio.",
+      "de": "Anfang der Namen der Sprachaufnahmen, mit denen Piloten diese Fracht im Funk nennen."
+     },
+     "values": [
+      {
+       "type": "text"
+      }
+     ],
+     "source": [
+      "src/Common/common_goodinfo.cpp#L508",
+      "src/Server/server_pub.cpp#L8022"
+     ]
+    },
+    {
+     "name": "jump_dist",
+     "summary": {
+      "en": "Read, but used nowhere in the game.",
+      "de": "Wird gelesen, aber im Spiel nirgends benutzt."
+     },
+     "values": [
+      {
+       "type": "int",
+       "default": "50"
+      }
+     ],
+     "status": "ignored",
+     "source": [
+      "src/Common/common_goodinfo.cpp#L421"
+     ]
+    }
+   ],
+   "example": "[Good]\nnickname = my_commodity_tea\nequipment = my_commodity_tea\ncategory = commodity\nprice = 120\ngood_buy_price = 0.8\nbad_buy_price = 1.1\ngood_sell_price = 1.3\nbad_sell_price = 0.9\nitem_icon = equipment\\models\\commodities\\nn_icons\\my_tea.3db\ncombinable = true\n\n[Good]\nnickname = my_missile_mk1\nequipment = my_missile_mk1\ncategory = equipment\nprice = 4200\nitem_icon = equipment\\models\\commodities\\nn_icons\\my_missile.3db\nshop_archetype = equipment\\models\\weapons\\my_launcher.cmp\nmaterial_library = equipment\\models\\my_equip.mat\ncombinable = false\nfree_ammo = my_missile_mk1_ammo, 10\n\n[Good]\nnickname = my_fighter_hull\ncategory = shiphull\nship = my_fighter\nprice = 15000\nids_name = 0\nitem_icon = equipment\\models\\commodities\\nn_icons\\my_fighter.3db\n\n[Good]\nnickname = my_fighter_package\ncategory = ship\nhull = my_fighter_hull\naddon = my_fighter_engine, internal, 1\naddon = my_fighter_power, internal, 1\naddon = my_scanner, internal, 1\naddon = my_shield_mk1, HpShield01, 1\naddon = my_laser_mk1, HpWeapon01, 1"
+  },
+  {
+   "name": "GoodType",
+   "summary": {
+    "en": "Leftover from development. The game only logs a warning.",
+    "de": "Überbleibsel aus der Entwicklung. Das Spiel schreibt nur eine Warnung ins Protokoll."
+   },
+   "keys": [],
+   "status": "ignored"
+  }
+ ]
+}

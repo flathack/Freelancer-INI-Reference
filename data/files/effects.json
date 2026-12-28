@@ -1,0 +1,377 @@
+{
+ "id": "effects",
+ "title": {
+  "en": "Effects",
+  "de": "Effekte"
+ },
+ "summary": {
+  "en": "Names every effect of the game and puts it together from particles, beam, sound and light. The sections of effect types, particle effects and beams may stand in the same files.",
+  "de": "Gibt jedem Effekt des Spiels einen Namen und setzt ihn aus Partikeln, Strahl, Ton und Licht zusammen. Die Sektionen der Effekttypen, Partikeleffekte und Strahlen dürfen in denselben Dateien stehen."
+ },
+ "found": {
+  "en": "Listed with \"effects = ...\" in the [Data] section of freelancer.ini, one line per file. The files are read in that order when the game starts; a missing file is skipped without a message.",
+  "de": "Steht mit „effects = ...“ in der Sektion [Data] der freelancer.ini, eine Zeile pro Datei. Die Dateien werden beim Spielstart in dieser Reihenfolge gelesen; eine fehlende Datei wird ohne Meldung übergangen."
+ },
+ "sections": [
+  {
+   "name": "EffectLOD",
+   "summary": {
+    "en": "How effects of one group are thinned out when they get small on the screen. Only works with the matching graphics option on.",
+    "de": "Wie Effekte einer Gruppe ausgedünnt werden, wenn sie auf dem Bildschirm klein werden. Wirkt nur, wenn die passende Grafikoption eingeschaltet ist."
+   },
+   "order": {
+    "en": "type has to be the first key, otherwise the whole section is skipped.",
+    "de": "type muss der erste Key sein, sonst wird die ganze Sektion übergangen."
+   },
+   "keys": [
+    {
+     "name": "type",
+     "summary": {
+      "en": "The group that is set up here. Effect types join it with lod_type.",
+      "de": "Die Gruppe, die hier eingestellt wird. Effekttypen gehören über lod_type dazu."
+     },
+     "values": [
+      {
+       "type": "enum",
+       "options": [
+        {
+         "value": "lod_type_trail"
+        },
+        {
+         "value": "lod_type_weapon"
+        },
+        {
+         "value": "lod_type_small"
+        },
+        {
+         "value": "lod_type_medium"
+        },
+        {
+         "value": "lod_type_large"
+        },
+        {
+         "value": "lod_type_small_distant"
+        }
+       ]
+      }
+     ],
+     "required": true,
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L235"
+     ]
+    },
+    {
+     "name": "max_lod_screen_size",
+     "summary": {
+      "en": "From this size on the screen the effect is shown in full.",
+      "de": "Ab dieser Größe auf dem Bildschirm wird der Effekt voll gezeigt."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L261"
+     ]
+    },
+    {
+     "name": "min_lod_screen_size",
+     "summary": {
+      "en": "At this size on the screen the thinning reaches its strongest level.",
+      "de": "Bei dieser Größe auf dem Bildschirm ist die Ausdünnung am stärksten."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L263"
+     ]
+    },
+    {
+     "name": "min_screen_size",
+     "summary": {
+      "en": "At this size on the screen or below the effect is not drawn any more.",
+      "de": "Bei dieser Größe auf dem Bildschirm oder darunter wird der Effekt nicht mehr gezeichnet."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "-1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/effect_type_info.cpp#L265"
+     ]
+    }
+   ],
+   "example": "[EffectLOD]\ntype = lod_type_medium\nmax_lod_screen_size = 80\nmin_lod_screen_size = 12\nmin_screen_size = 4"
+  },
+  {
+   "name": "Effect",
+   "summary": {
+    "en": "One effect under a name that weapons, engines, fuses, explosions and so on refer to. It combines particles, beam, sound and light.",
+    "de": "Ein Effekt unter einem Namen, auf den Waffen, Antriebe, Fuses, Explosionen usw. verweisen. Er verbindet Partikel, Strahl, Ton und Licht."
+   },
+   "order": {
+    "en": "Everything an effect refers to has to be read before it: sounds, effect types, [VisEffect] and beams.",
+    "de": "Alles, worauf ein Effekt verweist, muss vorher gelesen sein: Sounds, Effekttypen, [VisEffect] und Strahlen."
+   },
+   "keys": [
+    {
+     "name": "nickname",
+     "summary": {
+      "en": "Name of the effect.",
+      "de": "Name des Effekts."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect"
+      }
+     ],
+     "required": true,
+     "notes": {
+      "en": "If a name exists twice, the first one counts.",
+      "de": "Gibt es einen Namen doppelt, zählt der erste."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L410"
+     ]
+    },
+    {
+     "name": "effect_type",
+     "summary": {
+      "en": "Built-in effect type. Decides visibility, running time and priority, see the effect type file.",
+      "de": "Eingebauter Effekttyp. Bestimmt Sichtbarkeit, Laufzeit und Priorität, siehe die Datei der Effekttypen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "effect type",
+       "default": "EFT_NONE"
+      }
+     ],
+     "notes": {
+      "en": "Upper and lower case matter here. An unknown name is an error.",
+      "de": "Groß- und Kleinschreibung zählt hier. Ein unbekannter Name ist ein Fehler."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L416"
+     ]
+    },
+    {
+     "name": "vis_effect",
+     "summary": {
+      "en": "The particle effect.",
+      "de": "Der Partikeleffekt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "VisEffect"
+      }
+     ],
+     "notes": {
+      "en": "The [VisEffect] has to be read earlier. Without this key there are no particles, even if vis_generic is set.",
+      "de": "Die [VisEffect]-Sektion muss vorher gelesen sein. Ohne diesen Key gibt es keine Partikel, auch wenn vis_generic gesetzt ist."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L448",
+      "src/freelancer/Client/particle_effect.cpp#L296"
+     ]
+    },
+    {
+     "name": "vis_generic",
+     "summary": {
+      "en": "Simpler particle effect for low detail settings.",
+      "de": "Einfacherer Partikeleffekt für niedrige Detailstufen."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "VisEffect"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L463",
+      "src/freelancer/Client/particle_effect.cpp#L301"
+     ]
+    },
+    {
+     "name": "vis_beam",
+     "summary": {
+      "en": "The beam that is drawn for a shot.",
+      "de": "Der Strahl, der für einen Schuss gezeichnet wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "beam"
+      }
+     ],
+     "notes": {
+      "en": "The [BeamSpear] or [BeamBolt] has to be read earlier.",
+      "de": "Die Sektion [BeamSpear] oder [BeamBolt] muss vorher gelesen sein."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L475"
+     ]
+    },
+    {
+     "name": "snd_effect",
+     "summary": {
+      "en": "Sound that is played with the effect.",
+      "de": "Ton, der mit dem Effekt abgespielt wird."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "sound"
+      }
+     ],
+     "notes": {
+      "en": "It loops if the effect type has a negative run_time.",
+      "de": "Er läuft in Schleife, wenn der Effekttyp eine negative run_time hat."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L487"
+     ]
+    },
+    {
+     "name": "lgt_effect",
+     "summary": {
+      "en": "Light animation from lightanim.ini that the light of the effect plays.",
+      "de": "Lichtanimation aus lightanim.ini, die das Licht des Effekts abspielt."
+     },
+     "values": [
+      {
+       "type": "nickname",
+       "of": "light animation"
+      }
+     ],
+     "notes": {
+      "en": "Only works together with lgt_radius. At most 31 characters.",
+      "de": "Wirkt nur zusammen mit lgt_radius. Höchstens 31 Zeichen."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L503",
+      "src/freelancer/Client/particle_effect.cpp#L1099"
+     ]
+    },
+    {
+     "name": "lgt_range_scale",
+     "summary": {
+      "en": "Factor for the range of the light while a light animation is playing.",
+      "de": "Faktor für die Reichweite des Lichts, während eine Lichtanimation läuft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "notes": {
+      "en": "The range is lgt_radius × lgt_range_scale × the intensity of the frame. The original files write the radius a second time here, so 30 gives 900 m instead of 30 m.",
+      "de": "Die Reichweite ist lgt_radius × lgt_range_scale × Intensität des Frames. Die Originaldateien schreiben hier den Radius ein zweites Mal, aus 30 werden so 900 m statt 30 m."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L521",
+      "src/freelancer/Client/engine_light.cpp#L1496",
+      "src/freelancer/Client/engine_light.cpp#L1584"
+     ]
+    },
+    {
+     "name": "lgt_time_scale",
+     "summary": {
+      "en": "Factor for the length of the light animation: 2 takes twice as long.",
+      "de": "Faktor für die Dauer der Lichtanimation: 2 dauert doppelt so lang."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "1"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L526",
+      "src/freelancer/Client/engine_light.cpp#L1495"
+     ]
+    },
+    {
+     "name": "lgt_radius",
+     "summary": {
+      "en": "Range of the light that the effect casts on its surroundings.",
+      "de": "Reichweite des Lichts, das der Effekt auf seine Umgebung wirft."
+     },
+     "values": [
+      {
+       "type": "float",
+       "default": "0",
+       "unit": "m"
+      }
+     ],
+     "notes": {
+      "en": "Without it, or with 0, the effect has no light at all; the other lgt_ keys then do nothing.",
+      "de": "Ohne diesen Key oder bei 0 hat der Effekt gar kein Licht, die anderen lgt_-Keys sind dann wirkungslos."
+     },
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L531"
+     ]
+    },
+    {
+     "name": "lgt_color",
+     "summary": {
+      "en": "Colour of the light. A light animation replaces it.",
+      "de": "Farbe des Lichts. Eine Lichtanimation ersetzt sie."
+     },
+     "values": [
+      {
+       "type": "int",
+       "label": {
+        "en": "Red",
+        "de": "Rot"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Green",
+        "de": "Grün"
+       },
+       "default": "255",
+       "unit": "0-255"
+      },
+      {
+       "type": "int",
+       "label": {
+        "en": "Blue",
+        "de": "Blau"
+       },
+       "default": "255",
+       "unit": "0-255"
+      }
+     ],
+     "source": [
+      "src/freelancer/Client/vis_effect_arch.cpp#L537"
+     ]
+    },
+    {
+     "name": ":",
+     "summary": {
+      "en": "Leftover of a broken comment line, not a key.",
+      "de": "Rest einer kaputten Kommentarzeile, kein Key."
+     },
+     "status": "ignored"
+    }
+   ],
+   "example": "[Effect]\nnickname = my_plasma_impact\neffect_type = EFT_WEAPON_IMPACT\nvis_effect = my_plasma_impact_vis\nsnd_effect = my_plasma_hit\nlgt_radius = 40\nlgt_color = 80, 200, 255"
+  }
+ ]
+}
