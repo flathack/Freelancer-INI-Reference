@@ -50,7 +50,7 @@
   {
    "type": "paragraph",
    "title": "Zonen- und Zielgrenzen",
-   "text": "Zonen werden mit ihrem Nickname und dem Type-Wert Zone verglichen; einen Archetype-Wert liefern sie diesem Filter nicht. Bei Zonen steuert Object oder Both die sichtbare Zonengeometrie. Eine reine Label-Regel hat keinen sichtbaren Effekt auf ein Zonenlabel. In 3D werden Zonen außerdem unabhängig von diesen Einstellungen im Flugmodus ausgeblendet."
+   "text": "Zonen werden mit ihrem Nickname und dem Type-Wert Zone verglichen; einen Archetype-Wert liefern sie diesem Filter nicht. Bei Zonen steuert Object oder Both die sichtbare Zonengeometrie. Eine reine Label-Regel hat keinen sichtbaren Effekt auf ein Zonenlabel."
   },
   {
    "type": "paragraph",

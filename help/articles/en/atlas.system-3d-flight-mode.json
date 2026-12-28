@@ -1,8 +1,8 @@
 {
  "id": "atlas.system-3d-flight-mode",
  "language": "en",
- "title": "3D System View and Flight Mode",
- "summary": "Inspect system objects in 3D, operate the camera and Flight Mode, and distinguish real MOVE edits from preview state.",
+ "title": "3D System View and Godot flight",
+ "summary": "Inspect system objects in 3D, operate the camera and Godot flight, and distinguish real MOVE edits from preview state.",
  "category": "FLAtlas Usage",
  "tags": [
   "atlas",
@@ -35,14 +35,14 @@
    "items": [
     "In orbit mode, left click selects an object, right drag rotates, middle drag pans, and the wheel zooms.",
     "Enable Free Cam; left drag changes the view direction, W/S moves forward/back, A/D strafes, and Space/Ctrl moves up/down.",
-    "Outside Flight Mode, the wheel changes Free Cam movement speed.",
+    "Use the wheel to change Free Cam movement speed.",
     "Enable Textures only when required: toggling it rebuilds the scene and can take a moment in large systems."
    ]
   },
   {
    "type": "paragraph",
-   "title": "Flight Mode",
-   "text": "Enable Flight Mode forces Free Cam, hides zones, and disables wireframes and MOVE. Choose a ship package from goods.ini and optionally a system object as the start point. FLAtlas tries to resolve the model, engine speed, cruise speed, charge time, and third-person camera from the active mod; missing data results in defaults or a placeholder model. W moves forward, A/D strafes, and Space/Ctrl moves vertically. C or Cruise starts or cancels cruise; S cancels cruise and does not reverse in Flight Mode. The HUD, speed, compass, and position are a local preview, not a Freelancer gameplay simulation with docking, combat, or autopilot."
+   "title": "Godot flight",
+   "text": "Choose Play in Godot to test the open system in Freelancer Open Skies. In the generator, Test flight in Godot opens a temporary copy of the blueprint. Close the flight window to return to the blueprint."
   },
   {
    "type": "paragraph",

@@ -21,6 +21,11 @@
  "blocks": [
   {
    "type": "paragraph",
+   "title": "Test flight in Godot",
+   "text": "Freelancer Open Skies loads your blueprint in a temporary game folder. Your mod stays unchanged. The generator’s 3D preview uses up to 1024 pixels per sky face and 512 per planet face. For test flights and generated files, choose 256 to 2048 pixels per face. Doubling the resolution quadruples the pixel count."
+  },
+  {
+   "type": "paragraph",
    "text": "System from Blueprint builds a complete system from the suns, planets, fields, stations and traffic your mod already has. You describe what the system should contain; the generator places everything, and nothing is written before you place the system on the universe map. Open it with System from Blueprint... in the Universe Editor or in the System Editor."
   },
   {

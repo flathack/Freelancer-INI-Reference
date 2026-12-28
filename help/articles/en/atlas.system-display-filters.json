@@ -50,7 +50,7 @@
   {
    "type": "paragraph",
    "title": "Zones and target limits",
-   "text": "Zones are matched with their nickname and the Type value Zone; they do not provide an archetype value to this filter. For zones, Object or Both controls the visible zone geometry. A Label-only rule has no visible zone-label effect. In 3D, zones are also hidden while Flight Mode is active independently of these settings."
+   "text": "Zones are matched with their nickname and the Type value Zone; they do not provide an archetype value to this filter. For zones, Object or Both controls the visible zone geometry. A Label-only rule has no visible zone-label effect."
   },
   {
    "type": "paragraph",

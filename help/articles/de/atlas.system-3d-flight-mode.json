@@ -1,8 +1,8 @@
 {
  "id": "atlas.system-3d-flight-mode",
  "language": "de",
- "title": "3D-Systemansicht und Flugmodus",
- "summary": "Systemobjekte in 3D prüfen, Kamera und Flugmodus bedienen und echte MOVE-Änderungen sicher vom Vorschauzustand unterscheiden.",
+ "title": "3D-Systemansicht und Godot-Testflug",
+ "summary": "Systemobjekte in 3D prüfen, Kamera und Godot-Testflug bedienen und echte MOVE-Änderungen sicher vom Vorschauzustand unterscheiden.",
  "category": "FLAtlas Bedienung",
  "tags": [
   "atlas",
@@ -35,14 +35,14 @@
    "items": [
     "Im Orbit-Modus wählt ein Linksklick ein Objekt, Rechtsziehen dreht, Mittelziehen verschiebt und das Mausrad zoomt.",
     "Aktiviere „Freie Kamera“; Linkziehen ändert die Blickrichtung, W/S bewegt vor/zurück, A/D seitlich und Space/Ctrl nach oben/unten.",
-    "Außerhalb des Flugmodus ändert das Mausrad in „Freie Kamera“ die Bewegungsgeschwindigkeit.",
+    "Das Mausrad ändert die Geschwindigkeit der freien Kamera.",
     "Aktiviere Textures nur bei Bedarf: Das Umschalten baut die Szene neu auf und kann bei großen Systemen kurz dauern."
    ]
   },
   {
    "type": "paragraph",
-   "title": "Flugmodus",
-   "text": "„Flugmodus aktivieren“ erzwingt „Freie Kamera“, blendet Zonen aus und deaktiviert Wireframes sowie MOVE. Wähle ein Schiffspaket aus goods.ini und optional ein Systemobjekt als Startpunkt. FLAtlas versucht Modell, Engine-Geschwindigkeit, Cruise-Geschwindigkeit, Ladezeit und Third-Person-Kamera aus dem aktiven Mod zu lösen; fehlende Daten führen zu Standardwerten oder einem Platzhaltermodell. W bewegt vorwärts, A/D seitlich, Space/Ctrl vertikal. C beziehungsweise Cruise startet oder beendet Cruise; S beendet Cruise und fliegt im Flugmodus nicht rückwärts. HUD, Geschwindigkeit, Kompass und Position sind eine lokale Vorschau, keine Freelancer-Spielsimulation mit Docking, Kampf oder Autopilot."
+   "title": "Godot-Testflug",
+   "text": "Wähle „In Godot spielen“, um das geöffnete System in Freelancer Open Skies zu testen. Im Systemgenerator startet „Testflug in Godot“ eine temporäre Kopie des Entwurfs. Schließe das Flugfenster, um zum Entwurf zurückzukehren."
   },
   {
    "type": "paragraph",

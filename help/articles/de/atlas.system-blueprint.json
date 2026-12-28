@@ -21,6 +21,11 @@
  "blocks": [
   {
    "type": "paragraph",
+   "title": "Testflug in Godot",
+   "text": "Freelancer Open Skies lädt den Entwurf in einem temporären Spielordner. Die Mod bleibt unverändert. Die 3D-Vorschau im Generator zeigt bis zu 1024 Pixel pro Himmelsseite und 512 pro Planetenseite. Für den Testflug und die erzeugten Dateien sind 256 bis 2048 Pixel pro Seite wählbar. Eine Verdopplung vervierfacht die Pixelzahl."
+  },
+  {
+   "type": "paragraph",
    "text": "System aus Blueprint baut ein vollständiges System aus den Sonnen, Planeten, Feldern, Stationen und dem Verkehr, die dein Mod bereits hat. Du beschreibst, was das System enthalten soll; der Generator platziert alles, und geschrieben wird erst, wenn du das System auf der Universumskarte platzierst. Du öffnest die Funktion mit System aus Blueprint... im Universe-Editor oder im System-Editor."
   },
   {
